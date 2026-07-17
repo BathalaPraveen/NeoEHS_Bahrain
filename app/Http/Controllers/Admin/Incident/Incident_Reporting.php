@@ -125,7 +125,7 @@ class Incident_Reporting extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
                 }
             }
         }
@@ -251,7 +251,7 @@ class Incident_Reporting extends Controller
                 Mail::to($head_emails)->queue(new IncReportEmail($details));
                 // Notification
                 $notfid = $details['incident_id'];
-                $message = 'New Incident Reporting has been created';
+                $message = __('incident.new_incident_reporting_created');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -259,7 +259,7 @@ class Incident_Reporting extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['event_reported_by']) . ' has created a New Incident Report ' ,
+                        'message' => __('incident.new_incident_report_notification', ['user' => getUsername($details['event_reported_by'])]),
                         'icon' => $img,
                         'module' => 8,
                         'style' => 'font-size: 1rem;'
@@ -270,11 +270,11 @@ class Incident_Reporting extends Controller
                 );
                 notificationSave($notificationData);
             }
-            Session::flash('success', 'Investigation Team Details has been Created successfully!');
+            Session::flash('success', __('incident.investigation_team_created'));
             return redirect(admin_url('incident/reporting/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/reporting/list'));
         }
 
@@ -284,9 +284,9 @@ class Incident_Reporting extends Controller
         try {
             $id = decryptId($request->id);
             $this->inc_notif->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Incident Reporting deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('incident.incident_reporting_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
     public function edit(Request $request)
@@ -365,7 +365,7 @@ class Incident_Reporting extends Controller
                 $head_emails = array_merge( $head_emails);
                 Mail::to($head_emails)->queue(new IncReportUpdateEmail($details));
                 $notfid = $details['incident_id'];
-                $message = 'Incident Reporting has been updated';
+                $message = __('incident.incident_reporting_updated');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -373,7 +373,7 @@ class Incident_Reporting extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['event_reported_by']) . ' has updated a Incident Report ' ,
+                        'message' => __('incident.incident_report_updated_notification', ['user' => getUsername($details['event_reported_by'])]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -384,12 +384,12 @@ class Incident_Reporting extends Controller
                 );
                 notificationSave($notificationData);
             }
-            Session::flash('success', 'Your Incident Report has been Updated successfully!');
+            Session::flash('success', __('incident.incident_report_updated_success'));
             return redirect(admin_url('incident/reporting/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in IncidentReport: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/reporting/list'));
         }
 
@@ -412,7 +412,7 @@ class Incident_Reporting extends Controller
             $NotReqEmpDetails = $this->inc_emp_details->getempdetails($notif_main_id);
             $DeptHead = getDeptHead($NotificationDetails->dept_id, $DeptHeadRole);
             $DeptHeadIds = array_column($DeptHead, 'user_id');
-        
+
             $data = array(
                 'NotificationDetails' => $NotificationDetails,
                 'EmployeeDetails' => $EmployeeDetails,
@@ -441,7 +441,7 @@ class Incident_Reporting extends Controller
             return $getEmpdetails;
         } catch (Exception $ex) {
             dd( $ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
     public function addInjury(Request $request)
@@ -451,7 +451,7 @@ class Incident_Reporting extends Controller
             return $addInjury;
         } catch (Exception $ex) {
             dd( $ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
     public function empwithtoe(Request $request)
@@ -478,7 +478,7 @@ class Incident_Reporting extends Controller
                 Mail::to($officer_email)->queue(new InvrequireEmail($details));
                 // Notification
                 $notfid = $investigation['incident_investigation_id'];
-                $message = 'An Incident Report Requested for Investigation';
+                $message = __('incident.incident_report_requested_investigation');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -486,7 +486,7 @@ class Incident_Reporting extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => 'Incident Report Id ' . $details['incident_notify_id'] . ' has Requested for Investigation ' ,
+                        'message' => __('incident.incident_report_requested_investigation_notification', ['id' => $details['incident_notify_id']]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -502,12 +502,12 @@ class Incident_Reporting extends Controller
                 $contractor = $this->inc_cont_details->store();
                 $notreqstatus=$this->inc_notif->notreqstatus_update( $request);
             }
-            Session::flash('success', 'Your Incident Report has been Created successfully!');
+            Session::flash('success', __('incident.incident_report_created_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in IncidentReport: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/reporting/list'));
         }
 
@@ -525,7 +525,7 @@ class Incident_Reporting extends Controller
                 'EmployeeDetails' => $EmployeeDetails,
                 'ContractorDetails' => $ContractorDetails,
                 'Attachments' => $Attachments,
-                'pagetitle' => "Incident Reporting",
+                'pagetitle' => __('incident.incident_report'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -533,8 +533,10 @@ class Incident_Reporting extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('admin.incident.reporting.exportpdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Incident Reporting.pdf";
+           $filename = __('incident.incident_report') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $error) {
             dd($error);
@@ -546,20 +548,23 @@ class Incident_Reporting extends Controller
         try {
             $allData = $this->inc_notif->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
-            $header = [
+           $header = [
                 __("common.sno"),
-                'Incident ID',
+                 __("incident.incident_id"),
                __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Incident Type',
-                'Incident Date and Time',
-                'Reported By',
-                'Status',
+                __("incident.inc_type"),
+                __("incident.inc_date_time"),
+                __("incident.reported_by"),
+                __("common.status"),
             ];
+               if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -574,10 +579,13 @@ class Incident_Reporting extends Controller
                 $export[] =  Displaydatetimeformat($eventDateTime);
                 $export[] =  $data->event_report_name;
                 $export[] = strip_tags(getIncRepStatus($data->ins_app_status));
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Incident Reporting.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__("incident.inc_reporting_details") . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -592,36 +600,38 @@ class Incident_Reporting extends Controller
         try {
             $allData = $this->inc_notif->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Incident ID',
-                __('common.company_name'),
+                 __("incident.incident_id"),
+               __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Incident Type',
-                'Incident Date and Time',
-                'Reported By',
-                'Status',
+                __("incident.inc_type"),
+                __("incident.inc_date_time"),
+                __("incident.reported_by"),
+                __("common.status"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Incident Reporting Details",
+                'pagetitle' =>  __("incident.inc_reporting_details"),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ]);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.incident.reporting.pdf', $data);
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Incident Reporting.pdf";
-            $mpdf->Output($filename, 'D');
+            $filename = __("incident.inc_reporting_details") . ".pdf";
+            $mpdf->Output($filename, 'I');
         } catch (Exception $ex) {
             report($ex);
             dd($ex);

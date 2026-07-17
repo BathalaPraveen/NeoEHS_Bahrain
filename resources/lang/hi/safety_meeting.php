@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Page titles / breadcrumbs
     'safety_meeting' => 'सुरक्षा बैठक',
     'safety_meeting_list' => 'सुरक्षा बैठक सूची',
@@ -13,13 +11,11 @@ return [
     'meeting_dashboard' => 'सुरक्षा बैठक डैशबोर्ड',
     'meeting_details_pdf' => 'सुरक्षा बैठक विवरण पीडीएफ',
     'meeting_pdf' => 'सुरक्षा बैठक पीडीएफ',
-
     // Basic details
     'meeting_id' => 'बैठक आईडी',
     'reporter_name' => 'रिपोर्टर का नाम',
     'reporter_designation' => 'रिपोर्टर का पदनाम',
     'created_date_time' => 'निर्माण तिथि और समय',
-
     // Section headers
     'operating_management_details' => 'परिचालन प्रबंधन विवरण',
     'meeting_details' => 'बैठक विवरण',
@@ -28,7 +24,6 @@ return [
     'event_details' => 'कार्यक्रम विवरण',
     'task_details_section' => 'कार्य विवरण',
     'mom_section' => 'बैठक का कार्यवृत्त (एमओएम)',
-
     // Meeting form fields
     'meeting_title' => 'बैठक का शीर्षक',
     'meeting_title_placeholder' => 'बैठक का शीर्षक दर्ज करें',
@@ -38,7 +33,6 @@ return [
     'employee' => 'कर्मचारी',
     'employee_list' => 'कर्मचारी सूची',
     'meeting_title_col' => 'बैठक शीर्षक',
-
     // Dashboard
     'meeting_calendar' => 'बैठक कैलेंडर',
     'meeting_based_on_months' => 'बैठक - महीने के अनुसार',
@@ -52,7 +46,6 @@ return [
     'failed_to_load_data' => 'डेटा लोड करने में विफल',
     'no_data_found' => 'कोई डेटा नहीं मिला',
     'select_status' => 'स्थिति चुनें',
-
     // Attendance
     'attendance_status' => 'उपस्थिति स्थिति',
     'attendance_present' => 'उपस्थित',
@@ -61,7 +54,6 @@ return [
     'attendance_present_absent' => 'उपस्थिति (उपस्थित / अनुपस्थित)',
     'attendance_required' => 'उपस्थिति आवश्यक है',
     'no_records_found' => 'कोई रिकॉर्ड नहीं मिला।',
-
     // Event
     'event_title' => 'कार्यक्रम शीर्षक',
     'image' => 'छवि',
@@ -75,12 +67,10 @@ return [
     'at_least_one_event' => 'कम से कम एक कार्यक्रम आवश्यक है।',
     'confirm_delete_event' => 'क्या आप वाकई इस कार्यक्रम को हटाना चाहते हैं?',
     'unable_delete_event' => 'कार्यक्रम हटाने में असमर्थ।',
-
     // MOM
     'create_new_mom' => 'नया एमओएम बनाएं',
     'mom_required' => 'एमओएम आवश्यक है',
     'mom_length' => 'न्यूनतम 5 और अधिकतम 600 वर्ण आवश्यक हैं',
-
     // Task
     'title' => 'शीर्षक',
     'task_details_label' => 'कार्य विवरण',
@@ -98,14 +88,12 @@ return [
     'at_least_one_task' => 'कम से कम एक कार्य आवश्यक है।',
     'confirm_delete_task' => 'क्या आप वाकई इस कार्य विवरण को हटाना चाहते हैं?',
     'unable_delete_task' => 'कार्य हटाने में असमर्थ।',
-
     // Meeting status labels (list/pdf)
     'status_in_progress' => 'प्रगति पर है',
     'status_scheduled' => 'निर्धारित',
     'status_overdue' => 'समय सीमा पार',
     'status_completed' => 'पूर्ण',
     'status_unknown' => 'अज्ञात',
-
     // Validation messages
     'company_required' => 'कंपनी आवश्यक है',
     'unit_required' => 'यूनिट आवश्यक है',
@@ -123,7 +111,6 @@ return [
     'meeting_agenda_max' => 'अधिकतम 600 वर्ण स्वीकृत हैं',
     'greater_end_time' => 'समाप्ति तिथि/समय, प्रारंभ तिथि/समय से अधिक होना चाहिए',
     'done' => 'हो गया',
-
     // Generic ajax error / confirm messages
     'er_fet_loc' => 'स्थान प्राप्त करने में त्रुटि। कृपया पुनः प्रयास करें।',
     'er_fet_unit' => 'यूनिट प्राप्त करने में त्रुटि। कृपया पुनः प्रयास करें।',
@@ -134,7 +121,6 @@ return [
     'warning' => 'चेतावनी',
     'error' => 'त्रुटि',
     'server_error' => 'सर्वर में त्रुटि हुई।',
-
     // Task List / View (meeting_task module)
     'task_list' => 'कार्य सूची',
     'view_task' => 'कार्य देखें',
@@ -176,11 +162,9 @@ return [
     'description_required' => 'विवरण आवश्यक है',
     'reason_required' => 'कारण आवश्यक है',
     'task_max_255' => 'अधिकतम 255 वर्ण स्वीकृत हैं',
-
     // Controller: action button titles
     'reassign' => 'पुनः सौंपें',
     'reassign_task' => 'पुनः सौंपें',
-
     // Controller: meeting create/update notifications
     'meet_notf_cre_message' => 'नई सुरक्षा बैठक बनाई गई है',
     'meeting_created_by' => ':user ने :date को एक नई सुरक्षा बैठक बनाई और रिपोर्ट तिथि व समय :datetime',
@@ -191,14 +175,12 @@ return [
     'meet_del_suc' => 'सुरक्षा बैठक सफलतापूर्वक हटाई गई',
     'attendance_updated_success' => 'उपस्थिति सफलतापूर्वक अपडेट की गई है!',
     'select_attendance' => 'उपस्थिति चुनें',
-
     // Controller: meeting pdf / excel titles & filenames
     'meet_page_title' => 'सुरक्षा बैठक',
     'meet_pdf_tit' => 'सुरक्षा बैठक',
     'meet_act_pdf_file' => 'सुरक्षा बैठक .pdf',
     'meet_pdf_file' => 'सुरक्षा बैठक.pdf',
     'meet_excel_file_name' => 'सुरक्षा बैठक',
-
     // Controller: task create/assign notifications
     'task_ass_mess' => 'सीए की गतिविधि सौंपी गई है',
     'task_assigned_to' => ':user ने सीए :assignee को सौंपा और सीए पूर्ण करने की लक्ष्य तिथि :date',
@@ -207,7 +189,6 @@ return [
     'task_pdf_filename' => 'कार्य.pdf',
     'task_excel_filename' => 'कार्य',
     'task_view_pdf_filename' => 'सुरक्षा बैठक कार्य.pdf',
-
     // Controller: CA approval / rejection flow
     'ca_waiting_approval_message' => 'अनुमोदक की स्वीकृति की प्रतीक्षा है, विवरण इस प्रकार हैं:',
     'ca_waiting_approval_notification' => ':user ने सीए :assignee को सौंपा और सीए पूर्ण करने की लक्ष्य तिथि :date अनुमोदक की स्वीकृति की प्रतीक्षा है',
@@ -216,14 +197,12 @@ return [
     'ca_rejected_message' => 'सीए अस्वीकृत की गई। विवरण इस प्रकार हैं:',
     'ca_closed_notification_suffix' => 'ने सीए बंद कर दी',
     'ca_rejected_notification_suffix' => 'ने सीए अस्वीकृत की। विवरण इस प्रकार हैं:',
-
     // Controller: overdue cron task
     'overdue_task_message' => 'कार्य की समय सीमा समाप्त हो गई है। कृपया लक्ष्य तिथि अपडेट करें।',
     'overdue_notification_message' => ':reporter द्वारा रिपोर्ट किया गया एक समय सीमा पार कार्य :assignee को सौंपा गया था। पिछली लक्ष्य तिथि :date थी। कृपया लक्ष्य तिथि अपडेट करें और कर्मचारी को पुनः सौंपें।',
     'overdue_processed_success' => 'समय सीमा पार कार्यों को सफलतापूर्वक संसाधित किया गया!',
     'overdue_processing_error' => 'कुछ गलत हो गया। कृपया पुनः प्रयास करें।',
     'no_images_uploaded' => 'कोई छवि अपलोड नहीं की गई।',
-
     'month' => 'महीना',
     'status' => 'स्थिति',
     'meeting_monthwise' => 'माह-वार बैठकें',
@@ -233,7 +212,6 @@ return [
     'approved_closed' => 'अनुमोदित और बंद',
     'ca_pending' => 'सीए लंबित',
     'overdue' => 'समय सीमा पार',
-
     'overdue_task_email_subject' => 'कार्य की समय सीमा समाप्त हो गई है, विवरण इस प्रकार हैं:',
     'ca_closed_email_subject' => 'बैठक को अनुमोदित कर दिया गया है और सुधारात्मक कार्रवाई बंद कर दी गई है। विवरण इस प्रकार हैं:',
     'ca_rejected_email_subject' => 'बैठक को अस्वीकृत कर दिया गया है। विवरण इस प्रकार हैं:',

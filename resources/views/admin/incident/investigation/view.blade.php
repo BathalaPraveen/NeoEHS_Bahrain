@@ -70,9 +70,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Investigation List</a></li>
-                            <li class="breadcrumb-item" aria-current="page">Investigation View</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('incident.incident') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">{{ __('incident.investigation_list') }}</a></li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('incident.investigation_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -87,7 +87,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Investigation</h5>
+                                            <h5 class="card-title">{{ __('incident.investigation_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -100,7 +100,7 @@
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>1. Basic Facts</h5>
+                                                <h5>{{ __('incident.inv_sec_1') }}</h5>
                                             </div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive table-bordered">
@@ -108,13 +108,13 @@
                                                         <tbody>
                                                             <tr>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Event Date</b>
+                                                                    <b>{{ __('incident.event_date') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydateformat($inc_nodif_data->event_date) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Event Time</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.event_time') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -156,7 +156,7 @@
                                                             </tr>
                                                             <tr>
                                                                 <td style="width: 20%; text-align: left;">
-                                                                    <b>Activity</b>
+                                                                    <b>{{ __('incident.activity') }}</b>
                                                                 </td>
                                                                 <td>:</td>
                                                                 <td style="text-align: left;" colspan="4">
@@ -171,15 +171,14 @@
                                         @if (!empty($selectedClass))
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>2. Incident Classification</h5>
+                                                    <h5>{{ __('incident.inv_sec_2') }}</h5>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
                                                         <table class="table " style="width: 100%; margin-bottom: 0;">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td style="width:23%" class="tthead"><b>Incident
-                                                                            Classification</b></td>
+                                                                    <td style="width:23%" class="tthead"><b>{{ __('incident.incident_classification') }}</b></td>
                                                                     <td style="width:2%">:</td>
                                                                     <td style="width:25%" colspan="4">
                                                                         @php
@@ -222,7 +221,7 @@
                             @if (count($details['superiorAllDetails'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>3. Supervisor/Superior details</h5>
+                                        <h5>{{ __('incident.inv_sec_3') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -230,13 +229,13 @@
                                                 <thead>
                                                     <tr>
                                                         <th class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee Name</th>
+                                                            {{ __('common.emp_name') }}</th>
                                                         <th class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee ID</th>
+                                                           {{ __('common.emp_id') }}</th>
                                                         <th class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Phone</th>
+                                                            {{ __('common.phone') }}</th>
                                                         <th class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Present</th>
+                                                            {{ __('common.present') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -265,7 +264,7 @@
                                                                                 'present'
                                                                             ] ?? '';
                                                                     @endphp
-                                                                    {{ $present == 'Y' ? 'Yes' : ($present == 'N' ? 'No' : '-') }}
+                                                                    {{ $present == 'Y' ? __('common.yes') : ($present == 'N' ? __('common.no') : '-') }}
                                                                 </td>
                                                             </tr>
                                                         @endfor
@@ -284,7 +283,7 @@
                             @if (!empty($investigation_emp) && count($investigation_emp) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>3a. Investigation Team</h5>
+                                        <h5>{{ __('incident.inv_sec_3a') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -292,16 +291,13 @@
                                                 <thead>
                                                     <tr>
                                                         <th class="text-center"style="border: 1px solid #ccc;">
-                                                            Employee
-                                                            Name</th>
+                                                           {{ __('common.emp_name') }}</th>
                                                         <th class="text-center"style="border: 1px solid #ccc;">
-                                                            Employee
-                                                            ID</th>
+                                                            {{ __('common.emp_id') }}</th>
                                                         <th class="text-center"style="border: 1px solid #ccc;">
-                                                            Designation</th>
+                                                            {{ __('common.des') }}</th>
                                                         <th class="text-center"style="border: 1px solid #ccc;">
-                                                            Phone
-                                                            Number</th>
+                                                           {{ __('common.ph_num') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -323,7 +319,7 @@
                                         </div>
                                         <div class="col-md-12 mt-2 border">
                                             <div class="container-bg p-10">
-                                                <h6>Investigation summary</h6>
+                                                <h6>{{ __('incident.investigation_summary') }}</h6>
                                             </div>
                                             @if (!empty($details['incidentTeamSummary']) && $details['incidentTeamSummary']->isNotEmpty())
                                                 @php
@@ -341,7 +337,7 @@
                             @if (!empty($inc_nodif_data))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>4. Who informed about the incident</h5>
+                                        <h5>{{ __('incident.inv_sec_4') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -350,16 +346,16 @@
                                                     <tr>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee ID</th>
+                                                           {{ __('common.emp_id') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Name</th>
+                                                            {{ __('common.name') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Designation</th>
+                                                            {{ __('common.des') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Phone NO</th>
+                                                            {{ __('incident.phone_no') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -384,7 +380,7 @@
                             @if (!empty($details['IncidentInvestigationData']['inc_authority_involved']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>5. Was an authority Involved</h5>
+                                        <h5>{{ __('incident.inv_sec_5') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -399,14 +395,14 @@
                                                     @if ($involved === 'Y' || $involved === 'N')
                                                         <tr>
                                                             <td style="width: 20%;" class="tthead">
-                                                                <b>Was an authority Involved</b>
+                                                                <b>{{ __('incident.authority_involved') }}</b>
                                                             </td>
                                                             <td style="width: 5%;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                {{ $involved === 'Y' ? 'Yes' : 'No' }}
+                                                                {{ $involved === 'Y' ? __('common.yes') : __('common.no') }}
                                                             </td>
                                                             <td style="width: 20%;">
-                                                                <b>Description</b>
+                                                                <b>{{ __('incident.description') }}</b>
                                                             </td>
                                                             <td style="width: 5%;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -434,8 +430,7 @@
                             @if (count($details['personemptoiInterdetailviewd'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>6(a). Injured Person (IP) Details (provide the details of all IPs involved) -
-                                            Employee</h5>
+                                        <h5>{{ __('incident.inv_sec_6a') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -445,20 +440,20 @@
                                                     <tr>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee Name
+                                                            {{ __('common.emp_name') }}
                                                         </th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee ID</th>
+                                                           {{ __('common.emp_id') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Designation</th>
+                                                            {{ __('common.des') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Department</th>
+                                                            {{ __('common.dept') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Department Head</th>
+                                                            {{ __('common.dept_head') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -493,8 +488,7 @@
                             @if (count($details['personconInterdetailviewd'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>6(b). Injured Person (IP) Details (provide the details of all IPs involved) -
-                                            Contractor/Visitor</h5>
+                                        <h5>{{ __('incident.inv_sec_6b') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -504,17 +498,17 @@
                                                     <tr>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Contractor Name
+                                                            {{ __('common.contract_name') }}
                                                         </th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Designation</th>
+                                                            {{ __('common.des') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Phone Number</th>
+                                                            {{ __('common.ph_num') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Remarks</th>
+                                                            {{ __('common.remarks') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -546,7 +540,7 @@
                             @if (!empty($details['IncidentInvestigationData']['competency_records']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>7. Competency Records</h5>
+                                        <h5>{{ __('incident.inv_sec_7') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -554,7 +548,7 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="width: 20%;" class="tthead">
-                                                            <b>Competency Record</b>
+                                                            <b>{{ __('incident.competency_record') }}</b>
                                                         </td>
                                                         <td style="width: 5%;">:</td>
                                                         <td style="width: 75%;text-align:left" colspan="4">
@@ -571,7 +565,7 @@
 
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>8. Asset Details (Provide the details of all assets involved)</h5>
+                                        <h5>{{ __('incident.inv_sec_8') }}</h5>
                                     </div>
 
                                     @php
@@ -588,15 +582,14 @@
                                                 <table class="table " style="width: 100%; margin-bottom: 0;">
                                                     <thead>
                                                         <tr>
-                                                            <th style="border: 1px solid #ccc;">Estimated Cost of Damage
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.est_cost_damage') }}
                                                             </th>
-                                                            <th style="border: 1px solid #ccc;">Name of
-                                                                Operator/Driver/Vessel Master</th>
-                                                            <th style="border: 1px solid #ccc;">Phone No</th>
-                                                            <th style="border: 1px solid #ccc;">Owner/Company Name</th>
-                                                            <th style="border: 1px solid #ccc;">Plate No</th>
-                                                            <th style="border: 1px solid #ccc;">Plate No</th>
-                                                            <th style="border: 1px solid #ccc;">Description</th>
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.name_of_operator_driver_master') }}</th>
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.phone_no') }}</th>
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.owner_company_name') }}</th>
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.plate_no') }}</th>
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.plate_no') }}</th>
+                                                            <th style="border: 1px solid #ccc;">{{ __('incident.description') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -629,7 +622,7 @@
                                         </div>
                                     @else
                                         <div class="card-body border">
-                                            <p> No Data available</p>
+                                            <p> {{ __('incident.no_data_available') }}</p>
                                         </div>
                                     @endif
                                 </div>
@@ -637,7 +630,7 @@
                             @if (count($details['personInterviewd'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>9a. Persons Interviewed - Employee</h5>
+                                        <h5>{{ __('incident.inv_sec_9a') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -647,16 +640,16 @@
                                                     <tr>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee Name</th>
+                                                            {{ __('common.emp_name') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Employee ID</th>
+                                                           {{ __('common.emp_id') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Designation</th>
+                                                            {{ __('common.des') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Phone Number</th>
+                                                            {{ __('common.ph_num') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -691,7 +684,7 @@
                             @if (count($details['personconInterviewd'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>9b. Persons Interviewed - Contractor</h5>
+                                        <h5>{{ __('incident.inv_sec_9b') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -701,17 +694,17 @@
                                                     <tr>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Contractor Name
+                                                            {{ __('common.contract_name') }}
                                                         </th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Designation</th>
+                                                            {{ __('common.des') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Phone Number</th>
+                                                            {{ __('common.ph_num') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Remarks</th>
+                                                            {{ __('common.remarks') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -743,7 +736,7 @@
                             @if (count($details['circumstanceDetails'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>10. Circumstances</h5>
+                                        <h5>{{ __('incident.view_sec_10') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -753,23 +746,23 @@
                                                     <tr>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Step 1</th>
+                                                            {{ __('incident.step') }} 1</th>
                                                         <th></th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Step 2</th>
+                                                            {{ __('incident.step') }} 2</th>
                                                         <th></th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Step 3</th>
+                                                            {{ __('incident.step') }} 3</th>
                                                         <th></th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Step 4</th>
+                                                            {{ __('incident.step') }} 4</th>
                                                         <th></th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Step 5</th>
+                                                            {{ __('incident.step') }} 5</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -814,7 +807,7 @@
                             @if (!empty($details['IncidentInvestigationData']['immediate_causes']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>11. Immediate Causes</h5>
+                                        <h5>{{ __('incident.inv_sec_11') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -822,7 +815,7 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="text-align:left;width: 20%;" class="tthead">
-                                                            <b>Description</b>
+                                                            <b>{{ __('incident.description') }}</b>
                                                         </td>
                                                         <td style="width: 5%;">:</td>
                                                         <td colspan="4" style="width: 75%;text-align:left">
@@ -839,7 +832,7 @@
                             @if (!empty($details['IncidentInvestigationData']['possible_root_causes']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>12. Possible Root Causes</h5>
+                                        <h5>{{ __('incident.inv_sec_12') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -847,7 +840,7 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="text-align:left;width: 20%;" class="tthead">
-                                                            <b>Description</b>
+                                                            <b>{{ __('incident.description') }}</b>
                                                         </td>
                                                         <td style="width: 5%;">:</td>
                                                         <td colspan="4" style="width: 75%;text-align:left">
@@ -864,7 +857,7 @@
                             @if (!empty($details['IncidentInvestigationData']['contribute_causal_factor']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>13. Contributing Causal Factors</h5>
+                                        <h5>{{ __('incident.inv_sec_13') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -872,7 +865,7 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="width: 20%; text-align:left;">
-                                                            <b>Description</b>
+                                                            <b>{{ __('incident.description') }}</b>
                                                         </td>
                                                         <td style="width: 5%;">:</td>
                                                         <td colspan="4" style="width: 75%;text-align:left">
@@ -889,7 +882,7 @@
                             @if (!empty($details['rootUpload']->description))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>14. Root cause analysis</h5>
+                                        <h5>{{ __('incident.inv_sec_14') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -897,7 +890,7 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="text-align:left;width: 20%;" class="tthead">
-                                                            <b>Description</b>
+                                                            <b>{{ __('incident.description') }}</b>
                                                         </td>
                                                         <td style="width: 5%;">:</td>
                                                         <td colspan="4" style="width: 75%;text-align:left">
@@ -915,7 +908,7 @@
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
                                         <h5>
-                                            <h5>15. Was the Hazard/Risk Identified</h5>
+                                            <h5>{{ __('incident.inv_sec_15') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -930,11 +923,11 @@
                                                     @if ($involvedAuthority === 'Y' || $involvedAuthority === 'N')
                                                         <tr>
                                                             <td style="width: 20%; text-align:left;">
-                                                                <b>Was an authority Involved</b>
+                                                                <b>{{ __('incident.authority_involved') }}</b>
                                                             </td>
                                                             <td style="width: 5%;">:</td>
                                                             <td colspan="4" style="width: 75%;text-align:left">
-                                                                {{ $involvedAuthority === 'Y' ? 'Yes' : 'No' }}
+                                                                {{ $involvedAuthority === 'Y' ? __('common.yes') : __('common.no') }}
                                                             </td>
                                                         </tr>
                                                     @else
@@ -954,8 +947,7 @@
                             @if (count($details['activePlanAllDetails'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>16. Action Plan (All action to be transferred
-                                            to "Incident/Accident Tracking and Recording Register")</h5>
+                                        <h5>{{ __('incident.inv_sec_16') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -964,14 +956,13 @@
                                                 <thead>
                                                     <tr>
                                                         <th class="align-middle text-center"
-                                                            style="border: 1px solid #ccc;">Corrective /
-                                                            Preventive</th>
+                                                            style="border: 1px solid #ccc;">{{ __('incident.corrective_preventive') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Responsible By</th>
+                                                            {{ __('incident.responsible_by') }}</th>
                                                         <th
                                                             class="align-middle text-center"style="border: 1px solid #ccc;">
-                                                            Date</th>
+                                                            {{ __('common.date') }}</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody>
@@ -1003,8 +994,7 @@
                             @if (count($details['attachAllDetail'] ?? []) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>17. Attachments (Witness statement, training record,
-                                            photo/sketch, division report etc)</h5>
+                                        <h5>{{ __('incident.inv_sec_17') }}</h5>
                                     </div>
 
                                     <div class="card-body p-0">
@@ -1012,9 +1002,9 @@
                                             <table class="table " style="width: 100%; margin-bottom: 0;">
                                                 <thead class="table-light text-center">
                                                     <tr>
-                                                        <th class="text-left"style="border: 1px solid #ccc;">Uploaded File
+                                                        <th class="text-left"style="border: 1px solid #ccc;">{{ __('incident.uploaded_file') }}
                                                         </th>
-                                                        <th class="text-left"style="border: 1px solid #ccc;">Description
+                                                        <th class="text-left"style="border: 1px solid #ccc;">{{ __('incident.description') }}
                                                         </th>
                                                     </tr>
                                                 </thead>
@@ -1064,7 +1054,7 @@
                             @if (!empty($details['IncidentInvestigationData']['accitent_avoidable']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>18. This accident is avoidable</h5>
+                                        <h5>{{ __('incident.inv_sec_18') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -1079,14 +1069,14 @@
                                                     @if ($involvedAccident === 'Y' || $involvedAccident === 'N')
                                                         <tr>
                                                             <td style="width: 20%;text-align:left;">
-                                                                <b>This accident is avoidable</b>
+                                                                <b>{{ __('incident.accident_avoidable') }}</b>
                                                             </td>
                                                             <td style="width: 5%;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                {{ $involvedAccident === 'Y' ? 'Yes' : 'No' }}
+                                                                {{ $involvedAccident === 'Y' ? __('common.yes') : __('common.no') }}
                                                             </td>
                                                             <td style="width: 20%; text-align:left;">
-                                                                <b>Description</b>
+                                                                <b>{{ __('incident.description') }}</b>
                                                             </td>
                                                             <td style="width: 5%;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -1114,7 +1104,7 @@
                             @if (!empty($details['IncidentInvestigationData']['invest_proposed_action']))
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>19. Proposed Action/Recommendation</h5>
+                                        <h5>{{ __('incident.inv_sec_19') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         <div class="table-responsive table-bordered">
@@ -1122,7 +1112,7 @@
                                                 <tbody>
                                                     <tr>
                                                         <td style="text-align:left; width: 20%;" class="tthead">
-                                                            <b>Description</b>
+                                                            <b>{{ __('incident.description') }}</b>
                                                         </td>
                                                         <td style="width: 5%;">:</td>
                                                         <td colspan="4" style="width: 75%; text-align:left">
@@ -1138,7 +1128,7 @@
                             @if (!empty($review_data) && count($review_data) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>Reviewed Log Details</h5>
+                                        <h5>{{ __('incident.inv_sec_reviewed_log') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         @foreach ($review_data as $data)
@@ -1147,14 +1137,14 @@
                                                     <tbody>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Name</b>
+                                                                <b>{{ __('incident.name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getUserName($data->approver_log_id) ?? 'N/A' }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Reviewed Date and Time</b>
+                                                                <b>{{ __('incident.reviewed_date_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -1163,17 +1153,16 @@
                                                         </tr>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Remark</b>
+                                                                <b>{{ __('incident.remark') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $data->app_description }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Review
-                                                                    Status</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('incident.review_status') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                {{ $data->approval_type_id == 1 ? 'Approval' : ($data->approval_type_id == 2 ? 'Reject' : 'Pending') }}
+                                                                {{ $data->approval_type_id == 1 ? __('incident.approval') : ($data->approval_type_id == 2 ? __('incident.reject') : __('incident.pending')) }}
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -1186,7 +1175,7 @@
                             @if (!empty($verified_data) && count($verified_data) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>Verified Log Details</h5>
+                                        <h5>{{ __('incident.inv_sec_verified_log') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         @foreach ($verified_data as $data)
@@ -1195,14 +1184,14 @@
                                                     <tbody>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Name</b>
+                                                                <b>{{ __('incident.name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getUserName($data->approver_log_id) ?? 'N/A' }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Verified Date and Time</b>
+                                                                <b>{{ __('incident.verified_date_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -1211,17 +1200,16 @@
                                                         </tr>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Remark</b>
+                                                                <b>{{ __('incident.remark') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $data->app_description }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>Verify
-                                                                    Status</b></td>
+                                                            <td style="width: 20%; text-align: left;"><b>{{ __('incident.verify_status') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                {{ $data->approval_type_id == 3 ? 'Approval' : ($data->approval_type_id == 4 ? 'Reject' : 'Pending') }}
+                                                                {{ $data->approval_type_id == 3 ? __('incident.approval') : ($data->approval_type_id == 4 ? __('incident.reject') : __('incident.pending')) }}
                                                             </td>
                                                         </tr>
                                                     </tbody>
@@ -1234,7 +1222,7 @@
                             @if (!empty($approved_data) && count($approved_data) > 0)
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
-                                        <h5>Approved Log Details</h5>
+                                        <h5>{{ __('incident.inv_sec_approved_log') }}</h5>
                                     </div>
                                     <div class="card-body p-0">
                                         @foreach ($approved_data as $data)
@@ -1243,14 +1231,14 @@
                                                     <tbody>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Name</b>
+                                                                <b>{{ __('incident.name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getUserName($data->approver_log_id) ?? 'N/A' }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Approved Date and Time</b>
+                                                                <b>{{ __('incident.approved_date_time') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -1259,18 +1247,18 @@
                                                         </tr>
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Remark</b>
+                                                                <b>{{ __('incident.remark') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $data->app_description }}
                                                             </td>
                                                             <td style="width: 20%; text-align: left;">
-                                                                <b>Approve Status</b>
+                                                                <b>{{ __('incident.approve_status') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
-                                                                {{ $data->approval_type_id == 5 ? 'Approval' : ($data->approval_type_id == 6 ? 'Reject' : 'Pending') }}
+                                                                {{ $data->approval_type_id == 5 ? __('incident.approval') : ($data->approval_type_id == 6 ? __('incident.reject') : __('incident.pending')) }}
                                                             </td>
                                                         </tr>
                                                     </tbody>
