@@ -70,9 +70,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('incident/atar/list') }}">Atar List</a></li>
-                            <li class="breadcrumb-item" aria-current="page">Atar View</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('incident.incident') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('incident/atar/list') }}">{{ __('incident.atar_list') }}</a></li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('incident.atar_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -87,7 +87,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">View ATAR</h5>
+                                            <h5 class="card-title">{{ __('incident.atar_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -128,21 +128,19 @@
                                         <div class="col-12">
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <h5>Incident Management - Basic Details</h5>
+                                                    <h5>{{ __('incident.basic_details_header') }}</h5>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
                                                         <table class="table " style="width: 100%; margin-bottom: 0;">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>ATAR
-                                                                            ID</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.atar_id') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $AtarIncdata->atar_id }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                            Name</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.reporter_name') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getUsername($AtarIncdata->atar_reporter_id) }}
@@ -152,8 +150,7 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                            Designation</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.reporter_designation') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getDesignationname($AtarIncdata->atar_reporter_desig_id) }}
@@ -162,8 +159,7 @@
                                                                             name="fk_atar_hsse_assigner_des_id"
                                                                             value="{{ $AtarIncdata->atar_reporter_desig_id }}">
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reported
-                                                                            Date and Time</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.reported_date_time') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaydatetimeformat($AtarIncdata->atar_report_datetime) }}
@@ -202,9 +198,7 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Event
-                                                                            Description
-                                                                        </b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.event_description') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td colspan="4"
                                                                         style="width: 25%; text-align: left;">
@@ -212,9 +206,7 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Corrective
-                                                                            /
-                                                                            Preventive</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.corrective_preventive') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td colspan="4"
                                                                         style="width: 25%; text-align: left;">
@@ -229,21 +221,18 @@
                                             @if (count($details['activePlanAllDetails'] ?? []) > 0)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>ATAR details</h5>
+                                                        <h5>{{ __('incident.atar_details') }}</h5>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <table class="table " style="width: 100%; margin-bottom: 0;">
                                                             <thead>
                                                                 <tr>
                                                                     <th class="align-middle text-center"
-                                                                        style="border: solid 1px #ccc">Corrective /
-                                                                        Preventive</th>
+                                                                        style="border: solid 1px #ccc">{{ __('incident.corrective_preventive') }}</th>
                                                                     <th
-                                                                        class="align-middle text-center"style="border: solid 1px #ccc">
-                                                                        Responsible Person</th>
+                                                                        class="align-middle text-center"style="border: solid 1px #ccc">{{ __('incident.responsible_person') }}</th>
                                                                     <th
-                                                                        class="align-middle text-center"style="border: solid 1px #ccc">
-                                                                        Date by when</th>
+                                                                        class="align-middle text-center"style="border: solid 1px #ccc">{{ __('incident.date_by_when') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -274,7 +263,7 @@
                                             @if ($esc_log_data->count() > 0)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Assign Log Details</h5>
+                                                        <h5>{{ __('incident.assign_log_details') }}</h5>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -291,7 +280,7 @@
                                                                                 {{ getUsername($item->fk_atar_hsse_assigner_login_id) }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Status</b>
+                                                                                <b>{{ __('common.status') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -312,9 +301,7 @@
                                                                         @if ($AtarIncdata->atar_app_status != 2 && $AtarIncdata->atar_app_status != 9)
                                                                             <tr>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Department
-                                                                                        Head
-                                                                                    </b>
+                                                                                    <b>{{ __('incident.dept_head') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -322,9 +309,7 @@
                                                                                     {{ getUsername($item->fk_new_assign_hod_id) }}
                                                                                 </td>
                                                                                 <td style="width: 20%; text-align: left;">
-                                                                                    <b>Targeted
-                                                                                        Date to complete CA
-                                                                                    </b>
+                                                                                    <b>{{ __('incident.targeted_date_complete_ca') }}</b>
                                                                                 </td>
                                                                                 <td style="width: 5%; text-align: center;">
                                                                                     :</td>
@@ -345,7 +330,7 @@
                                             @if ($actiontaken_log_data->count() > 0)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Action Log Details</h5>
+                                                        <h5>{{ __('incident.action_log_details') }}</h5>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -353,17 +338,13 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th class="align-middle text-center"
-                                                                            style=" border: solid 1px #ccc; ">S.No</th>
+                                                                            style=" border: solid 1px #ccc; ">{{ __('common.sno') }}</th>
                                                                         <th
-                                                                            class="align-middle text-center"style=" border: solid 1px #ccc; ">
-                                                                            Action Description
-                                                                        </th>
+                                                                            class="align-middle text-center"style=" border: solid 1px #ccc; ">{{ __('incident.action_description') }}</th>
                                                                         <th
-                                                                            class="align-middle text-center"style=" border: solid 1px #ccc; ">
-                                                                            Date/Time</th>
+                                                                            class="align-middle text-center"style=" border: solid 1px #ccc; ">{{ __('incident.date_time_slash') }}</th>
                                                                         <th
-                                                                            class="align-middle text-center"style=" border: solid 1px #ccc; ">
-                                                                            Attachments</th>
+                                                                            class="align-middle text-center"style=" border: solid 1px #ccc; ">{{ __('incident.attachments') }}</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -404,12 +385,12 @@
                                                                                     @else
                                                                                         <a href="{{ asset('/' . $firstFile->atar_file_path) }}"
                                                                                             target="_blank">
-                                                                                            📄 View Document
+                                                                                            📄 {{ __('incident.view_document') }}
                                                                                         </a>
                                                                                     @endif
                                                                                 </td>
                                                                             @else
-                                                                                <td>No attachments</td>
+                                                                                <td>{{ __('incident.no_attachments') }}</td>
                                                                             @endif
                                                                         </tr>
 
@@ -431,7 +412,7 @@
                                                                                     @else
                                                                                         <a href="{{ asset('/' . $file->atar_file_path) }}"
                                                                                             target="_blank">
-                                                                                            📄 View Document
+                                                                                            📄 {{ __('incident.view_document') }}
                                                                                         </a>
                                                                                     @endif
                                                                                 </td>
@@ -447,7 +428,7 @@
                                             @if ($approval_log_data->isNotEmpty())
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Approval Log Details</h5>
+                                                        <h5>{{ __('incident.approval_log_details') }}</h5>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -470,15 +451,15 @@
                                                                                         style="width: 25%; text-align: left;">
                                                                                         @if ($approval->approval_type_id == 3)
                                                                                             <span
-                                                                                                class="badge bg-success">Approved</span>
+                                                                                                class="badge bg-success">{{ __('incident.approved') }}</span>
                                                                                         @else
                                                                                             <span
-                                                                                                class="badge bg-danger">Rejected</span>
+                                                                                                class="badge bg-danger">{{ __('incident.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected Date & Time</b>
+                                                                                        <b>{{ __('incident.approved_rejected_date_time') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -495,7 +476,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected By</b>
+                                                                                        <b>{{ __('incident.approved_rejected_by') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -510,9 +491,7 @@
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>CA
-                                                                                            Completed
-                                                                                            By</b>
+                                                                                        <b>{{ __('incident.ca_completed_by') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -527,8 +506,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Rejected
-                                                                                                for Reason</b>
+                                                                                            <b>{{ __('incident.rejected_for_reason') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -545,8 +523,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Approved
-                                                                                                Reason</b>
+                                                                                            <b>{{ __('incident.approved_reason') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -590,7 +567,7 @@
 
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Status Details</h5>
+                                                        <h5>{{ __('incident.status_details') }}</h5>
                                                     </div>
 
                                                     <div class="card-body">
@@ -603,21 +580,18 @@
                                                             <input type="hidden" id="atar_loc_id" name="atar_loc_id"
                                                                 value="{{ $AtarIncdata->main_id }}">
                                                             <div class="col-md-4 mb-3">
-                                                                <label class="form-label require">Status</label>
+                                                                <label class="form-label require">{{ __('common.status') }}</label>
 
                                                                 <select id="atar_app_statusS" name="atar_app_statusS"
                                                                     class="form-control select2"
                                                                     {{ $AtarIncdata->atar_app_status == 8 ? 'disabled' : '' }}>
-                                                                    <option value="">Select Status</option>
+                                                                    <option value="">{{ __('common.select_status') }}</option>
                                                                     <option value="4"
-                                                                        {{ $atar_app_status_data == 4 ? 'selected' : '' }}>
-                                                                        Accept</option>
+                                                                        {{ $atar_app_status_data == 4 ? 'selected' : '' }}>{{ __('incident.accept') }}</option>
                                                                     <option value="9"
-                                                                        {{ $atar_app_status_data == 9 ? 'selected' : '' }}>
-                                                                        Close</option>
+                                                                        {{ $atar_app_status_data == 9 ? 'selected' : '' }}>{{ __('incident.close') }}</option>
                                                                     <option value="2"
-                                                                        {{ $atar_app_status_data == 2 ? 'selected' : '' }}>
-                                                                        Irrelevant</option>
+                                                                        {{ $atar_app_status_data == 2 ? 'selected' : '' }}>{{ __('incident.irrelevant') }}</option>
                                                                 </select>
                                                                 @if ($AtarIncdata->atar_app_status == 8)
                                                                     <input type="hidden" name="atar_app_statusS"
@@ -635,13 +609,11 @@
                                                             </div>
                                                             <div class="col-md-4 mb-3 status_post">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Department
-                                                                        Head</label>
+                                                                    <label class="form-label require">{{ __('incident.dept_head') }}</label>
                                                                     <select name="atar_assign_unit_id"
                                                                         id="atar_assign_unit_id"
                                                                         class="form-control select2" style="width: 100%">
-                                                                        <option value="">Select Department Head
-                                                                        </option>
+                                                                        <option value="">{{ __('incident.select_dept_head') }}</option>
                                                                         @foreach ($Empdepthead as $employee)
                                                                             <option value="{{ encryptId($employee->user_id) }}"
                                                                                 @if ($employee->emp_name == $employee->user_id) selected @endif>
@@ -656,7 +628,7 @@
                                                                     value="{{  $user_type}}">
                                                             </div>
                                                             <div class="col-md-4 mb-3 status_post">
-                                                                <label class="form-label require">Target Date</label>
+                                                                <label class="form-label require">{{ __('incident.target_date') }}</label>
                                                                 <input type="text" name="atar_hsse_date"
                                                                     id="atar_hsse_date" class="form-control datepicker"
                                                                     autocomplete="off" value="">
@@ -666,7 +638,7 @@
                                                             </div>
 
                                                             <div class="col-md-12 mb-3">
-                                                                <label class="form-label require">Remarks</label>
+                                                                <label class="form-label require">{{ __('common.remarks') }}</label>
                                                                 <textarea name="atar_hsse_descr" id="atar_hsse_descr" class="form-control" rows="4" cols="4"
                                                                     placeholder="Enter Remarks" autocomplete="off">{{ old('atar_hsse_descr') }}</textarea>
                                                                 @error('atar_hsse_descr')
@@ -689,7 +661,7 @@
                                                     $AtarIncdata->atar_app_status == 4)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Action Taken</h5>
+                                                        <h5>{{ __('incident.action_taken') }}</h5>
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
@@ -707,12 +679,12 @@
                                                             <input type="hidden" id="designation_id"
                                                                 name="designation_id"
                                                                 value="{{ $user->designation_id }}">
-                                                           
+
                                                             <input type="hidden" name="datetime"
                                                                 value="{{ Displaydatetimeformat(date: now()) }}" />
                                                             <div class="col-md-12">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Description</label>
+                                                                    <label class="form-label require">{{ __('incident.description') }}</label>
                                                                     <textarea id="assigner_desc" class="form-control" placeholder="Enter Description" name='assigner_desc'
                                                                         rows="4" cols="4"></textarea>
                                                                     <span class="text-danger assigner_desc_error"
@@ -728,7 +700,7 @@
                                                             <div class="col-md-12 competency-details">
                                                                 <div class="row">
                                                                     <div class="col-md-4 mt-2">
-                                                                        <label class="mb-2">Uploads</label>
+                                                                        <label class="mb-2">{{ __('common.uploads') }}</label>
                                                                         <div class="form-group form-input">
                                                                             <div class="fileinput fileinput-new"
                                                                                 data-provides="fileinput">
@@ -745,7 +717,7 @@
                                                                                             class="btn btn-sm btn-primary fileinput-new">Upload
                                                                                             attachment</span>
                                                                                         <span
-                                                                                            class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                            class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                                                                                         <input type="file"
                                                                                             name="useeafterfix[]"
                                                                                             class="form-control other_competency_certi"
@@ -769,16 +741,16 @@
                                                 $AtarIncdata->atar_app_status == 5 &&
                                                     (in_array((int) $user_type, $atarPermission['view_ad']) ||
                                                         in_array((int) $user_type, $atarPermission['view_supadmin']) ||
-                                                        in_array((int) $user_type, $atarPermission['plant_head'])))
+                                                        in_array((int) $user_type, $atarPermission['approve'])))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>Approve Details</h5>
+                                                        <h5>{{ __('incident.approve_details') }}</h5>
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Name</label>
+                                                                    <label class="form-label">{{ __('incident.name') }}</label>
                                                                     <input type="text" readonly name="so_name"
                                                                         id='so_name' class="form-control"
                                                                         value="{{ getUsername($user_id) }}">
@@ -805,7 +777,7 @@
                                                             {{-- @dd($AtarIncdata->atar_assign_hod_id); --}}
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Designation</label>
+                                                                    <label class="form-label">{{ __('common.des') }}</label>
                                                                     <input type="text" readonly name="desg_name"
                                                                         id='desg_name' class="form-control"
                                                                         value="{{ getDesignationname($user->designation_id) }}">
@@ -813,7 +785,7 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Date and Time</label>
+                                                                    <label class="form-label">{{ __('incident.date_and_time') }}</label>
                                                                     <input type="text" id="planthd_so_datetime"
                                                                         name="planthd_so_datetime"
                                                                         value="{{ Displaydatetimeformat(now()) }}"
@@ -822,7 +794,7 @@
                                                             </div>
                                                             <div class="col-md-12 mt-2">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Reason</label>
+                                                                    <label class="form-label require">{{ __('incident.reason') }}</label>
                                                                     <textarea id="atar_approve_res" class="form-control" name='atar_approve_res' rows="4" cols="4"></textarea>
                                                                     <span class="text-danger atar_approve_res"
                                                                         style="font-size: 12px;"></span>
@@ -877,8 +849,8 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attach') }}</span>
+                                <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>

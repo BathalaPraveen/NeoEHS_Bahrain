@@ -13,8 +13,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Incident</li>
-                    <li class="breadcrumb-item active">Incident Reporting List</li>
+                    <li class="breadcrumb-item">{{ __('incident.incident') }}</li>
+                    <li class="breadcrumb-item active">{{ __('incident.inc_report_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -26,12 +26,12 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Incident Reporting List</h5>
+                            <h5 class="card-title">{{ __('incident.inc_report_list') }}</h5>
                             <div class="ms-auto">
                                  <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('incident/reporting/add') }}" dataId=""
                                     class=""></x-button-add>
-                               
+
                             </div>
                         </div>
                     </div>
@@ -76,9 +76,9 @@
                                     </div>
 
                                     <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">Incident Type</label>
+                                        <label class="form-label">{{ __('incident.inc_type') }}</label>
                                         <select id="inc_type" class="form-control select2">
-                                            <option value="">Select Incident Type</option>
+                                            <option value="">{{ __('incident.selc_inc_type') }}</option>
                                             @foreach ($incidenttype as $type)
                                                 <option value="{{ encryptId($type->event_type_id) }}">
                                                     {{ $type->event_type_name }}
@@ -100,7 +100,7 @@
                                     <div class="col-md-3 mt-2 form-input">
                                         <label class="form-label">{{ __('common.status') }}</label>
                                         <select id="inc_app_status" class="form-control select2">
-                                            <option value="">Select Status</option>
+                                            <option value="">{{ __('common.select_status') }}</</option>
                                             @foreach ($incidentStatus as $status)
                                                 <option value="{{ encryptId($status->inc_notify_status_id) }}">
                                                     {{ $status->inc_form_status_name }}
@@ -126,14 +126,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Incident ID</th>
+                                        <th>{{ __('incident.incident_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Incident Type</th>
-                                        <th>Incident Date & Time</th>
-                                        <th>Reported By</th>
+                                        <th>{{ __('incident.inc_type') }}</th>
+                                        <th>{{ __('incident.inc_date_time') }}</th>
+                                        <th>{{ __('common.reported_by') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -476,7 +476,7 @@ $(function () {
                     table.draw();
                 }, 150);
             });
-            
+
         });
 
     $(document).on('click', '#searchform', function () {

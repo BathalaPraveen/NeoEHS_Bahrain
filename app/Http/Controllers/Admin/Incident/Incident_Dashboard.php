@@ -58,14 +58,7 @@ class Incident_Dashboard extends Controller
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_EHS_HEAD, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_PLANTHEAD, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_HOD, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_USER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_EHS_OFFICE, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_STOREMANAGER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_REVIEWER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_DEPT_HEAD, getUserRoleId(Auth::id()))
@@ -128,7 +121,7 @@ class Incident_Dashboard extends Controller
             return response()->json(['Incident_status' => $IncidentStatus]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('messages.something_wrong_short')], 500);
         }
     }
 
@@ -164,7 +157,7 @@ class Incident_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Incident',
+                        'name' => __('admin_dashboard.incident'),
                         'data' => $data
                     ]
                 ],
@@ -172,7 +165,7 @@ class Incident_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('messages.something_wrong_short')], 500);
         }
     }
 
@@ -200,7 +193,7 @@ class Incident_Dashboard extends Controller
         } catch (Exception $ex) {
             dd($ex);
             // report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('messages.something_wrong_short')], 500);
         }
     }
 
@@ -218,20 +211,20 @@ class Incident_Dashboard extends Controller
             $rows = $this->inc_notif
                 ->getIncidentByMonthAndStatus($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
 
-            $statusLabels = [
-                1 => 'New Incident Reported',
-                2 => 'Incident Notification Closed',
-                3 => 'Detailed Investigation NOT required',
-                4 => 'Detailed Investigation Required',
-                5 => 'Investigation Pending',
-                6 => 'Waiting For Verifier Approvel',
-                7 => 'Reviewer Rejected',
-                8 => 'Waiting For Final Approvel',
-                9 => 'Verifier Rejected',
-                10 => 'Approver Approved',
-                11 => 'Approver Rejected',
-                12 => 'Approved and Investigation Closed',
-                13 => 'Investigation Review Pending',
+                $statusLabels = [
+                1  => __('incident.new_incident_reported'),
+                2  => __('incident.incident_notification_closed'),
+                3  => __('incident.detailed_investigation_not_required'),
+                4  => __('incident.detailed_investigation_required'),
+                5  => __('incident.investigation_pending'),
+                6  => __('incident.waiting_for_verifier_approval'),
+                7  => __('incident.reviewer_rejected'),
+                8  => __('incident.waiting_for_final_approval'),
+                9  => __('incident.verifier_rejected'),
+                10 => __('incident.approver_approved'),
+                11 => __('incident.approver_rejected'),
+                12 => __('incident.approved_and_investigation_closed'),
+                13 => __('incident.investigation_review_pending'),
             ];
 
             // Prepare months
@@ -277,7 +270,7 @@ class Incident_Dashboard extends Controller
         } catch (\Exception $ex) {
             report($ex);
             // dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('messages.something_wrong_short')], 500);
         }
     }
 
@@ -344,7 +337,7 @@ class Incident_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('messages.something_wrong_short')], 500);
         }
     }
 }

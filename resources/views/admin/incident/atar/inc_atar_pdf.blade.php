@@ -91,7 +91,7 @@
     }
 </style>
 @section('pdf')
-    <div style="width:100%;">
+    <div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         {{-- Main Header --}}
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
@@ -103,25 +103,25 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Incident Management – Basic Details
+                    {{ __('incident.basic_details_header') }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">ATAR ID</td>
+                <td class="label-cell">{{ __('incident.atar_id') }}</td>
                 <td class="value-cell">{{ $AtarIncdata->atar_id }}</td>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('incident.reporter_name') }}</td>
                 <td class="value-cell">
                     {{ getUsername($AtarIncdata->atar_reporter_id) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter’s Designation</td>
+                <td class="label-cell">{{ __('incident.reporter_designation') }}</td>
                 <td class="value-cell">
                     {{ getDesignationname($AtarIncdata->atar_reporter_desig_id ?? '-') }}
                 </td>
-                <td class="label-cell">Reported Date & Time</td>
+                <td class="label-cell">{{ __('incident.reported_date_time') }}</td>
                 <td class="value-cell">
                     {{ Displaydatetimeformat($AtarIncdata->atar_report_datetime) }}
                 </td>
@@ -142,14 +142,14 @@
             </tr>
 
             <tr>
-                <td class="label-cell">Item Check</td>
+                <td class="label-cell">{{ __('incident.item_check') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ strip_tags($AtarIncdata->atar_inc_desc_finding) }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Finding / Observation</td>
+                <td class="label-cell">{{ __('incident.finding_observation') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ strip_tags($AtarIncdata->atar_usee_what_reccom) }}
                 </td>
@@ -159,37 +159,37 @@
         @if ($esc_log_data->count() > 0)
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">Assign Log Details</td>
+                    <td colspan="4" class="section-header">{{ __('incident.assign_log_details') }}</td>
                 </tr>
 
                 @foreach ($esc_log_data as $item)
                     <tr>
-                        <td class="label-cell">Assigned By</td>
+                        <td class="label-cell">{{ __('incident.assigned_by') }}</td>
                         <td class="value-cell">
                             {{ getUsername($item->fk_atar_hsse_assigner_login_id) }}
                         </td>
-                        <td class="label-cell">Status</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell">
                             @php
                                 $statusLabels = [
-                                    3 => 'Accept',
-                                    4 => 'Accept',
-                                    5 => 'Accept',
-                                    9 => 'Close',
-                                    2 => 'Irrelevant',
+                                    3 => __('incident.accept'),
+                                    4 => __('incident.accept'),
+                                    5 => __('incident.accept'),
+                                    9 => __('incident.close'),
+                                    2 => __('incident.irrelevant'),
                                 ];
                             @endphp
-                            {{ $statusLabels[$AtarIncdata->atar_app_status] ?? 'N/A' }}
+                            {{ $statusLabels[$AtarIncdata->atar_app_status] ?? __('incident.na') }}
                         </td>
                     </tr>
 
                     @if ($AtarIncdata->atar_app_status != 2 && $AtarIncdata->atar_app_status != 9)
                         <tr>
-                            <td class="label-cell">Department Head</td>
+                            <td class="label-cell">{{ __('incident.dept_head') }}</td>
                             <td class="value-cell">
                                 {{ getUsername($item->fk_new_assign_hod_id) }}
                             </td>
-                            <td class="label-cell">Target Date</td>
+                            <td class="label-cell">{{ __('incident.target_date') }}</td>
                             <td class="value-cell">
                                 {{ Displaydateformat($item->fk_atar_new_target_date) }}
                             </td>
@@ -203,7 +203,7 @@
             <table class="info-table">
     <tr>
         <td colspan="4" class="section-header">
-            Action Log Details
+            {{ __('incident.action_log_details') }}
         </td>
     </tr>
 
@@ -213,24 +213,24 @@
         @endphp
 
         <tr>
-            <td class="label-cell">S.No</td>
+            <td class="label-cell">{{ __('common.sno') }}</td>
             <td class="value-cell">{{ $index + 1 }}</td>
 
-            <td class="label-cell">Date / Time</td>
+            <td class="label-cell">{{ __('incident.date_time_slash') }}</td>
             <td class="value-cell">
                 {{ Displaydateformat($log->fk_atar_ca_datetime) }}
             </td>
         </tr>
 
         <tr>
-            <td class="label-cell">Action Description</td>
+            <td class="label-cell">{{ __('incident.action_description') }}</td>
             <td class="value-cell" colspan="3">
                 {{ $log->fk_atar_ca_desc }}
             </td>
         </tr>
 
         <tr>
-            <td class="label-cell">Attachments</td>
+            <td class="label-cell">{{ __('incident.attachments') }}</td>
             <td class="value-cell" colspan="3">
                 @if ($matchingFiles->count() > 0)
                     @foreach ($matchingFiles as $file)
@@ -243,7 +243,7 @@
                                  style="max-width:100px;max-height:100px;border:1px solid #ccc;padding:2px;margin-right:5px;margin-bottom:5px;">
                         @else
                             <a href="{{ asset('/'.$file->atar_file_path) }}" target="_blank">
-                                View Document
+                                {{ __('incident.view_document') }}
                             </a><br>
                         @endif
                     @endforeach
@@ -261,34 +261,34 @@
         @if ($approval_log_data->isNotEmpty())
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">Approval Log Details</td>
+                    <td colspan="4" class="section-header">{{ __('incident.approval_log_details') }}</td>
                 </tr>
 
                 @foreach ($approval_log_data as $approval)
                     <tr>
-                        <td class="label-cell">Status</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell">
-                            {{ $approval->approval_type_id == 3 ? 'Approved' : 'Rejected' }}
+                            {{ $approval->approval_type_id == 3 ? __('incident.approved') : __('incident.rejected') }}
                         </td>
-                        <td class="label-cell">Date & Time</td>
+                        <td class="label-cell">{{ __('incident.date_time_amp') }}</td>
                         <td class="value-cell">
                             {{ Displaydatetimeformat($approval->fk_uh_datetime) }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td class="label-cell">Approved / Rejected By</td>
+                        <td class="label-cell">{{ __('incident.approved_rejected_by') }}</td>
                         <td class="value-cell">
                             {{ getUsername($approval->fk_uh_login_id) }}
                         </td>
-                        <td class="label-cell">CA Assigned To</td>
+                        <td class="label-cell">{{ __('incident.ca_assigned_to') }}</td>
                         <td class="value-cell">
                             {{ getUsername($approval->fk_assigner_role_id) }}
                         </td>
                     </tr>
 
                     <tr>
-                        <td class="label-cell">Remarks</td>
+                        <td class="label-cell">{{ __('common.remarks') }}</td>
                         <td class="value-cell" colspan="3">
                             {{ $approval->fk_uh_app_desc }}
                         </td>

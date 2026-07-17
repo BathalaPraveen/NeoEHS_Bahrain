@@ -51,7 +51,7 @@ class Event_Type extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
                 }
             }
         }
@@ -67,7 +67,7 @@ class Event_Type extends Controller
                 'event_type' => 'required',
             ];
             $messages = [
-                'event_type.required' => 'Please Enter Event Type',
+                'event_type.required' => __('messages.event_type_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -75,16 +75,16 @@ class Event_Type extends Controller
             }
             try {
                 $eventtypedata = $this->event_type->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('messages.created_success'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('messages.something_wrong'));
             }
             return redirect(admin_url('incident/event_type/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('messages.something_wrong'));
             return redirect(admin_url('incident/event_type/list'));
         }
     }
@@ -96,7 +96,7 @@ class Event_Type extends Controller
             $encrypted_id = encryptId($data->event_type_id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('messages.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -107,18 +107,18 @@ class Event_Type extends Controller
                 'event_type' => 'required',
             ];
             $messages = [
-                'event_type.required' => 'Please Enter Event Type',
+                'event_type.required' => __('messages.event_type_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->event_type->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('messages.updated_success'));
             return redirect(admin_url('incident/event_type/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('messages.something_wrong'));
             return redirect(admin_url('incident/event_type/list'));
         }
     }
@@ -127,9 +127,9 @@ class Event_Type extends Controller
         try {
             $id = decryptId($request->id);
             $this->event_type->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Event Type deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('messages.event_type_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
         }
     }
     public function ExportPdf(Request $request)
@@ -137,33 +137,35 @@ class Event_Type extends Controller
         try {
             $allData = $this->event_type->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('messages.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Incident Event Type',
+               __("incident.inc_event_type"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Event Type Details",
+                'pagetitle' => __('incident.event_type_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.incident.masters.event_type.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Event Type.pdf";
+              $filename = __('incident.event_type') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -174,23 +176,30 @@ class Event_Type extends Controller
         try {
             $allData = $this->event_type->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('messages.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Incident Event Type',
+                __("incident.inc_event_type"),
                 __("common.created_date"),
             ];
+            if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->event_type_name;
                 $export[] =  Displaydateformat($data->created_at);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
+
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Event Type.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('incident.event_type') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -209,6 +218,6 @@ class Event_Type extends Controller
         } else {
             return response()->json(true);
         }
-    }    
+    }
 
 }

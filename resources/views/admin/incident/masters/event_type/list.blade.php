@@ -26,8 +26,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
 
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Event Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('incident.event_type') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -45,7 +45,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Event Type List</h5>
+                                            <h5 class="card-title">{{ __('incident.event_type_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
 
@@ -64,7 +64,7 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Incident Event Type</th>
+                                                <th>{{ __('incident.event_type') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>
@@ -83,7 +83,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Incident Event Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('incident.add_event_type') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -92,7 +92,7 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Incident Event Type</label>
+                                <label class="form-label require">{{ __('incident.inc_event_type') }}</label>
                                 <input type="text" name="event_type" id="event_type" class="form-control"
                                     placeholder="Enter Incident Event Type">
                             </div>
@@ -111,7 +111,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Incident Event Type</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('incident.edit_event_type') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -120,7 +120,7 @@
                         @csrf
                         <input type="hidden" name="event_type_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Incident Event Type</label>
+                            <label class="form-label require">{{ __('incident.inc_event_type') }}</label>
                             <input type="text" name="event_type" id="edit_event_type" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -258,7 +258,7 @@
                     table.draw();
                 }, 150);
             });
-           
+
         });
 
 

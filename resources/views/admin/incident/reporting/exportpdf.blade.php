@@ -91,25 +91,25 @@
     }
 </style>
 @section('pdf')
-    <div style="width:100%;">
+    <div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         {{-- Main Header --}}
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    INCIDENT REPORTING - {{ $NotificationDetails->incident_id ?? '' }}
+                    {{ __('incident.incident_reporting_prefix') }} {{ $NotificationDetails->incident_id ?? '' }}
                 </td>
             </tr>
         </table>
         {{-- Basic Details Section --}}
         <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Basic Details</td>
+        <td colspan="4" class="section-header">{{ __('incident.basic_details') }}</td>
     </tr>
 
     <tr>
-        <td class="label-cell">Event Date</td>
+        <td class="label-cell">{{ __('incident.event_date') }}</td>
         <td class="value-cell">{{ Displaydateformat($NotificationDetails->event_date ?? '-') }}</td>
-        <td class="label-cell">Event Time</td>
+        <td class="label-cell">{{ __('incident.event_time') }}</td>
         <td class="value-cell">{{ Displaytimeformat($NotificationDetails->event_time ?? '-') }}</td>
     </tr>
 
@@ -128,35 +128,35 @@
     </tr>
 
     <tr>
-        <td class="label-cell">Exact Location</td>
+        <td class="label-cell">{{ __('incident.exc_loc') }}</td>
         <td class="value-cell" colspan="3">
             {{ $NotificationDetails->exact_location ?? '-' }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Event Related to</td>
+        <td class="label-cell">{{ __('incident.event_related_to') }}</td>
         <td class="value-cell" colspan="3">
             {{ implode(', ', getEventRelate($NotificationDetails->event_related_to_ids)) }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Event Type</td>
+        <td class="label-cell">{{ __('incident.event_type') }}</td>
         <td class="value-cell" colspan="3">
             {{ implode(', ', getEventType($NotificationDetails->event_type_ids)) }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Event Description</td>
+        <td class="label-cell">{{ __('incident.event_desc') }}</td>
         <td class="value-cell" colspan="3">
             {{ $NotificationDetails->event_desc ?? '-' }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Immediate Action Taken</td>
+        <td class="label-cell">{{ __('incident.im_action_taken') }}</td>
         <td class="value-cell" colspan="3">
             {{ $NotificationDetails->immediate_action_taken ?? '-' }}
         </td>
@@ -165,7 +165,7 @@
     <!-- ✅ FIXED UPLOADS ROW -->
     <tr>
         <td class="label-cell" style="vertical-align: top;">
-            Uploads
+            {{ __('common.uploads') }}
         </td>
         <td class="value-cell" colspan="3" style="vertical-align: top;">
             @if ($Attachments->count() > 0)
@@ -199,10 +199,10 @@
                                 <a href="{{ $fileUrl }}" target="_blank" style="text-decoration:none;color:#333;">
                                     <div style="border:1px solid #eee; padding:10px; text-align:center;">
                                         <div style="font-size:12px;font-weight:bold;">
-                                            @if ($isPdf) PDF
-                                            @elseif ($isVideo) VIDEO
-                                            @elseif ($isAudio) AUDIO
-                                            @else FILE
+                                            @if ($isPdf) {{ __('incident.file_type_pdf') }}
+                                            @elseif ($isVideo) {{ __('incident.file_type_video') }}
+                                            @elseif ($isAudio) {{ __('incident.file_type_audio') }}
+                                            @else {{ __('incident.file_type_file') }}
                                             @endif
                                         </div>
                                         <div style="font-size:12px;">
@@ -216,7 +216,7 @@
                     @endforeach
                 </div>
             @else
-                <span style="color:#999;font-style:italic;">No attachments found</span>
+                <span style="color:#999;font-style:italic;">{{ __('incident.no_attachments_found') }}</span>
             @endif
         </td>
     </tr>
@@ -226,21 +226,21 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Person(s) Involved – Employee
+                        {{ __('incident.Person_involved_employee') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Employee Name</td>
+                    <td class="label-cell">{{ __('common.emp_name') }}</td>
                     <td class="value-cell">{{ getUsername($empdata->emp_name ?? '-') }}</td>
-                    <td class="label-cell">Employee ID</td>
+                    <td class="label-cell">{{ __('common.emp_id') }}</td>
                     <td class="value-cell">{{ $empdata->emp_id ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Designation</td>
+                    <td class="label-cell">{{ __('common.des') }}</td>
                     <td class="value-cell">{{ getUserdesignation($empdata->job_title ?? '-') }}</td>
-                    <td class="label-cell">Phone Number</td>
+                    <td class="label-cell">{{ __('common.ph_num') }}</td>
                     <td class="value-cell">{{ $empdata->phone ?? '-' }}</td>
                 </tr>
             </table>
@@ -249,21 +249,21 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Person(s) Involved – Contractor
+                        {{ __('incident.Person_involved_con') }}
                     </td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Contractor Name</td>
+                    <td class="label-cell">{{ __('investigate.contractor_name') }}</td>
                     <td class="value-cell">{{ $condata->con_name ?? '-' }}</td>
-                    <td class="label-cell">Designation</td>
+                    <td class="label-cell">{{ __('common.des') }}</td>
                     <td class="value-cell">{{ $condata->job_title ?? '-' }}</td>
                 </tr>
 
                 <tr>
-                    <td class="label-cell">Phone Number</td>
+                    <td class="label-cell">{{ __('common.ph_num') }}</td>
                     <td class="value-cell">{{ $condata->phone ?? '-' }}</td>
-                    <td class="label-cell">Remarks</td>
+                    <td class="label-cell">{{ __('common.remarks') }}</td>
                     <td class="value-cell">{{ $condata->remark ?? '-' }}</td>
                 </tr>
             </table>
@@ -271,12 +271,12 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Equipment(s) Involved Details
+                    {{ __('incident.equipment_involved_details') }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Description</td>
+                <td class="label-cell">{{ __('incident.description') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ $NotificationDetails->equipment_involved ?? '-' }}
                 </td>
@@ -284,54 +284,54 @@
         </table>
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">External Agencies Details</td>
+                <td colspan="4" class="section-header">{{ __('incident.external_agencies_details') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Police</td>
+                <td class="label-cell">{{ __('incident.police') }}</td>
                 <td class="value-cell">
-                    {{ isset($NotificationDetails->police) ? ($NotificationDetails->police == 'Y' ? 'YES' : 'NO') : '-' }}
+                    {{ isset($NotificationDetails->police) ? ($NotificationDetails->police == 'Y' ? __('common.yes') : __('common.no')) : '-' }}
                 </td>
-                <td class="label-cell">Case No</td>
+                <td class="label-cell">{{ __('incident.case_no') }}</td>
                 <td class="value-cell">{{ $NotificationDetails->police_case_no ?? '-' }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Hospital</td>
+                <td class="label-cell">{{ __('incident.hospital') }}</td>
                 <td class="value-cell">
-                    {{ isset($NotificationDetails->hospital) ? ($NotificationDetails->hospital == 'Y' ? 'YES' : 'NO') : '-' }}
+                    {{ isset($NotificationDetails->hospital) ? ($NotificationDetails->hospital == 'Y' ? __('common.yes') : __('common.no')) : '-' }}
                 </td>
-                <td class="label-cell">Case No</td>
+                <td class="label-cell">{{ __('incident.case_no') }}</td>
                 <td class="value-cell">{{ $NotificationDetails->hospital_case_no ?? '-' }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Other</td>
+                <td class="label-cell">{{ __('incident.other') }}</td>
                 <td class="value-cell">
-                    {{ isset($NotificationDetails->other) ? ($NotificationDetails->other == 'Y' ? 'YES' : 'NO') : '-' }}
+                    {{ isset($NotificationDetails->other) ? ($NotificationDetails->other == 'Y' ? __('common.yes') : __('common.no')) : '-' }}
                 </td>
-                <td class="label-cell">Case No</td>
+                <td class="label-cell">{{ __('incident.case_no') }}</td>
                 <td class="value-cell">{{ $NotificationDetails->other_case_no ?? '-' }}</td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Event Reported By</td>
+                <td colspan="4" class="section-header">{{ __('incident.event_report_by') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('incident.reporter_name') }}</td>
                 <td class="value-cell">{{ $NotificationDetails->event_report_name ?? '-' }}</td>
-                <td class="label-cell">Employee ID</td>
+                <td class="label-cell">{{ __('common.emp_id') }}</td>
                 <td class="value-cell">{{ $NotificationDetails->ic_passport_no ?? '-' }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">Designation</td>
+                <td class="label-cell">{{ __('common.des') }}</td>
                 <td class="value-cell">
                     {{ getDesignationname($NotificationDetails->event_report_designation ?? '-') }}
                 </td>
-                <td class="label-cell">Phone Number</td>
+                <td class="label-cell">{{ __('common.ph_num') }}</td>
                 <td class="value-cell">{{ $NotificationDetails->phone_no ?? '-' }}</td>
             </tr>
         </table>

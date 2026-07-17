@@ -59,8 +59,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Incident</li>
-                            <li class="breadcrumb-item active" aria-current="page">Fishbone Analysis</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('incident.incident') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('incident.fishbone_analysis') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -74,7 +74,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Fishbone Analysis</h5>
+                                            <h5 class="card-title">{{ __('incident.fishbone_analysis') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -130,7 +130,7 @@
                                                             </image>
                                                             {{-- <polygon points="100 100, 600 100, 900 900" /> --}}
                                                             <text x="1262" y="350" font-family="Helvetica" font-size="15"
-                                                                fill="black" font-weight="bold">test
+                                                                fill="black" font-weight="bold">{{ __('incident.head') }}
                                                                 <?php
                                                                 //  echo $incident_category;
                                                                 ?>
@@ -151,7 +151,7 @@
                                                                     marker-end="url(#arrow)"></line>
                                                             </svg>
                                                             <text x="-235" y="25" font-family="Helvetica" font-size="16"
-                                                                fill="black" font-weight="bold">People</text>
+                                                                fill="black" font-weight="bold">{{ __('incident.people') }}</text>
                                                             <foreignObject x="-390" y="40" width="190" height="200"
                                                                 rx="5" fill="white" stroke-width="7">
                                                                 <div xmlns="http://www.w3.org/1999/xhtml">
@@ -236,7 +236,7 @@
                                                                 rx="3" fill="yellow" stroke="#488BD9"
                                                                 stroke-width="3" />
                                                             <text x="383" y="25" font-family="Helvetica" font-size="26"
-                                                                fill="black" font-weight="bold">Procedure</text>
+                                                                fill="black" font-weight="bold">{{ __('incident.procedure') }}</text>
                                                             <foreignObject x="137" y="5" width="200" height="200"
                                                                 rx="5" fill="white" stroke-width="7">
                                                                 <div xmlns="http://www.w3.org/1999/xhtml">
@@ -329,7 +329,7 @@
                                                                 rx="3" fill="yellow" stroke="#488BD9"
                                                                 stroke-width="3" />
                                                             <text x="1005" y="25" font-family="Helvetica" font-size="16"
-                                                                fill="black" font-weight="bold">Machine</text>
+                                                                fill="black" font-weight="bold">{{ __('incident.machine') }}</text>
                                                             <foreignObject x="775" y="5" width="200" height="200"
                                                                 rx="5" fill="white" stroke-width="7">
                                                                 <div xmlns="http://www.w3.org/1999/xhtml">
@@ -414,7 +414,7 @@
                                                                 rx="3" fill="yellow" stroke="#488BD9"
                                                                 stroke-width="3" />
                                                             <text x="-253" y="670" font-family="Helvetica" font-size="16"
-                                                                fill="black" font-weight="bold">Environment</text>
+                                                                fill="black" font-weight="bold">{{ __('incident.environment') }}</text>
                                                             <foreignObject x="-272" y="353" width="200" height="200"
                                                                 rx="5" fill="white" stroke-width="7">
                                                                 <div xmlns="http://www.w3.org/1999/xhtml">
@@ -499,7 +499,7 @@
                                                                 rx="3" fill="yellow" stroke="#488BD9"
                                                                 stroke-width="3" />
                                                             <text x="390" y="670" font-family="Helvetica" font-size="16"
-                                                                fill="black" font-weight="bold">Material</text>
+                                                                fill="black" font-weight="bold">{{ __('incident.material') }}</text>
                                                             <foreignObject x="215" y="353" width="200" height="200"
                                                                 rx="5" fill="white" stroke-width="7">
                                                                 <div xmlns="http://www.w3.org/1999/xhtml">
@@ -584,7 +584,7 @@
                                                                 rx="3" fill="yellow" stroke="#488BD9"
                                                                 stroke-width="3" />
                                                             <text x="980" y="670" font-family="Helvetica" font-size="16"
-                                                                fill="black" font-weight="bold">Method</text>
+                                                                fill="black" font-weight="bold">{{ __('incident.method') }}</text>
                                                             <foreignObject x="830" y="355" width="200" height="200"
                                                                 rx="5" fill="white" stroke-width="7">
                                                                 <div xmlns="http://www.w3.org/1999/xhtml">

@@ -81,9 +81,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Incident</li>
-                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">Incident Reporting</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Incident Reporting Add</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('incident.incident') }}</li>
+                        <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('incident/reporting/list') }}">{{ __('incident.incident_report') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('incident.incident_add') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -100,7 +100,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Incident Reporting Add</h5>
+                                        <h5 class="card-title">{{ __('incident.incident_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back
@@ -115,11 +115,11 @@
                                 @csrf
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9">
-                                        <h5>Basic Details</h5>
+                                        <h5>{{ __('common.basic_detail') }}</h5>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Event Date</label>
+                                            <label class="form-label require">{{ __('incident.event_date') }}</label>
                                             <input type="date" id="eventDate" name="eventDate" class="form-control">
                                             <span class="text-danger cert_start_date_error"
                                                 style="font-size: 12px;"></span>
@@ -127,7 +127,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group clockpicker" data-autoclose="true">
-                                            <label class="form-label require">Event Time</label>
+                                            <label class="form-label require">{{ __('incident.event_time') }}</label>
                                             <input type="text" class="form-control" id="eventTime" name="eventTime">
                                             {{-- <span class="text-danger cert_end_date_error"
                                                                 style="font-size: 12px;"></span> --}}
@@ -183,15 +183,15 @@
 
                                     <div class="col-md-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Exact Location</label>
+                                            <label class="form-label">{{ __('incident.exc_loc') }}</label>
                                             <input type="text" name="exactlocation" id='exactlocation'
-                                                class="form-control" placeholder="Enter Exact Location">
+                                                class="form-control" placeholder="{{ __('incident.enter_exact_location') }}">
                                             <span class="text-danger exactlocation_error"
                                                 style="font-size: 12px;"></span>
                                         </div>
                                     </div>
                                     <div class="form-group col-md-12">
-                                        <label class="form-label require">Event Related to</label>
+                                        <label class="form-label require">{{ __('incident.event_related_to') }}</label>
                                         <span class="add popupwindow btn custom-btn p-0" data-bs-toggle="modal"
                                             data-bs-target="#eventrelatedmodal"><i
                                                 class="fa fa-arrow-down text-primary"></i></span><br>
@@ -218,7 +218,7 @@
                                     </div>
                                     <div class="row mt-2">
                                         <div class=" form-group col-md-12">
-                                            <label class="form-label require">Event Type</label><br>
+                                            <label class="form-label require">{{ __('incident.event_type') }}</label><br>
                                             <span class="error eventtypeError" style="display: none;"></span>
                                             @foreach ($event_type as $event)
                                             @php
@@ -242,16 +242,16 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12 m-b-5">
-                                        <label class="form-label require">Event Description</label>
+                                        <label class="form-label require">{{ __('incident.event_desc') }}</label>
                                         <textarea cols="5" rows="2" class="form-control comment" name="description" id="description"></textarea>
                                     </div>
                                     <div class="col-md-12 competency-details">
                                         <div class="row">
                                             <div class="col-md-4 mt-2">
                                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                                    <label class="mb-0 require">Uploads</label>
+                                                    <label class="mb-0 require">{{ __('common.uploads') }}</label>
                                                     <span class="btn btn-xs btn-success addMorcerti ml-2">
-                                                        <i class="fa fa-plus-square"></i> Add More
+                                                        <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                     </span>
                                                 </div>
                                                 <div class="form-group form-input">
@@ -265,8 +265,7 @@
                                                         <div style="margin-right: 5px;">
                                                             <span class="btn-file" style="display: inline-block;">
                                                                 <span
-                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                    attachment</span>
+                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attach') }}</span>
                                                                 <span
                                                                     class="btn btn-sm btn-warning fileinput-exists">Change</span>
                                                                 <input type="file" name="photos[]" id="photos"
@@ -285,28 +284,28 @@
                                         </div>
                                     </div>
                                     <div class="col-md-12 m-b-5 mt-0">
-                                        <label class="form-label">Immediate Action Taken</label>
+                                        <label class="form-label">{{ __('incident.im_action_taken') }}</label>
                                         <textarea cols="5" rows="2" class="form-control comment" name="immediateAction" id="immediateAction"></textarea>
                                     </div>
                                 </div>
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                         id="card-header-box">
-                                        <h5>Person(s) Involved - Employee</h5>
+                                        <h5>{{ __('incident.Person_involved_employee') }}</h5>
                                         <button type="button"
                                             class="btn btn-warning btn-sm addPersonInter text-black">
-                                            Add
+                                            {{ __('common.add') }}
                                         </button>
                                     </div>
                                     <div class="row personInfo table-responsive">
                                         <table class="table table-bordered personInterTable">
                                             <thead>
                                                 <tr>
-                                                    <th>Employee Name</th>
-                                                    <th>Employee ID</th>
-                                                    <th>Designation</th>
-                                                    <th>Phone Number</th>
-                                                    <th>Actions</th>
+                                                    <th>{{ __('common.emp_name') }}</th>
+                                                    <th>{{ __('common.emp_id') }}</th>
+                                                    <th>{{ __('common.des') }}</th>
+                                                    <th>{{ __('common.ph_num') }}</th>
+                                                    <th>{{ __('common.action') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody> <!-- Added tbody element -->
@@ -316,9 +315,9 @@
                                                             <select class="form-control select2 invesPersonName"
                                                                 name="personDatas[0][perEmployeeName]" id="empSelect0"
                                                                 data-index="0">
-                                                                <option value="">Select - Emp
+                                                                <option value="">{{ __('common.select_emp') }}
                                                                 </option>
-                                                               
+
                                                             </select>
                                                         </div>
                                                     </td>
@@ -348,11 +347,11 @@
                                     <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                         id="card-header-box">
 
-                                        <h5>Person(s) Involved - Contractor</h5>
+                                        <h5>{{ __('incident.Person_involved_con') }}</h5>
 
                                         <button type="button"
                                             class="btn btn-warning btn-sm addPersonconInter text-black">
-                                            Add
+                                            {{ __('common.add') }}
                                         </button>
                                     </div>
                                     <div class="row personInfo">
@@ -362,11 +361,11 @@
                                                     id="contractorTable">
                                                     <thead>
                                                         <tr>
-                                                            <th>Contractor Name</th>
-                                                            <th>Designation</th>
-                                                            <th>Phone Number</th>
-                                                            <th>Remarks</th>
-                                                            <th>Actions</th>
+                                                            <th>{{ __('common.contract_name') }}</th>
+                                                            <th>{{ __('common.des') }}</th>
+                                                            <th>{{ __('common.ph_num') }}</th>
+                                                            <th>{{ __('common.remarks') }}</th>
+                                                            <th>{{ __('common.action') }}</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -405,7 +404,7 @@
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
                                         id="card-header-box">
-                                        <h5>Equipment(s) Involved</h5>
+                                        <h5>{{ __('incident.equipment_involved') }}</h5>
                                     </div>
                                     <div id="section_3" class="collapse multi-collapse show"
                                         data-parent="#accordion">
@@ -421,36 +420,36 @@
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
                                         id="card-header-box">
-                                        <h5>External Agencies</h5>
+                                        <h5>{{ __('incident.external_agencies') }}</h5>
                                     </div>
                                     <div class="row mt-2">
                                         <div class="col-md-3">
-                                            <label>Title</label>
+                                            <label>{{ __('incident.title') }}</label>
                                         </div>
                                         <div class="col-md-3">
-                                            <label>Check</label>
+                                            <label>{{ __('incident.check') }}</label>
                                         </div>
                                         <div class="col-md-3">
-                                            <label>Case No.</label>
+                                            <label>{{ __('incident.case_no') }}</label>
                                         </div>
                                         <div class="col-md-3">
-                                            <label>Other Info</label>
+                                            <label>{{ __('incident.other_info') }}</label>
                                         </div>
                                     </div>
                                     <div class="row mt-2">
                                         <div class="col-md-3">
-                                            <label>Police</label>
+                                            <label>{{ __('incident.police') }}</label>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-check-inline">
                                                 <input class="form-check-input" type="radio" value="Y"
                                                     id="policecheckY" name="police_check">
-                                                <label class="form-check-label" for="policecheckY">Yes</label>
+                                                <label class="form-check-label" for="policecheckY">{{ __('common.yes') }}</label>
                                             </div>
                                             <div class="form-check-inline">
                                                 <input class="form-check-input" type="radio" value="N"
                                                     id="policecheckN" name="police_check">
-                                                <label class="form-check-label" for="policecheckN">No</label>
+                                                <label class="form-check-label" for="policecheckN">{{ __('common.no') }}</label>
                                             </div>
                                             <span class="error idPolicecheck text-danger"></span>
                                         </div>
@@ -466,18 +465,18 @@
                                     </div>
                                     <div class="row mt-2">
                                         <div class="col-md-3">
-                                            <label>Hospital</label>
+                                            <label>{{ __('incident.hospital') }}</label>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-check-inline">
                                                 <input class="form-check-input" type="radio" value="Y"
                                                     id="hospitalcheckY" name="hospital_check">
-                                                <label class="form-check-label" for="hospitalcheckY">Yes</label>
+                                                <label class="form-check-label" for="hospitalcheckY">{{ __('common.yes') }}</label>
                                             </div>
                                             <div class="form-check-inline">
                                                 <input class="form-check-input" type="radio" value="N"
                                                     id="hospitalcheckN" name="hospital_check">
-                                                <label class="form-check-label" for="hospitalcheckN">No</label>
+                                                <label class="form-check-label" for="hospitalcheckN">{{ __('common.no') }}</label>
                                             </div>
                                             <span class="error idHospitalcheck text-danger"></span>
                                         </div>
@@ -491,18 +490,18 @@
                                     </div>
                                     <div class="row mt-2">
                                         <div class="col-md-3">
-                                            <label>Other</label>
+                                            <label>{{ __('incident.other') }}</label>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-check-inline">
                                                 <input class="form-check-input" type="radio" value="Y"
                                                     id="othercheckY" name="other_check">
-                                                <label class="form-check-label" for="othercheckY">Yes</label>
+                                                <label class="form-check-label" for="othercheckY">{{ __('common.yes') }}</label>
                                             </div>
                                             <div class="form-check-inline">
                                                 <input class="form-check-input" type="radio" value="N"
                                                     id="othercheckN" name="other_check">
-                                                <label class="form-check-label" for="othercheckN">No</label>
+                                                <label class="form-check-label" for="othercheckN">{{ __('common.no') }}</label>
                                             </div>
                                             <span class="error idOthercheck text-danger"></span>
                                         </div>
@@ -518,11 +517,11 @@
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="container-bg d-flex justify-content-between align-items-center p-2 mb-2"
                                         id="card-header-box">
-                                        <h5>Event Reported by</h5>
+                                        <h5>{{ __('incident.event_report_by') }}</h5>
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Reporter Name</label>
+                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                             <input type="text" readonly name="obs_reporter"
                                                 id='obs_reporter' class="form-control"
                                                 value="{{ $username }}">
@@ -530,7 +529,7 @@
                                     </div>
                                     <div class="col-md-3" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Reporter ID </label>
+                                            <label class="form-label">{{ __('common.reporter_id') }}</label>
                                             <input type="text" readonly name="obs_reporter_id"
                                                 id='obs_reporter_id' class="form-control"
                                                 value="{{ $user_id }}">
@@ -538,7 +537,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Employee ID</label>
+                                            <label class="form-label">{{ __('common.emp_id') }}</label>
                                             <input type="text" readonly name="reported_icpassno"
                                                 id='reported_icpassno' class="form-control"
                                                 value="{{ $user->emp_id }}">
@@ -569,7 +568,7 @@
                                     </div>
                                     <div class="col-md-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label">Phone Number</label>
+                                            <label class="form-label">{{ __('common.ph_num') }}</label>
                                             <input type="text" readonly name="reported_phoneno"
                                                 id='obs_reporter' class="form-control"
                                                 value="{{ $user->mobile }}">
@@ -627,7 +626,7 @@
                         success: function(data) {
                             $('#cont_location')
                                 .empty()
-                                .append('<option value="">Select Location</option>');
+                                .append('<option value="">{{ __("common.select_loc") }}</option>');
 
                             $.each(data, function(key, value) {
                                 $('#cont_location').append(
@@ -642,7 +641,7 @@
                 } else {
                     $('#cont_location')
                         .empty()
-                        .append('<option value="">Select Location</option>')
+                        .append('<option value="">{{ __("common.select_loc") }}</option>')
                         .trigger('change'); // ✅ FIXED
                 }
             });
@@ -658,7 +657,7 @@
                         success: function(data) {
                             $('#cont_unit')
                                 .empty()
-                                .append('<option value="">Select Unit</option>');
+                                .append('<option value="">{{ __("common.select_unit") }}</option>');
 
                             $.each(data, function(key, value) {
                                 $('#cont_unit').append(
@@ -673,7 +672,7 @@
                 } else {
                     $('#cont_unit')
                         .empty()
-                        .append('<option value="">Select Unit</option>')
+                        .append('<option value="">{{ __("common.select_unit") }}</option>')
                         .trigger('change'); // ✅ FIXED
                 }
             });
@@ -689,7 +688,7 @@
                         success: function(data) {
                             $('#cont_dept')
                                 .empty()
-                                .append('<option value="">Select Department</option>');
+                                .append('<option value="">{{ __("common.select_dept") }}</option>');
 
                             $.each(data, function(key, value) {
                                 $('#cont_dept').append(
@@ -704,7 +703,7 @@
                 } else {
                     $('#cont_dept')
                         .empty()
-                        .append('<option value="">Select Department</option>')
+                        .append('<option value="">{{ __("common.select_dept") }}</option>')
                         .trigger('change'); // ✅ FIXED
                 }
             });
@@ -759,7 +758,7 @@
                         </div>
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
-                                <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
+                                <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attach') }}</span>
                                 <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
                                 <input type="file" name="photos[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
@@ -800,26 +799,26 @@
                         let html = `
                 <tr id="RowInterView${i}">
                     <td>
-                        <label>Employee Name <span class="text-danger">*</span></label>
+                        <label>{{ __('common.emp_name') }} <span class="text-danger">*</span></label>
                         <div>
                             <select class="form-control invesPersonName select2"
                                 name="personDatas[${i}][perEmployeeName]"
                                 id="empSelect${i}" data-index="${i}">
-                                <option value="">Select - Emp</option>
+                                <option value="">{{ __('common.select_emp') }}</option>
                             </select>
                         </div>
                     </td>
                     <td>
-                        <label>Employee ID</label>
+                        <label>{{ __('common.emp_id') }}</label>
                         <input type="text" name="personDatas[${i}][perEmployeeId]" class="form-control personEmpIds" id="personEmpIds${i}" readonly>
                     </td>
                     <td>
-                        <label>Designation</label>
+                        <label>{{ __('common.des') }}</label>
                         <input type="text" name="personDatas[${i}][personJobTitle]" class="form-control perJobTitle" id="perJobTitle${i}" readonly>
                         <input type="hidden" name="personDatas[${i}][personJobTitleId]" id="personJobTitleId${i}">
                     </td>
                     <td>
-                        <label>Phone Number</label>
+                        <label>{{ __('common.ph_num') }}</label>
                         <input type="text" name="personDatas[${i}][personMobile]" class="form-control perMobile" id="perMobile${i}" readonly>
                     </td>
                     <td>
@@ -977,7 +976,7 @@
                         description: {
                             required: true,
                             maxlength: 255,
-                            pattern: /\S+/ 
+                            pattern: /\S+/
                         },
                         'photos[]': {
                             required: true
@@ -988,39 +987,39 @@
                     },
                     messages: {
                         eventDate: {
-                            required: "Event Date is Required"
+                            required: "{{ __('incident.event_date_required') }}"
                         },
                         eventTime: {
-                            required: "Event Time is Required"
+                            required: "{{ __('incident.event_time_required') }}"
                         },
                         cont_unit: {
-                            required: "Unit is Required"
+                            required: "{{ __('incident.unit_required') }}"
                         },
                         cont_location: {
-                            required: "Location is Required"
+                            required: "{{ __('incident.location_required') }}"
                         },
                         cont_company: {
-                            required: "Company is Required"
+                            required: "{{ __('incident.company_required') }}"
                         },
                         cont_dept: {
-                            required: "Department is Required"
+                            required: "{{ __('incident.department_required') }}"
                         },
                         'eventType[]': {
-                            required: "Please select at least one Event Type"
+                            required: "{{ __('incident.event_type_required') }}"
                         },
                         'eventRelatedTo[]': {
-                            required: "Please select at least one Event Related To option"
+                            required: "{{ __('incident.event_related_to_required') }}"
                         },
                         description: {
-                            required: "Description is Required",
-                            maxlength: "Maximum 255 characters allowed",
-                            pattern: "Description cannot be empty or only spaces"
+                            required: "{{ __('incident.description_required') }}",
+                            maxlength: "{{ __('incident.description_maxlength') }}",
+                            pattern: "{{ __('incident.description_spaces') }}"
                         },
                         'photos[]': {
-                            required: "Please upload at least one file"
+                            required: "{{ __('incident.file_required') }}"
                         },
                         'personDatas[0][perEmployeeName]': {
-                            required: 'Employee is Required'
+                            required: "{{ __('incident.employee_required') }}"
                         }
                     },
                     errorElement: 'span',

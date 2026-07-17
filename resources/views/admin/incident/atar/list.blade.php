@@ -12,8 +12,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Incident</li>
-                    <li class="breadcrumb-item active">Atar List</li>
+                    <li class="breadcrumb-item">{{ __('incident.incident') }}</li>
+                    <li class="breadcrumb-item active">{{ __('incident.atar_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -23,7 +23,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">ATAR [Incident]</h5>
+                            <h5 class="card-title">{{ __('incident.atar_incident') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                             </div>
@@ -69,10 +69,10 @@
                                     </div>
 
                                     <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label ">Responsible Person</label>
+                                        <label class="form-label ">{{ __('incident.responsible_person') }}</label>
                                         <select name="atar_assign_unit_id" id="atar_assign_unit_id"
                                             class="form-control select2" style="width: 100%">
-                                            <option value="">Select Responsible Person</option>
+                                            <option value="">{{ __('incident.select_responsible_person') }}</option>
                                             @foreach ($employeeList as $employee)
                                                 <option value="{{ encryptId($employee->id) }}"
                                                     @if ($employee->emp_name == $employee->id) selected @endif>
@@ -93,10 +93,10 @@
                                     </div>
 
                                     <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">Status</label>
+                                        <label class="form-label">{{ __('common.status') }}</label>
                                         <select name="atar_app_status" id="atar_app_status"
                                             class="form-control select2" style="width: 100%">
-                                            <option value="">Select Status</option>
+                                            <option value="">{{ __('common.select_status') }}</option>
                                             @foreach ($AtarStatus as $status)
                                                 <option value="{{ encryptId($status->status_id) }}">
                                                     {{ $status->status_text }}</option>
@@ -120,15 +120,15 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>ATAR ID [Incident]</th>
-                                        <th>Incident ID</th>
+                                        <th>{{ __('incident.atar_id_incident') }}</th>
+                                        <th>{{ __('incident.incident_id') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Responsible Person Name</th>
-                                        <th>Target Date</th>
-                                        <th>Reported Date & Time </th>
+                                        <th>{{ __('incident.responsible_person_name') }}</th>
+                                        <th>{{ __('incident.target_date') }}</th>
+                                        <th>{{ __('incident.reported_date_time') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -169,7 +169,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -178,11 +178,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __("incident.fetch_location_error") }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -194,7 +194,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -202,11 +202,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __("incident.fetch_unit_error") }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -219,7 +219,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __("common.select_dept") }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -228,11 +228,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __("incident.fetch_dept_error") }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __("common.select_dept") }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -474,7 +474,7 @@
                 $('#formsearch .select2').val('').trigger('change');
                 $('.datatable-list').DataTable().draw();
             });
-           
+
         });
         $(document).ready(function () {
             $('.start_date').datepicker({
