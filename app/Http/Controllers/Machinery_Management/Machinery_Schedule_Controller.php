@@ -341,13 +341,9 @@ class Machinery_Schedule_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __("machinery.schedule_details"),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
@@ -831,14 +827,9 @@ class Machinery_Schedule_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __("machinery.schedule_report_details"),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
