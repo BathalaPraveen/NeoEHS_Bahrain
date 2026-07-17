@@ -202,14 +202,9 @@ class LCA_Report_Controller extends Controller
                 'LcaReportData' => $LcaReportData,
                 'pagetitle' => "Product Carbon Footprint",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('carbon_emission.lca.report.action_pdf', $data);
             $html = $view->render();
@@ -289,14 +284,9 @@ class LCA_Report_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => "LCA Report Details",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('carbon_emission.lca.report.pdf', $data);
             $html = $view->render();

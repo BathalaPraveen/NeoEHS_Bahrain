@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Waste Management REport')
+@section('title', __('waste_management.waste_management_report'))
 @section('pageurl', admin_url('waste_management/reportlist'))
 @section('content')
     <style>
@@ -29,8 +29,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Waste Management Report</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.waste_management_report') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -44,7 +44,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Waste Management </h5>
+                                        <h5 class="card-title">{{ __('waste_management.waste_management_title') }} </h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-filter dataId="" class="search" href=""
@@ -116,10 +116,10 @@
 
                                                     <div class="col-md-3 mb-3 form-input">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Category</label>
+                                                            <label class="form-label">{{ __('waste_management.category_col') }}</label>
                                                             <select name="category" id="category"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Select Category</option>
+                                                                <option value="">{{ __('waste_management.select_category_opt') }}</option>
                                                                 @foreach ($categories as $category)
                                                                     <option value="{{ $category->was_main_cat_id }}">
                                                                         {{ $category->was_main_cat_name }}
@@ -130,20 +130,20 @@
                                                     </div>
                                                     <div class="col-md-3 mb-3 form-input">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Sub Category</label>
+                                                            <label class="form-label">{{ __('waste_management.waste_subcategory_col') }}</label>
                                                             <select name="subcategory" id="subcategory"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Select subcategory</option>
+                                                                <option value="">{{ __('waste_management.select_subcategory_opt') }}</option>
 
                                                             </select>
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3 mb-3 form-input">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label ">Type</label>
+                                                            <label class="form-label ">{{ __('waste_management.waste_type_title') }}</label>
                                                             <select name="waste_type" id="waste_type"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Select type</option>
+                                                                <option value="">{{ __('waste_management.select_type_opt') }}</option>
                                                             </select>
                                                         </div>
                                                     </div>
@@ -164,14 +164,14 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Disposal Entry Id</th>
-                                                    <th>Category Name</th>
-                                                    <th>Sub Category Name</th>
-                                                    <th>Waste Type Name</th>
-                                                    <th>Quantity</th>
-                                                    <th>Vendor Name</th>
-                                                    <th>Disposed Date</th>
-                                                    <th>Created Date</th>
+                                                    <th>{{ __('waste_management.disposal_entry_id_col') }}</th>
+                                                    <th>{{ __('waste_management.category_name_col') }}</th>
+                                                    <th>{{ __('waste_management.sub_category_name_col') }}</th>
+                                                    <th>{{ __('waste_management.waste_type_name_col') }}</th>
+                                                    <th>{{ __('waste_management.quantity') }}</th>
+                                                    <th>{{ __('waste_management.vendor_name_col') }}</th>
+                                                    <th>{{ __('waste_management.disposed_date_col') }}</th>
+                                                    <th>{{ __('common.created_date') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody></tbody>
@@ -201,7 +201,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -210,11 +210,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -226,7 +226,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -234,11 +234,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -251,7 +251,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -260,11 +260,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -279,7 +279,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#subcategory').empty().append('<option value="">Select</option>');
+                        $('#subcategory').empty().append('<option value="">{{ __('common.select') }}</option>');
                         $.each(data, function(key, value) {
                             $('#subcategory').append('<option value="' + value.id + '">' +
                                 value
@@ -288,11 +288,11 @@
                         $('#subcategory').trigger('subcategory.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching subcategory. Please try again.');
+                        alert('{{ __('waste_management.er_fet_subcategory') }}');
                     }
                 });
             } else {
-                $('#subcategory').empty().append('<option value="">Select Category</option>');
+                $('#subcategory').empty().append('<option value="">{{ __('waste_management.select_category_opt') }}</option>');
                 $('#subcategory').trigger('change.');
             }
 
@@ -308,7 +308,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#waste_type').empty().append('<option value="">Select</option>');
+                        $('#waste_type').empty().append('<option value="">{{ __('common.select') }}</option>');
                         $.each(data, function(key, value) {
                             $('#waste_type').append('<option value="' + value.id + '">' +
                                 value
@@ -317,11 +317,11 @@
                         $('#waste_type').trigger('waste_type.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching waste_type. Please try again.');
+                        alert('{{ __('waste_management.er_fet_wastetype') }}');
                     }
                 });
             } else {
-                $('#waste_type').empty().append('<option value="">Select Category</option>');
+                $('#waste_type').empty().append('<option value="">{{ __('waste_management.select_category_opt') }}</option>');
                 $('#waste_type').trigger('change.');
             }
 

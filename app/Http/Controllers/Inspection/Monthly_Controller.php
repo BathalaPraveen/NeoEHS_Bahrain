@@ -1253,14 +1253,9 @@ class Monthly_Controller extends Controller
                 'monthly_status' => $monthly_status,
                 'pagetitle' => __('safety_inspection_management.pagetitle_inspection_report'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('inspection.monthly_inspection.action_pdf', $data);
             $html = $view->render();
@@ -1351,14 +1346,9 @@ class Monthly_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __('safety_inspection_management.pagetitle_inspection'),
             );
-             $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
@@ -1413,14 +1403,9 @@ class Monthly_Controller extends Controller
                 'obscastatus' => $obscastatus,
                 'pagetitle' => __('safety_inspection_management.pagetitle_atar_report'),
             );
-              $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('inspection.monthly_inspection.action_atar_pdf', $data);
             $html = $view->render();
@@ -1526,14 +1511,9 @@ class Monthly_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __('safety_inspection_management.pagetitle_inspection_atar'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;

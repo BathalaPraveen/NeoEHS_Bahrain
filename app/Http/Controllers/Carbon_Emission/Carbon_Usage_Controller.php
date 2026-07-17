@@ -278,14 +278,9 @@ class Carbon_Usage_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => "Carbon Usage Details",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('carbon_emission.usage.export_pdf', $data);
             $html = $view->render();

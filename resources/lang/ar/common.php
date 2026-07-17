@@ -1,7 +1,6 @@
 <?php
-
 return [
-     'add' => 'إضافة',
+    'add' => 'إضافة',
     'import' => 'استيراد',
     'export' => 'تصدير',
     'upload_question' => 'رفع الأسئلة',
@@ -66,7 +65,6 @@ return [
     'indian' => 'هندي',
     'personal_details' => 'البيانات الشخصية',
     'loc_details' => 'تفاصيل الموقع',
-
     'company_id' => 'معرّف الشركة',
     'company_name' => 'اسم الشركة',
     'company_import' => 'استيراد الشركة',
@@ -75,7 +73,6 @@ return [
     'company_add' => 'إضافة شركة',
     'company_edit' => 'تعديل الشركة',
     'short_name' => 'الاسم المختصر',
-
     'select_comp' => 'اختر اسم الشركة',
     'select_emp' => 'اختر الموظف',
     'select_unit' => 'اختر اسم الوحدة',
@@ -102,16 +99,13 @@ return [
     'loc' => 'الموقع',
     'pending' => 'قيد الانتظار',
     'unknown' => 'غير معروف',
-
     'des_name' => 'اسم المسمى الوظيفي',
     'des_id' => 'معرّف المسمى الوظيفي',
-
     'name' => 'الاسم',
     'contact' => 'جهة الاتصال',
     'employee_details' => 'بيانات الموظف',
     'employee' => 'الموظف',
     'xlfilemax5mb' => 'يسمح فقط بملفات .xlsx بحجم أقصى 5 ميجابايت.',
-
     'emp_id' => 'معرّف الموظف',
     'emp_name' => 'اسم الموظف',
     'enter_emp_name' => 'أدخل اسم الموظف',
@@ -127,7 +121,6 @@ return [
     'unit_file' => 'ملف الوحدة',
     'unit_add' => 'إضافة وحدة',
     'unit_edit' => 'تعديل الوحدة',
-
     'dept_list' => 'قائمة الأقسام',
     'dept_name' => 'اسم القسم',
     'proj_name' => 'اسم المشروع',
@@ -163,11 +156,10 @@ return [
     'user_role' => 'دور المستخدم',
     'reporter_name' => 'اسم المُبلِّغ',
     'reporter_dis' => 'المسمى الوظيفي للمُبلِّغ',
-
     // project
     'project_name' => 'المشروع',
     'project_id' => 'معرّف المشروع',
-        // contractor
+    // contractor
     'contract_name' => 'اسم المقاول',
     'contract_id' => 'معرّف المقاول',
     'created_at' => 'تاريخ الإنشاء',
@@ -195,7 +187,6 @@ return [
     'change_img' => 'تغيير الصورة',
     'change_passw' => 'تغيير كلمة المرور',
     'remove' => 'إزالة',
-
     'er_fet_unit' => 'حدث خطأ أثناء جلب الوحدة. يرجى المحاولة مرة أخرى',
     'er_fet_loc' => 'حدث خطأ أثناء جلب الموقع. يرجى المحاولة مرة أخرى',
     'er_fet_dep' => 'حدث خطأ أثناء جلب القسم. يرجى المحاولة مرة أخرى',
@@ -208,11 +199,9 @@ return [
     'closed' => 'مغلق',
     'no_data_found' => 'لا توجد بيانات',
     'failed_load_data' => 'فشل تحميل البيانات',
-
     'addmore' => 'إضافة المزيد',
     'res_person' => 'الشخص المسؤول',
     'select_res_person' => 'اختر الشخص المسؤول',
-
     'act_log_det' => 'تفاصيل سجل الإجراءات',
     'act_dec' => 'وصف الإجراء',
     'attachments' => 'المرفقات',
@@ -258,7 +247,6 @@ return [
     'request_failed' => 'فشل الطلب.',
     'preview' => 'معاينة',
     'field_required' => 'هذا الحقل مطلوب',
-
     'action_details' => 'تفاصيل الإجراء',
     'ca_assigned_to' => 'تم تعيين الإجراء التصحيحي إلى',
     'designation' => 'المسمى الوظيفي',
@@ -271,7 +259,6 @@ return [
     'ca_no' => 'رقم الإجراء التصحيحي',
     'audit_no' => 'رقم التدقيق',
     'type' => 'النوع',
-
     'maxchar_70' => 'يجب ألا يتجاوز الحد الأقصى للأحرف 70',
     'something_went_wrong_short' => 'حدث خطأ ما',
     'save' => 'حفظ',
@@ -279,13 +266,11 @@ return [
     'in_progress' => 'قيد التنفيذ',
     'completed' => 'مكتمل',
     'line_no' => 'رقم السطر',
-
     'file_name' => 'اسم الملف',
     'download' => 'تنزيل',
     'went_wrong' => 'حدث خطأ ما!',
     'error_occurred_try_later' => 'حدث خطأ. يرجى المحاولة مرة أخرى لاحقًا.',
     'no_data_found_alt' => 'لا توجد بيانات',
-
     'jan' => 'يناير',
     'feb' => 'فبراير',
     'mar' => 'مارس',
@@ -298,7 +283,6 @@ return [
     'oct' => 'أكتوبر',
     'nov' => 'نوفمبر',
     'dec' => 'ديسمبر',
-
     'download_svg' => 'تنزيل SVG',
     'download_png' => 'تنزيل PNG',
     'download_csv' => 'تنزيل CSV',
@@ -323,9 +307,11 @@ return [
     'login_url' => 'رابط تسجيل الدخول',
     'dear' => 'عزيزي',
     'page' => 'صفحة',
-
-// g
-'irrelevant' => 'غير ذي صلة',
-'waiting_for_approval' => 'بانتظار الموافقة',
-'rejected_approver' => 'مرفوض من قبل المُعتمد',
+    // g
+    'irrelevant' => 'غير ذي صلة',
+    'waiting_for_approval' => 'بانتظار الموافقة',
+    'rejected_approver' => 'مرفوض من قبل المُعتمد',
+    'reported_by' => 'تم الإبلاغ بواسطة',
+    'uploads' => 'الملفات المرفوعة',
+      'des' => 'المسمى الوظيفي',
 ];

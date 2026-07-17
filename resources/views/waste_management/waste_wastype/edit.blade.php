@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Waste Type Category')
+@section('title', __('waste_management.edit_waste_type_category'))
 @section('pageurl', admin_url('waste_was_type/list'))
 @section('content')
     <div class="main-content app-content">
@@ -12,9 +12,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Type</li>
-                            <li class="breadcrumb-item active" aria-current="page">Waste Type Add</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_type_title') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.waste_type_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -29,7 +29,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Waste Type</h5>
+                                            <h5 class="card-title">{{ __('waste_management.edit_waste_type_modal') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('waste_was_type/list') }}"></x-button-back>
@@ -45,10 +45,10 @@
                                     <div class="row border rounded m-2 p-3 mb-4">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Select Main Category</label>
+                                                <label class="form-label require">{{ __('waste_management.select_main_category') }}</label>
                                                 <select name="main_category_id" id="main_category_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Main Category</option>
+                                                    <option value="">{{ __('waste_management.select_main_category') }}</option>
                                                     @foreach ($mainCategories as $category)
                                                         <option value="{{ encryptId($category->was_main_cat_id) }}"
                                                             {{ ($was_cat_id ?? '') == $category->was_main_cat_id ? 'selected' : '' }}>
@@ -60,10 +60,10 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Select Sub Category</label>
+                                                <label class="form-label require">{{ __('waste_management.select_sub_category') }}</label>
                                                 <select name="sub_category_id" id="sub_category_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Sub Category</option>
+                                                    <option value="">{{ __('waste_management.select_sub_category') }}</option>
                                                     @if (isset($subCategories) && count($subCategories) > 0)
                                                         @foreach ($subCategories as $subCategory)
                                                             <option value="{{ $subCategory->was_sub_cat_id }}"
@@ -79,10 +79,10 @@
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="d-flex justify-content-between bg-primary align-items-center mb-3"
                                             style=" color:white;">
-                                            <label class="fw-bold p-2 m-0">Waste Type Data</label>
+                                            <label class="fw-bold p-2 m-0">{{ __('waste_management.waste_type_data') }}</label>
                                             <button type="button" class="btn btn-warning btn-sm me-2"
                                                 id="addMoreWasteType">
-                                                <i class="fas fa-plus"></i> Add Waste Type
+                                                <i class="fas fa-plus"></i> {{ __('waste_management.add_waste_type_btn') }}
                                             </button>
                                         </div>
                                         <div id="wasteTypeContainer">
@@ -93,7 +93,7 @@
                                                         <div class="input-group">
                                                             <input type="text"
                                                                 name="waste_type[{{ $index }}][name]"
-                                                                class="form-control" placeholder="Enter Waste Type"
+                                                                class="form-control" placeholder="{{ __('waste_management.enter_waste_type') }}"
                                                                 value="{{ $wasteType['was_waste_type_name'] }}">
                                                             @if (isset($wasteType['was_waste_type_id']))
                                                                 <input type="hidden"
@@ -146,11 +146,11 @@
                         },
                         dataType: 'json',
                         beforeSend: function() {
-                            subCategoryDropdown.html('<option value="">Loading...</option>');
+                            subCategoryDropdown.html('<option value="">{{ __('waste_management.loading') }}</option>');
                         },
                         success: function(response) {
                             if (response.length > 0) {
-                                let options = '<option value="">Select Sub Category</option>';
+                                let options = '<option value="">{{ __('waste_management.select_sub_category') }}</option>';
                                 $.each(response, function(key, value) {
                                     const selected = (value.was_sub_cat_id ==
                                             "{{ $waste_subcategory ?? '' }}") ?
@@ -161,18 +161,18 @@
                                 subCategoryDropdown.html(options).prop('disabled', false);
                             } else {
                                 subCategoryDropdown.html(
-                                    '<option value="">No subcategories found</option>').prop(
+                                    '<option value="">{{ __('waste_management.no_subcategories_found') }}</option>').prop(
                                     'disabled', false);
                             }
                         },
                         error: function() {
                             subCategoryDropdown.html(
-                                '<option value="">Error loading subcategories</option>').prop(
+                                '<option value="">{{ __('waste_management.error_loading_subcategories') }}</option>').prop(
                                 'disabled', false);
                         }
                     });
                 } else {
-                    subCategoryDropdown.html('<option value="">Select Sub Category</option>').prop('disabled',
+                    subCategoryDropdown.html('<option value="">{{ __('waste_management.select_sub_category') }}</option>').prop('disabled',
                         true);
                 }
             }
@@ -203,10 +203,10 @@
                 },
                 messages: {
                     main_category_id: {
-                        required: "{{ __('Category is Required') }}"
+                        required: "{{ __('waste_management.category_required') }}"
                     },
                     sub_category_id: {
-                        required: "{{ __('Sub Category is Required') }}"
+                        required: "{{ __('waste_management.sub_category_required') }}"
                     }
                 },
                 errorElement: 'span',
@@ -229,7 +229,7 @@
                 $(field).rules('add', {
                     required: true,
                     messages: {
-                        required: "{{ __('Waste Type is Required') }}"
+                        required: "{{ __('waste_management.waste_type_required') }}"
                     }
                 });
             }
@@ -244,7 +244,7 @@
             <div class="col-md-12 sub-category-row mt-3">
                 <div class="form-group form-input">
                     <div class="input-group">
-                        <input type="text" name="waste_type[${rowCount}][name]" class="form-control" placeholder="Enter Waste Type">
+                        <input type="text" name="waste_type[${rowCount}][name]" class="form-control" placeholder="{{ __('waste_management.enter_waste_type') }}">
                         <button type="button" class="btn btn-danger remove-row">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -286,10 +286,10 @@
             const subcategoryId = $item.data('id');
             const isSavedItem = !!subcategoryId;
             Swal.fire({
-                title: isSavedItem ? 'Are you sure want to delete?' : 'Remove Waste Type?',
+                title: isSavedItem ? '{{ __('waste_management.confirm_delete_generic') }}' : '{{ __('waste_management.remove_waste_type_confirm') }}',
                 icon: isSavedItem ? 'warning' : 'question',
                 showCancelButton: true,
-                confirmButtonText: isSavedItem ? 'Delete' : 'Remove',
+                confirmButtonText: isSavedItem ? '{{ __('common.delete') }}' : '{{ __('common.remove') }}',
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
                 reverseButtons: true,
@@ -316,22 +316,22 @@
                                 Swal.hideLoading();
                                 if (response.status === "success") {
                                     $item.remove();
-                                    showSweetAlert('success', 'Deleted!',
-                                        'Waste Type has been deleted.');
+                                    showSweetAlert('success', '{{ __('waste_management.deleted_title') }}',
+                                        '{{ __('waste_management.waste_type_deleted') }}');
                                 } else {
-                                    showSweetAlert('error', 'Error!', response.message ||
-                                        'Failed to delete');
+                                    showSweetAlert('error', '{{ __('waste_management.error_title') }}', response.message ||
+                                        '{{ __('waste_management.failed_to_delete') }}');
                                 }
                             },
                             error: function(xhr) {
                                 Swal.hideLoading();
-                                showSweetAlert('error', 'Error!', xhr.responseJSON?.message ||
-                                    'Error deleting');
+                                showSweetAlert('error', '{{ __('waste_management.error_title') }}', xhr.responseJSON?.message ||
+                                    '{{ __('waste_management.error_deleting') }}');
                             }
                         });
                     } else {
                         $item.remove();
-                        showSweetAlert('success', 'Removed!', 'Waste Type has been removed.');
+                        showSweetAlert('success', '{{ __('waste_management.removed_title') }}', '{{ __('waste_management.waste_type_removed') }}');
                     }
                 }
             });

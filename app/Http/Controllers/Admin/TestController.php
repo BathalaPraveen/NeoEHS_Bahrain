@@ -22,16 +22,9 @@ class TestController extends Controller
     public function TestPDF(Request $request)
     {
         try {
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'format' => 'A3',
-                'margin_left' => 5,
-                'margin_right' => 5,
-                'margin_top' => 5,
-            ];
-
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
 
             $view = view('incident');

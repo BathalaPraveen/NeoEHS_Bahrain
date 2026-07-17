@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Vendor Edit')
+@section('title', __('waste_management.vendor_edit_title'))
 @section('pageurl', admin_url('waste_vendor/list'))
 @section('content')
     <style>
@@ -27,9 +27,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Sub Catergory</li>
-                            <li class="breadcrumb-item active" aria-current="page">Sub Catergory Add</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.sub_category') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.sub_category_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -43,7 +43,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Vendor</h5>
+                                            <h5 class="card-title">{{ __('waste_management.vendor_edit_title') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('waste_vendor/list') }}"></x-button-back>
@@ -59,11 +59,10 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Reporter
-                                                        Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('waste_management.reporter_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reporter Name</label>
+                                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                             <input type="text" readonly name="obs_reporter"
                                                                 id='obs_reporter' class="form-control"
                                                                 value="{{ $username }}">
@@ -82,7 +81,7 @@
                                                         value={{ $Desig_id }}>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reported Date and Time</label>
+                                                            <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                             <input type="text" readonly name="atar_report_datetime"
                                                                 id='obs_reporter' class="form-control"
                                                                 value="{{ DisplayDatetimeformat($currentDateTime) }}">
@@ -93,8 +92,7 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style=" color:white; font-size:18px;" id="card-header-box">Operating
-                                                        Management Details</label>
+                                                        style=" color:white; font-size:18px;" id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label
@@ -159,11 +157,11 @@
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                     <label for="" class="fw-bold p-2 bg-primary"
                                                         style="color:white; font-size:18px;" id="card-header-box">
-                                                        Vendor Details
+                                                        {{ __('waste_management.vendor_details') }}
                                                     </label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Vendor Name</label>
+                                                            <label class="form-label require">{{ __('waste_management.vendor_name_label') }}</label>
                                                             <input type="text" class="form-control" id="vendorName"
                                                                 value="{{ $vendorData->vendor_name ?? ' ' }}"
                                                                 name="vendor_name" required>
@@ -173,10 +171,10 @@
                                                         value={{ encryptId($vendorData->vendor_auto_id) ?? ' ' }}>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Vendor Category</label>
+                                                            <label class="form-label require">{{ __('waste_management.vendor_category') }}</label>
                                                             <select name="main_category_id" id="mainCategory"
                                                                 class="form-control select2" style="width: 100%">
-                                                                <option value="">Choose Category</option>
+                                                                <option value="">{{ __('waste_management.choose_category') }}</option>
                                                                 @foreach ($mainCategories as $category)
                                                                     <option value="{{ $category->was_main_cat_id }}"
                                                                         @if (!empty($vendorData) && encryptId($category->was_main_cat_id) == encryptId($vendorData->vendor_category_id)) selected @endif>
@@ -189,49 +187,48 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="contactPerson" class="form-label">Contact
-                                                            Person</label>
+                                                        <label for="contactPerson" class="form-label">{{ __('waste_management.contact_person') }}</label>
                                                         <input type="text" class="form-control" id="contactPerson"
                                                             name="contact_person"
                                                             value="{{ $vendorData->vendor_contact_person ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="telephone" class="form-label">Telephone Number</label>
+                                                        <label for="telephone" class="form-label">{{ __('waste_management.telephone_number') }}</label>
                                                         <input type="tel" class="form-control" id="telephone"
                                                             name="telephone"
                                                             value="{{ $vendorData->vendor_tel_num ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="address1" class="form-label">Address 1</label>
+                                                        <label for="address1" class="form-label">{{ __('waste_management.address_1') }}</label>
                                                         <input type="text" class="form-control" id="address1"
                                                             name="address_1"
                                                             value="{{ $vendorData->vendor_addr1 ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="address2" class="form-label">Address 2</label>
+                                                        <label for="address2" class="form-label">{{ __('waste_management.address_2') }}</label>
                                                         <input type="text" class="form-control" id="address2"
                                                             name="address_2"
                                                             value="{{ $vendorData->vendor_addr2 ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="city" class="form-label">City</label>
+                                                        <label for="city" class="form-label">{{ __('waste_management.city') }}</label>
                                                         <input type="text" class="form-control" id="city"
                                                             name="city" value="{{ $vendorData->vendor_city ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="state" class="form-label">State</label>
+                                                        <label for="state" class="form-label">{{ __('waste_management.state') }}</label>
                                                         <input type="text" class="form-control" id="state"
                                                             name="state"
                                                             value="{{ $vendorData->vendor_state ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="country" class="form-label">Country</label>
+                                                        <label for="country" class="form-label">{{ __('waste_management.country') }}</label>
                                                         <input type="text" class="form-control" id="country"
                                                             name="country"
                                                             value="{{ $vendorData->vendor_country ?? ' ' }}">
                                                     </div>
                                                     <div class="col-md-4">
-                                                        <label for="zipcode" class="form-label">Zipcode</label>
+                                                        <label for="zipcode" class="form-label">{{ __('waste_management.zipcode') }}</label>
                                                         <input type="text" class="form-control" id="zipcode"
                                                             name="zipcode"
                                                             value="{{ $vendorData->vendor_zipcode ?? ' ' }}">
@@ -308,7 +305,7 @@
                             console.log("Fetched Locations:", data);
                             console.log("Preselected Location ID:", preselectedLocationId);
                             $('#cont_location').empty().append(
-                                '<option value="">Select Location</option>');
+                                '<option value="">{{ __('common.select_loc') }}</option>');
                             $.each(data, function(key, value) {
                                 console.log("Comparing:", value.id, "with",
                                     preselectedLocationId);
@@ -323,7 +320,7 @@
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 }
             }
 
@@ -335,7 +332,7 @@
                         type: 'GET',
                         dataType: 'json',
                         success: function(data) {
-                            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                            $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedUnitId) ? 'selected' :
                                     '';
@@ -346,7 +343,7 @@
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 }
             }
 
@@ -359,7 +356,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_dept').empty().append(
-                                '<option value="">Select Department</option>');
+                                '<option value="">{{ __('common.select_dept') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedDepartmentId) ?
                                     'selected' : '';
@@ -370,7 +367,7 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 }
             }
         });
@@ -395,12 +392,12 @@ $(document).ready(function() {
             main_category_id: { required: true }
         },
         messages: {
-            cont_company: { required: "Company Name is Required" },
-            cont_location: { required: "Location Name is Required" },
-            cont_unit: { required: "Unit Name is Required" },
-            cont_dept: { required: "Department Name is Required" },
-            vendor_name: { required: "Vendor Name is Required" },
-            main_category_id: { required: "Vendor Category is Required" }
+            cont_company: { required: "{{ __('waste_management.company_name_required') }}" },
+            cont_location: { required: "{{ __('waste_management.location_name_required') }}" },
+            cont_unit: { required: "{{ __('waste_management.unit_name_required') }}" },
+            cont_dept: { required: "{{ __('waste_management.department_name_required') }}" },
+            vendor_name: { required: "{{ __('waste_management.vendor_name_required') }}" },
+            main_category_id: { required: "{{ __('waste_management.vendor_category_required') }}" }
         },
         errorElement: 'span',
         errorClass: 'invalid-feedback',

@@ -33,7 +33,7 @@ class Waste_Uom extends Controller
                             $btn .= '<a href="#" class="edit-btn" data-id="' . $row->was_uom_id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
-                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->was_uom_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="Delete">
+                            $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->was_uom_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             return $btn;
@@ -46,7 +46,7 @@ class Waste_Uom extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -62,7 +62,7 @@ class Waste_Uom extends Controller
                 'was_uom_name' => 'required',
             ];
             $messages = [
-                'was_uom_name.required' => 'Please enter Waste UOM',
+                'was_uom_name.required' => __('waste_management.please_enter_waste_uom'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -70,16 +70,16 @@ class Waste_Uom extends Controller
             }
             try {
                 $designation = $this->waste_uom->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('waste_uom/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_uom/list'));
         }
     }
@@ -91,7 +91,7 @@ class Waste_Uom extends Controller
             $encrypted_id = encryptId($data->was_uom_id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -102,18 +102,18 @@ class Waste_Uom extends Controller
                 'was_uom_name' => 'required',
             ];
             $messages = [
-                'was_uom_name.required' => 'Please enter UOM',
+                'was_uom_name.required' => __('waste_management.please_enter_uom'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->waste_uom->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('waste_uom/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_uom/list'));
         }
     }
@@ -122,9 +122,9 @@ class Waste_Uom extends Controller
         try {
             $id = decryptId($request->id);
             $this->waste_uom->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'UOM deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('waste_management.uom_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -132,34 +132,29 @@ class Waste_Uom extends Controller
         try {
             $allData = $this->waste_uom->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Waste UOM ID',
-                'Waste UOM',
+                __('waste_management.waste_uom_id_col'),
+                __('waste_management.waste_uom_col'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Waste UOM Details",
+                'pagetitle' => __('waste_management.waste_uom_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('waste_management.waste_uom.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Waste uom.pdf";
+            $filename = __('waste_management.waste_uom_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -170,12 +165,12 @@ class Waste_Uom extends Controller
         try {
             $allData = $this->waste_uom->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Waste UOM ID',
-                'Waste UOM',
+                __('waste_management.waste_uom_id_col'),
+                __('waste_management.waste_uom_col'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -188,7 +183,7 @@ class Waste_Uom extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste uom.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('waste_management.waste_uom_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData

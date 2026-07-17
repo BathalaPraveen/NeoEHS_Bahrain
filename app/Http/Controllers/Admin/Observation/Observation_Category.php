@@ -153,14 +153,9 @@ class Observation_Category extends Controller
                 'content'   => $allData,
                 'pagetitle' => __('observation.hse_details'),
             ];
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
+            $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;

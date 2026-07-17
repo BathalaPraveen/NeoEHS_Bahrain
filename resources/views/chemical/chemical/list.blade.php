@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Chemical')
+@section('title', __('chemical.chemical'))
 @section('pageurl', admin_url('chemical/chemical'))
 @section('content')
     <style>
@@ -55,8 +55,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Chemical</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.chemical') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -69,7 +70,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Chemical List</h5>
+                                        <h5 class="card-title">{{ __('chemical.chemlist') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -81,16 +82,15 @@
                                 </div>
                             </div>
                             <hr />
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Category</th>
-                                            <th>Sub Category</th>
-                                            <th>Chemical</th>
+                                            <th>{{ __('chemical.cat') }}</th>
+                                            <th>{{ __('chemical.subcat') }}</th>
+                                            <th>{{ __('chemical.chemical') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -151,7 +151,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'category',
                         name: 'category',
@@ -224,9 +223,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

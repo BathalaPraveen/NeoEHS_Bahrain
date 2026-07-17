@@ -999,7 +999,9 @@ class LoginController extends Controller
         $html = view('trng.induction.training_certificate', $data)->render();
 
         // Initialize mPDF only ONCE
-        $mpdf = new \Mpdf\Mpdf();
+        $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
         $mpdf->setAutoTopMargin = 'stretch';
         $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
         $mpdf->showWatermarkText = true;

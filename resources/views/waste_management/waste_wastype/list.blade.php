@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Waste Type')
+@section('title', __('waste_management.waste_type_title'))
 @section('pageurl', admin_url('waste_was_type/list'))
 @section('content')
     <style>
@@ -22,8 +22,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Waste Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.waste_type_title') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -35,7 +35,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Waste Type List</h5>
+                                        <h5 class="card-title">{{ __('waste_management.waste_type_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <div class="d-flex justify-content-between">
@@ -55,9 +55,9 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Waste Category Name</th>
-                                            <th>Waste Sub Category</th>
-                                            <th>Waste Type Name</th>
+                                            <th>{{ __('waste_management.waste_category_name_col') }}</th>
+                                            <th>{{ __('waste_management.waste_subcategory_col') }}</th>
+                                            <th>{{ __('waste_management.waste_type_name_col') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -214,19 +214,19 @@
                     var subcategoryId = $(this).data('subcategory');
                     var login_id = $(this).data('login_id');
                     Swal.fire({
-                        title: "Are you sure?",
-                        text: "You want to delete",
+                        title: "{{ __('common.are_you_sure') }}",
+                        text: "{{ __('waste_management.you_want_to_delete') }}",
                         icon: "warning",
                         showCancelButton: true,
-                        confirmButtonText: "Yes",
-                        cancelButtonText: "No"
+                        confirmButtonText: "{{ __('common.yes') }}",
+                        cancelButtonText: "{{ __('common.no') }}"
                     }).then((result) => {
                         if (result.isConfirmed) {
                             Swal.fire({
-                                title: "Success",
-                                text: "Waste Type has been deleted successfully",
+                                title: "{{ __('common.success') }}",
+                                text: "{{ __('waste_management.waste_type_deleted_success_toast') }}",
                                 icon: "success",
-                                confirmButtonText: "OK",
+                                confirmButtonText: "{{ __('common.ok') }}",
                                 allowOutsideClick: false,
                                 allowEscapeKey: false
                             }).then(() => {
@@ -255,8 +255,8 @@
                                         table.draw();
                                     },
                                     error: function(xhr) {
-                                        Swal.fire("Error", xhr.responseJSON?.msg ||
-                                            "Something went wrong", "error");
+                                        Swal.fire("{{ __('common.error') }}", xhr.responseJSON?.msg ||
+                                            "{{ __('common.something_went_wrong_short') }}", "error");
                                     }
                                 });
                             });
@@ -277,10 +277,10 @@
                         },
                         messages: {
                             was_main_cat_name: {
-                                required: "Waste Category is required",
-                                minlength: "Minimum 3 characters required",
-                                maxlength: "Maximum 100 characters allowed",
-                                pattern: "The first three characters must be alphanumeric.",
+                                required: "{{ __('waste_management.waste_category_required') }}",
+                                minlength: "{{ __('common.validate_min_length') }}",
+                                maxlength: "{{ __('common.maxchar') }}",
+                                pattern: "{{ __('common.first_three_char') }}",
                             },
                         },
                         errorElement: 'span',
@@ -314,11 +314,11 @@
                             $("#was_main_cat_name").val(response.data.was_main_cat_name);
                             $("#editModal").modal("show");
                         } else {
-                            alert("Data not found!");
+                            alert("{{ __('common.data_not_found') }}");
                         }
                     },
                     error: function() {
-                        alert("Error fetching data.");
+                        alert("{{ __('common.er_fet_data') }}");
                     }
                 });
             });

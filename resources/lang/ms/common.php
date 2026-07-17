@@ -1,5 +1,4 @@
 <?php
-
 return [
     'add' => 'Tambah',
     'import' => 'Import',
@@ -66,7 +65,6 @@ return [
     'indian' => 'India',
     'personal_details' => 'Maklumat Peribadi',
     'loc_details' => 'Maklumat Lokasi',
-
     'company_id' => 'ID Syarikat',
     'company_name' => 'Nama Syarikat',
     'company_import' => 'Import Syarikat',
@@ -75,7 +73,6 @@ return [
     'company_add' => 'Tambah Syarikat',
     'company_edit' => 'Edit Syarikat',
     'short_name' => 'Nama Ringkas',
-
     'select_comp' => 'Pilih Nama Syarikat',
     'select_emp' => 'Pilih Pekerja',
     'select_unit' => 'Pilih Nama Unit',
@@ -102,16 +99,13 @@ return [
     'loc' => 'Lokasi',
     'pending' => 'Menunggu',
     'unknown' => 'Tidak Diketahui',
-
     'des_name' => 'Nama Jawatan',
     'des_id' => 'ID Jawatan',
-
     'name' => 'Nama',
     'contact' => 'Hubungan',
     'employee_details' => 'Maklumat Pekerja',
     'employee' => 'Pekerja',
     'xlfilemax5mb' => 'Hanya fail .xlsx, maksimum 5MB.',
-
     'emp_id' => 'ID Pekerja',
     'emp_name' => 'Nama Pekerja',
     'enter_emp_name' => 'Masukkan Nama Pekerja',
@@ -127,7 +121,6 @@ return [
     'unit_file' => 'Fail Unit',
     'unit_add' => 'Tambah Unit',
     'unit_edit' => 'Edit Unit',
-
     'dept_list' => 'Senarai Jabatan',
     'dept_name' => 'Nama Jabatan',
     'proj_name' => 'Nama Projek',
@@ -163,11 +156,9 @@ return [
     'user_role' => 'Peranan Pengguna',
     'reporter_name' => 'Nama Pelapor',
     'reporter_dis' => 'Jawatan Pelapor',
-
     // project
     'project_name' => 'Projek',
     'project_id' => 'ID Projek',
-
     // contractor
     'contract_name' => 'Nama Kontraktor',
     'contract_id' => 'ID Kontraktor',
@@ -196,7 +187,6 @@ return [
     'change_img' => 'Tukar Imej',
     'change_passw' => 'Tukar Kata Laluan',
     'remove' => 'Buang',
-
     'er_fet_unit' => 'Ralat mendapatkan Unit. Sila cuba lagi',
     'er_fet_loc' => 'Ralat mendapatkan Lokasi. Sila cuba lagi',
     'er_fet_dep' => 'Ralat mendapatkan Jabatan. Sila cuba lagi',
@@ -209,11 +199,9 @@ return [
     'closed' => 'Ditutup',
     'no_data_found' => 'Tiada Data Ditemui',
     'failed_load_data' => 'Gagal memuatkan data',
-
     'addmore' => 'Tambah Lagi',
     'res_person' => 'Orang Bertanggungjawab',
     'select_res_person' => 'Pilih Orang Bertanggungjawab',
-
     'act_log_det' => 'Butiran Log Tindakan',
     'act_dec' => 'Penerangan Tindakan',
     'attachments' => 'Lampiran',
@@ -259,7 +247,6 @@ return [
     'request_failed' => 'Permintaan gagal.',
     'preview' => 'Pratonton',
     'field_required' => 'Ruangan ini diperlukan',
-
     'action_details' => 'Butiran Tindakan',
     'ca_assigned_to' => 'CA Ditugaskan Kepada',
     'designation' => 'Jawatan',
@@ -272,7 +259,6 @@ return [
     'ca_no' => 'No. CA',
     'audit_no' => 'No. Audit',
     'type' => 'Jenis',
-
     'maxchar_70' => 'Bilangan aksara tidak boleh melebihi 70',
     'something_went_wrong_short' => 'Sesuatu telah berlaku',
     'save' => 'Simpan',
@@ -280,13 +266,11 @@ return [
     'in_progress' => 'Sedang Berjalan',
     'completed' => 'Selesai',
     'line_no' => 'No. Baris',
-
     'file_name' => 'Nama Fail',
     'download' => 'Muat Turun',
     'went_wrong' => 'Sesuatu telah berlaku!',
     'error_occurred_try_later' => 'Ralat telah berlaku. Sila cuba lagi kemudian.',
     'no_data_found_alt' => 'Tiada data ditemui',
-
     'jan' => 'Januari',
     'feb' => 'Februari',
     'mar' => 'Mac',
@@ -299,7 +283,6 @@ return [
     'oct' => 'Oktober',
     'nov' => 'November',
     'dec' => 'Disember',
-
     'download_svg' => 'Muat Turun SVG',
     'download_png' => 'Muat Turun PNG',
     'download_csv' => 'Muat Turun CSV',
@@ -324,4 +307,7 @@ return [
     'login_url' => 'URL Log Masuk',
     'dear' => 'Yang Dihormati',
     'page' => 'Halaman',
+    'reported_by' => 'Dilaporkan Oleh',
+    'uploads' => 'Muat Naik',
+    'des' => 'Jawatan',
 ];

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Supplier')
+@section('title', __('chemical.supplier'))
 @section('pageurl', admin_url('chemical/supplier'))
 @section('content')
     <style>
@@ -13,34 +13,28 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
@@ -55,14 +49,14 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Supplier</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.supplier') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
             <!--end breadcrumb-->
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -70,12 +64,12 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Supplier List</h5>
+                                        <h5 class="card-title">{{ __('chemical.supplier_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <x-button-add dataId="" class="add btn btn-primary"
-                                                href="{{ admin_url('chemical/supplier/add') }}">Add Supplier</x-button-add>
+                                                href="{{ admin_url('chemical/supplier/add') }}"></x-button-add>
                                         @endif
                                     </div>
                                 </div>
@@ -89,10 +83,10 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Supplier ID</th>
-                                                    <th>Supplier Company Name</th>
-                                                    <th>Contact Person</th>
-                                                    <th>Email ID</th>
+                                                    <th>{{ __('chemical.supplier_id') }}</th>
+                                                    <th>{{ __('chemical.supplier_comp_name') }}</th>
+                                                    <th>{{ __('chemical.cont_person') }}</th>
+                                                    <th>{{ __('chemical.email_id') }}</th>
                                                     <th>{{ __('common.created_date') }}</th>
                                                     <th>{{ __('common.action') }}</th>
                                                 </tr>
