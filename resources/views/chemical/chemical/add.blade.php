@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Chemical')
+@section('title', __('chemical.add_chem'))
 @section('pageurl', admin_url('chemical/chemical'))
 @section('content')
     <div class="main-content app-content">
@@ -12,10 +12,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('chemical/chemical') }}"
-                                    class="">Chemical</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Chemical Add</li>
+                                    class="">{{ __('chemical.chemical') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.add_chem') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -29,7 +29,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Chemical</h5>
+                                            <h5 class="card-title">{{ __('chemical.add_chem') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('chemical/chemical') }}"></x-button-back>
@@ -37,7 +37,6 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="basic-form">
@@ -45,13 +44,12 @@
                                                 action="{{ admin_url('chemical/add_chemical/submit') }}">
                                                 @csrf
                                                 <div class="row">
-
                                                     <div class="col-md-4 m-1">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Category</label>
+                                                            <label class="form-label require">{{ __('chemical.cat') }}</label>
                                                             <select name="cat_id" id="cat_id"
                                                                 class=" form-control select2" style="width: 100%">
-                                                                <option value="">Select Category</option>
+                                                                <option value="">{{ __('chemical.select_cat') }}</option>
                                                                 @foreach ($category as $cat)
                                                                     <option value="{{ encryptId($cat->id) }}">
                                                                         {{ $cat->category }}</option>
@@ -61,10 +59,10 @@
                                                     </div>
                                                     <div class="col-md-4 m-1">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Sub Category</label>
+                                                            <label class="form-label require">{{ __('chemical.subcat') }}</label>
                                                             <select name="subcat_id" id="subcat_id"
                                                                 class=" form-control select2" style="width: 100%">
-                                                                <option value="">Select Subcategory</option>
+                                                                <option value="">{{__('chemical.select_subcat') }}</option>
                                                                 {{-- @foreach ($category as $cat)
                                                             <option value="{{ encryptId($cat->id) }}">
                                                                 {{ $cat->category }}</option>
@@ -77,10 +75,10 @@
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style=" color:white; font-size:18px;"
                                                             id="card-header-box">
-                                                            Chemicals
+                                                            {{ __('chemical.chemicals') }}
                                                             <span class="btn btn-xs btn-success float-end addMorcerti"
                                                                 id="">
-                                                                <i class="fa fa-plus-square"> </i> Add More
+                                                                <i class="fa fa-plus-square"> </i>{{__('common.addmore')}}
                                                             </span>
                                                         </label>
                                                         <div class="col-md-12 mt-3 equip_box">
@@ -96,10 +94,8 @@
                                                                     <i class="fa fa-trash"></i>
                                                                 </button>
                                                             </div>
-
-
                                                             <div class="col-md-4 mt-2">
-                                                                <label class="mb-2"> Chemical Image</label>
+                                                                <label class="mb-2">{{__('chemical.chem_img')}}</label>
                                                                 <div class="form-group form-input">
                                                                     <div class="fileinput fileinput-new"
                                                                         data-provides="fileinput">
@@ -113,10 +109,9 @@
                                                                             <span class="btn-file"
                                                                                 style="display: inline-block;">
                                                                                 <span
-                                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                    attachment</span>
+                                                                                    class="btn btn-sm btn-primary fileinput-new">{{__('common.upload_attachment')}}</span>
                                                                                 <span
-                                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                                                                 <input type="file" name="useeafterfix[0]"
                                                                                     class="form-control useeafterfix"
                                                                                     accept="image/*"><br>
@@ -127,11 +122,8 @@
                                                                     <span class="error fileuploaderror"></span>
                                                                 </div><br>
                                                             </div>
-
-
                                                         </div>
                                                     </div>
-
                                                 </div>
                                                 <hr>
                                                 <div class="submit-button" style="text-align: center;">
@@ -159,9 +151,7 @@
                 location.reload();
             });
         });
-
         $(document).ready(function() {
-      
             $('#chemical_data').validate({
                 rules: {
                     cat_id: {
@@ -173,7 +163,7 @@
                    'chemical[0]': {
                     required: true,
                     minlength: 3,
-                    maxlength: 20,
+                    maxlength: 100,
                     normalizer: function(value) {
                         return $.trim(value);
                     },
@@ -197,23 +187,22 @@
                 },
                 messages: {
                     cat_id: {
-                        required: "Category is required",
+                        required: "{{ __('chemical.cat_req') }}",
                     },
                     subcat_id: {
-                        required: "SubCategory is required",
+                        required: "{{ __('chemical.subcatreq') }}",
                     },
                     'chemical[0]': {
-                        required: "Chemical is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        uniqueChemical: "Duplicate chemical not allowed",
-                        remote: "Chemical already exists"
+                        required: "{{ __('chemical.chem_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueChemical: "{{ __('chemical.duplicate_chem_not_allow') }}",
+                        remote: "{{ __('chemical.chem_exists') }}"
                     }
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
                     error.addClass('invalid-feedback');
-
                     if (element.closest('.form-input').length) {
                         element.closest('.form-input').append(error);
                     } else if (element.parent('.flex-grow-1').length) {
@@ -238,7 +227,6 @@
             $('input[name="useeafterfix[]"]').on('change', function() {
                 validateImageFile(this);
             });
-
             // Add More Subcategories
             var id = 0;
             $('.addMorcerti').click(function() {
@@ -255,7 +243,7 @@
                         </button>
                    </div>
                         <div class="col-md-4 mt-2">
-                            <label class="mb-2">Chemical Image</label>
+                            <label class="mb-2">{{ __('chemical.chem_img') }}</label>
                             <div class="form-group form-input">
                                 <div class="fileinput fileinput-new" data-provides="fileinput">
                                     <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -263,8 +251,8 @@
                                     </div>
                                     <div style="margin-right: 5px;">
                                         <span class="btn-file" style="display: inline-block;">
-                                            <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                            <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                            <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                            <span class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                             <input type="file" name="useeafterfix[${id}]" class="form-control useeafterfix" accept="image/*"><br>
                                             <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                         </span>
@@ -273,19 +261,14 @@
                                 <span class="error fileuploaderror"></span>
                             </div><br>
                         </div>
-
                     </div>
                 </div>
-
                 `;
                 $('#equip_section').append(inputGroup);
-
-
                 $(`input[name="chemical[${id}]"]`).rules("add", {
-                   
                     required: true,
                     minlength: 3,
-                    maxlength: 20,
+                    maxlength: 100,
                     normalizer: function(value) {
                         return $.trim(value);
                     },
@@ -306,28 +289,24 @@
                         }
                     },
                     messages: {
-                        required: "Chemical is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        uniqueChemical: "Duplicate chemical not allowed",
-                        remote: "Chemical already exists"
+                        required:  "{{ __('chemical.chem_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength:"{{ __('common.maxchar') }}",
+                        uniqueChemical:"{{ __('chemical.duplicate_chem_not_allow') }}",
+                        remote:  "{{ __('chemical.chem_exists') }}"
                     }
                 });
                 $(`input[name="useeafterfix[]"]`).last().on('change', function() {
                     validateImageFile(this);
                 });
-
-
             });
-
             function validateImageFile(fileInput) {
                 const file = fileInput.files[0];
                 const errorSpan = $(fileInput).closest('.form-group').find('.fileuploaderror');
                 const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif'];
-
                 if (file) {
                     if (!allowedTypes.includes(file.type)) {
-                        errorSpan.text('Only image files (JPG, PNG, JPEG) are allowed.').css({
+                        errorSpan.text(__('chemical.only_img_files_allow')).css({
                             'display': 'block',
                             'margin-top': '5px',
                             'color': '#dc3545',
@@ -341,22 +320,17 @@
                     errorSpan.text('').css('display', 'none');
                 }
             }
-
-
-
             $(document).on('click', '.delete-chemical', function() {
                 if ($('.equip_box').length <= 1) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'At least one chemical is required',
+                        title: "{{ __('chemical.atleast_one_chem') }}",
                         confirmButtonText: 'OK'
                     });
                 } else {
                     $(this).closest('.equip_box').remove();
                 }
             });
-
-
         });
         $(document).ready(function() {
             $(document).on('change', '#cat_id', function() {
@@ -370,7 +344,7 @@
                     success: function(data) {
                         $('#subcat_id').empty();
                         $('#subcat_id').append(
-                            '<option value="">Select Subcategory</option>');
+                            '<option value="">{{ __('chemical.select_subcat') }}</option>');
                         $.each(data, function(index, item) {
                             $('#subcat_id').append($('<option>', {
                                 value: item.id,
@@ -378,7 +352,6 @@
                             }));
                         });
                     }
-
                 });
             });
         });

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Subcategory')
+@section('title', __('chemical.add_subcat'))
 @section('pageurl', admin_url('chemical/subcat'))
 @section('content')
 <div class="main-content app-content">
@@ -12,10 +12,10 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
                         <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('chemical/subcat') }}"
-                                class="">SubCategory</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">SubCategory Add</li>
+                                class="">{{ __('chemical.subcat') }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.add_subcat') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -29,7 +29,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Add SubCategory</h5>
+                                        <h5 class="card-title">{{ __('chemical.add_subcat') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('chemical/subcat') }}"></x-button-back>
@@ -46,10 +46,10 @@
                                             <div class="row">
                                                 <div class="col-md-4 m-1">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label require">Category</label>
+                                                        <label class="form-label require">{{ __('chemical.cat') }}</label>
                                                         <select name="cat_id" id="cat_id" class=" form-control select2"
                                                             style="width: 100%">
-                                                            <option value="">Select Category</option>
+                                                            <option value="">{{ __('chemical.select_cat') }}</option>
                                                             @foreach ($category as $cat)
                                                                 <option value="{{ encryptId($cat->id) }}">
                                                                     {{ $cat->category }}
@@ -63,10 +63,10 @@
                                                     <label for="" class="fw-bold p-2"
                                                         style="background-color:#262b66; color:white; font-size:18px;"
                                                         id="card-header-box">
-                                                        Sub Category
+                                                       {{__('chemical.subcat')}}
                                                         <span class="btn btn-xs btn-success float-end addMorcerti"
                                                             id="">
-                                                            <i class="fa fa-plus-square"> </i> Add More
+                                                            <i class="fa fa-plus-square"> </i>{{__('common.addmore')}}
                                                         </span>
                                                     </label>
                                                     <div class="col-md-12 subcat-box">
@@ -104,18 +104,10 @@
 @stop
 @push('script')
 <script type="text/javascript" nonce="projectcab">
-
 $(document).ready(function () {
-
     var id = 1;
-
-    // ===========================
-    // FORM VALIDATION
-    // ===========================
     $('#subcatdata').validate({
-
         ignore: [],
-
         rules: {
             cat_id: {
                 required: true
@@ -123,7 +115,7 @@ $(document).ready(function () {
             'sub_cat[1]': {
                 required: true,
                 minlength: 3,
-                maxlength: 20,
+                maxlength: 100,
                 normalizer: function (value) {
                     return $.trim(value);
                 },
@@ -142,16 +134,15 @@ $(document).ready(function () {
                 }
             }
         },
-
         messages: {
             cat_id: {
-                required: "Category is required"
+                required: "{{ __('chemical.cat_req') }}"
             },
             'sub_cat[1]': {
-                required: "SubCategory is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+                required: "{{ __('chemical.subcatreq') }}",
+                minlength: "{{ __('common.minchar') }}",
+                maxlength: "{{ __('common.maxchar') }}",
+                remote: "{{ __('chemical.subcat_already_exists') }}"
             }
         },
 
@@ -183,9 +174,7 @@ $(document).ready(function () {
 
     });
 
-    // ===========================
-    // ADD MORE SUBCATEGORY
-    // ===========================
+
     $('.addMorcerti').click(function () {
 
         id++;
@@ -196,7 +185,7 @@ $(document).ready(function () {
         <div class="col-md-12 mt-3 subcat-box">
             <div class="d-flex gap-2">
                 <div class="flex-grow-1">
-                    <input type="text" name="${inputName}" class="form-control subcat-field" placeholder="Enter Subcategory">
+                    <input type="text" name="${inputName}" class="form-control subcat-field" placeholder="{{ __('chemical.enter_subcat') }}">
                 </div>
                 <button type="button" class="btn btn-danger delete-subcat">
                     <i class="fa fa-trash"></i>
@@ -211,7 +200,7 @@ $(document).ready(function () {
         $(`input[name="${inputName}"]`).rules("add", {
             required: true,
             minlength: 3,
-            maxlength: 20,
+            maxlength: 100,
             normalizer: function (value) {
                 return $.trim(value);
             },
@@ -229,18 +218,15 @@ $(document).ready(function () {
                 }
             },
             messages: {
-                required: "SubCategory is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+                required: "{{ __('chemical.subcatreq') }}",
+                minlength: "{{ __('common.minchar') }}",
+                maxlength: "{{ __('common.maxchar') }}",
+                remote: "{{ __('chemical.subcat_already_exists') }}"
             }
         });
 
     });
 
-    // ===========================
-    // DELETE SUBCATEGORY
-    // ===========================
     $(document).on('click', '.delete-subcat', function () {
 
         if ($('.subcat-box').length > 1) {
@@ -248,7 +234,7 @@ $(document).ready(function () {
         } else {
             Swal.fire({
                 icon: 'warning',
-                title: 'At least one SubCategory is required!',
+                title: "{{ __('chemical.atleast_one_subcat') }}",
                 confirmButtonText: 'OK'
             });
         }
