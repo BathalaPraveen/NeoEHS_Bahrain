@@ -1,12 +1,10 @@
 <?php
-
 return [
     'document_type' => 'ஆவண வகை',
     'document_type_id' => 'ஆவண வகை ஐடி',
     'document_type_details' => 'ஆவண வகை விவரங்கள்',
     'document_type_required' => 'தயவுசெய்து ஆவண வகையை உள்ளிடவும்',
     'document_type_deleted_success' => 'ஆவண வகை வெற்றிகரமாக நீக்கப்பட்டது',
-
     'manage_document' => 'ஆவண மேலாண்மை',
     'manage_document_id' => 'ஆவண மேலாண்மை ஐடி',
     'manage_document_details' => 'ஆவண மேலாண்மை விவரங்கள்',
@@ -15,16 +13,13 @@ return [
     'reporter_name' => 'அறிக்கையிட்டவரின் பெயர்',
     'document_status' => 'ஆவண நிலை',
     'document_report' => 'ஆவண அறிக்கை',
-
     'new_document_created' => 'புதிய ஆவணம் உருவாக்கப்பட்டது',
     'document_has_been_updated' => 'ஆவணம் புதுப்பிக்கப்பட்டது',
     'has_created_new_document' => ' புதிய ஆவணத்தை உருவாக்கியுள்ளார் ',
     'and_reported_date_time' => ' மற்றும் அறிக்கை அளித்த தேதி & நேரம் ',
     'document_approved_closed' => 'ஆவண மேலாண்மை ஆவணத்தை "அங்கீகரித்து" "மூடியுள்ளது"',
     'document_rejected' => 'ஆவண மேலாண்மை ஆவணத்தை "நிராகரித்துள்ளது"',
-
     'document_deleted_success' => 'ஆவண மேலாண்மை வெற்றிகரமாக நீக்கப்பட்டது',
-
     'document_assign' => 'ஆவண ஒதுக்கீடு',
     'document_assign_id' => 'ஆவண ஒதுக்கீடு ஐடி',
     'assign_document_details' => 'ஆவண ஒதுக்கீட்டு விவரங்கள்',
@@ -39,10 +34,8 @@ return [
     'reported_date_time' => ' அறிக்கை அளித்த தேதி & நேரம் ',
     'assign_document_deleted_success' => 'ஆவண ஒதுக்கீடு வெற்றிகரமாக நீக்கப்பட்டது',
     'expired' => 'காலாவதியானது',
-
     'document' => 'ஆவணம்',
     'assign_document' => 'ஆவண ஒதுக்கீடு',
-
     'document_management' => 'ஆவண மேலாண்மை',
     'assign_document_add' => 'ஆவண ஒதுக்கீட்டைச் சேர்க்கவும்',
     'manage_document_master_edit' => 'ஆவண மேலாண்மை முதன்மை திருத்தம்',
@@ -81,7 +74,6 @@ return [
     'enter_document_type' => 'ஆவண வகையை உள்ளிடவும்',
     'document_type_already_exists' => 'ஆவண வகை ஏற்கனவே உள்ளது',
     'document_type_pdf' => 'ஆவண வகை PDF',
-
     'manage_document_add' => 'ஆவண மேலாண்மையைச் சேர்க்கவும்',
     'management_document_add' => 'மேலாண்மை ஆவணத்தைச் சேர்க்கவும்',
     'add_manage_document' => 'ஆவண மேலாண்மையைச் சேர்க்கவும்',
@@ -101,31 +93,26 @@ return [
     'approver_name' => 'அங்கீகரிப்பவரின் பெயர்',
     'approval_status' => 'அங்கீகார நிலை',
     'manage_document_list' => 'ஆவண மேலாண்மை பட்டியல்',
-
     'document_dashboard' => 'ஆவண டாஷ்போர்டு',
     'document_based_on_months' => 'ஆவணம் - மாதங்களின் அடிப்படையில்',
     'document_based_on_status' => 'ஆவணம் - நிலையின் அடிப்படையில்',
     'assign_document_based_on_months' => 'ஆவண ஒதுக்கீடு - மாதங்களின் அடிப்படையில்',
     'assign_document_based_on_status' => 'ஆவண ஒதுக்கீடு - நிலையின் அடிப்படையில்',
-
     'document_assign_details' => 'ஆவண ஒதுக்கீட்டு விவரங்கள்',
     'reporter_designation' => 'அறிக்கையிட்டவரின் பதவி',
     'document_manage_id' => 'ஆவண மேலாண்மை ஐடி',
     'hse_category' => 'HSE வகை',
     'document_approval_details' => 'ஆவண அங்கீகார விவரங்கள்',
     'description_entered_by_approver' => 'அங்கீகரிப்பவரால் உள்ளிடப்பட்ட விளக்கம்',
-
     'assign_document_email_subject' => 'ஆவணம் ஒதுக்கப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',
     'assign_doc_update_email_subject' => 'ஆவணம் புதுப்பிக்கப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',
     'manage_document_email_subject' => 'புதிய ஆவணம் உருவாக்கப்பட்டுள்ளது. விவரங்கள் பின்வருமாறு:',
     'manage_document_approved_subject' => 'ஆவண மேலாண்மை ஆவணத்தை "அங்கீகரித்து" "மூடியுள்ளது". விவரங்கள் பின்வருமாறு:',
     'manage_document_rejected_subject' => 'ஆவண மேலாண்மை ஆவணத்தை "நிராகரித்துள்ளது". விவரங்கள் பின்வருமாறு:',
-
     'status_drafted' => 'வரைவு',
     'status_new_document' => 'புதிய ஆவணம்',
     'status_document_approved' => 'ஆவணம் அங்கீகரிக்கப்பட்டது',
     'status_document_rejected' => 'ஆவணம் நிராகரிக்கப்பட்டது',
-
     'status_submitted' => 'சமர்ப்பிக்கப்பட்டது',
     'manage_document_view' => 'ஆவண மேலாண்மை காட்சி',
     'document_management_view' => 'ஆவண மேலாண்மை காட்சி',
@@ -133,7 +120,6 @@ return [
     'remarks_required' => 'கருத்து அவசியம்',
     'view_manage_document' => 'ஆவண மேலாண்மையைக் காண்க',
     'approval' => 'அங்கீகாரம்',
-
     'document_desc_required' => 'ஆவண விளக்கம் அவசியம்',
     'create_new_doc_required' => 'புதிய ஆவண விளக்கம் அவசியம்',
     'valid_image_pdf_only' => 'JPG, PNG, GIF, WEBP படங்கள் மற்றும் PDF கோப்புகள் மட்டுமே அனுமதிக்கப்படும்.'

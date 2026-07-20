@@ -1,12 +1,10 @@
 <?php
-
 return [
     'document_type' => 'दस्तावेज़ प्रकार',
     'document_type_id' => 'दस्तावेज़ प्रकार आईडी',
     'document_type_details' => 'दस्तावेज़ प्रकार विवरण',
     'document_type_required' => 'कृपया दस्तावेज़ प्रकार दर्ज करें',
     'document_type_deleted_success' => 'दस्तावेज़ प्रकार सफलतापूर्वक हटाया गया',
-
     'manage_document' => 'दस्तावेज़ प्रबंधन',
     'manage_document_id' => 'दस्तावेज़ प्रबंधन आईडी',
     'manage_document_details' => 'दस्तावेज़ प्रबंधन विवरण',
@@ -15,16 +13,13 @@ return [
     'reporter_name' => 'रिपोर्टर का नाम',
     'document_status' => 'दस्तावेज़ की स्थिति',
     'document_report' => 'दस्तावेज़ रिपोर्ट',
-
     'new_document_created' => 'नया दस्तावेज़ बनाया गया है',
     'document_has_been_updated' => 'दस्तावेज़ अपडेट किया गया है',
     'has_created_new_document' => ' ने नया दस्तावेज़ बनाया है ',
     'and_reported_date_time' => ' और रिपोर्ट की गई दिनांक एवं समय ',
     'document_approved_closed' => 'दस्तावेज़ प्रबंधन ने दस्तावेज़ को "स्वीकृत" और "बंद" कर दिया है',
     'document_rejected' => 'दस्तावेज़ प्रबंधन ने दस्तावेज़ को "अस्वीकृत" कर दिया है',
-
     'document_deleted_success' => 'दस्तावेज़ प्रबंधन सफलतापूर्वक हटाया गया',
-
     'document_assign' => 'दस्तावेज़ असाइन',
     'document_assign_id' => 'दस्तावेज़ असाइन आईडी',
     'assign_document_details' => 'दस्तावेज़ असाइन विवरण',
@@ -39,10 +34,8 @@ return [
     'reported_date_time' => ' रिपोर्ट की गई दिनांक एवं समय ',
     'assign_document_deleted_success' => 'असाइन दस्तावेज़ सफलतापूर्वक हटाया गया',
     'expired' => 'समाप्त',
-
     'document' => 'दस्तावेज़',
     'assign_document' => 'दस्तावेज़ असाइन',
-
     'document_management' => 'दस्तावेज़ प्रबंधन',
     'assign_document_add' => 'दस्तावेज़ असाइन जोड़ें',
     'manage_document_master_edit' => 'दस्तावेज़ प्रबंधन मास्टर संपादित करें',
@@ -81,7 +74,6 @@ return [
     'enter_document_type' => 'दस्तावेज़ प्रकार दर्ज करें',
     'document_type_already_exists' => 'दस्तावेज़ प्रकार पहले से मौजूद है',
     'document_type_pdf' => 'दस्तावेज़ प्रकार PDF',
-
     'manage_document_add' => 'दस्तावेज़ प्रबंधन जोड़ें',
     'management_document_add' => 'प्रबंधन दस्तावेज़ जोड़ें',
     'add_manage_document' => 'दस्तावेज़ प्रबंधन जोड़ें',
@@ -101,31 +93,26 @@ return [
     'approver_name' => 'स्वीकृति देने वाले का नाम',
     'approval_status' => 'स्वीकृति स्थिति',
     'manage_document_list' => 'दस्तावेज़ प्रबंधन सूची',
-
     'document_dashboard' => 'दस्तावेज़ डैशबोर्ड',
     'document_based_on_months' => 'दस्तावेज़ - महीनों के आधार पर',
     'document_based_on_status' => 'दस्तावेज़ - स्थिति के आधार पर',
     'assign_document_based_on_months' => 'दस्तावेज़ असाइन - महीनों के आधार पर',
     'assign_document_based_on_status' => 'दस्तावेज़ असाइन - स्थिति के आधार पर',
-
     'document_assign_details' => 'दस्तावेज़ असाइन विवरण',
     'reporter_designation' => 'रिपोर्टर का पदनाम',
     'document_manage_id' => 'दस्तावेज़ प्रबंधन आईडी',
     'hse_category' => 'एचएसई श्रेणी',
     'document_approval_details' => 'दस्तावेज़ स्वीकृति विवरण',
     'description_entered_by_approver' => 'स्वीकृति देने वाले द्वारा दर्ज विवरण',
-
     'assign_document_email_subject' => 'दस्तावेज़ असाइन किया गया है, विवरण निम्नानुसार हैं:',
     'assign_doc_update_email_subject' => 'दस्तावेज़ अपडेट किया गया है, विवरण निम्नानुसार हैं:',
     'manage_document_email_subject' => 'नया दस्तावेज़ बनाया गया है, विवरण निम्नानुसार हैं:',
     'manage_document_approved_subject' => 'दस्तावेज़ प्रबंधन ने दस्तावेज़ को "स्वीकृत" और "बंद" कर दिया है, विवरण निम्नानुसार हैं:',
     'manage_document_rejected_subject' => 'दस्तावेज़ प्रबंधन ने दस्तावेज़ को "अस्वीकृत" कर दिया है, विवरण निम्नानुसार हैं:',
-
     'status_drafted' => 'ड्राफ्ट',
     'status_new_document' => 'नया दस्तावेज़',
     'status_document_approved' => 'दस्तावेज़ स्वीकृत',
     'status_document_rejected' => 'दस्तावेज़ अस्वीकृत',
-
     'status_submitted' => 'प्रस्तुत',
     'manage_document_view' => 'दस्तावेज़ प्रबंधन देखें',
     'document_management_view' => 'दस्तावेज़ प्रबंधन दृश्य',
@@ -133,7 +120,6 @@ return [
     'remarks_required' => 'टिप्पणी आवश्यक है',
     'view_manage_document' => 'दस्तावेज़ प्रबंधन देखें',
     'approval' => 'स्वीकृति',
-
     'document_desc_required' => 'दस्तावेज़ विवरण आवश्यक है',
     'create_new_doc_required' => 'नया दस्तावेज़ विवरण आवश्यक है',
     'valid_image_pdf_only' => 'केवल चित्र (JPG, PNG, GIF, WEBP) और PDF फ़ाइलें ही अनुमत हैं।'

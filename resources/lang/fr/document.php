@@ -1,12 +1,10 @@
 <?php
-
 return [
     'document_type' => 'Type de document',
     'document_type_id' => 'ID du type de document',
     'document_type_details' => 'Détails du type de document',
     'document_type_required' => 'Veuillez saisir le type de document',
     'document_type_deleted_success' => 'Le type de document a été supprimé avec succès',
-
     'manage_document' => 'Gestion des documents',
     'manage_document_id' => 'ID de gestion du document',
     'manage_document_details' => 'Détails de la gestion du document',
@@ -15,16 +13,13 @@ return [
     'reporter_name' => 'Nom du déclarant',
     'document_status' => 'Statut du document',
     'document_report' => 'Rapport du document',
-
     'new_document_created' => 'Un nouveau document a été créé',
     'document_has_been_updated' => 'Le document a été mis à jour',
     'has_created_new_document' => ' a créé un nouveau document le ',
     'and_reported_date_time' => ' et Date et heure du signalement ',
     'document_approved_closed' => 'La gestion des documents a "Approuvé" et "Clôturé" le document',
     'document_rejected' => 'La gestion des documents a "Rejeté" le document',
-
     'document_deleted_success' => 'Le document a été supprimé avec succès',
-
     'document_assign' => 'Affectation de document',
     'document_assign_id' => "ID d'affectation du document",
     'assign_document_details' => "Détails de l'affectation du document",
@@ -39,10 +34,8 @@ return [
     'reported_date_time' => ' Date et heure du signalement ',
     'assign_document_deleted_success' => "L'affectation du document a été supprimée avec succès",
     'expired' => 'Expiré',
-
     'document' => 'Document',
     'assign_document' => 'Affectation de document',
-
     'document_management' => 'Gestion des documents',
     'assign_document_add' => "Ajouter une affectation de document",
     'manage_document_master_edit' => 'Modifier la gestion principale du document',
@@ -81,7 +74,6 @@ return [
     'enter_document_type' => 'Saisissez le type de document',
     'document_type_already_exists' => 'Le type de document existe déjà',
     'document_type_pdf' => 'PDF du type de document',
-
     'manage_document_add' => 'Ajouter un document',
     'management_document_add' => 'Ajouter un document de gestion',
     'add_manage_document' => 'Ajouter un document',
@@ -101,31 +93,26 @@ return [
     'approver_name' => "Nom de l'approbateur",
     'approval_status' => "Statut de l'approbation",
     'manage_document_list' => 'Liste des documents',
-
     'document_dashboard' => 'Tableau de bord des documents',
     'document_based_on_months' => 'Documents - Par mois',
     'document_based_on_status' => 'Documents - Par statut',
     'assign_document_based_on_months' => 'Affectation des documents - Par mois',
     'assign_document_based_on_status' => 'Affectation des documents - Par statut',
-
     'document_assign_details' => "Détails de l'affectation du document",
     'reporter_designation' => 'Fonction du déclarant',
     'document_manage_id' => 'ID de gestion du document',
     'hse_category' => 'Catégorie HSE',
     'document_approval_details' => "Détails de l'approbation du document",
     'description_entered_by_approver' => "Description saisie par l'approbateur",
-
     'assign_document_email_subject' => 'Le document a été attribué, les détails sont les suivants :',
     'assign_doc_update_email_subject' => 'Le document a été mis à jour, les détails sont les suivants :',
     'manage_document_email_subject' => 'Un nouveau document a été créé, les détails sont les suivants :',
     'manage_document_approved_subject' => 'La gestion des documents a "Approuvé" et "Clôturé" le document, les détails sont les suivants :',
     'manage_document_rejected_subject' => 'La gestion des documents a "Rejeté" le document, les détails sont les suivants :',
-
     'status_drafted' => 'Brouillon',
     'status_new_document' => 'Nouveau document',
     'status_document_approved' => 'Document approuvé',
     'status_document_rejected' => 'Document rejeté',
-
     'status_submitted' => 'Soumis',
     'manage_document_view' => 'Vue du document',
     'document_management_view' => 'Vue de la gestion des documents',
@@ -133,7 +120,6 @@ return [
     'remarks_required' => 'Remarques obligatoires',
     'view_manage_document' => 'Voir le document',
     'approval' => 'Approbation',
-
     'document_desc_required' => 'La description du document est obligatoire',
     'create_new_doc_required' => 'La description du nouveau document est obligatoire',
     'valid_image_pdf_only' => 'Seules les images (JPG, PNG, GIF, WEBP) et les fichiers PDF sont autorisés.'
