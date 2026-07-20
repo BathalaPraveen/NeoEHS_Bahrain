@@ -657,39 +657,39 @@ class Meeting_Task_Model extends Model
             ->toArray();
 
         return [
-            [
-                'status' => 'Pending',
-                'count'  => $results[1] ?? 0
-            ],
-            [
-                'status' => 'Irrelevant',
-                'count'  => $results[2] ?? 0
-            ],
-            [
-                'status' => 'Approved & Closed',
-                'count'  => $results[3] ?? 0
-            ],
-            [
-                'status' => 'CA Pending',
-                'count'  => $results[4] ?? 0
-            ],
-            [
-                'status' => 'Waiting For Approval',
-                'count'  => $results[5] ?? 0
-            ],
-            [
-                'status' => 'Approved',
-                'count'  => $results[6] ?? 0
-            ],
-            [
-                'status' => 'Rejected',
-                'count'  => $results[7] ?? 0
-            ],
-            [
-                'status' => 'Overdue',
-                'count'  => $results[8] ?? 0
-            ],
-        ];
+                [
+                    'status' => __('common.pending'),
+                    'count'  => $results[1] ?? 0,
+                ],
+                [
+                    'status' => __('common.irrelevant'),
+                    'count'  => $results[2] ?? 0,
+                ],
+                [
+                    'status' => __('safety_meeting.approved_closed'),
+                    'count'  => $results[3] ?? 0,
+                ],
+                [
+                    'status' => __('safety_meeting.ca_pending'),
+                    'count'  => $results[4] ?? 0,
+                ],
+                [
+                    'status' => __('common.waiting_for_approval'),
+                    'count'  => $results[5] ?? 0,
+                ],
+                [
+                    'status' => __('common.approved'),
+                    'count'  => $results[6] ?? 0,
+                ],
+                [
+                    'status' => __('common.rejected'),
+                    'count'  => $results[7] ?? 0,
+                ],
+                [
+                    'status' => __('safety_meeting.overdue'),
+                    'count'  => $results[8] ?? 0,
+                ],
+            ];
     }
     protected static function booted()
     {

@@ -33,7 +33,7 @@ class MeetingTaskCaEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Approval has been Pending, details are as follows :',
+            subject: __('safety_meeting.approval_pending_email_subject'),
         );
     }
 

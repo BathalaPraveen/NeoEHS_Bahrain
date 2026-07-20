@@ -645,14 +645,9 @@ class Ptw_Hira extends Controller
                 'pagetitle' => __('ptw.hira_report'),
             ];
 
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans'
-            ];
-
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
 
             // Auto margin
             $mpdf->setAutoTopMargin = 'stretch';

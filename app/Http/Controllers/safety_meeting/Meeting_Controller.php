@@ -96,7 +96,7 @@ class Meeting_Controller extends Controller
                                 CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)&&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
-                                $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=edit" title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
+                                $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=edit" title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
                             // Re-assign Button
                             if (
@@ -104,31 +104,31 @@ class Meeting_Controller extends Controller
                                 ($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) &&
                                 $attendanceStatus === null
                             ) {
-                                $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=reassign"  title="Re-assign"><i class="fa fa-exchange-alt"></i></a>';
+                                $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=reassign"  title="' . __('safety_meeting.reassign') . '"><i class="fa fa-exchange-alt"></i></a>';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('meeting/view/' . encryptId($row->meeting_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('meeting/view/' . encryptId($row->meeting_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             if (
                                ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 $attendanceStatus != "1" &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
-                                $btn .= ' <a href="' . admin_url('meeting/addAttendance/' . encryptId($row->meeting_id)) . '" title="Mark Attendance"><i class="fas fa-id-card"></i></a>';
+                                $btn .= ' <a href="' . admin_url('meeting/addAttendance/' . encryptId($row->meeting_id)) . '" title="' . __('safety_meeting.mark_attendance') . '"><i class="fas fa-id-card"></i></a>';
                             }
                             if (
                                ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
-                                $btn .= ' <a href="' . admin_url('meeting/assigntask/' . encryptId($row->meeting_id)) . '" title="Assign Task"><i class="fas fa-tasks"></i></a>';
+                                $btn .= ' <a href="' . admin_url('meeting/assigntask/' . encryptId($row->meeting_id)) . '" title="' . __('safety_meeting.assign_task') . '"><i class="fas fa-tasks"></i></a>';
                             }
                             return $btn;
                         })
@@ -139,13 +139,13 @@ class Meeting_Controller extends Controller
                             $TRA_TH_END_DATE_TIME = $row->theoryenddttime;
                             $attendance_status = $row->attendance_status ?? null;
                             if (($currentDateandTime >= $TRA_TH_START_DATE_TIME) && ($currentDateandTime <= $TRA_TH_END_DATE_TIME)) {
-                                return '<label class="btn btn-xs btn-warning">In Progress</label>';
+                                return '<label class="btn btn-xs btn-warning">' . __('safety_meeting.status_in_progress') . '</label>';
                             } else if ($TRA_TH_START_DATE_TIME > $currentDateandTime) {
-                                return '<label class="btn btn-xs btn-warning">Scheduled</label>';
+                                return '<label class="btn btn-xs btn-warning">' . __('safety_meeting.status_scheduled') . '</label>';
                             } else if ($TRA_TH_END_DATE_TIME < $currentDateandTime && $attendance_status == NULL) {
-                                return '<label class="btn btn-xs btn-warning">Over Due</label>';
+                                return '<label class="btn btn-xs btn-warning">' . __('safety_meeting.status_overdue') . '</label>';
                             } else if ($TRA_TH_START_DATE_TIME < $currentDateandTime && $TRA_TH_END_DATE_TIME < $currentDateandTime && $attendance_status != NULL) {
-                                return '<label class="btn btn-xs btn-success">Completed</label>';
+                                return '<label class="btn btn-xs btn-success">' . __('safety_meeting.status_completed') . '</label>';
                             }
                             return '';
                         })
@@ -157,7 +157,7 @@ class Meeting_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $user_id = Auth::id();
@@ -232,14 +232,14 @@ class Meeting_Controller extends Controller
                 'end_time' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company is required.',
-                'cont_unit.required' => 'unit is required.',
-                'cont_location.required' => 'location is required.',
-                'cont_dept.required' => 'department is required.',
-                'start_date.required' => 'Start date is required.',
-                'end_date.required' => 'End date is required.',
-                'start_time.required' => 'Start time is required.',
-                'end_time.required' => 'End time is required.',
+                'cont_company.required' => __('safety_meeting.company_required'),
+                'cont_unit.required' => __('safety_meeting.unit_required'),
+                'cont_location.required' => __('safety_meeting.location_required'),
+                'cont_dept.required' => __('safety_meeting.department_required'),
+                'start_date.required' => __('safety_meeting.start_date_required'),
+                'end_date.required' => __('safety_meeting.end_date_required'),
+                'start_time.required' => __('safety_meeting.start_time_required'),
+                'end_time.required' => __('safety_meeting.end_time_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -274,7 +274,7 @@ class Meeting_Controller extends Controller
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
-                $message = 'New Safety Meeting has been created';
+                $message = __('safety_meeting.meet_notf_cre_message');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -282,7 +282,11 @@ class Meeting_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => (getUsername($meeitng_data['meetingdata']['reporter_name'])) . ' has created a New Safety Meeting on ' . displaydateformat($meeitng_data['meetingdata']['created_at']) . ' and Reported Date & Time' . Displaydatetimeformat($meeitng_data['meetingdata']['created_date_time']),
+                        'message' => __('safety_meeting.meeting_created_by', [
+                            'user' => getUsername($meeitng_data['meetingdata']['reporter_name']),
+                            'date' => displaydateformat($meeitng_data['meetingdata']['created_at']),
+                            'datetime' => Displaydatetimeformat($meeitng_data['meetingdata']['created_date_time']),
+                        ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -292,16 +296,16 @@ class Meeting_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('safety_meeting.meet_created_success'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('meeting/list'));
         } catch (Exception $ex) {
             // dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('meeting/list'));
         }
     }
@@ -358,14 +362,14 @@ class Meeting_Controller extends Controller
                 'end_time' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company is required.',
-                'cont_unit.required' => 'unit is required.',
-                'cont_location.required' => 'location is required.',
-                'cont_dept.required' => 'department is required.',
-                'start_date.required' => 'Start date is required.',
-                'end_date.required' => 'End date is required.',
-                'start_time.required' => 'Start time is required.',
-                'end_time.required' => 'End time is required.',
+                'cont_company.required' => __('safety_meeting.company_required'),
+                'cont_unit.required' => __('safety_meeting.unit_required'),
+                'cont_location.required' => __('safety_meeting.location_required'),
+                'cont_dept.required' => __('safety_meeting.department_required'),
+                'start_date.required' => __('safety_meeting.start_date_required'),
+                'end_date.required' => __('safety_meeting.end_date_required'),
+                'start_time.required' => __('safety_meeting.start_time_required'),
+                'end_time.required' => __('safety_meeting.end_time_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -376,7 +380,7 @@ class Meeting_Controller extends Controller
                 $this->meet_employee->where('fk_meeting_id', $meeitng_data['meetingdata']->meeting_id)->delete();
                 $this->meet_employee->insert($meeitng_data['empdata']);
                 $notfid = $meeitng_data['meetingdata']['meeting_id'];
-                $message = 'Safety Meeting has been updated';
+                $message = __('safety_meeting.meet_notf_update_message');
                 $img = asset('assets/images/notifcation.png');
                 $details = [
                         'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
@@ -409,7 +413,11 @@ class Meeting_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => (getUsername($meeitng_data['meetingdata']['reporter_name'])) . ' has updated a Safety Meeting on ' . displaydateformat($meeitng_data['meetingdata']['created_at']) . ' and Reported Date & Time' . Displaydatetimeformat($meeitng_data['meetingdata']['created_date_time']),
+                        'message' => __('safety_meeting.meeting_updated_by', [
+                            'user' => getUsername($meeitng_data['meetingdata']['reporter_name']),
+                            'date' => displaydateformat($meeitng_data['meetingdata']['created_at']),
+                            'datetime' => Displaydatetimeformat($meeitng_data['meetingdata']['created_date_time']),
+                        ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -419,17 +427,17 @@ class Meeting_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been updated successfully!');
+                Session::flash('success', __('safety_meeting.meet_updated_success'));
                 return redirect(admin_url('meeting/list'));
             } catch (Exception $ex) {
                 report($ex);
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try again later!');
+                Session::flash('error', __('common.message_error'));
                 return redirect(admin_url('meeting/list'));
             }
         } catch (Exception $ex) {
             // dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('meeting/list'));
         }
     }
@@ -451,9 +459,9 @@ class Meeting_Controller extends Controller
         $attendanceData = $this->meet_employee->getAcknowldge_details($id);
         $selectedEmployee = explode(',', $MeetingData->emplist);
         $ATTENDANCE_OPTIONS = [
-                'P' => 'Select Attendance',
-                'Y' => 'Present',
-                'N' => 'Absent',
+                'P' => __('safety_meeting.select_attendance'),
+                'Y' => __('safety_meeting.attendance_present'),
+                'N' => __('safety_meeting.attendance_absent'),
         ];
         $employeelist = $this->employee->select('user_id', 'emp_name')->where('status', 2)->whereIn('id', $selectedEmployee)->get();
            $data = [
@@ -469,11 +477,11 @@ class Meeting_Controller extends Controller
         try {
             $this->meeting->att_store();
             $this->meet_employee->att_store();
-            Session::flash('success', 'Attendence has been Updated successfully!');
+            Session::flash('success', __('safety_meeting.attendance_updated_success'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
         }
         return redirect(admin_url('meeting/list'));
     }
@@ -486,21 +494,16 @@ class Meeting_Controller extends Controller
             $data = [
             'MeetingData' => $MeetingData,
             'attendanceData' => $attendanceData,
-            'pagetitle' => 'Safety Meeting'
+            'pagetitle' => __('safety_meeting.meet_page_title')
             ];
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety_meeting.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Safety Meeting .pdf";
+            $filename = __('safety_meeting.meet_act_pdf_file');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -522,40 +525,35 @@ class Meeting_Controller extends Controller
         try {
             $allData = $this->meeting->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S No',
-                'Meeting ID',
+                __('common.sno'),
+                __('safety_meeting.meeting_id'),
                 __('common.company_name'),
                 __("common.unit_name"),
                 __("common.loc_name"),
                 __("common.dept_name"),
-                'Meeting Title',
-                'Start Date',
-                'End Date',
-                'Status',
+                __('safety_meeting.meeting_title_col'),
+                __('common.start_date'),
+                __('common.end_date'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Safety Meeting",
+                'pagetitle' => __('safety_meeting.meet_pdf_tit'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('safety_meeting.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Safety Meeting.pdf";
+            $filename = __('safety_meeting.meet_pdf_file');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -568,19 +566,19 @@ class Meeting_Controller extends Controller
             $allData = $this->meeting->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S No',
-                'Meeting ID',
+                __('common.sno'),
+                __('safety_meeting.meeting_id'),
                 __('common.company_name'),
                 __("common.unit_name"),
                 __("common.loc_name"),
                 __("common.dept_name"),
-                'Meeting Title',
-                'Start Date',
-                'End Date',
-                'Status',
+                __('safety_meeting.meeting_title_col'),
+                __('common.start_date'),
+                __('common.end_date'),
+                __('common.status'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -592,19 +590,19 @@ class Meeting_Controller extends Controller
                     $currentDateandTime >= $TRA_TH_START_DATE_TIME &&
                     $currentDateandTime <= $TRA_TH_END_DATE_TIME
                 ) {
-                    $titileStat1 = 'In Progress';
+                    $titileStat1 = __('safety_meeting.status_in_progress');
                 } elseif ($TRA_TH_START_DATE_TIME > $currentDateandTime) {
-                    $titileStat1 = 'Scheduled';
+                    $titileStat1 = __('safety_meeting.status_scheduled');
                 } elseif ($TRA_TH_END_DATE_TIME < $currentDateandTime && $attendance_status === null) {
-                    $titileStat1 = 'Over Due';
+                    $titileStat1 = __('safety_meeting.status_overdue');
                 } elseif (
                     $TRA_TH_START_DATE_TIME < $currentDateandTime &&
                     $TRA_TH_END_DATE_TIME < $currentDateandTime &&
                     $attendance_status !== null
                 ) {
-                    $titileStat1 = 'Completed';
+                    $titileStat1 = __('safety_meeting.status_completed');
                 } else {
-                    $titileStat1 = 'Unknown';
+                    $titileStat1 = __('safety_meeting.status_unknown');
                 }
                 // dd($titileStat1);
                 $export = [];
@@ -621,7 +619,7 @@ class Meeting_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Safety Meeting.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_meeting.meet_excel_file_name') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -636,9 +634,9 @@ class Meeting_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->meeting->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Safety Meeting deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_meeting.meet_del_suc')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     // task details
@@ -705,7 +703,7 @@ class Meeting_Controller extends Controller
                     new MeetingTaskAssEmail($details)
                 );
                 $notfid = $task['task_id'];
-                $message = 'Activity of the CA has been assigned';
+                $message = __('safety_meeting.task_ass_mess');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -713,8 +711,11 @@ class Meeting_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($task['task_reporter_id']) . ' has been assigned CA to ' . getUsername($task['assigned_to']) . ' and Target Date to complete CA' .
-                            Displaydatetimeformat($task['target_date']),
+                        'message' => __('safety_meeting.task_assigned_to', [
+                            'user' => getUsername($task['task_reporter_id']),
+                            'assignee' => getUsername($task['assigned_to']),
+                            'date' => Displaydatetimeformat($task['target_date']),
+                        ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -727,11 +728,11 @@ class Meeting_Controller extends Controller
             }
             $this->event_meeting->store();
             $this->meeting->momUpdate();
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('safety_meeting.meet_created_success'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
         }
         return redirect(admin_url('meeting/list'));
     }
@@ -756,21 +757,21 @@ class Meeting_Controller extends Controller
                             $user_id = Auth::id();
                              if (CheckUserPermission('view')) {
                                 if ($row->task_status != 8) {
-                                    $btn .= ' <a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class="" title="View">
+                                    $btn .= ' <a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class="" title="' . __('common.view') . '">
                                     <i class="fa-solid fa-eye"></i>
                                     </a>';
                                 }
                             }
                             if ($row->task_status == 3) {
-                                $btn .= '<a href="' . admin_url('meeting/task_pdf/' . encryptId($row->task_id)) . '" class=" " title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('meeting/task_pdf/' . encryptId($row->task_id)) . '" class=" " title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             }
                              if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)){
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->task_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->task_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             if (CheckUserPermission('view')) {
                                     if ($row->task_status == 8) {
                                         if (($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN) || in_array($user_id, $empListArray)) {
-                                            $btn .= '<a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class=" " title="Reassign"><i class="fa fa-exchange-alt"></i>';
+                                            $btn .= '<a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class=" " title="' . __('safety_meeting.reassign_task') . '"><i class="fa fa-exchange-alt"></i>';
                                         }
                                     }
                             }
@@ -784,7 +785,7 @@ class Meeting_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -871,7 +872,7 @@ class Meeting_Controller extends Controller
                     }
                 }
                 if (!$files) {
-                    throw new Exception("No images uploaded.");
+                    throw new Exception(__('safety_meeting.no_images_uploaded'));
                 }
             }
             $taskCaData = $this->task_meeting->find($id);
@@ -897,7 +898,7 @@ class Meeting_Controller extends Controller
             }, $approver);
             $notfid = $taskCaData['task_id'];
             $assigned_user = implode(',', $ids);
-            $message = 'Waiting for Approver Approval, details are as follows :';
+            $message = __('safety_meeting.ca_waiting_approval_message');
             $img = asset('assets/images/notifcation.png');
             $assignedUsers = array_unique(array_merge($ids));
             $officer_email = getUseremail($assignedUsers);
@@ -914,8 +915,11 @@ class Meeting_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
-                    'message' => getUsername($taskCaData['task_reporter_id']) . ' has been assigned CA to ' . getEmpUsername($taskCaData['assigned_to']) . ' and Target Date to complete CA ' .
-                        Displaydatetimeformat($taskCaData['target_date']) . ' Waiting for Approver Approval',
+                    'message' => __('safety_meeting.ca_waiting_approval_notification', [
+                        'user' => getUsername($taskCaData['task_reporter_id']),
+                        'assignee' => getEmpUsername($taskCaData['assigned_to']),
+                        'date' => Displaydatetimeformat($taskCaData['target_date']),
+                    ]),
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -925,11 +929,11 @@ class Meeting_Controller extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been Added successfully!');
+            Session::flash('success', __('safety_meeting.ca_added_success'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
         }
         return redirect(admin_url('meeting/task_list'));
     }
@@ -943,19 +947,19 @@ class Meeting_Controller extends Controller
             $MeetingData = $this->meeting->find($taskDatas['fk_meeting_id']);
             $notfid = $id;
             if ($taskDatas['task_status'] == 3) {
-                $message = 'CA Closed, details are as follows';
+                $message = __('safety_meeting.ca_closed_message');
             } else {
-                $message = 'CA rejected. Details are as follows:';
+                $message = __('safety_meeting.ca_rejected_message');
             }
             $img = asset('assets/images/notifcation.png');
             $notificationMessage = getUsername($taskDatas['task_reporter_id']) . ' has ';
             if ($taskDatas['task_status'] == 3) {
-                $notificationMessage .= 'Closed CA';
+                $notificationMessage .= __('safety_meeting.ca_closed_notification_suffix');
                 $assigned_user = $taskDatas['assigned_to'];
                 $assigned_user_email = [
                     $taskDatas['assigned_to']];
             } else {
-                $notificationMessage .= 'Rejected CA. Details are as follows:';
+                $notificationMessage .= __('safety_meeting.ca_rejected_notification_suffix');
                 $assigned_user = $taskDatas['assigned_to'];
                 $assigned_user_email = [
                     $taskDatas['assigned_to']
@@ -1002,11 +1006,11 @@ class Meeting_Controller extends Controller
                 'created_by' => Auth::id(),
             ];
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('safety_meeting.meet_created_success'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
         }
         return redirect(admin_url('meeting/task_list'));
     }
@@ -1016,7 +1020,7 @@ class Meeting_Controller extends Controller
             $task_data = $this->task_meeting->Reassignupdate();
             foreach ($task_data as $task) {
                 $notfid = $task['task_id'];
-                $message = 'Activity of the CA has been assigned';
+                $message = __('safety_meeting.task_ass_mess');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -1024,7 +1028,11 @@ class Meeting_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($task['task_reporter_id']) . ' has been assigned CA to ' . getUsername($task['assigned_to']) . ' and Target Date to complete CA' . Displaydatetimeformat($task['target_date']),
+                        'message' => __('safety_meeting.task_assigned_to', [
+                            'user' => getUsername($task['task_reporter_id']),
+                            'assignee' => getUsername($task['assigned_to']),
+                            'date' => Displaydatetimeformat($task['target_date']),
+                        ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -1035,11 +1043,11 @@ class Meeting_Controller extends Controller
                 );
                 notificationSave($notificationData);
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('safety_meeting.meet_updated_success'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
         }
         return redirect(admin_url('meeting/task_list'));
     }
@@ -1061,21 +1069,16 @@ class Meeting_Controller extends Controller
                 'approval_log_data' => $approval_log_data,
                 'MeetingData' => $MeetingData,
                 'attendanceData' => $attendanceData,
-                'pagetitle' => 'Task Details',
+                'pagetitle' => __('safety_meeting.task_details_section'),
             ];
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('meeting_task.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Safety Meeting Task.pdf";
+            $filename = __('safety_meeting.task_view_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -1087,9 +1090,9 @@ class Meeting_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->task_meeting->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Task deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_meeting.task_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
        public function task_exportPdf(Request $request)
@@ -1097,41 +1100,36 @@ class Meeting_Controller extends Controller
         try {
             $allData = $this->task_meeting->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Task ID',
-                'Meeting ID',
+                __('common.sno'),
+                __('safety_meeting.task_id_col'),
+                __('safety_meeting.meeting_id'),
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Task Title',
-                'Assigned Person',
-                'Target Date',
-                'Status',
+                __('safety_meeting.task_title_col'),
+                __('safety_meeting.assigned_person'),
+                __('safety_meeting.target_date'),
+                __('common.status'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Safety Meeting Task",
+                'pagetitle' => __('safety_meeting.meeting_task_pdf_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('meeting_task.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Task.pdf";
+            $filename = __('safety_meeting.task_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd(args: $ex);
@@ -1143,20 +1141,20 @@ class Meeting_Controller extends Controller
         try {
             $allData = $this->task_meeting->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Task ID',
-                'Meeting ID',
+                __('common.sno'),
+                __('safety_meeting.task_id_col'),
+                __('safety_meeting.meeting_id'),
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Task Title',
-                'Assigned Person',
-                'Target Date',
-                'Status',
+                __('safety_meeting.task_title_col'),
+                __('safety_meeting.assigned_person'),
+                __('safety_meeting.target_date'),
+                __('common.status'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -1175,7 +1173,7 @@ class Meeting_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Task.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_meeting.task_excel_filename') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -1190,10 +1188,10 @@ class Meeting_Controller extends Controller
         try {
             $id = $request->id;
             $this->event_meeting->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Task deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_meeting.task_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function taskdata_delete(Request $request)
@@ -1201,10 +1199,10 @@ class Meeting_Controller extends Controller
         try {
             $id = $request->id;
             $this->task_meeting->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Task deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_meeting.task_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
 public function task_overdue_status_update()
@@ -1237,7 +1235,7 @@ public function task_overdue_status_update()
                 // Send email
                 Mail::to($officer_email)->queue(new CronTaskEmail($taskDetails));
                 // Send notification
-                $message = 'The task is overdue. Please update the target date.';
+                $message = __('safety_meeting.overdue_task_message');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
@@ -1245,7 +1243,11 @@ public function task_overdue_status_update()
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
-                        'message' => 'An overdue task reported by ' . getUsername($task['task_reporter_id']) . ' was assigned to ' . getUsername($task['assigned_to']) . '. The previous target date was ' . Displaydatetimeformat($task['target_date']) . '. Please update the target date and reassign the employee.',
+                        'message' => __('safety_meeting.overdue_notification_message', [
+                            'reporter' => getUsername($task['task_reporter_id']),
+                            'assignee' => getUsername($task['assigned_to']),
+                            'date' => Displaydatetimeformat($task['target_date']),
+                        ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -1262,10 +1264,10 @@ public function task_overdue_status_update()
                 $taskdataupdate = $this->task_meeting->cronststus($taskDetails);
             }
         }
-        Session::flash('success', 'Overdue tasks processed successfully!');
+        Session::flash('success', __('safety_meeting.overdue_processed_success'));
     } catch (Exception $ex) {
         report($ex);
-        Session::flash('error', 'Something went wrong. Please try again.');
+        Session::flash('error', __('safety_meeting.overdue_processing_error'));
     }
     return redirect(admin_url('meeting/list'));
 }

@@ -161,14 +161,9 @@ class Safety_Ppe_Master_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => " Category Details",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.category.export_pdf', $data);
             $html = $view->render();
@@ -267,14 +262,9 @@ class Safety_Ppe_Master_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => "Sub Category Details",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.subcategory.export_pdf', $data);
             $html = $view->render();
@@ -490,14 +480,9 @@ class Safety_Ppe_Master_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => " Equipments Details",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.equipment.export_pdf', $data);
             $html = $view->render();
@@ -853,14 +838,9 @@ class Safety_Ppe_Master_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => " Supplier Details",
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.supplier.export_pdf', $data);
             $html = $view->render();

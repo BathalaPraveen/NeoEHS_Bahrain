@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Waste Category')
+@section('title', __('waste_management.waste_category_title'))
 @section('pageurl', admin_url('waste_category/list'))
 @section('content')
     <style>
@@ -23,8 +23,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Main Category</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.main_category') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Waste Category List</h5>
+                                            <h5 class="card-title">{{ __('waste_management.waste_category_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <button class=" add popupwindow btn custom-add-btn" data-bs-toggle="modal"
@@ -52,8 +52,8 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Waste Category Id</th>
-                                                <th>Waste Category</th>
+                                                <th>{{ __('waste_management.waste_category_id_col') }}</th>
+                                                <th>{{ __('waste_management.waste_category_col') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Waste Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('waste_management.add_waste_category_modal') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Waste Category</label>
+                                <label class="form-label require">{{ __('waste_management.waste_category_col') }}</label>
                                 <input type="text" name="was_main_cat_name" id="was_main_cat_name" class="form-control"
-                                    placeholder="Enter Waste Category">
+                                    placeholder="{{ __('waste_management.enter_waste_category') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -100,7 +100,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Waste Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('waste_management.edit_waste_category_modal') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -109,9 +109,9 @@
                         <input type="hidden" name="was_main_cat_id" id="edit_id">
                         <div class="mb-2">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Waste Category</label>
+                                <label class="form-label require">{{ __('waste_management.waste_category_col') }}</label>
                                 <input type="text" name="was_main_cat_name" id="edit_was_main_cat_name"
-                                    class="form-control" placeholder="Enter Waste Category">
+                                    class="form-control" placeholder="{{ __('waste_management.enter_waste_category') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -281,11 +281,11 @@
                     },
                     messages: {
                         was_main_cat_name: {
-                            required: "Waste Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "{{ __('Waste Category is already Exist') }}"
+                            required: "{{ __('waste_management.waste_category_required') }}",
+                            minlength: "{{ __('common.validate_min_length') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('waste_management.waste_category_already_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -319,11 +319,11 @@
                         $("#edit_was_main_cat_name").val(response.data.was_main_cat_name);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });

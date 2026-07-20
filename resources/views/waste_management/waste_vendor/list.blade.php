@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Vendor Management')
+@section('title', __('waste_management.vendor_management_title'))
 @section('pageurl', admin_url('waste_vendor/list'))
 @section('content')
     <style>
@@ -22,8 +22,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Vendor</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.vendor') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -36,14 +36,14 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Vendor Management</h5>
+                                            <h5 class="card-title">{{ __('waste_management.vendor_management_title') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <div class="d-flex justify-content-between">
                                                 <x-button-filter dataId="" class="search" href=""
                                                     style="margin-right: 2px;"></x-button-filter>
                                                 <x-button-add dataId="" class="add btn btn-primary"
-                                                    href="{{ admin_url('waste_vendor/add') }}" style="margin-left: 2px;">Add
+                                                    href="{{ admin_url('waste_vendor/add') }}" style="margin-left: 2px;">{{ __('common.add') }}
                                                 </x-button-add>
                                             </div>
                                         </div>
@@ -136,15 +136,15 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Vendor ID</th>
+                                                <th>{{ __('waste_management.vendor_id_col') }}</th>
                                                 <th>{{ __('common.company_name') }}</th>
                                                 <th>{{ __('common.loc_name') }}</th>
                                                 <th>{{ __('common.unit_name') }}</th>
                                                 <th>{{ __('common.dept_name') }}</th>
-                                                <th>Vendor Name</th>
-                                                <th>Category</th>
-                                                <th>Contact Person</th>
-                                                <th>Contact Number</th>
+                                                <th>{{ __('waste_management.vendor_name_label') }}</th>
+                                                <th>{{ __('waste_management.category_col') }}</th>
+                                                <th>{{ __('waste_management.contact_person_col') }}</th>
+                                                <th>{{ __('common.contact_no') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>
@@ -204,7 +204,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -213,11 +213,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -229,7 +229,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -237,11 +237,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -254,7 +254,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -263,11 +263,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
