@@ -16,82 +16,82 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Approval Details</b>
+                            <b>{{ __('legal.approval_details') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Legal Compliance Id</b>
+                            <b>{{ __('legal.legal_compliance_id') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                         valign="top"> {{ $details['atar_id'] }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reporter Name</b>
+                            <b>{{ __('common.reporter_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['atar_reporter_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reporter Designation</b>
+                            <b>{{ __('common.reporter_dis') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUserdesignation($details['atar_reporter_desg_id'] )}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Assigned To</b>
+                            <b>{{ __('common.assign_to') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['atar_assigner_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reported Date & Time</b>
+                            <b>{{ __('common.reported_date_time') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ Displaydatetimeformat($details['atar_report_datetime']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Company</b>
+                            <b>{{ __('administration.comp') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top"> {{
                             getCompanyname($details['atar_loc_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Location</b>
+                            <b>{{ __('common.loc') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getLocationname($details['atar_loc_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Unit</b>
+                            <b>{{ __('common.unit') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUnitname($details['atar_spec_loc_id'])}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Department</b>
+                            <b>{{ __('common.dept') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getDepartment($details['atar_dept_id']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Target Date to complete CA</b>
+                            <b>{{ __('legal.target_date_complete_ca') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ Displaydateformat($details['atar_final_tar_date_time']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Description Entered by Approver</b>
+                            <b>{{ __('legal.description_entered_by_approver') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top">{{($details['atar_assign_hsse_desc']) }}</td>
@@ -103,4 +103,3 @@
     </tr>
 </table>
 @stop
-

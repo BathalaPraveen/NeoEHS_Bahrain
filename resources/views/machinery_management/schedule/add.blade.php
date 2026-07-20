@@ -409,7 +409,7 @@ $('#schedule_form').validate({
     engineer_name: "{{ __('machinery.engineer_name_required_js') }}",
     maintenance_date: "{{ __('machinery.maintenance_date_required_js') }}",
     alert_format: "{{ __('machinery.alert_format_required_js') }}"
-}
+},
     errorElement: 'span',
     errorPlacement: function (error, element) {
         error.addClass('invalid-feedback');

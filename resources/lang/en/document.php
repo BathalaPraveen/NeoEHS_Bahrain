@@ -1,16 +1,23 @@
 <?php
 
 return [
+    // Document Type Module
+    'document_type' => 'Document Type',
+    'document_type_id' => 'Document Type ID',
+    'document_type_details' => 'Document Type Details',
+    'document_type_required' => 'Please enter Document Type',
+    'document_type_deleted_success' => 'Document Type deleted successfully',
+
     // Document Management Module
     'manage_document' => 'Manage Document',
     'manage_document_id' => 'Manage Document ID',
     'manage_document_details' => 'Manage Document Details',
-    'document_type' => 'Document Type',
+    'manage_document_pdf' => 'Manage Document PDF',
     'document_name' => 'Document Name',
     'reporter_name' => 'Reporter Name',
     'document_status' => 'Document Status',
     'document_report' => 'Document Report',
-    
+
     // Notification Messages
     'new_document_created' => 'New Document has been created',
     'document_has_been_updated' => 'Document has been updated',
@@ -18,15 +25,123 @@ return [
     'and_reported_date_time' => ' and Reported Date & Time ',
     'document_approved_closed' => 'Document Management has been "Approved" and "Closed" the Document',
     'document_rejected' => 'Document Management has been "Rejected"',
-    
+
     // Delete Message
     'document_deleted_success' => 'Manage Document deleted successfully',
-    
-    // Validation Messages (if not in common)
-    'company_name_req' => 'Company Name is required.',
-    'location_name_req' => 'Location Name is required.',
-    'unit_name_req' => 'Unit Name is required.',
-    'department_name_req' => 'Department Name is required.',
-    'description_req' => 'Description is required.',
-    'status_req' => 'Status is required.',
+
+    // Document Assign Module
+    'document_assign' => 'Document Assign',
+    'document_assign_id' => 'Document Assign ID',
+    'assign_document_details' => 'Assign Document Details',
+    'assign_document_report' => 'Assign Document Report',
+    'document_has_been_assigned' => 'Document has been Assigned',
+    'has_been_assigned_document_to' => ' has been assigned a Document to ',
+    'start_date' => ' Start Date ',
+    'to_end_date' => ' to End Date ',
+    'assign_document_has_been_updated' => 'Assign Document has been updated',
+    'assign_document_updated' => 'Assign Document Updated',
+    'has_updated_document_on' => ' has updated a Document on ',
+    'reported_date_time' => ' Reported Date & Time ',
+    'assign_document_deleted_success' => 'Assign Document deleted successfully',
+    'expired' => 'Expired',
+
+    // Dashboard Module
+    'document' => 'Document',
+    'assign_document' => 'Assign Document',
+
+    // Assign Document Add/Edit/PDF Views
+    'document_management' => 'Document Management',
+    'assign_document_add' => 'Assign Document Add',
+    'manage_document_master_edit' => 'Manage Document Master Edit',
+    'add_assign_document' => 'Add Assign Document',
+    'edit_assign_document' => 'Edit Assign Document',
+    'reporter_details' => 'Reporter Details',
+    'submitted_by' => 'Submitted By',
+    'reporter_id' => 'Reporter ID',
+    'position_id' => 'Position ID',
+    'select_document_type' => 'Select Document Type',
+    'select_document_name' => 'Select Document Name',
+    'select_location' => 'Select Location',
+    'select_unit' => 'Select Unit',
+    'select_department' => 'Select Department',
+    'document_effective_start_date' => 'Document Effective start Date',
+    'document_effective_end_date' => 'Document Effective End Date',
+    'please_select_department_first' => 'Please select department first',
+    'no_employees_found' => 'No employees found',
+    'document_type_is_required' => 'Document Type is Required',
+    'document_name_is_required' => 'Document Name is Required',
+    'document_effective_start_date_required' => 'Document Effective start Date is required',
+    'document_effective_end_date_required' => 'Document Effective End Date is required',
+    'document_end_date_future' => 'Document End Date must be today or a future date',
+    'assign_document_id' => 'Assign Document ID',
+    'reporters_designation' => "Reporter's Designation",
+    'assign_employee' => 'Assign Employee',
+    'assign_document_list' => 'Assign Document List',
+    'assign_document_pdf' => 'Assign Document PDF',
+    'view_assign_document' => 'View Assign Document',
+    'assign_document_view' => 'Assign Document View',
+    'document_id' => 'Document ID',
+    'document_type_list' => 'Document Type List',
+    'document_type_name' => 'Document Type Name',
+    'add_document_type' => 'Add Document Type',
+    'edit_document_type' => 'Edit Document Type',
+    'enter_document_type' => 'Enter Document Type',
+    'document_type_already_exists' => 'Document Type already exists',
+    'document_type_pdf' => 'Document Type PDF',
+
+    'manage_document_add' => 'Manage Document Add',
+    'management_document_add' => 'Management Document Add',
+    'add_manage_document' => 'Add Manage Document',
+    'edit_manage_document' => 'Edit Manage Document',
+    'document_details' => 'Document Details',
+    'enter_document_name' => 'Enter Document Name',
+    'document_description' => 'Document Description',
+    'create_new_document' => 'Create New Document',
+    'upload_details' => 'UPLOAD DETAILS',
+    'photo_details' => 'PHOTO DETAILS',
+    'view_file' => 'View File',
+    'document_management_details' => 'DOCUMENT MANAGEMENT DETAILS',
+    'document_management_id' => 'Document Management ID',
+    'uploads' => 'Uploads',
+    'no_uploads' => 'No uploads.',
+    'approval_details' => 'Approval Details',
+    'approver_name' => 'Approver Name',
+    'approval_status' => 'Approval Status',
+    'manage_document_list' => 'Manage Document List',
+
+    'document_dashboard' => 'Document Dashboard',
+    'document_based_on_months' => 'Document - Based on Months',
+    'document_based_on_status' => 'Document - Based on Status',
+    'assign_document_based_on_months' => 'Assign Document - Based on Months',
+    'assign_document_based_on_status' => 'Assign Document - Based on Status',
+
+    'document_assign_details' => 'Document Assign Details',
+    'reporter_designation' => 'Reporter Designation',
+    'document_manage_id' => 'Document Manage Id',
+    'hse_category' => 'HSE Category',
+    'document_approval_details' => 'Document Approval Details',
+    'description_entered_by_approver' => 'Description Entered by Approver',
+
+    'assign_document_email_subject' => 'Document has been Assigned, details are as follows :',
+'assign_doc_update_email_subject' => 'Document has been Updated, details are as follows :',
+'manage_document_email_subject' => 'New Document has been created, details are as follows :',
+'manage_document_approved_subject' => 'Manage Document has been "Approved" and "Closed" the Document, details are as follows:',
+'manage_document_rejected_subject' => 'Manage Document has been "Rejected", details are as follows :',
+
+'status_drafted' => 'Drafted',
+'status_new_document' => 'New Document',
+'status_document_approved' => 'Document Approved',
+'status_document_rejected' => 'Document Rejected',
+
+'status_submitted' => 'Submitted',
+'manage_document_view' => 'Manage Document view',
+'document_management_view' => 'Document Management View',
+'create_new_description' => 'Create New Description',
+'remarks_required' => 'Remarks Required',
+'view_manage_document' => 'View Manage Document',
+'approval' => 'Approval',
+
+'document_desc_required' => 'Document Description is Required',
+    'create_new_doc_required' => 'Create New Document Description is Required',
+    'valid_image_pdf_only' => 'Only images (JPG, PNG, GIF, WEBP) and PDFs are allowed.'
 ];

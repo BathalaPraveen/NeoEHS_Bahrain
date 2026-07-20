@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Manage Document PDF')
+@section('title', __('document.manage_document_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -79,71 +79,71 @@
     }
 </style>
 @section('pdf')
-    <div style="width:100%;">
+<div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         {{-- Main Header --}}
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    ASSIGN DOCUMENT DETAILS - {{ $asigndocdata->doc_assign_id }}
+                    {{ strtoupper(__('document.assign_document_details')) }} - {{ $asigndocdata->doc_assign_id }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Basic Details
+                    {{ __('common.basic_detail') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Assign Document ID</td>
+                <td class="label-cell">{{ __('document.assign_document_id') }}</td>
                 <td class="value-cell">{{ $asigndocdata->doc_assign_id }}</td>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('common.reporter_name') }}</td>
                 <td class="value-cell"> {{ getUsername($asigndocdata->doc_assign_reporter_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('document.reporters_designation') }}</td>
                 <td class="value-cell"> {{ getDesignationname($asigndocdata->doc_assign_reporter_desg_id) }}</td>
-                <td class="label-cell">Reported Date and Time</td>
+                <td class="label-cell">{{ __('common.reported_date_time') }}</td>
                 <td class="value-cell"> {{ Displaydatetimeformat($asigndocdata->doc_assign_report_datetime) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Company Name</td>
+                <td class="label-cell">{{ __('common.company_name') }}</td>
                 <td class="value-cell">
                     {{ getCompanyname(isset($asigndocdata->doc_assign_comp_id) ? $asigndocdata->doc_assign_comp_id : '') }}
                 </td>
-                <td class="label-cell">Location Name</td>
+                <td class="label-cell">{{ __('common.loc_name') }}</td>
                 <td class="value-cell">
                     {{ getLocationname(isset($asigndocdata->doc_assign_plant_id) ? $asigndocdata->doc_assign_plant_id : '') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Unit Name</td>
+                <td class="label-cell">{{ __('common.unit_name') }}</td>
                 <td class="value-cell">
                     {{ getUnitname(isset($asigndocdata->doc_assign_spec_loc_id) ? $asigndocdata->doc_assign_spec_loc_id : '') }}
                 </td>
-                <td class="label-cell">Department Name</td>
+                <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">
                     {{ getDepartment(isset($asigndocdata->doc_assign_dept_id) ? $asigndocdata->doc_assign_dept_id : '') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Document Name</td>
+                <td class="label-cell">{{ __('document.document_name') }}</td>
                 <td class="value-cell"> {{ $document_name }}</td>
-                <td class="label-cell">Document Type</td>
+                <td class="label-cell">{{ __('document.document_type') }}</td>
                 <td class="value-cell">{{ $document_type }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Document Effective start Date</td>
+                <td class="label-cell">{{ __('document.document_effective_start_date') }}</td>
                 <td class="value-cell">
                     {{ $asigndocdata->doc_assign_start_date ? Displaydateformat($asigndocdata->doc_assign_start_date) : '' }}
                 </td>
-                <td class="label-cell">Document Effective End Date</td>
+                <td class="label-cell">{{ __('document.document_effective_end_date') }}</td>
                 <td class="value-cell">
                     {{ $asigndocdata->doc_assign_end_date ? Displaydateformat($asigndocdata->doc_assign_end_date) : '' }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Assign Employee</td>
+                <td class="label-cell">{{ __('document.assign_employee') }}</td>
                 <td class="value-full" colspan="4"> {{ $employees->pluck('emp_name')->implode(', ') }}</td>
             </tr>
         </table>

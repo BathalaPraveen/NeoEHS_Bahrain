@@ -322,7 +322,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">{{ __(\'common.select_loc\') }}</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -331,11 +331,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('{{ __(\'common.er_fet_loc\') }}');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">{{ __(\'common.select_loc\') }}</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -347,7 +347,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">{{ __(\'common.select_unit\') }}</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -355,11 +355,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('{{ __(\'common.er_fet_unit\') }}');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">{{ __(\'common.select_unit\') }}</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -372,7 +372,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">{{ __(\'common.select_dept\') }}</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -381,11 +381,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('{{ __(\'common.er_fet_dep\') }}');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">{{ __(\'common.select_dept\') }}</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -518,12 +518,12 @@
                     },
                     invalidHandler: function() {
                         if (!isDraft) {
-                            validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
+                            validateFieldGroup('.useeafterfix', '{{ __('legal.upload_is_required') }}');
                         }
                     },
                     submitHandler: function(form) {
                         if (!isDraft) {
-                            let fileValid = validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
+                            let fileValid = validateFieldGroup('.useeafterfix', '{{ __('legal.upload_is_required') }}');
                             if (!fileValid) return false;
                             let fileTypeValid = validateFileTypes('input[name="useeafterfix[]"]');
                             if (!fileTypeValid) return false;
@@ -564,7 +564,7 @@
                 initializeValidation(actionType === 0);
                 let isValid = $("#legaladd").valid();
                 if (actionType === 1) {
-                    isValid = isValid && validateFieldGroup('.useeafterfix', '{{ __(\'legal.image_is_required\') }}');
+                    isValid = isValid && validateFieldGroup('.useeafterfix', '{{ __('legal.image_is_required') }}');
                 } else {
                     $(".useeafterfix").each(function() {
                         let field = $(this);
@@ -579,7 +579,7 @@
             });
             $(document).on('change', '.useeafterfix', function() {
                 if ($("#action_type").val() == 1) {
-                    validateFieldGroup('.useeafterfix', '{{ __(\'legal.image_is_required\') }}');
+                    validateFieldGroup('.useeafterfix', '{{ __('legal.image_is_required') }}');
                 }
             });
             $(document).on('click', '.addMorcerti', function(e) {

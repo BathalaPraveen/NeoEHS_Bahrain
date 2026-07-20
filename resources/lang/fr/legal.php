@@ -119,4 +119,18 @@ return [
     'legal_compliance_menu_name' => 'conformité légale',
     'legal_chart_series_name' => 'Juridique',
     'assign_policy_chart_series_name' => 'Attribuer une politique',
+
+    'overdue_email_subject' => 'La conformité légale est en retard, les détails sont les suivants :',
+    'approval_pending_email_subject' => 'L’approbation est en attente, les détails sont les suivants :',
+    'action_item_approved_closed_subject' => 'L’élément d’action a été « Approuvé » et la conformité légale a été « Clôturée », les détails sont les suivants :',
+    'action_item_rejected_subject' => 'L’élément d’action a été « Rejeté », les détails sont les suivants :',
+    'legal_compliance_email_subject' => 'Une nouvelle conformité légale a été créée, les détails sont les suivants :',
+    'legal_compliance_update_email_subject' => 'La conformité légale a été mise à jour, les détails sont les suivants :',
+
+    'target_date_complete_ca' => 'Date cible pour terminer l’action corrective',
+    'description_entered_by_approver' => 'Description saisie par l’approbateur',
+    'description_entered_by_assigner' => 'Description saisie par l’attributaire',
+    'legal_ca_assigned_details' => 'Détails de l’action corrective légale attribuée',
+    'legal_ca_details' => 'Détails de l’action corrective légale',
+    'legal_compliance_label' => 'Conformité légale',
 ];

@@ -788,10 +788,12 @@
                                                             </div>
                                                             <div class="form-group m-t-10" style="text-align: center;">
                                                                 <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success submit-buttons"
-                                                                        name="approve" value="{{ __('common.approve') }}" />
-                                                                    <input type="submit" class="btn btn-danger submit-buttons"
-                                                                        name="reject" value="{{ __('common.reject') }}" />
+                                                                    <button type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve">
+                                                                        {{ __('common.approve') }}
+                                                                    </button>
+                                                                    <button type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject">
+                                                                        {{ __('common.reject') }}
+                                                                    </button>
                                                                 </div>
                                                             </div>
                                                         </div>
