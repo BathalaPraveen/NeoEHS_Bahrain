@@ -16,45 +16,45 @@
                     <tr>
                         <td colspan="4" align="center"
                             style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Spare Parts Details</b>
+                            <b>{{ __('machinery.spare_parts_details') }}</b>
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Reporter Name</b>
+                            <b>{{ __('common.reporter_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['reported_by']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Scheduler Name</b>
+                            <b>{{ __('machinery.scheduler_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getUsername($details['scheduled_by'] )}}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Spare Part</b>
+                            <b>{{ __('machinery.spare_part') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top">{{ getSparePart($details['spare_part']) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;">
-                            <b>Status</b>
+                            <b>{{ __('common.status') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;">
                             {{
                                 $details['status'] == 2
-                                    ? 'In Progress'
-                                    : ($details['status'] == 3 ? 'Waiting For Approval' : '-')
+                                    ? __('machinery.status_in_progress')
+                                    : ($details['status'] == 3 ? __('machinery.status_waiting_for_approval') : '-')
                             }}
                         </td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            <b>Description</b>
+                            <b>{{ __('common.description') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ !!($details['schedule_desc'])!! }}</td>
@@ -65,4 +65,3 @@
     </tr>
 </table>
 @stop
-

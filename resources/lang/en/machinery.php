@@ -201,4 +201,13 @@ return [
     'status_completed' => 'Completed',
     'status_over_due' => 'Over Due',
     'status_rejected' => 'Rejected',
+    'machine_name_required_js' => 'Machine Name Required',
+
+    'machinery_schedule_details' => 'Machinary Schedule Details',
+'schedule_approval_details' => 'Schedule Approval Details',
+'approved_by' => 'Approved By',
+'approved_date_time' => 'Approved Date and Time',
+'scheduled_by' => 'Scheduled By',
+'scheduler_name' => 'Scheduler Name',
+'machine_type' => 'Machine Type',
 ];

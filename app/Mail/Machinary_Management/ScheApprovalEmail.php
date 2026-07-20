@@ -31,8 +31,8 @@ class ScheApprovalEmail extends Mailable implements ShouldQueue
    public function envelope(): Envelope
 {
     $subject = ($this->details['approve'] === 'Approve')
-        ? 'Schedule has been Approved and Closed. Details are as follows:'
-        : 'Schedule has been Rejected. Details are as follows:';
+        ? __('machinery.schedule_approved_closed_email_subject')
+        : __('machinery.schedule_rejected_email_subject');
 
     return new Envelope(subject: $subject);
 }

@@ -31,9 +31,8 @@ class ScheduleStoreAndUpdateEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['UpdateorCreate'] == 1)
-            ? 'Schedule has been Created, details are as follows :
-'
-            : 'Schedule has been Updated, details are as follows :';
+            ? __('machinery.schedule_created_email_subject')
+            : __('machinery.schedule_updated_email_subject');
 
         return new Envelope(subject: $subject);
     }
