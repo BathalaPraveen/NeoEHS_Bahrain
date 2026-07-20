@@ -31,7 +31,7 @@ class LegalComplianceUpdateEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('New Legal Compliance has been updated, details are as follows :'),
+            subject: __('legal.legal_compliance_update_email_subject'),
         );
     }
 

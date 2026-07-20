@@ -119,4 +119,18 @@ return [
     'legal_compliance_menu_name' => 'pematuhan undang-undang',
     'legal_chart_series_name' => 'Undang-undang',
     'assign_policy_chart_series_name' => 'Dasar Tugasan',
+
+    'overdue_email_subject' => 'Pematuhan Undang-undang telah melepasi tarikh akhir, butiran adalah seperti berikut:',
+    'approval_pending_email_subject' => 'Kelulusan masih belum selesai, butiran adalah seperti berikut:',
+    'action_item_approved_closed_subject' => 'Item tindakan telah "Diluluskan" dan Pematuhan Undang-undang telah "Ditutup", butiran adalah seperti berikut:',
+    'action_item_rejected_subject' => 'Item tindakan telah "Ditolak", butiran adalah seperti berikut:',
+    'legal_compliance_email_subject' => 'Pematuhan Undang-undang baharu telah diwujudkan, butiran adalah seperti berikut:',
+    'legal_compliance_update_email_subject' => 'Pematuhan Undang-undang telah dikemas kini, butiran adalah seperti berikut:',
+
+    'target_date_complete_ca' => 'Tarikh Sasaran untuk Menyelesaikan Tindakan Pembetulan',
+    'description_entered_by_approver' => 'Keterangan yang Dimasukkan oleh Pelulus',
+    'description_entered_by_assigner' => 'Keterangan yang Dimasukkan oleh Pemberi Tugasan',
+    'legal_ca_assigned_details' => 'Butiran Tindakan Pembetulan Undang-undang yang Ditugaskan',
+    'legal_ca_details' => 'Butiran Tindakan Pembetulan Undang-undang',
+    'legal_compliance_label' => 'Pematuhan Undang-undang',
 ];

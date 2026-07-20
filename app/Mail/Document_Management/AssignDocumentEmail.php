@@ -31,7 +31,7 @@ class AssignDocumentEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('Document has been Assigned, details are as follows :'),
+            subject: __('document.assign_document_email_subject'),
         );
     }
 

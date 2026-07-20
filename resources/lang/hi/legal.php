@@ -119,4 +119,17 @@ return [
     'legal_compliance_menu_name' => 'कानूनी अनुपालन',
     'legal_chart_series_name' => 'कानूनी',
     'assign_policy_chart_series_name' => 'नीति आवंटन',
+    'overdue_email_subject' => 'कानूनी अनुपालन की समय-सीमा समाप्त हो गई है, विवरण निम्नानुसार हैं:',
+    'approval_pending_email_subject' => 'अनुमोदन लंबित है, विवरण निम्नानुसार हैं:',
+    'action_item_approved_closed_subject' => 'कार्य आइटम को "स्वीकृत" कर दिया गया है और कानूनी अनुपालन को "बंद" कर दिया गया है, विवरण निम्नानुसार हैं:',
+    'action_item_rejected_subject' => 'कार्य आइटम "अस्वीकृत" कर दिया गया है, विवरण निम्नानुसार हैं:',
+    'legal_compliance_email_subject' => 'नया कानूनी अनुपालन बनाया गया है, विवरण निम्नानुसार हैं:',
+    'legal_compliance_update_email_subject' => 'कानूनी अनुपालन अपडेट किया गया है, विवरण निम्नानुसार हैं:',
+
+    'target_date_complete_ca' => 'सुधारात्मक कार्रवाई पूर्ण करने की लक्षित तिथि',
+    'description_entered_by_approver' => 'अनुमोदक द्वारा दर्ज विवरण',
+    'description_entered_by_assigner' => 'असाइन करने वाले द्वारा दर्ज विवरण',
+    'legal_ca_assigned_details' => 'असाइन की गई कानूनी सुधारात्मक कार्रवाई का विवरण',
+    'legal_ca_details' => 'कानूनी सुधारात्मक कार्रवाई का विवरण',
+    'legal_compliance_label' => 'कानूनी अनुपालन',
 ];

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Manage Document Master Edit')
+@section('title', __('document.manage_document_master_edit'))
 @section('pageurl', admin_url('assign_document/list'))
 @section('content')
     <style>
@@ -41,10 +41,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Document Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('document.document_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('assign_document/list') }}" class="">Assign Document</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Document Add</li>
+                                    href="{{ admin_url('assign_document/list') }}" class="">{{ __('document.assign_document') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.assign_document_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -58,7 +58,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Assign Document</h5>
+                                            <h5 class="card-title">{{ __('document.edit_assign_document') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('assign_document/list') }}"></x-button-back>
@@ -77,11 +77,10 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary "
-                                                        style=" color:white; font-size:18px;" id="card-header-box">Reporter
-                                                        Details</label>
+                                                        style=" color:white; font-size:18px;" id="card-header-box">{{ __('document.reporter_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Submitted By</label>
+                                                            <label class="form-label">{{ __('document.submitted_by') }}</label>
                                                             <input type="text" readonly name="doc_assign_reporter_id"
                                                                 id='doc_assign_reporter_id' class="form-control"
                                                                 value="{{ getUsername($docassignData->doc_assign_reporter_id) }}">
@@ -102,7 +101,7 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Reported Date and Time</label>
+                                                            <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                             <input type="text" readonly name="reported_date"
                                                                 id='reported_date' class="form-control"
                                                                 value="{{ Displaydatetimeformat($docassignData->doc_assign_report_datetime) }}">
@@ -113,8 +112,7 @@
                                             <div>
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Operating
-                                                        Management Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label
@@ -181,15 +179,14 @@
                                                 value="{{ encryptId($manage_document->document_auto_id) }}"> --}}
                                                 <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Document
-                                                        Assign Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('document.assign_document_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Document Type</label>
+                                                            <label class="form-label require">{{ __('document.document_type') }}</label>
                                                             <select name="doc_assign_doctype_id"
                                                                 id="doc_assign_doctype_id" class=" form-control select2"
                                                                 style="width: 100%">
-                                                                <option value="">Select Document Type</option>
+                                                                <option value="">{{ __('document.select_document_type') }}</option>
                                                                 @foreach ($document_type as $cat)
                                                                     <option value="{{ encryptId($cat->doc_document_id) }}"
                                                                         @if ($docassignData->doc_assign_doctype_id == $cat->doc_document_id) selected @endif>
@@ -203,11 +200,11 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Document Name</label>
+                                                            <label class="form-label require">{{ __('document.document_name') }}</label>
                                                             <select name="doc_assign_docname_id"
                                                                 id="doc_assign_docname_id" class=" form-control select2"
                                                                 style="width: 100%">
-                                                                <option value="">Select Document Name</option>
+                                                                <option value="">{{ __('document.select_document_name') }}</option>
                                                                 @foreach ($manage_document as $doc_name)
                                                                     <option
                                                                         value="{{ encryptId($doc_name->document_auto_id) }}"
@@ -223,7 +220,7 @@
 
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Employee</label>
+                                                            <label class="form-label require">{{ __('common.employee') }}</label>
                                                             <select name="employee[]" id="employee"
                                                                 class="form-control select2" multiple style="width: 100%">
                                                                 <option value="">{{ __('common.select_dept') }}
@@ -235,8 +232,7 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Document Effective start
-                                                                Date</label>
+                                                            <label class="form-label require">{{ __('document.document_effective_start_date') }}</label>
                                                             <input type="text" name="doc_assign_start_date"
                                                                 id="doc_assign_start_date" class="form-control"
                                                                 value="{{ Displaydateformat($docassignData->doc_assign_start_date) }}">
@@ -246,8 +242,7 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Document Effective End
-                                                                Date</label>
+                                                            <label class="form-label require">{{ __('document.document_effective_end_date') }}</label>
                                                             <input type="text" name="doc_assign_end_date"
                                                                 id="doc_assign_end_date" class="form-control"
                                                                 value="{{ Displaydateformat($docassignData->doc_assign_end_date) }}">
@@ -337,7 +332,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('document.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (String(value.id).trim() === String(preselectedLocationId)
                                 .trim()) ? 'selected' : '';
@@ -349,7 +344,7 @@
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('document.select_location') }}</option>');
             }
         }
 
@@ -360,7 +355,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('document.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedUnitId) ? 'selected' : '';
                             $('#cont_unit').append('<option value="' + value.id + '" ' + selected +
@@ -370,7 +365,7 @@
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('document.select_unit') }}</option>');
             }
         }
 
@@ -381,7 +376,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                        $('#cont_dept').empty().append('<option value="">{{ __('document.select_department') }}</option>');
                         $.each(data, function(key, value) {
                             var selected = (value.id == preselectedDepartmentId) ? 'selected' : '';
                             $('#cont_dept').append('<option value="' + value.id + '" ' + selected +
@@ -391,7 +386,7 @@
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('document.select_department') }}</option>');
             }
         }
 
@@ -401,7 +396,7 @@
             // ✅ If no department selected
             if (!empId) {
                 employeeSelect.empty().append(
-                    '<option value="" disabled selected>Please select department first</option>'
+                    '<option value="" disabled selected>{{ __('document.please_select_department_first') }}</option>'
                 );
                 employeeSelect.prop('disabled', true);
                 return;
@@ -425,7 +420,7 @@
                     // ✅ No employees found
                     if (!response || response.length === 0) {
                         employeeSelect.append(
-                            '<option value="" disabled selected>No employees found</option>'
+                            '<option value="" disabled selected>{{ __('document.no_employees_found') }}</option>'
                         );
                         employeeSelect.prop('disabled', true);
                         return;
@@ -461,7 +456,7 @@
             var today = new Date();
             today.setHours(0, 0, 0, 0);
             return inputDate >= today;
-        }, "Document End Date must be today or a future date");
+        }, "{{ __('document.document_end_date_future') }}");
         $("#doc_assign_start_date").datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -500,16 +495,16 @@
                 };
                 const messages = {
                     cont_company: {
-                        required: "Company Name is required"
+                        required: "{{ __('administration.compname_req') }}"
                     },
                     cont_location: {
-                        required: "Location Name is required"
+                        required: "{{ __('administration.location_name_req') }}"
                     },
                     cont_unit: {
-                        required: "Unit Name is required"
+                        required: "{{ __('administration.unitname_req') }}"
                     },
                     cont_dept: {
-                        required: "Department Name is required"
+                        required: "{{ __('administration.department_name_req') }}"
                     },
                 };
                 if (!isDraft) {
@@ -533,20 +528,20 @@
                     });
                     Object.assign(messages, {
                         doc_assign_doctype_id: {
-                            required: "Select Document Type"
+                            required: "{{ __('document.select_document_type') }}"
                         },
                         doc_assign_docname_id: {
-                            required: "Document Name is Required"
+                            required: "{{ __('document.document_name_is_required') }}"
                         },
                         "employee[]": {
-                            required: "Employee Name is Required"
+                            required: "{{ __('common.emp_name_req') }}"
                         },
                         doc_assign_start_date: {
-                            required: "Document Effective start Date is required"
+                            required: "{{ __('document.document_effective_start_date_required') }}"
                         },
                         doc_assign_end_date: {
-                            required: "Document Effective End Date is required",
-                            notPastDate: "Document End Date must be today or a future date"
+                            required: "{{ __('document.document_effective_end_date_required') }}",
+                            notPastDate: "{{ __('document.document_end_date_future') }}"
                         }
                     });
                 }

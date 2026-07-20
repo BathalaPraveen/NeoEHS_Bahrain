@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Manage Document')
+@section('title', __('document.manage_document'))
 @section('pageurl', admin_url('manage_document/list'))
 @section('content')
     <style>
@@ -29,8 +29,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Document Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Manage Document</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('document.document_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.manage_document') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -43,7 +43,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Manage Document List</h5>
+                                            <h5 class="card-title">{{ __('document.manage_document_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-filter dataId="" class="search" href=""
@@ -51,7 +51,7 @@
                                             @if (CheckUserPermission('add'))
                                                 <x-button-add dataId="" class="add btn btn-primary"
                                                     href="{{ admin_url('manage_document/add') }}"
-                                                    style="margin-left: 2px;">Add
+                                                    style="margin-left: 2px;">{{ __('common.add') }}
                                                 </x-button-add>
                                             @endif
                                         </div>
@@ -121,10 +121,10 @@
                                                             </select>
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
-                                                            <label class="form-label ">Document Type</label>
+                                                            <label class="form-label ">{{ __('document.document_type') }}</label>
                                                             <select name="document_doc_type" id="document_doc_type"
                                                                 class=" form-control select2" style="width: 100%">
-                                                                <option value="">Select Document Type</option>
+                                                                <option value="">{{ __('document.select_document_type') }}</option>
                                                                 @foreach ($document_type as $doc_type)
                                                                     <option
                                                                         value="{{ encryptId($doc_type->doc_document_id) }}">
@@ -150,11 +150,11 @@
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Document Status</label>
+                                                                <label class="form-label">{{ __('document.document_status') }}</label>
                                                                 <select name="document_appr_status"
                                                                     id="document_appr_status" class="form-control select2"
                                                                     style="width: 100%">
-                                                                    <option value="">Select Status</option>
+                                                                    <option value="">{{ __('common.select_status') }}</option>
                                                                     @foreach ($DocumentStatus as $status)
                                                                         <option
                                                                             value="{{ encryptId($status->status_id) }}">
@@ -180,11 +180,11 @@
                                                 <thead class="thead-primary">
                                                     <tr>
                                                         <th>{{ __('common.sno') }}</th>
-                                                        <th>Document ID</th>
-                                                        <th>Document Type</th>
-                                                        <th>Document Name</th>
-                                                        <th>Reporter Name</th>
-                                                        <th>Reported Date & Time </th>
+                                                        <th>{{ __('document.document_id') }}</th>
+                                                        <th>{{ __('document.document_type') }}</th>
+                                                        <th>{{ __('document.document_name') }}</th>
+                                                        <th>{{ __('common.reporter_name') }}</th>
+                                                        <th>{{ __('common.reported_date_time') }}</th>
                                                         <th>{{ __('common.status') }}</th>
                                                         <th>{{ __('common.action') }}</th>
                                                     </tr>
@@ -255,7 +255,7 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
@@ -279,7 +279,7 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
@@ -305,7 +305,7 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {

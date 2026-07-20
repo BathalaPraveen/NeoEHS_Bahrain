@@ -119,4 +119,18 @@ return [
     'legal_compliance_menu_name' => 'சட்ட இணக்கம்',
     'legal_chart_series_name' => 'சட்டம்',
     'assign_policy_chart_series_name' => 'ஒதுக்கீட்டு கொள்கை',
+
+    'overdue_email_subject' => 'சட்ட இணக்கம் காலக்கெடுவை கடந்துள்ளது, விவரங்கள் பின்வருமாறு:',
+    'approval_pending_email_subject' => 'ஒப்புதல் நிலுவையில் உள்ளது, விவரங்கள் பின்வருமாறு:',
+    'action_item_approved_closed_subject' => 'நடவடிக்கை உருப்படி "அங்கீகரிக்கப்பட்டது" மற்றும் சட்ட இணக்கம் "மூடப்பட்டது", விவரங்கள் பின்வருமாறு:',
+    'action_item_rejected_subject' => 'நடவடிக்கை உருப்படி "நிராகரிக்கப்பட்டது", விவரங்கள் பின்வருமாறு:',
+    'legal_compliance_email_subject' => 'புதிய சட்ட இணக்கம் உருவாக்கப்பட்டுள்ளது, விவரங்கள் பின்வருமாறு:',
+    'legal_compliance_update_email_subject' => 'சட்ட இணக்கம் புதுப்பிக்கப்பட்டுள்ளது, விவரங்கள் பின்வருமாறு:',
+
+    'target_date_complete_ca' => 'சரிசெய்தல் நடவடிக்கையை முடிக்க வேண்டிய இலக்கு தேதி',
+    'description_entered_by_approver' => 'அங்கீகரிப்பவரால் உள்ளிடப்பட்ட விளக்கம்',
+    'description_entered_by_assigner' => 'ஒதுக்கீட்டாளரால் உள்ளிடப்பட்ட விளக்கம்',
+    'legal_ca_assigned_details' => 'ஒதுக்கப்பட்ட சட்ட சரிசெய்தல் நடவடிக்கை விவரங்கள்',
+    'legal_ca_details' => 'சட்ட சரிசெய்தல் நடவடிக்கை விவரங்கள்',
+    'legal_compliance_label' => 'சட்ட இணக்கம்',
 ];

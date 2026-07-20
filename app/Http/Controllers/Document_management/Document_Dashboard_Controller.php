@@ -42,14 +42,14 @@ class Document_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'manage_document/list',
-                        'name' => 'document',
+                        'name' => __('document.document'),
                         'count' => gettotalCount('managedoc'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'assign_document/list',
-                        'name' => 'assign document',
+                        'name' => __('document.assign_document'),
                         'count' => gettotalCount('assigndoc'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -95,7 +95,7 @@ class Document_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function DocumentMonthchart(Request $request)
@@ -121,7 +121,7 @@ class Document_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Document',
+                        'name' => __('document.document'),
                         'data' => $data
                     ]
                 ],
@@ -130,7 +130,7 @@ class Document_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function DocumentStatus(Request $request)
@@ -156,7 +156,7 @@ class Document_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -184,7 +184,7 @@ class Document_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Assign Document',
+                        'name' => __('document.assign_document'),
                         'data' => $data
                     ]
                 ],
@@ -192,7 +192,7 @@ class Document_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong')], 500);
         }
     }
     public function AssignStatus(Request $request)
@@ -218,7 +218,7 @@ class Document_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('common.something_went_wrong')
             ], 500);
         }
     }

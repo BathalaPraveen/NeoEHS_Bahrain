@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Assign Document')
+@section('title', __('document.view_assign_document'))
 @section('pageurl', admin_url('assign_document/list'))
 @push('style')
     <style>
@@ -50,10 +50,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Document Management</li>
+                            <li class="breadcrumb-item">{{ __('document.document_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('assign_document/list') }}"
-                                    class="">Assign Document</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Document view</li>
+                                    class="">{{ __('document.assign_document') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.assign_document_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -67,7 +67,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Assign Document View</h5>
+                                            <h5 class="card-title">{{ __('document.assign_document_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('assign_document/list') }}"></x-button-back>
@@ -81,21 +81,19 @@
                                         <div class="col-12">
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <b>Basic Details</b>
+                                                    <b>{{ __('common.basic_detail') }}</b>
                                                 </div>
                                                 <div class="card-body p-0">
                                                     <div class="table-responsive table-bordered">
                                                         <table class="table " style="width: 100%; margin-bottom: 0;">
                                                             <tbody>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Document
-                                                                            ID</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.document_id') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $asigndocdata->doc_assign_id }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter
-                                                                            Name</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getUsername($asigndocdata->doc_assign_reporter_id) }}
@@ -105,8 +103,7 @@
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reporter's
-                                                                            Designation</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.reporters_designation') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getDesignationname($asigndocdata->doc_assign_reporter_desg_id) }}
@@ -114,8 +111,7 @@
                                                                             name="fk_obs_supervisor_des_id"
                                                                             value="{{ $asigndocdata->doc_assign_reporter_desg_id }}">
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Reported
-                                                                            Date and Time</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.reported_date_time') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ Displaydatetimeformat($asigndocdata->doc_assign_report_datetime) }}
@@ -145,9 +141,7 @@
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ getDepartment(isset($asigndocdata->doc_assign_dept_id) ? $asigndocdata->doc_assign_dept_id : '-') }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Document
-                                                                            Name
-                                                                        </b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.document_name') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $document_name ?? '' }}
@@ -155,28 +149,23 @@
                                                                 </tr>
                                                                 {{-- @dd($document_type); --}}
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Document
-                                                                            Type</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.document_type') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $document_type ?? '' }}
                                                                     </td>
-                                                                    <td style="width: 20%; text-align: left;"><b>Document
-                                                                            Effective start Date</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.document_effective_start_date') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $asigndocdata->doc_assign_start_date ? Displaydateformat($asigndocdata->doc_assign_start_date) : '' }}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>Document
-                                                                            Effective End Date
-                                                                        </b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.document_effective_end_date') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $asigndocdata->doc_assign_end_date ? Displaydateformat($asigndocdata->doc_assign_end_date) : '' }}
-                                                                    <td style="width: 20%; text-align: left;"><b>Assign
-                                                                            Employee</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('document.assign_employee') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 25%; text-align: left;">
                                                                         {{ $employees->pluck('emp_name')->implode(', ') }}

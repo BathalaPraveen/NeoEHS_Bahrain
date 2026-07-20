@@ -31,7 +31,7 @@ class CronLegalEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('The Legal Compliance is overdue, details are as follows :'),
+            subject: __('legal.overdue_email_subject'),
         );
     }
 

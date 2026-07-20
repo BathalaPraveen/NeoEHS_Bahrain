@@ -731,7 +731,7 @@
                                                                                         style="width: 25%; text-align: left;">
                                                                                         @if ($Plantdata->approval_type_id == 3)
                                                                                             <span
-                                                                                                class="badge bg-success">{{ __('common.approve') }}d</span>
+                                                                                                class="badge bg-success">{{ __('common.approve') }}</span>
                                                                                         @else
                                                                                             <span
                                                                                                 class="badge bg-danger">{{ __('common.rejected') }}</span>

@@ -201,4 +201,5 @@ return [
     'status_completed' => 'مكتمل',
     'status_over_due' => 'متأخر',
     'status_rejected' => 'مرفوض',
+    'machine_name_required_js' => 'اسم الماكينة مطلوب',
 ];

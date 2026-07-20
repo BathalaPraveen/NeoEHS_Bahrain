@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Manage Document')
+@section('title', __('document.view_manage_document'))
 @section('pageurl', admin_url('manage_document/list'))
 @push('style')
     <style>
@@ -50,10 +50,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Document Management</li>
+                            <li class="breadcrumb-item">{{ __('document.document_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('manage_document/list') }}"
-                                    class="">Manage Document</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Manage Document view</li>
+                                    class="">{{ __('document.manage_document') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.manage_document_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -67,7 +67,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Document Management View</h5>
+                                            <h5 class="card-title">{{ __('document.document_management_view') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('manage_document/list') }}"></x-button-back>
@@ -88,7 +88,7 @@
                                                 <div class="col-12">
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b>Basic Details</b>
+                                                            <b>{{ __('common.basic_detail') }}</b>
                                                         </div>
                                                         <div class="card-body p-0">
                                                             <div class="table-responsive table-bordered">
@@ -97,16 +97,14 @@
                                                                     <tbody>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Document
-                                                                                    ID</b></td>
+                                                                                <b>{{ __('document.document_id') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ $documentData->document_id }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reporter
-                                                                                    Name</b></td>
+                                                                                <b>{{ __('common.reporter_name') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -119,8 +117,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reporter's
-                                                                                    Designation</b></td>
+                                                                                <b>{{ __('document.reporters_designation') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -131,8 +128,7 @@
                                                                                     value="{{ $documentData->obs_reporter_desg_id }}">
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Reported
-                                                                                    Date and Time</b></td>
+                                                                                <b>{{ __('common.reported_date_time') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -177,17 +173,14 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Document
-                                                                                    Name
-                                                                                </b></td>
+                                                                                <b>{{ __('document.document_name') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ strip_tags($documentData->document_doc_name) }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Document
-                                                                                    Type</b></td>
+                                                                                <b>{{ __('document.document_type') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -196,8 +189,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Create New
-                                                                                    Description</b></td>
+                                                                                <b>{{ __('document.create_new_description') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;"
@@ -207,8 +199,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Document
-                                                                                    Description</b></td>
+                                                                                <b>{{ __('document.document_description') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;"
@@ -220,7 +211,7 @@
                                                                 </table>
                                                             </div>
                                                           @if ($image && $image->isNotEmpty())
-                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;Uploads</label>
+                                                                <label class="mt-2 mb-2 ml-2">&nbsp;&nbsp;&nbsp;{{ __('document.uploads') }}</label>
                                                                 <div class="row col-md-12">
                                                                     @foreach ($image as $akey => $attachmnt)
                                                                         @php
@@ -258,7 +249,7 @@
                                                                                     @else
                                                                                         <a href="{{ $fullpath }}"
                                                                                             target="_blank">
-                                                                                            {{ $filename ?? 'View Document' }}
+                                                                                            {{ $filename ?? __('common.view_doc') }}
                                                                                         </a>
                                                                                     @endif
                                                                                 </div>
@@ -273,7 +264,7 @@
                                                     @if (!empty($approvels) && $approvels->count())
                                                         <div class="card p-3 mt-2">
                                                             <div class="container-bg p-9">
-                                                                <b>Approval Details</b>
+                                                                <b>{{ __('document.approval_details') }}</b>
                                                             </div>
                                                             <div class="table-responsive table-bordered ">
                                                                 @foreach ($approvels as $c)
@@ -281,19 +272,19 @@
                                                                         style="border: 1px solid #bcbcc1;"
                                                                         class="table table-striped mt-2">
                                                                         <tr>
-                                                                            <td style="width:23%"><b>Approver Name</b></td>
+                                                                            <td style="width:23%"><b>{{ __('document.approver_name') }}</b></td>
                                                                             <td style="width:2%">:</td>
                                                                             <td style="width:25%">
                                                                                 {{ getUsername($c->approver_log_id) }}</td>
-                                                                            <td style="width:23%"><b>Approval Status</b>
+                                                                            <td style="width:23%"><b>{{ __('document.approval_status') }}</b>
                                                                             </td>
                                                                             <td style="width:2%">:</td>
                                                                             <td style="width:25%">
-                                                                                {{ $c->approval_type_id != '3' ? 'Approved' : 'Rejected' }}
+                                                                                {{ $c->approval_type_id != '3' ? __('common.approved') : __('common.rejected') }}
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
-                                                                            <td><b>Remarks</b></td>
+                                                                            <td><b>{{ __('common.remarks') }}</b></td>
                                                                             <td>:</td>
                                                                             <td colspan="4"
                                                                                 style="text-align: left; padding-left: 90px;">
@@ -319,7 +310,7 @@
                                                         <!-- Status Details -->
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
-                                                                <b>Approval</b>
+                                                                <b>{{ __('document.approval') }}</b>
                                                             </div>
                                                             <div class="card-body">
                                                                 <div class="row">
@@ -332,7 +323,7 @@
                                                                     <div class="col-md-12 mt-2">
                                                                         <div class="form-group form-input">
                                                                             <label
-                                                                                class="form-label require">Remarks</label>
+                                                                                class="form-label require">{{ __('common.remarks') }}</label>
                                                                             <textarea id="doc_appr_desc" class="form-control" name="doc_appr_desc" rows="4" cols="4"></textarea>
                                                                             <span
                                                                                 class="text-danger other_cert_start_date_error"
@@ -347,13 +338,14 @@
                                                                 $documentData->document_appr_status == 1 ||
                                                                     $documentData->document_appr_status == 3 ||
                                                                     $documentData->document_appr_status == 1)
-                                                                <div class="form-group m-t-10"
-                                                                    style="text-align: center;">
+                                                                <div class="form-group m-t-10" style="text-align: center;">
                                                                     <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                        <input type="submit" class="btn btn-success submit-buttons"
-                                                                            name="approve" value="Approve" />
-                                                                        <input type="submit" class="btn btn-danger submit-buttons"
-                                                                            name="reject" value="Reject" />
+                                                                        <button type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve">
+                                                                            {{ __('common.approve') }}
+                                                                        </button>
+                                                                        <button type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject">
+                                                                            {{ __('common.reject') }}
+                                                                        </button>
                                                                     </div>
                                                                 </div>
                                                             @endif
@@ -390,9 +382,9 @@
                             },
                             messages: {
                                 doc_appr_desc: {
-                                    required: "{{ __('Remarks is required') }}",
-                                    minlength: "{{ __('Minimum 5 characters required') }}",
-                                    maxlength: "{{ __('Maximum 255 characters allowed') }}"
+                                    required: "{{ __('document.remarks_required') }}",
+                                    minlength: "{{ __('administration.ckdes_min') }}",
+                                    maxlength: "{{ __('document.max_255_char') }}"
                                 },
                             },
                             errorElement: 'span',

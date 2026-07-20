@@ -1,7 +1,7 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Assign Document PDF')
+@section('title', __('document.assign_document_pdf'))
 @section('pdf')
-    <div style="width:100%;">
+<div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         <table class="table" style="width:100%;border: 0.5px solid;">
             <thead>
                 <tr style="background-color: #f2f2f2;">
@@ -48,7 +48,7 @@
                             @endphp
 
                             @if (!empty($value->doc_assign_end_date) && strtotime($value->doc_assign_end_date) < strtotime($today) && $value->doc_assign_app_status == '1')
-                                <label class="btn btn-xs btn-danger">Expired</label>
+                                <label class="btn btn-xs btn-danger">{{ __('document.expired') }}</label>
                             @else
                                 {{ strip_tags(getAssStatus($value->doc_assign_app_status)) }}
                             @endif

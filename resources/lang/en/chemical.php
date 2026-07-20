@@ -68,4 +68,12 @@ return [
     'supplier_pdf' => 'Supplier PDF',
     'supplier_view' => 'Supplier View',
     'view_supp_details' => 'View Supplier Details',
+    'cat_delete_msg' => 'Category Deleted Successfully',
+    'subcat_delete_msg' => 'Sub Category Deleted Successfully',
+    'chem_delete_msg' => 'Chemical Deleted Successfully',
+    'supplier_delete_msg' => 'Supplier Details deleted successfully',
+    'cat_details' => 'Category Details',
+    'subcat_details' => 'Sub Category Details',
+    'chem_details' => 'Chemical Details',
+    'supplier_details' => 'Supplier Details',
 ];

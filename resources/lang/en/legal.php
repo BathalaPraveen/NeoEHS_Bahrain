@@ -119,4 +119,17 @@ return [
     'legal_compliance_menu_name' => 'legal compliance',
     'legal_chart_series_name' => 'Legal',
     'assign_policy_chart_series_name' => 'Assign Policy',
+
+    'overdue_email_subject' => 'The Legal Compliance is overdue, details are as follows :',
+'approval_pending_email_subject' => 'Approval has been Pending, details are as follows :',
+'action_item_approved_closed_subject' => '"Approved" the action item and "Closed" the Legal Compliance, details are as follows:',
+'action_item_rejected_subject' => '"Rejected" the action item :',
+'legal_compliance_email_subject' => 'New Legal Compliance has been created, details are as follows :',
+'legal_compliance_update_email_subject' => 'New Legal Compliance has been updated, details are as follows :',
+'target_date_complete_ca' => 'Target Date to complete CA',
+'description_entered_by_approver' => 'Description Entered by Approver',
+'description_entered_by_assigner' => 'Description Entered by Assigner',
+'legal_ca_assigned_details' => 'Legal CA Assigned Details',
+'legal_ca_details' => 'Legal CA Details',
+'legal_compliance_label' => 'Legal Compliance',
 ];

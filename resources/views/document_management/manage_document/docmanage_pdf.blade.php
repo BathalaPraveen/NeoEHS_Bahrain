@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Manage Document PDF')
+@section('title', __('document.manage_document_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -79,68 +79,68 @@
     }
 </style>
 @section('pdf')
-    <div style="width:100%;">
+<div style="width:100%;" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         {{-- Main Header --}}
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    DOCUMENT MANAGEMENT DETAILS - {{ $documentData->document_id }}
+                    {{ __('document.document_management_details') }} - {{ $documentData->document_id }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Basic Details
+                    {{ __('common.basic_detail') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Document Management ID</td>
+                <td class="label-cell">{{ __('document.document_management_id') }}</td>
                 <td class="value-cell"> {{ $documentData->document_id }}</td>
-                <td class="label-cell">Reporter Name</td>
+                <td class="label-cell">{{ __('common.reporter_name') }}</td>
                 <td class="value-cell">{{ getUsername($documentData->document_reporter_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Reporter's Designation</td>
+                <td class="label-cell">{{ __('document.reporters_designation') }}</td>
                 <td class="value-cell">{{ getDesignationname($documentData->document_reporter_desg_id) }}</td>
-                <td class="label-cell">Reported Date and Time</td>
+                <td class="label-cell">{{ __('common.reported_date_time') }}</td>
                 <td class="value-cell"> {{ Displaydatetimeformat($documentData->document_report_datetime) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Company Name</td>
+                <td class="label-cell">{{ __('common.company_name') }}</td>
                 <td class="value-cell">
                     {{ getCompanyname(isset($documentData->document_comp_id) ? $documentData->document_comp_id : '-') }}
                 </td>
-                <td class="label-cell">Location Name</td>
+                <td class="label-cell">{{ __('common.loc_name') }}</td>
                 <td class="value-cell">
                     {{ getLocationname(isset($documentData->document_spec_loc_id) ? $documentData->document_spec_loc_id : '-') }}
                 </td>
             </tr>
             <tr>
-                <td class="label-cell">Unit Name</td>
+                <td class="label-cell">{{ __('common.unit_name') }}</td>
                 <td class="value-cell">
                     {{ getUnitname(isset($documentData->document_plant_id) ? $documentData->document_plant_id : '-') }}</td>
-                <td class="label-cell">Department Name</td>
+                <td class="label-cell">{{ __('common.dept_name') }}</td>
                 <td class="value-cell">
                     {{ getDepartment(isset($documentData->document_dept_id) ? $documentData->document_dept_id : '-') }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Document Type Name</td>
+                <td class="label-cell">{{ __('document.document_type_name') }}</td>
                 <td class="value-cell"> {{ $document_type->doc_document_type ?? '' }}</td>
-                <td class="label-cell">Document Name</td>
+                <td class="label-cell">{{ __('document.document_name') }}</td>
                 <td class="value-cell"> {{ $documentData->document_doc_name }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Document Description</td>
+                <td class="label-cell">{{ __('document.document_description') }}</td>
                 <td class="full-value-cell" colspan="4"> {{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Create New Document</td>
+                <td class="label-cell">{{ __('document.create_new_document') }}</td>
                 <td class="full-value-cell" colspan="4">{{ trim(html_entity_decode(strip_tags($documentData->document_new_doc))) }}</td>
             </tr>
             @if ($image && $image->isNotEmpty())
             <tr>
-                <td class="label-cell">Uploads</td>
+                <td class="label-cell">{{ __('document.uploads') }}</td>
                 <td class="full-value-cell" colspan="3">
                     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; max-width: 100%;">
                         @php
@@ -169,7 +169,7 @@
                                 @endif
                             @endforeach
                         @else
-                            <p>No uploads.</p>
+                            <p>{{ __('document.no_uploads') }}</p>
                         @endif
                     </div>
                 </td>
@@ -180,7 +180,7 @@
             <table class="info-table">
                 <tr>
                     <td colspan="4" class="section-header">
-                        Approval Details
+                        {{ __('document.approval_details') }}
                     </td>
                 </tr>
                 @foreach ($approvels as $c)
@@ -190,13 +190,13 @@
                         </tr>
                     @endif
                     <tr>
-                        <td class="label-cell">Approver Name</td>
+                        <td class="label-cell">{{ __('document.approver_name') }}</td>
                         <td class="value-cell"> {{ getUsername($c->approver_log_id) }}</td>
-                        <td class="label-cell">Approval Status</td>
-                        <td class="value-cell"> {{ $c->approval_type_id != '3' ? 'Approved' : 'Rejected' }}</td>
+                        <td class="label-cell">{{ __('document.approval_status') }}</td>
+                        <td class="value-cell"> {{ $c->approval_type_id != '3' ? __('common.approved') : __('common.rejected') }}</td>
                     </tr>
                     <tr>
-                        <td class="label-cell">Remarks</td>
+                        <td class="label-cell">{{ __('common.remarks') }}</td>
                         <td class="full-value-cell" colspan="4"> {{ $c->doc_appr_desc }}</td>
                     </tr>
                 @endforeach

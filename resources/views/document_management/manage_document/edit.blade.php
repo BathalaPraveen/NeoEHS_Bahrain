@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Manage Document Master Add')
+@section('title', __('document.manage_document_master_edit'))
 @section('pageurl', admin_url('manage_document/list'))
 @section('content')
     <style>
@@ -41,10 +41,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Document Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('document.document_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('manage_document/list') }}" class="">Manage Document</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Management Document Add</li>
+                                    href="{{ admin_url('manage_document/list') }}" class="">{{ __('document.manage_document') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.management_document_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -58,7 +58,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Manage Document</h5>
+                                            <h5 class="card-title">{{ __('document.edit_manage_document') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('manage_document/list') }}"></x-button-back>
@@ -80,10 +80,10 @@
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                             <label for="" class="fw-bold p-2 bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Reporter Details</label>
+                                                                id="card-header-box">{{ __('document.reporter_details') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Submitted By</label>
+                                                                    <label class="form-label">{{ __('document.submitted_by') }}</label>
                                                                     <input type="text" readonly
                                                                         name="document_reporter_id"
                                                                         id='document_reporter_id' class="form-control"
@@ -107,7 +107,7 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Reported Date and Time</label>
+                                                                    <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                                     <input type="text" readonly name="reported_date"
                                                                         id='reported_date' class="form-control"
                                                                         value="{{ Displaydatetimeformat($documentData->document_report_datetime) }}">
@@ -119,7 +119,7 @@
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                             <label for="" class="fw-bold p-2  bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Operating Management Details</label>
+                                                                id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
                                                                     <label
@@ -188,11 +188,10 @@
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                             <label for="" class="fw-bold p-2  bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Document Details</label>
+                                                                id="card-header-box">{{ __('document.document_details') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Document Name
-                                                                    </label>
+                                                                    <label class="form-label require">{{ __('document.document_name') }}</label>
                                                                     <input type="text" name="document_doc_name"
                                                                         id="document_doc_name" class="form-control"
                                                                         value="{{ $documentData->document_doc_name }}">
@@ -202,12 +201,11 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Document Type</label>
+                                                                    <label class="form-label require">{{ __('document.document_type') }}</label>
                                                                     <select name="document_doc_type"
                                                                         id="document_doc_type"
                                                                         class=" form-control select2" style="width: 100%">
-                                                                        <option value="">Select Document Type
-                                                                        </option>
+                                                                        <option value="">{{ __('document.select_document_type') }}</option>
                                                                         @foreach ($document_type as $cat)
                                                                             <option
                                                                                 value="{{ encryptId($cat->doc_document_id) }}"
@@ -222,15 +220,13 @@
                                                             </div>
                                                             <div class="col-md-12">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Document
-                                                                        Description</label>
+                                                                    <label class="form-label require">{{ __('document.document_description') }}</label>
                                                                     <textarea name="document_desc" id="document_desc" ckedit="ckeditor">{{ $documentData->document_desc }}</textarea>
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-12">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Create New
-                                                                        Document</label>
+                                                                    <label class="form-label require">{{ __('document.create_new_document') }}</label>
                                                                     <textarea name="document_new_doc" id="document_new_doc" ckedit="ckeditor">{{ $documentData->document_new_doc }}</textarea>
                                                                 </div>
                                                             </div>
@@ -238,9 +234,9 @@
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4 ">
                                                             <label class="fw-bold p-2  bg-primary"
                                                                 style="color:white; font-size:18px;">
-                                                                PHOTO DETAILS
+                                                                {{ __('document.photo_details') }}
                                                                 <span class="btn btn-xs btn-success float-end addMorcerti">
-                                                                    <i class="fa fa-plus-square"> Add More</i>
+                                                                    <i class="fa fa-plus-square"> {{ __('common.add_more') }}</i>
                                                                 </span>
                                                             </label>
                                                             <div class="competency-details">
@@ -252,7 +248,7 @@
                                                                                     $image->document_file_path ?? '';
                                                                                 $filename =
                                                                                     $image->document_filename ??
-                                                                                    'View File';
+                                                                                    __('document.view_file');
                                                                                 $fileext = strtolower(
                                                                                     pathinfo(
                                                                                         $filepath,
@@ -273,7 +269,7 @@
                                                                             <input type="hidden" name="doc_file_paths[]"
                                                                                 value="{{ $filepath }}">
                                                                             <div class="col-md-4 mt-2">
-                                                                                <label class="mb-2">Image Upload</label>
+                                                                                <label class="mb-2">{{ __('common.image_upload') }}</label>
                                                                                 <div class="form-group form-input">
                                                                                     <div class="fileinput fileinput-new"
                                                                                         data-provides="fileinput">
@@ -300,10 +296,9 @@
                                                                                         <div style="margin-top: 10px;">
                                                                                             <span class="btn-file">
                                                                                                 <span
-                                                                                                    class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                                    attachment</span>
+                                                                                                    class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                                 <span
-                                                                                                    class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                                    class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                                                                                 <input type="file"
                                                                                                     name="useeafterfix[]"
                                                                                                     class="form-control"
@@ -323,7 +318,7 @@
                                                                         @endforeach
                                                                     @else
                                                                         <div class="col-md-4 mt-2">
-                                                                            <label class="mb-2">Image Upload</label>
+                                                                            <label class="mb-2">{{ __('common.image_upload') }}</label>
                                                                             <div class="form-group form-input">
                                                                                 <div class="fileinput fileinput-new"
                                                                                     data-provides="fileinput">
@@ -335,10 +330,9 @@
                                                                                     <div style="margin-top: 10px;">
                                                                                         <span class="btn-file">
                                                                                             <span
-                                                                                                class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                                                attachment</span>
+                                                                                                class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                                             <span
-                                                                                                class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                                                class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                                                                             <input type="file"
                                                                                                 name="useeafterfix[]"
                                                                                                 class="form-control"
@@ -349,9 +343,7 @@
                                                                                             style="font-size: 12px;"></span>
                                                                                     </div>
                                                                                 </div>
-                                                                                <p class="mini-txt">Accepts only PDF, DOC,
-                                                                                    DOCX, XLS, XLSX, JPG, JPEG, PNG files
-                                                                                </p>
+                                                                                <p class="mini-txt">{{ __('common.doc_limit') }}</p>
                                                                                 <span class="error fileuploaderror"></span>
                                                                             </div>
                                                                         </div>
@@ -471,7 +463,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_location').empty().append(
-                                '<option value="">Select Location</option>');
+                                '<option value="">{{ __('common.select_loc') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (String(value.id).trim() === String(
                                     preselectedLocationId).trim()) ? 'selected' : '';
@@ -483,7 +475,7 @@
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">Select Location</option>');
+                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 }
             }
 
@@ -495,7 +487,7 @@
                         type: 'GET',
                         dataType: 'json',
                         success: function(data) {
-                            $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                            $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedUnitId) ? 'selected' :
                                 '';
@@ -506,7 +498,7 @@
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 }
             }
 
@@ -519,7 +511,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_dept').empty().append(
-                                '<option value="">Select Department</option>');
+                                '<option value="">{{ __('common.select_dept') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedDepartmentId) ?
                                     'selected' : '';
@@ -530,7 +522,7 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 }
             }
             // File validation function
@@ -543,7 +535,7 @@
                     let allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"];
                     if (!allowedTypes.includes(fileType)) {
                         $(fileInput).val("");
-                        errorSpan.text("Only images (JPG, PNG, GIF, WEBP) and PDFs are allowed.");
+                        errorSpan.text("{{ __('document.valid_image_pdf_only') }}");
                         return false;
                     }
                 }
@@ -624,16 +616,16 @@
                 };
                 const messages = {
                     cont_company: {
-                        required: "Company Name is required"
+                        required: "{{ __('administration.compname_req') }}"
                     },
                     cont_location: {
-                        required: "Location Name is required"
+                        required: "{{ __('administration.location_name_req') }}"
                     },
                     cont_unit: {
-                        required: "Unit Name is required"
+                        required: "{{ __('administration.unitname_req') }}"
                     },
                     cont_dept: {
-                        required: "Department Name is required"
+                        required: "{{ __('administration.department_name_req') }}"
                     },
                 };
               
@@ -655,17 +647,17 @@
                     });
 
                     Object.assign(messages, {
-                        document_doc_name: { required: "Document Name is Required" },
-                        document_doc_type: { required: "Select Document Type" },
+                        document_doc_name: { required: "{{ __('document.document_name_is_required') }}" },
+                        document_doc_type: { required: "{{ __('document.select_document_type') }}" },
                         document_desc: {
-                            ckrequired: "Document Description is Required",
-                            ckminlength: "Minimum 5 characters Required",
-                            ckmaxlength: "Maximum 600 characters allowed",
+                            ckrequired: "{{ __('document.document_desc_required') }}",
+                            ckminlength: "{{ __('administration.ckdes_min') }}",
+                            ckmaxlength: "{{ __('administration.ckdes_max') }}",
                         },
                         document_new_doc: {
-                            ckrequired: "Create New Document Description is Required",
-                            ckminlength: "Minimum 5 characters Required",
-                            ckmaxlength: "Maximum 600 characters allowed",
+                            ckrequired: "{{ __('document.create_new_doc_required') }}",
+                            ckminlength: "{{ __('administration.ckdes_min') }}",
+                            ckmaxlength: "{{ __('administration.ckdes_max') }}",
                         }
                     });
 
@@ -682,10 +674,10 @@
 
                     Object.assign(messages, {
                         document_desc: {
-                            ckmaxlength: "Maximum 600 characters allowed"
+                            ckmaxlength: "{{ __('administration.ckdes_max') }}"
                         },
                         document_new_doc: {
-                            ckmaxlength: "Maximum 600 characters allowed"
+                            ckmaxlength: "{{ __('administration.ckdes_max') }}"
                         }
                     });
                 }
@@ -767,8 +759,8 @@
                             </div>
                             <div style="margin-right: 5px;">
                                 <span class="btn-file" style="display: inline-block;">
-                                    <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                    <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                    <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                    <span class="btn btn-sm btn-warning fileinput-exists">{{ __('administration.change') }}</span>
                                     <input type="file" name="useeafterfix[]" class="form-control useeafterfix"
                                         accept="image/*,application/pdf"><br>
                                     <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
@@ -783,7 +775,7 @@
                 $(".useeafterfix").last().rules("add", {
                     required: false,
                     messages: {
-                        required: "File is required"
+                        required: "{{ __('common.field_required') }}"
                     }
                 });
             });

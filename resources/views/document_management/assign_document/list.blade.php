@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assign Document')
+@section('title', __('document.assign_document'))
 @section('pageurl', admin_url('assign_document/list'))
 @section('content')
     <style>
@@ -29,8 +29,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Document Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Document</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('document.document_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.assign_document') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -43,7 +43,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Assign Document List</h5>
+                                            <h5 class="card-title">{{ __('document.assign_document_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-filter dataId="" class="search" href=""
@@ -51,7 +51,7 @@
                                             @if (CheckUserPermission('add'))
                                                 <x-button-add dataId="" class="add btn btn-primary"
                                                     href="{{ admin_url('assign_document/add') }}"
-                                                    style="margin-left: 2px;">Add
+                                                    style="margin-left: 2px;">{{ __('common.add') }}
                                                 </x-button-add>
                                             @endif
                                         </div>
@@ -121,10 +121,10 @@
                                                             </select>
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
-                                                            <label class="form-label ">Document Type</label>
+                                                            <label class="form-label ">{{ __('document.document_type') }}</label>
                                                             <select name="document_doc_type" id="document_doc_type"
                                                                 class=" form-control select2" style="width: 100%">
-                                                                <option value="">Select Document Type</option>
+                                                                <option value="">{{ __('document.select_document_type') }}</option>
                                                                 @foreach ($document_type as $doc_type)
                                                                     <option
                                                                         value="{{ encryptId($doc_type->doc_document_id) }}">
@@ -150,11 +150,11 @@
                                                         </div>
                                                         <div class="col-md-3 mb-3 form-input">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Document Status</label>
+                                                                <label class="form-label">{{ __('document.document_status') }}</label>
                                                                 <select name="doc_assign_app_status"
                                                                     id="doc_assign_app_status"
                                                                     class="form-control select2" style="width: 100%">
-                                                                    <option value="">Select Status</option>
+                                                                    <option value="">{{ __('common.select_status') }}</option>
                                                                     @foreach ($AssignStatus as $status)
                                                                         <option value="{{ $status->status_id }}">
                                                                             {{ $status->status_text }}</option>
@@ -179,13 +179,13 @@
                                                 <thead class="thead-primary">
                                                     <tr>
                                                         <th>{{ __('common.sno') }}</th>
-                                                        <th>Document Assign ID</th>
+                                                        <th>{{ __('document.document_assign_id') }}</th>
                                                         <th>{{ __('common.company_name') }}</th>
                                                         <th>{{ __('common.loc_name') }}</th>
                                                         <th>{{ __('common.unit_name') }}</th>
                                                         <th>{{ __('common.dept_name') }}</th>
-                                                        <th>Reporter Name</th>
-                                                        <th>Reported Date & Time </th>
+                                                        <th>{{ __('common.reporter_name') }}</th>
+                                                        <th>{{ __('common.reported_date_time') }}</th>
                                                         <th>{{ __('common.status') }}</th>
                                                         <th>{{ __('common.action') }}</th>
                                                     </tr>
@@ -247,7 +247,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('document.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -256,11 +256,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('document.select_location') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -272,7 +272,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('document.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -280,11 +280,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('document.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -297,7 +297,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('document.select_department') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -306,11 +306,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('document.select_department') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -412,7 +412,7 @@
                 language: {
                     paginate: {
                         first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
-                        last: '<i title="{{ __('common.last') }}" title="Next" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                        last: '<i title="{{ __('common.last') }}" title="{{ __('common.next') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
                         next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                         previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                     },

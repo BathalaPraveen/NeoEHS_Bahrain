@@ -119,4 +119,18 @@ return [
     'legal_compliance_menu_name' => 'الامتثال القانوني',
     'legal_chart_series_name' => 'قانوني',
     'assign_policy_chart_series_name' => 'إسناد السياسة',
+
+    'overdue_email_subject' => 'تجاوزت الامتثال القانوني الموعد المحدد، والتفاصيل كما يلي:',
+    'approval_pending_email_subject' => 'الموافقة لا تزال قيد الانتظار، والتفاصيل كما يلي:',
+    'action_item_approved_closed_subject' => 'تمت "الموافقة" على عنصر الإجراء وتم "إغلاق" الامتثال القانوني، والتفاصيل كما يلي:',
+    'action_item_rejected_subject' => 'تم "رفض" عنصر الإجراء، والتفاصيل كما يلي:',
+    'legal_compliance_email_subject' => 'تم إنشاء امتثال قانوني جديد، والتفاصيل كما يلي:',
+    'legal_compliance_update_email_subject' => 'تم تحديث الامتثال القانوني، والتفاصيل كما يلي:',
+
+    'target_date_complete_ca' => 'تاريخ الهدف لإكمال الإجراء التصحيحي',
+    'description_entered_by_approver' => 'الوصف الذي أدخله المعتمد',
+    'description_entered_by_assigner' => 'الوصف الذي أدخله المُعيِّن',
+    'legal_ca_assigned_details' => 'تفاصيل الإجراء التصحيحي القانوني المُعيَّن',
+    'legal_ca_details' => 'تفاصيل الإجراء التصحيحي القانوني',
+    'legal_compliance_label' => 'الامتثال القانوني',
 ];

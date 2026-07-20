@@ -31,7 +31,7 @@ class LegalCaEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('Approval has been Pending, details are as follows :'),
+            subject: __('legal.approval_pending_email_subject'),
         );
     }
 

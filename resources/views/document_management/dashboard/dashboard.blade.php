@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Document Dasboard')
+@section('title', __('document.document_dashboard'))
 @section('pageurl', admin_url('document/dashboard'))
 @section('content')
     <style>
@@ -54,8 +54,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Document Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Document Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('document.document_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.document_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -63,7 +63,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Document Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('document.document_dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -73,10 +73,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -85,24 +85,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -121,7 +121,7 @@
                                     </div>
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -149,8 +149,7 @@
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13"id="machinecard">Closure
-                                                        Percentage <span class="text-success font-14"
+                                                    <p class="text-success mt-1 mb-0 font-13"id="machinecard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                             id="managedoc_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -176,8 +175,7 @@
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13"id="auditplancard">Closure
-                                                        Percentage <span class="text-success font-14"
+                                                    <p class="text-success mt-1 mb-0 font-13"id="auditplancard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                             id="assign_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -198,7 +196,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Document - Based on Months</h5>
+                            <h5 class="card-title">{{ __('document.document_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="docbarchat"></div>
                     </div>
@@ -206,7 +204,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Document - Based on Status</h5>
+                            <h5 class="card-title">{{ __('document.document_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="documentpiechart"></div>
                     </div>
@@ -216,7 +214,7 @@
                 <div class="col-lg-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Assign Document - Based on Months</h5>
+                            <h5 class="card-title">{{ __('document.assign_document_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="assignMonthChart">
                         </div>
@@ -225,7 +223,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Assign Document - Based on Status</h5>
+                            <h5 class="card-title">{{ __('document.assign_document_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="assignpiechart"></div>
                     </div>
@@ -261,7 +259,6 @@
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function (e) {
-
             $('.start_date').datepicker('setEndDate', e.date);
         });
 
@@ -341,17 +338,17 @@
                         formattedData.series[0].data.every(v => v === 0)
                     ) {
                         $('#docbarchat').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
-                            </div>
+                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">{{ __('common.no_data_found') }}</div>
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     DocumentMonthChart = new ApexCharts(
                         document.querySelector("#docbarchat"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                 ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -375,11 +372,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                     let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -393,24 +389,19 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
                                 }
                             },
+                            
                             yaxis: {
-                                min: 0,
-                                tickAmount: maxValue <= 5 ? maxValue : 6,
-                                forceNiceScale: true,
-                                labels: {
-                                    formatter: function(val) {
-                                        return Number.isInteger(val) ? val : '';
-                                    }
-                                }
-                            },
+                                opposite: window.isRtl
+
+                             },
                             plotOptions: {
                                 bar: {
                                     borderRadius: 4,
@@ -444,7 +435,7 @@
         //document pie chart
         var documentpiechart = null;
 
-        function DisplayDocStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+       function DisplayDocStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             let url = "{{ admin_url('document/dashboard/documentpiechart') }}";
             $('#documentpiechart').html("");
@@ -468,7 +459,7 @@
                     let data = response.status_data || [];
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#documentpiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -477,21 +468,16 @@
                     let total = values.reduce((a, b) => a + b, 0);
                     if (total === 0) {
                         $('#documentpiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-                    let statusMap = {
-                        'Drafted': 0,
-                        'New Document': 1,
-                        'Document Approved': 2,
-                        'Document Rejected': 3
-                    };
                     documentpiechart = new ApexCharts(
                         document.querySelector("#documentpiechart"), {
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -513,10 +499,8 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        let selectedStatus =
-                                            chartContext.w.globals.labels[config.dataPointIndex];
-                                        let opertional_status = statusMap[selectedStatus] ?? '';
-                                        if (!opertional_status) return;
+                                        let opertional_status = data[config.dataPointIndex]?.status_code ?? '';
+                                        if (opertional_status === '') return;
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
                                             company: company_id,
@@ -556,11 +540,11 @@
                 error: function(xhr) {
                     console.error("Document status error:", xhr.responseText);
                     $('#documentpiechart').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
-        }
+       }
         //Assign Document barchat
         var AssgnMonthChart = null;
 
@@ -595,17 +579,17 @@
                         formattedData.series[0].data.every(v => v === 0)
                     ) {
                         $('#assignMonthChart').html(`
-                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
-                    </div>
+                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">{{ __('common.no_data_found') }}</div>
                 `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     AssgnMonthChart = new ApexCharts(
                         document.querySelector("#assignMonthChart"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                 ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -629,11 +613,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                          let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -647,24 +630,19 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                               categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
                                 }
                             },
-                            yaxis: {
-                                min: 0,
-                                tickAmount: maxValue <= 5 ? maxValue : 6,
-                                forceNiceScale: true,
-                                labels: {
-                                    formatter: function(val) {
-                                        return Number.isInteger(val) ? val : '';
-                                    }
-                                }
-                            },
+                            
+                             yaxis: {
+                                opposite: window.isRtl
+
+                              },
                             plotOptions: {
                                 bar: {
                                     borderRadius: 4,
@@ -722,29 +700,41 @@
                     let data = response.status_data || [];
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#assignpiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-                    let labels = data.map(v => v.status);
+
+                    // Translated display labels only — backend keeps sending raw English
+                    let statusLabelMap = {
+                        'Drafted': "{{ __('document.status_drafted') }}",
+                        'Submitted': "{{ __('document.status_submitted') }}",
+                        'Expired': "{{ __('document.expired') }}"
+                    };
+
+                    let labels = data.map(v => statusLabelMap[v.status] || v.status);
                     let values = data.map(v => Number(v.count));
                     let total = values.reduce((a, b) => a + b, 0);
                     if (total === 0) {
                         $('#assignpiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
+
+                    // Lookup stays keyed on the untranslated English values the backend actually sends
                     let statusMap = {
                         'Drafted': 0,
                         'Submitted': 1,
                         'Expired': 2
                     };
+
                     assignpiechart = new ApexCharts(
                         document.querySelector("#assignpiechart"), {
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -766,8 +756,8 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        let selectedStatus =
-                                            chartContext.w.globals.labels[config.dataPointIndex];
+                                        // Use the raw backend value from `data`, NOT the translated chart label
+                                        let selectedStatus = data[config.dataPointIndex].status;
                                         let opertional_status = statusMap[selectedStatus];
                                         if (opertional_status === undefined) return;
                                         let params = new URLSearchParams({
@@ -808,7 +798,7 @@
                 error: function(xhr) {
                     console.error("Assign Document status error:", xhr.responseText);
                     $('#assignpiechart').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -829,7 +819,7 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
@@ -853,7 +843,7 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
@@ -881,7 +871,7 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     },
                 });
             } else {
