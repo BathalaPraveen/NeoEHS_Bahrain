@@ -8,38 +8,31 @@
             padding: 8px;
             text-align: center;
         }
-
         #obs_assigner_target_date:disabled,
         #fk_obs_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
-
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
-
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
-
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);

@@ -1,5 +1,4 @@
 <?php
-
 return [
     // وحدة نوع المستند
     'document_type' => 'نوع المستند',
@@ -7,7 +6,6 @@ return [
     'document_type_details' => 'تفاصيل نوع المستند',
     'document_type_required' => 'يرجى إدخال نوع المستند',
     'document_type_deleted_success' => 'تم حذف نوع المستند بنجاح',
-
     // وحدة إدارة المستندات
     'manage_document' => 'إدارة المستندات',
     'manage_document_id' => 'معرف إدارة المستند',
@@ -17,7 +15,6 @@ return [
     'reporter_name' => 'اسم المُبلِّغ',
     'document_status' => 'حالة المستند',
     'document_report' => 'تقرير المستند',
-
     // رسائل الإشعارات
     'new_document_created' => 'تم إنشاء مستند جديد',
     'document_has_been_updated' => 'تم تحديث المستند',
@@ -25,10 +22,8 @@ return [
     'and_reported_date_time' => ' وتاريخ ووقت الإبلاغ ',
     'document_approved_closed' => 'تمت الموافقة على المستند وإغلاقه',
     'document_rejected' => 'تم رفض المستند',
-
     // رسالة الحذف
     'document_deleted_success' => 'تم حذف إدارة المستند بنجاح',
-
     // وحدة تعيين المستند
     'document_assign' => 'تعيين المستند',
     'document_assign_id' => 'معرف تعيين المستند',
@@ -44,11 +39,9 @@ return [
     'reported_date_time' => ' تاريخ ووقت الإبلاغ ',
     'assign_document_deleted_success' => 'تم حذف تعيين المستند بنجاح',
     'expired' => 'منتهي الصلاحية',
-
     // لوحة التحكم
     'document' => 'المستند',
     'assign_document' => 'تعيين المستند',
-
     // صفحات الإضافة / التعديل / PDF
     'document_management' => 'إدارة المستندات',
     'assign_document_add' => 'إضافة تعيين مستند',
@@ -88,7 +81,6 @@ return [
     'enter_document_type' => 'أدخل نوع المستند',
     'document_type_already_exists' => 'نوع المستند موجود بالفعل',
     'document_type_pdf' => 'ملف PDF لنوع المستند',
-
     'manage_document_add' => 'إضافة إدارة مستند',
     'management_document_add' => 'إضافة إدارة المستند',
     'add_manage_document' => 'إضافة إدارة مستند',
@@ -107,20 +99,17 @@ return [
     'approval_details' => 'تفاصيل الموافقة',
     'approver_name' => 'اسم الموافق',
     'approval_status' => 'حالة الموافقة',
-
     'document_dashboard' => 'لوحة تحكم المستندات',
     'document_based_on_months' => 'المستندات - حسب الأشهر',
     'document_based_on_status' => 'المستندات - حسب الحالة',
     'assign_document_based_on_months' => 'تعيين المستندات - حسب الأشهر',
     'assign_document_based_on_status' => 'تعيين المستندات - حسب الحالة',
-
     'document_assign_details' => 'تفاصيل تعيين المستند',
     'reporter_designation' => 'المسمى الوظيفي للمُبلِّغ',
     'document_manage_id' => 'معرف إدارة المستند',
     'hse_category' => 'فئة الصحة والسلامة والبيئة',
     'document_approval_details' => 'تفاصيل الموافقة على المستند',
     'description_entered_by_approver' => 'الوصف الذي أدخله الموافق',
-
     'assign_document_email_subject' => 'تم تعيين مستند، والتفاصيل كما يلي:',
     'assign_doc_update_email_subject' => 'تم تحديث المستند، والتفاصيل كما يلي:',
     'manage_document_email_subject' => 'تم إنشاء مستند جديد، والتفاصيل كما يلي:',
@@ -136,5 +125,4 @@ return [
     'create_new_description' => 'إنشاء وصف جديد',
     'manage_document_list' => 'قائمة إدارة المستندات',
     'approval' => 'الموافقة',
-   
 ];
