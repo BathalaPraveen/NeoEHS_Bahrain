@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Safety Equipment Issue')
+@section('title', __('safety_ppe.issue_title'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -96,13 +96,13 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    Safety Equipment Issue
+                    {{ __('safety_ppe.issue_title') }}
                 </td>
             </tr>
         </table>
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Basic Details</td>
+        <td colspan="4" class="section-header">{{ __('common.basic_detail') }}</td>
     </tr>
 
     <tr>
@@ -130,21 +130,21 @@
     </tr>
 
     <tr>
-        <td class="label-cell">Employee Name</td>
+        <td class="label-cell">{{ __('common.emp_name') }}</td>
         <td class="value-cell" colspan="3">
             {{ getUsername($listissuedata[0]->emp_id) }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Category</td>
+        <td class="label-cell">{{ __('safety_ppe.category') }}</td>
         <td class="value-cell" colspan="3">
             {{ $catname ?? '-' }}
         </td>
     </tr>
 
     <tr>
-        <td class="label-cell">Subcategory</td>
+        <td class="label-cell">{{ __('safety_ppe.sub_category') }}</td>
         <td class="value-cell" colspan="3">
             {{ $subcatname ?? '-' }}
         </td>
@@ -153,14 +153,14 @@
 
 <table class="info-table">
     <tr>
-        <td colspan="4" class="section-header">Issued Equipment Details</td>
+        <td colspan="4" class="section-header">{{ __('safety_ppe.equipment_item_list') }}</td>
     </tr>
 
     <tr class="table-head">
-        <td>Equipment Name</td>
-        <td>Equipment Image</td>
-        <td>Quantity Issued</td>
-        <td>Issued Date</td>
+        <td>{{ __('safety_ppe.equipment_name_label') }}</td>
+        <td>{{ __('safety_ppe.equipment_image_label') }}</td>
+        <td>{{ __('safety_ppe.quantity_issued_label') }}</td>
+        <td>{{ __('safety_ppe.issued_date_label') }}</td>
     </tr>
 
     @if (!empty($viewequipdata) && count($viewequipdata))
@@ -191,7 +191,7 @@
     @else
         <tr>
             <td colspan="4" class="value-cell text-center">
-                No data found
+                {{ __('common.nodata') }}
             </td>
         </tr>
     @endif
