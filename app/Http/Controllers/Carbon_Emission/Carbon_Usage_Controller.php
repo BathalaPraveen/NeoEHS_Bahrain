@@ -46,13 +46,13 @@ class Carbon_Usage_Controller extends Controller
                          ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/usage/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/usage/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('carbon/usage/view/' . encryptId($row->id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/usage/view/' . encryptId($row->id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -66,7 +66,7 @@ class Carbon_Usage_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
@@ -122,16 +122,16 @@ class Carbon_Usage_Controller extends Controller
                 'usd_value' => 'nullable|numeric',
             ];
             $messages = [
-                'monthPicker.required' => 'Month is required',
-                'category.required' => 'Category is required',
-                'subcategory.required' => 'Sub Category is required',
-                'subcategorydata.required' => 'Sub Category Data is required',
-                'country.required' => 'Country is required',
-                'carbon_location.required' => 'Location is required',
-                'carbon_particular.required' => 'Particular is required',
-                'usage_qty.required' => 'Usage Quantity is required',
-                'usage_qty.numeric' => 'Usage Quantity must be a number',
-                'usage_qty.min' => 'Usage Quantity cannot be negative',
+                'monthPicker.required' => __('carbon.month_required'),
+                'category.required' => __('carbon.category_field_required'),
+                'subcategory.required' => __('carbon.subcategory_field_required'),
+                'subcategorydata.required' => __('carbon.subcategory_data_required'),
+                'country.required' => __('carbon.country_required'),
+                'carbon_location.required' => __('carbon.location_required'),
+                'carbon_particular.required' => __('carbon.particular_required'),
+                'usage_qty.required' => __('carbon.usage_qty_required'),
+                'usage_qty.numeric' => __('carbon.usage_qty_must_be_number'),
+                'usage_qty.min' => __('carbon.usage_qty_cannot_be_negative'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -139,16 +139,16 @@ class Carbon_Usage_Controller extends Controller
             }
             try {
                 $this->carbon_usage->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/usage/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/usage/list'));
         }
     }
@@ -197,16 +197,16 @@ class Carbon_Usage_Controller extends Controller
                 'usd_value' => 'nullable|numeric',
             ];
             $messages = [
-                'monthPicker.required' => 'Month is required',
-                'category.required' => 'Category is required',
-                'subcategory.required' => 'Sub Category is required',
-                'subcategorydata.required' => 'Sub Category Data is required',
-                'country.required' => 'Country is required',
-                'carbon_location.required' => 'Location is required',
-                'carbon_particular.required' => 'Particular is required',
-                'usage_qty.required' => 'Usage Quantity is required',
-                'usage_qty.numeric' => 'Usage Quantity must be a number',
-                'usage_qty.min' => 'Usage Quantity cannot be negative',
+                'monthPicker.required' => __('carbon.month_required'),
+                'category.required' => __('carbon.category_field_required'),
+                'subcategory.required' => __('carbon.subcategory_field_required'),
+                'subcategorydata.required' => __('carbon.subcategory_data_required'),
+                'country.required' => __('carbon.country_required'),
+                'carbon_location.required' => __('carbon.location_required'),
+                'carbon_particular.required' => __('carbon.particular_required'),
+                'usage_qty.required' => __('carbon.usage_qty_required'),
+                'usage_qty.numeric' => __('carbon.usage_qty_must_be_number'),
+                'usage_qty.min' => __('carbon.usage_qty_cannot_be_negative'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -214,16 +214,16 @@ class Carbon_Usage_Controller extends Controller
             }
             try {
                 $this->carbon_usage->updates();
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometime!');
+                Session::flash('error', __('carbon.something_went_wrong_sometime'));
             }
             return redirect(admin_url('carbon/usage/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/usage/list'));
         }
     }
@@ -246,9 +246,9 @@ class Carbon_Usage_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->carbon_usage->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Usage deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.usage_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportPdf(Request $request)
@@ -256,27 +256,27 @@ class Carbon_Usage_Controller extends Controller
         try {
             $allData = $this->carbon_usage->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Sub Category Data',
-                'Country',
-                'Location',
-                'Particular',
-                'Usage Quantity',
-                'Emission  Factor',
-                'Overall Result',
-                'Year',
-                'Reported By',
+                __('carbon.category'),
+                __('carbon.sub_category'),
+                __('carbon.subcategory_data'),
+                __('carbon.country'),
+                __('common.loc'),
+                __('carbon.particular'),
+                __('carbon.usage_quantity'),
+                __('carbon.emission_factor_usage'),
+                __('carbon.overall_result'),
+                __('carbon.year'),
+                __('carbon.reported_by'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Carbon Usage Details",
+                'pagetitle' => __('carbon.carbon_usage_pdf_details_title'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -285,7 +285,7 @@ class Carbon_Usage_Controller extends Controller
             $view = view('carbon_emission.usage.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Carbon Usage.pdf";
+            $filename = __('carbon.carbon_usage_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -297,21 +297,21 @@ class Carbon_Usage_Controller extends Controller
         try {
             $allData = $this->carbon_usage->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                  __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Sub Category Data',
-                'Country',
-                'Location',
-                'Particular',
-                'Usage Quantity',
-                'Emission  Factor',
-                'Overall Result',
-                'Year',
-                'Reported By',
+                __('carbon.category'),
+                __('carbon.sub_category'),
+                __('carbon.subcategory_data'),
+                __('carbon.country'),
+                __('common.loc'),
+                __('carbon.particular'),
+                __('carbon.usage_quantity'),
+                __('carbon.emission_factor_usage'),
+                __('carbon.overall_result'),
+                __('carbon.year'),
+                __('carbon.reported_by'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -333,7 +333,7 @@ class Carbon_Usage_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Carbon Usage.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.carbon_usage_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData

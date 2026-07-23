@@ -47,14 +47,14 @@ class Carbon_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'carbon/production/list',
-                        'name' => 'total production',
+                        'name' => __('carbon.dashboard_total_production_link'),
                         'count' => gettotalCount('carbonproduction'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'machinary/schedule',
-                        'name' => 'assign policy',
+                        'name' => __('carbon.dashboard_assign_policy_link'),
                         'count' => gettotalCount('assignpolicy'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -81,7 +81,7 @@ class Carbon_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function ProductYearchart(Request $request)
@@ -99,14 +99,14 @@ class Carbon_Dashboard_Controller extends Controller
             'categories' => $categories,
             'series' => [
                 [
-                    'name' => 'Total Production',
+                    'name' => __('carbon.total_production'),
                     'data' => $data
                 ]
             ]
         ]);
     } catch (\Exception $ex) {
         report($ex);
-        return response()->json(['error' => 'Something went wrong'], 500);
+        return response()->json(['error' => __('common.something_went_wrong_short')], 500);
     }
 }
 public function EmissionYearchart(Request $request)
@@ -124,7 +124,7 @@ public function EmissionYearchart(Request $request)
             'categories' => $categories,
             'series' => [
                 [
-                    'name' => 'Total Emission',
+                    'name' => __('carbon.total_emission'),
                     'data' => $data
                 ]
             ]
@@ -132,7 +132,7 @@ public function EmissionYearchart(Request $request)
     } catch (\Exception $ex) {
         report($ex);
         dd($ex);
-        return response()->json(['error' => 'Something went wrong'], 500);
+        return response()->json(['error' => __('common.something_went_wrong_short')], 500);
     }
 }
 public function EmissionCategoryChart(Request $request)
@@ -144,7 +144,7 @@ public function EmissionCategoryChart(Request $request)
         $data = [];
         $ids = [];
         foreach ($rows as $row) {
-            $labels[] = $row->category_name ?? 'Unknown';
+            $labels[] = $row->category_name ?? __('common.unknown');
             $data[] = (float) $row->total;
             $ids[] = $row->category_id;
         }
@@ -156,7 +156,7 @@ public function EmissionCategoryChart(Request $request)
     } catch (\Exception $ex) {
         report($ex);
         dd($ex);
-        return response()->json(['error' => 'Something went wrong'], 500);
+        return response()->json(['error' => __('common.something_went_wrong_short')], 500);
     }
 }
 public function GHGTable(Request $request)
@@ -167,8 +167,8 @@ public function GHGTable(Request $request)
     $locations = [];
     $data = [];
     foreach ($rows as $row) {
-        $cat = $row->category_name ?? 'Unknown';
-        $loc = $row->location?? 'Unknown';
+        $cat = $row->category_name ?? __('common.unknown');
+        $loc = $row->location?? __('common.unknown');
         $categories[$cat] = $cat;
         $locations[$loc] = $loc;
         $data[$cat][$loc] = (float) $row->total;
@@ -187,7 +187,7 @@ public function ScopeBreakdownTable(Request $request)
         return response()->json($rows);
     } catch (\Exception $ex) {
         report($ex);
-        return response()->json(['error' => 'Something went wrong'], 500);
+        return response()->json(['error' => __('common.something_went_wrong_short')], 500);
     }
 }
 public function EmissionIntensityTable(Request $request)
@@ -230,14 +230,14 @@ public function LocationCategoryChart(Request $request)
             'categories' => $categories,
             'state_ids' => $state_ids,
             'series' => [
-                ['name' => 'Scope 1', 'data' => $scope1],
-                ['name' => 'Scope 2', 'data' => $scope2],
-                ['name' => 'Scope 3', 'data' => $scope3]
+                ['name' => __('carbon.scope_1'), 'data' => $scope1],
+                ['name' => __('carbon.scope_2'), 'data' => $scope2],
+                ['name' => __('carbon.scope_3'), 'data' => $scope3]
             ]
         ]);
     } catch (\Exception $ex) {
         report($ex);
-        return response()->json(['error' => 'Something went wrong'], 500);
+        return response()->json(['error' => __('common.something_went_wrong_short')], 500);
     }
 }
 public function EmissionVsProductionChart(Request $request)
@@ -256,11 +256,11 @@ public function EmissionVsProductionChart(Request $request)
         'categories' => $categories,
         'series' => [
             [
-                'name' => 'Total Emission (tCO₂e)',
+                'name' => __('carbon.total_emission_tco2e'),
                 'data' => $emission
             ],
             [
-                'name' => 'Production (Tons)',
+                'name' => __('carbon.production_tons'),
                 'data' => $production
             ]
         ]
@@ -280,7 +280,7 @@ public function EmissionIntensityChart(Request $request)
         'categories' => $categories,
         'series' => [
             [
-                'name' => 'Emission Intensity (tCO₂e / Ton)',
+                'name' => __('carbon.emission_intensity_tco2e_ton'),
                 'data' => $intensity
             ]
         ]
