@@ -1,10 +1,11 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Chemical Return PDF')
+@section('title', __('chemical.view_return_chem'))
 <style>
     @page {
         margin-bottom: 80px;
         /* Reserve space for footer */
     }
+
     .section-header {
         background-color: #203669;
         color: white;
@@ -13,6 +14,7 @@
         font-weight: bold;
         margin-bottom: 15px;
     }
+
     .sub-header {
         background-color: orange;
         color: white;
@@ -21,11 +23,13 @@
         font-weight: bold;
         margin-bottom: 10px;
     }
+
     .info-table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 20px;
     }
+
     .info-table td {
         border: 1px solid black;
         padding: 8px;
@@ -34,26 +38,31 @@
         word-break: break-word;
         white-space: pre-wrap;
     }
+
     .label-cell {
         width: 25%;
         background-color: #f2f2f2;
         font-weight: bold;
         text-align: left;
     }
+
     .value-cell {
         width: 25%;
         text-align: left;
     }
+
     .full-value-cell {
         width: 75%;
         text-align: left;
     }
+
     .image-gallery {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         margin-top: 5px;
     }
+
     .image-container {
         width: 150px;
         height: 120px;
@@ -63,16 +72,19 @@
         align-items: center !important;
         justify-content: center !important;
     }
+
     .status-badge {
         padding: 3px 8px;
         border-radius: 3px;
         font-size: 11px;
         font-weight: bold;
     }
+
     .status-approved {
         color: green;
         font-weight: bold;
     }
+
     .status-rejected {
         color: red;
         font-weight: bold;
@@ -84,14 +96,14 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    RETURN CHEMICAL DETAILS
+                    {{ __('chemical.return_chem_details') }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Basic Details
+                    {{ __('common.basic_detail') }}
                 </td>
             </tr>
             <tr>
@@ -107,16 +119,16 @@
                 <td class="value-cell"> {{ getDepartment($listreturndata[0]->fk_department_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Employee Name</td>
+                <td class="label-cell">{{ __('common.emp_name') }}</td>
                 <td class="full-value-cell" colspan="4"> {{ getUsername($listreturndata[0]->emp_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Category</td>
+                <td class="label-cell">{{ __('chemical.cat') }}</td>
                 <td class="full-value-cell" colspan="4">
                     {{ !empty($category_name->category) ? $category_name->category : '-' }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Subcategory</td>
+                <td class="label-cell">{{ __('chemical.subcat') }}</td>
                 <td class="full-value-cell" colspan="4">
                     {{ !empty($subcategory_name->subcategory) ? $subcategory_name->subcategory : '-' }}</td>
             </tr>
@@ -124,16 +136,16 @@
         <table class="info-table">
             <tr>
                 <td colspan="5" class="section-header">
-                    Issued Chemical Details
+                    {{ __('chemical.return_chem_details') }}
                 </td>
             </tr>
             <thead style="background-color: #f2f2f2; text-align: center;">
                 <tr>
-                    <th >Chemical Name</th>
-                    <th >Chemical Image</th>
-                    <th >Returned Quantity</th>
-                    <th >Isusable</th>
-                    <th >Returned Date</th>
+                    <th>{{ __('chemical.chemical') }}</th>
+                    <th>{{ __('chemical.chem_img') }}</th>
+                    <th>{{ __('chemical.quantity_return') }}</th>
+                    <th>{{ __('chemical.is_usable') }}</th>
+                    <th>{{ __('chemical.return_date') }}</th>
                 </tr>
             </thead>
             <tr>
@@ -162,11 +174,11 @@
                 </td>
             </tr>
             @endforeach
-            @else
+        @else
             <tr>
-                <td colspan="4" class="text-center">No data found</td>
+                <td colspan="4" class="text-center">{{ __('common.nodata') }}</td>
             </tr>
-            @endif]
+            @endif
             </tr>
         </table>
     </div>
