@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Dashboard')
+@section('title', __('common.dashboard'))
 @section('pageurl', admin_url('chemical/dashboard'))
 @section('content')
     <style>
@@ -55,8 +55,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Chemical</li>
-                            <li class="breadcrumb-item active" aria-current="page">Chemical Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('chemical.chemical') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.chem_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -64,7 +64,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Chemical Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('chemical.chem_dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -74,10 +74,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -86,24 +86,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -123,7 +123,7 @@
 
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -235,7 +235,7 @@
                 <div class="col-md-6 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Chemical Stock Report - Based on Category</h5>
+                            <h5 class="card-title">{{ __('chemical.chem_stock_report_category') }}</h5>
                         </div>
                         <div class="card-body" id="category_status"></div>
                     </div>
@@ -243,7 +243,7 @@
                 <div class="col-md-6 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Chemical Stock Report - Based on Sub Category</h5>
+                            <h5 class="card-title">{{ __('chemical.chem_stock_report_subcategory') }}</h5>
                         </div>
                         <div class="card-body" id="subcategory_status"></div>
                     </div>
@@ -253,7 +253,7 @@
                 <div class="col-md-12 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Chemical Stock Report - Based on Month</h5>
+                            <h5 class="card-title">{{ __('chemical.chem_stock_report_month') }}</h5>
                         </div>
                         <div class="card-body" id="stock_month"></div>
                     </div>
@@ -336,7 +336,7 @@
                 },
 
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -370,7 +370,7 @@
                 },
 
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -405,7 +405,7 @@
                 },
 
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -440,7 +440,7 @@
                 },
 
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -472,7 +472,7 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#category_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -484,7 +484,7 @@
 
                     if (total === 0) {
                         $('#category_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -492,7 +492,7 @@
                     let container = document.querySelector("#category_status");
 
                     if (!container) {
-                        console.error("Chart container not found");
+                        console.error("{{ __('chemical.chart_container_not_found') }}");
                         return;
                     }
 
@@ -513,6 +513,7 @@
                         chart: {
                             type: 'pie',
                             height: 340,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -520,15 +521,15 @@
                                     },
                                 export: {
                                     csv: {
-                                        filename: "Chemical_Stock_Category",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('chemical.chem_stock_category_chart') }}",
+                                        headerCategory: "{{ __('chemical.chart_status') }}",
+                                        headerValue: "{{ __('chemical.chart_count') }}"
                                     },
                                     svg: {
-                                        filename: "Chemical_Stock_Category"
+                                        filename: "{{ __('chemical.chem_stock_category_chart') }}"
                                     },
                                     png: {
-                                        filename: "Chemical_Stock_Category"
+                                        filename: "{{ __('chemical.chem_stock_category_chart') }}"
                                     }
                                 },
                             },
@@ -569,7 +570,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#category_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -602,7 +603,7 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#subcategory_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -614,7 +615,7 @@
 
                     if (total === 0) {
                         $('#subcategory_status').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -622,7 +623,7 @@
                     let container = document.querySelector("#subcategory_status");
 
                     if (!container) {
-                        console.error("Chart container not found");
+                        console.error("{{ __('chemical.chart_container_not_found') }}");
                         return;
                     }
 
@@ -643,6 +644,7 @@
                         chart: {
                             type: 'donut',
                             height: 340,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -650,15 +652,15 @@
                                     },
                                 export: {
                                     csv: {
-                                        filename: "Chemical_Stock_SubCategory",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('chemical.chem_stock_subcategory_chart') }}",
+                                        headerCategory: "{{ __('chemical.chart_status') }}",
+                                        headerValue: "{{ __('chemical.chart_count') }}"
                                     },
                                     svg: {
-                                        filename: "Chemical_Stock_SubCategory"
+                                        filename: "{{ __('chemical.chem_stock_subcategory_chart') }}"
                                     },
                                     png: {
-                                        filename: "Chemical_Stock_SubCategory"
+                                        filename: "{{ __('chemical.chem_stock_subcategory_chart') }}"
                                     }
                                 },
                             },
@@ -699,7 +701,7 @@
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#subcategory_status').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -734,16 +736,18 @@
                     ) {
                         $('#stock_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
+                    let chartData = prepareMonthChartData(formattedData);
                     stockMonthchart = new ApexCharts(
                         document.querySelector("#stock_month"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -751,15 +755,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Chemical_Stock",
-                                            headerCategory: "Month",
-                                            headerValue: "Chemical Stock"
+                                            filename: "{{ __('chemical.chem_stock_chart') }}",
+                                            headerCategory: "{{ __('chemical.chart_month') }}",
+                                            headerValue: "{{ __('chemical.chem_stock') }}"
                                         },
                                         svg: {
-                                            filename: "Chemical_Stock"
+                                            filename: "{{ __('chemical.chem_stock_chart') }}"
                                         },
                                         png: {
-                                            filename: "Chemical_Stock"
+                                            filename: "{{ __('chemical.chem_stock_chart') }}"
                                         }
                                     }
                                 },
@@ -767,11 +771,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company_id: company_id,
                                             location_id: location_id,
                                             unit_id: unit_id,
@@ -785,9 +788,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -795,6 +798,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -818,7 +822,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Chemical Stock"
+                                    formatter: val => val + "{{ __('chemical.chem_stock') }}"
                                 }
                             }
                         }
@@ -829,7 +833,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#stock_month').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -845,7 +849,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -853,11 +857,11 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -869,7 +873,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -877,11 +881,11 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -894,7 +898,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -904,12 +908,12 @@
                         $('#department_id').trigger('change');
                     },
                     error: function(xhr, status, error) {
-                        console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        console.error("{{ __('chemical.error_fetching_department_name') }}", status, error);
+                        alert('{{ __('common.er_fet_dep') }}');
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#department_id').trigger('change');
             }
         });
