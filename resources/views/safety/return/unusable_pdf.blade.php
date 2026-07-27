@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Unusable Equipment PDF')
+@section('title', __('safety_ppe.unusable_pdf_title'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -96,13 +96,13 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    Safety Unusable Equipment
+                    {{ __('safety_ppe.unusable_pdf_title') }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">Basic Details</td>
+                <td colspan="4" class="section-header">{{ __('common.basic_detail') }}</td>
             </tr>
 
             <tr>
@@ -130,19 +130,19 @@
             </tr>
 
             <tr>
-                <td class="label-cell">Employee Name</td>
+                <td class="label-cell">{{ __('common.emp_name') }}</td>
                 <td class="value-cell">
                     {{ getUsername($listunusabledata[0]->emp_id) }}
                 </td>
 
-                <td class="label-cell">Category</td>
+                <td class="label-cell">{{ __('safety_ppe.category') }}</td>
                 <td class="value-cell">
                     {{ $category_name ?? '-' }}
                 </td>
             </tr>
 
             <tr>
-                <td class="label-cell">Subcategory</td>
+                <td class="label-cell">{{ __('safety_ppe.sub_category') }}</td>
                 <td class="value-cell" colspan="3">
                     {{ $subcategory_name ?? '-' }}
                 </td>
@@ -151,14 +151,14 @@
 
         <table class="info-table" style="margin-top: 15px;">
             <tr>
-                <td colspan="4" class="section-header">Issued Equipment Details</td>
+                <td colspan="4" class="section-header">{{ __('safety_ppe.equipment_item_list') }}</td>
             </tr>
 
             <tr class="table-head">
-                <td>Equipment Name</td>
-                <td>Equipment Image</td>
-                <td>Returned Quantity</td>
-                <td>Returned Date</td>
+                <td>{{ __('safety_ppe.equipment_name_label') }}</td>
+                <td>{{ __('safety_ppe.equipment_image_label') }}</td>
+                <td>{{ __('safety_ppe.returned_quantity_label') }}</td>
+                <td>{{ __('safety_ppe.returned_date_label') }}</td>
             </tr>
 
             @if (!empty($viewequipdata) && count($viewequipdata))
@@ -189,7 +189,7 @@
             @else
                 <tr>
                     <td colspan="4" class="value-cell text-center">
-                        No data found
+                        {{ __('common.nodata') }}
                     </td>
                 </tr>
             @endif

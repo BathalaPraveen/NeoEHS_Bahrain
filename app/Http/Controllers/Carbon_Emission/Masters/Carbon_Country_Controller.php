@@ -39,7 +39,7 @@ class Carbon_Country_Controller extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -53,7 +53,7 @@ class Carbon_Country_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $data = array(
@@ -69,7 +69,7 @@ class Carbon_Country_Controller extends Controller
                 'country' => 'required',
             ];
             $messages = [
-                'country' => 'Please enter the Category',
+                'country' => __('carbon.please_enter_the_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -77,16 +77,16 @@ class Carbon_Country_Controller extends Controller
             }
             try {
                 $categorydata = $this->carbon_country->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/country/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/country/list'));
         }
     }
@@ -98,7 +98,7 @@ class Carbon_Country_Controller extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -109,19 +109,19 @@ class Carbon_Country_Controller extends Controller
                 'edit_country' => 'required',
             ];
             $messages = [
-                'edit_country.required' => 'Please enter Country',
+                'edit_country.required' => __('carbon.please_enter_country'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->carbon_country->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('carbon/country/list'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/country/list'));
         }
     }
@@ -130,9 +130,9 @@ class Carbon_Country_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->carbon_country->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Country deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.country_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -140,17 +140,17 @@ class Carbon_Country_Controller extends Controller
         try {
             $allData = $this->carbon_country->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                 'Country',
+                 __('carbon.country'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Country Details",
+                'pagetitle' => __('carbon.country_pdf_details_title'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -161,7 +161,7 @@ class Carbon_Country_Controller extends Controller
             $view = view('carbon_emission.master.country.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Country.pdf";
+            $filename = __('carbon.country_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -172,11 +172,11 @@ class Carbon_Country_Controller extends Controller
         try {
             $allData = $this->carbon_country->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Country',
+                __('carbon.country'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -188,7 +188,7 @@ class Carbon_Country_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Country.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.country_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData

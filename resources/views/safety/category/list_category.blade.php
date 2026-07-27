@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Category')
+@section('title', __('safety_ppe.category'))
 @section('pageurl', admin_url('safety/ppe/cat'))
 @section('content')
     <style>
@@ -25,9 +25,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Category</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_ppe.category') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -45,7 +45,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Category List</h5>
+                                            <h5 class="card-title">{{ __('safety_ppe.category_list') }}</h5>
                                         </div>
                                         <div class="ms-auto">
 
@@ -64,7 +64,7 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Category</th>
+                                                <th>{{ __('safety_ppe.category') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>
@@ -83,7 +83,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('safety_ppe.add_category_modal') }}</h5>
                     <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -91,9 +91,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Category</label>
+                                <label class="form-label require">{{ __('safety_ppe.category') }}</label>
                                 <input type="text" name="category" id="category" class="form-control"
-                                    placeholder="Enter The Category">
+                                    placeholder="{{ __('safety_ppe.enter_the_category') }}">
                             </div>
 
                         </div>
@@ -110,7 +110,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('safety_ppe.edit_category_modal') }}</h5>
                     <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -118,7 +118,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Category</label>
+                            <label class="form-label require">{{ __('safety_ppe.category') }}</label>
                             <input type="text" name="edit_category" id="edit_category" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -301,18 +301,18 @@
                     },
                     messages: {
                         category: {
-                            required: " Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Category already exists"
+                            required: "{{ __('safety_ppe.category_required') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('safety_ppe.category_already_exists') }}"
                         },
                         edit_category: {
-                            required: " Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Category already exists"
+                            required: "{{ __('safety_ppe.category_required') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('safety_ppe.category_already_exists') }}"
                         },
 
 
@@ -350,11 +350,11 @@
                         $("#edit_category").val(response.data.category);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });

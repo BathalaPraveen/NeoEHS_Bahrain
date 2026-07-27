@@ -58,7 +58,7 @@ class SummaryController extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => 'Something went wrong while fetching summary data.'
+                'message' => __('carbon.something_went_wrong_fetching_summary')
             ], 500);
         }
     }

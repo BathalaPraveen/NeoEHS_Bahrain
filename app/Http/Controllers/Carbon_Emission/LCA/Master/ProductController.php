@@ -36,10 +36,10 @@ class ProductController extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/lca/product/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/lca/product/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -51,7 +51,7 @@ class ProductController extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -82,8 +82,8 @@ class ProductController extends Controller
                 'product' => 'required',
             ];
             $messages = [
-                'uom_id.required' => 'Please enter UOM Name',
-                'product.required' => 'Please enter Product Name',
+                'uom_id.required' => __('carbon.please_enter_uom_name'),
+                'product.required' => __('carbon.please_enter_product_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -91,14 +91,14 @@ class ProductController extends Controller
             }
             try {
                 $this->product->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/lca/product/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/lca/product/list'));
         }
     }
@@ -126,19 +126,19 @@ class ProductController extends Controller
                 'product' => 'required',
             ];
             $messages = [
-                'uom_id.required' => 'Please enter UOM Name',
-                'product.required' => 'Please enter Product Name',
+                'uom_id.required' => __('carbon.please_enter_uom_name'),
+                'product.required' => __('carbon.please_enter_product_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->product->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('carbon/lca/product/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/lca/product/list'));
         }
     }
@@ -147,10 +147,10 @@ class ProductController extends Controller
         try {
             $id = decryptId($request->id);
             $this->product->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'LCA Product deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.lca_product_deleted_success')], 200);
         } catch (Exception $ex) {
             report($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -158,12 +158,12 @@ class ProductController extends Controller
         try {
             $allData = $this->product->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'UOM',
-                'Product',
+                __('carbon.uom'),
+                __('carbon.product'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -176,7 +176,7 @@ class ProductController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('LCA Product Master.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.lca_product_master_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -190,18 +190,18 @@ class ProductController extends Controller
         try {
             $allData = $this->product->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                  __("common.sno"),
-                'UOM',
-                'Product',
+                __('carbon.uom'),
+                __('carbon.product'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "LCA Product Details",
+                'pagetitle' => __('carbon.lca_product_pdf_details_title'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -210,7 +210,7 @@ class ProductController extends Controller
             $view = view('carbon_emission.lca.product.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "LCA Product Master.pdf";
+            $filename = __('carbon.lca_product_master_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
