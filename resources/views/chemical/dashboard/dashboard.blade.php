@@ -147,7 +147,8 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[0]['name']) ? $masterLink[0]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="stock_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="stock_total">
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
@@ -169,7 +170,8 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[1]['name']) ? $masterLink[1]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="issue_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="issue_total">
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
@@ -191,7 +193,8 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[2]['name']) ? $masterLink[2]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="return_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="return_total">
                                                             {{ isset($masterLink[2]['count']) ? $masterLink[2]['count'] : 0 }}
                                                         </h4>
                                                     </div>
@@ -213,7 +216,8 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[3]['name']) ? $masterLink[3]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="unusable_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="unusable_total">
                                                             {{ isset($masterLink[3]['count']) ? $masterLink[3]['count'] : 0 }}
                                                         </h4>
                                                     </div>
@@ -274,26 +278,26 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-             $(document).ready(function () {
-        $('.start_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
+        $(document).ready(function() {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
 
-            $('.end_date').datepicker('setStartDate', e.date);
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+
         });
-
-        $('.end_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
-
-            $('.start_date').datepicker('setEndDate', e.date);
-        });
-
-    });
         $(document).ready(function() {
             StockDisplayDashboardCount();
             IssueDisplayDashboardCount();
@@ -340,6 +344,7 @@
                 }
             });
         }
+
         function IssueDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
 
@@ -374,6 +379,7 @@
                 }
             });
         }
+
         function ReturnDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
 
@@ -409,6 +415,7 @@
                 }
             });
         }
+
         function UnusableDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
 
@@ -446,7 +453,9 @@
         }
 
         var Categorystatuschart = null;
-        function CategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function CategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/CategoryStatusCount') }}";
             $('#category_status').html("");
 
@@ -517,8 +526,8 @@
                             toolbar: {
                                 show: true,
                                 tools: {
-                                        download: true
-                                    },
+                                    download: true
+                                },
                                 export: {
                                     csv: {
                                         filename: "{{ __('chemical.chem_stock_category_chart') }}",
@@ -541,7 +550,7 @@
                                     let selectedCategoryId = categoryIds[config.dataPointIndex];
 
                                     let params = new URLSearchParams({
-                                        category: selectedCategoryId,  //category
+                                        category: selectedCategoryId, //category
                                         company_id: company_id,
                                         location_id: location_id,
                                         unit_id: unit_id,
@@ -577,7 +586,9 @@
         }
 
         var Subcategorystatuschart = null;
-        function SubcategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function SubcategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+            "", end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/SubcategoryStatusCount') }}";
             $('#subcategory_status').html("");
 
@@ -648,8 +659,8 @@
                             toolbar: {
                                 show: true,
                                 tools: {
-                                        download: true
-                                    },
+                                    download: true
+                                },
                                 export: {
                                     csv: {
                                         filename: "{{ __('chemical.chem_stock_subcategory_chart') }}",
@@ -669,10 +680,11 @@
 
                                     let selectedSubcategory =
                                         chartContext.w.globals.labels[config.dataPointIndex];
-                                    let selectedSubCategoryId = subcategoryIds[config.dataPointIndex];
+                                    let selectedSubCategoryId = subcategoryIds[config
+                                        .dataPointIndex];
 
                                     let params = new URLSearchParams({
-                                        Subcategory_id: selectedSubCategoryId,  //category
+                                        Subcategory_id: selectedSubCategoryId, //category
                                         company_id: company_id,
                                         location_id: location_id,
                                         unit_id: unit_id,
@@ -708,7 +720,9 @@
         }
 
         var stockMonthchart = null;
-        function DisplayStockMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayStockMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+            "", end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/StockMonthCount') }}";
             $('#stock_month').html('');
             if (stockMonthchart) {
@@ -802,7 +816,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -849,7 +863,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#location_id').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -873,7 +888,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#unit_id').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -908,7 +924,8 @@
                         $('#department_id').trigger('change');
                     },
                     error: function(xhr, status, error) {
-                        console.error("{{ __('chemical.error_fetching_department_name') }}", status, error);
+                        console.error("{{ __('chemical.error_fetching_department_name') }}", status,
+                            error);
                         alert('{{ __('common.er_fet_dep') }}');
                     },
                 });
@@ -940,7 +957,7 @@
 
         $('#formsearch').submit(function(e) {
             e.preventDefault();
-               searchApplied = true;
+            searchApplied = true;
             filterDashboard();
         });
 
@@ -954,7 +971,8 @@
             filterDashboard();
         });
 
-         let searchApplied = false;
+        let searchApplied = false;
+
         function cardRedirectUrl(url) {
 
             let form = $('<form>', {

@@ -310,6 +310,7 @@ return [
     'scope_3' => 'Scope 3',
     'overall' => 'Overall',
     'grand_total' => 'Grand Total',
+    'total' => 'Total',
     'value' => 'Value',
     'failed_load_data' => 'Failed to load data',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====

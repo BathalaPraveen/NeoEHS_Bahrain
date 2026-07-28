@@ -124,105 +124,105 @@ class DashboardController extends Controller
             $masterLink = [
                 [
                     'link' => 'company/list',
-                    'name' => 'company',
+                    'name' => __('dashboard.dashboard_company_link'),
                     'count' => gettotalCount('company'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                  [
                     'link' => 'location/list',
-                    'name' => 'location',
+                    'name' => __('dashboard.dashboard_location_link'),
                     'count' => gettotalCount('location'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                 [
                     'link' => 'unit/list',
-                    'name' => 'unit',
+                    'name' => __('dashboard.dashboard_unit_link'),
                     'count' => gettotalCount('unit'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                  [
                     'link' => 'department/list',
-                    'name' => 'department',
+                    'name' => __('dashboard.dashboard_department_link'),
                     'count' => gettotalCount('department'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                 [
                     'link' => 'employee/list',
-                    'name' => 'employee',
+                    'name' => __('dashboard.dashboard_employee_link'),
                     'count' => gettotalCount('employee'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                  [
                     'link' => 'contractor/list',
-                    'name' => 'contractor',
+                    'name' => __('dashboard.dashboard_contractor_link'),
                     'count' => gettotalCount('contractor'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                  [
                         'link' => 'observation/list',
-                        'name' => 'Observation Management',
+                        'name' => __('dashboard.dashboard_observation_link'),
                         'count' => gettotalCount('observation'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                       [
                         'link' => 'meeting/list',
-                        'name' => 'Safety Meeting',
+                        'name' => __('dashboard.dashboard_safety_meeting_link'),
                         'count' => gettotalCount('meeting'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                  [
                     'link' => 'audit/audit_plan/list',
-                    'name' => 'audit plan',
+                    'name' => __('dashboard.dashboard_audit_plan_link'),
                     'count' => gettotalCount('audit_plan'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                 [
                     'link' => 'monthly_inspection/list',
-                    'name' => 'Inspection',
+                    'name' => __('dashboard.dashboard_inspection_link'),
                     'count' => gettotalCount('inspection'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                 [
                         'link' => 'ptw/general_work_permit_list',
-                        'name' => 'General Permit',
+                        'name' => __('dashboard.dashboard_general_permit_link'),
                         'count' => gettotalCount('general'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                 [
                     'link' => 'policy/policylist',
-                    'name' => 'policy',
+                    'name' => __('dashboard.dashboard_policy_link'),
                     'count' => gettotalCount('policy'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                  [
                     'link' => 'safety/ppe/stock',
-                    'name' => 'Safety Equipment Stock',
+                    'name' => __('dashboard.dashboard_safety_equipment_stock_link'),
                     'count' => gettotalCount('safety_stock'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
                 ],
                 [
                         'link' => 'chemical/stock',
-                        'name' => 'Chemical Stock',
+                        'name' => __('dashboard.dashboard_chemical_stock_link'),
                         'count' => gettotalCount('chemical_stock'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                 ],
                 [
                     'link' => 'waste_management/disposal',
-                    'name' => 'waste management',
+                    'name' => __('dashboard.dashboard_waste_management_link'),
                     'count' => gettotalCount('waste'),
                     'icon' => 'bx bx-message-square-detail',
                     'icon_color' => 'text-primary',
@@ -230,14 +230,14 @@ class DashboardController extends Controller
 
                   [
                         'link' => 'machinary/machine',
-                        'name' => 'machine',
+                        'name' => __('dashboard.dashboard_machine_link'),
                         'count' => gettotalCount('machine'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                      [
                         'link' => 'legal_compliance/list',
-                        'name' => 'legal compliance',
+                        'name' => __('dashboard.dashboard_legal_compliance_link'),
                         'count' => gettotalCount('legal'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -245,7 +245,7 @@ class DashboardController extends Controller
 
                      [
                         'link' => 'manage_document/list',
-                        'name' => 'document',
+                        'name' => __('dashboard.dashboard_document_link'),
                         'count' => gettotalCount('managedoc'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -253,7 +253,7 @@ class DashboardController extends Controller
 
                     [
                         'link' => 'incident/reporting/list',
-                        'name' => 'Monthly Incident',
+                        'name' => __('dashboard.dashboard_monthly_incident_link'),
                         'count' => gettotalCount('Monthly Incident'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -393,7 +393,7 @@ class DashboardController extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
 

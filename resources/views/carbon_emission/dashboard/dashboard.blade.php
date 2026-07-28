@@ -1057,7 +1057,7 @@
                     html += `<th>${loc}</th>`;
                 });
 
-                html += `<th>{{ __('common.total') }}</th></tr></thead><tbody>`;
+                html += `<th>{{ __('carbon.total') }}</th></tr></thead><tbody>`;
 
                 res.categories.forEach(cat => {
 
@@ -1090,7 +1090,7 @@
 
                 // 👉 TOTAL ROW
                 html += `<tr class="total-row">
-                    <td class="text-start fw-bold">{{ __('common.total') }}</td>`;
+                    <td class="text-start fw-bold">{{ __('carbon.total') }}</td>`;
 
                 res.locations.forEach(loc => {
                     html += `<td class="fw-bold">
@@ -1288,7 +1288,7 @@
                     if (currentScope !== '' && currentScope !== row.scope) {
                         html += `
                         <tr class="scope-total">
-                            <td colspan="3" class="text-end fw-bold">{{ __('common.total') }} (${currentScope})</td>
+                            <td colspan="3" class="text-end fw-bold">{{ __('carbon.total') }} (${currentScope})</td>
                             <td class="fw-bold text-primary">
                                 ${scopeTotal.toLocaleString('en-IN')}
                             </td>
@@ -1316,7 +1316,7 @@
                 // 👉 Last scope total
                 html += `
                 <tr class="scope-total">
-                    <td colspan="3" class="text-end fw-bold">{{ __('common.total') }} (${currentScope})</td>
+                    <td colspan="3" class="text-end fw-bold">{{ __('carbon.total') }} (${currentScope})</td>
                     <td class="fw-bold text-primary">
                         ${scopeTotal.toLocaleString('en-IN')}
                     </td>
@@ -1325,7 +1325,7 @@
                 // 👉 Grand total
                 html += `
                 <tr class="grand-total">
-                    <td colspan="3" class="text-end fw-bold">{{ __('common.grand_total') }}</td>
+                    <td colspan="3" class="text-end fw-bold">{{ __('carbon.grand_total') }}</td>
                     <td class="fw-bold text-success">
                         ${grandTotal.toLocaleString('en-IN')}
                     </td>
@@ -1391,7 +1391,7 @@
 
                 html += `
                 <tr class="total-row">
-                    <td>{{ __('common.total') }}</td>
+                    <td>{{ __('carbon.total') }}</td>
                     <td>${totalScope12.toFixed(2)}</td>
                     <td>${totalScope3.toFixed(2)}</td>
                     <td>${totalOverall.toFixed(2)}</td>
