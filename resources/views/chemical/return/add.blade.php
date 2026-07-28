@@ -6,22 +6,18 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -63,7 +59,6 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <div class="card">
                                     <div class="card-body">
                                         <div class="basic-form">
@@ -205,7 +200,6 @@
                                                                         class="form-control select2 subcat"
                                                                         style="width: 100%">
                                                                         <option value="">{{ __('chemical.select_subcat') }}</option>
-
                                                                     </select>
                                                                     <span class="text-danger cont_company_error"
                                                                         style="font-size: 12px;"></span>
@@ -238,7 +232,6 @@
                                                         <div class="submit-button" style="text-align:center;">
                                                             <x-button-submit class="submit"
                                                                 attr_sub="1"></x-button-submit>
-
                                                         </div>
                                                     </div>
                                             </form>
@@ -268,14 +261,12 @@
                 $('#subcategory').empty()
                     .append($('<option>', {
                         value: '',
-                        text: 'Select subcategory'
+                        text:__('chemical.select_subcat')
                     }));
-
                 if (catId) {
                     getSubcategoryData(catId);
                 }
             });
-
             function getSubcategoryData(catId) {
                 $.ajax({
                     type: 'GET',
@@ -295,7 +286,7 @@
                         });
                     },
                     error: function(xhr, status, error) {
-                        console.error("Error fetching subcategories:", status, error);
+                        console.error(__('chemical.err_fet_subcat'), status, error);
                     }
                 });
             }
@@ -306,7 +297,6 @@
                     getChemicalData(subcat_id, employee_id);
                 }
             });
-
             function getChemicalData(subcatId, employee_id) {
                 $.ajax({
                     type: 'GET',
@@ -317,10 +307,8 @@
                     },
                     success: function(response) {
                         console.log(response);
-
                         var tableBody = $('#chemicalTable tbody');
                         tableBody.empty();
-
                         if (response.length > 0) {
                             console.log(response);
                             $.each(response, function(index, item) {
@@ -335,7 +323,6 @@
                                     data-issued="${item.quantity_issued_balance}"
                                     value="0" min="0" autocomplete="off"
                                     style="width: 100px; height: 45px; border-radius: 8px; border: 1px solid #ccc; padding: 5px;">
-
                                 <input type="hidden" name="stock[${index}][fk_chem_id]" value="${item.chem_id}">
                                 <input type="hidden" name="stock[${index}][fk_supplier_id]" value="${item.fk_supplier_id}">
                             </td>
@@ -354,7 +341,7 @@
                             });
                         } else {
                             tableBody.append(
-                                '<tr><td colspan="6" class="text-center">No data available</td></tr>'
+                                '<tr><td colspan="6" class="text-center">{{ __('common.no_data_found') }}</td></tr>'
                             );
                         }
                     },
@@ -371,7 +358,7 @@
                     Swal.fire({
                         icon: 'warning',
                         title: 'Warning!',
-                        text: 'Please enter value between 0 and Quantity Issued',
+                        text:  __('chemical.please_enter_zero_balance_quan'),
                         confirmButtonColor: '#3085d6',
                         confirmButtonText: 'OK'
                     });
@@ -381,7 +368,7 @@
                     Swal.fire({
                         icon: 'warning',
                         title: 'Warning!',
-                        text: 'Please enter value less then Quantity Issued',
+                        text: __('chemical.please_enter_lessthan_qua_issue'),
                         confirmButtonColor: '#3085d6',
                         confirmButtonText: 'OK'
                     });
@@ -421,28 +408,26 @@
                     }
                 },
                 messages: {
-
                     'category': {
-                        required: "Category is required",
+                        required: "{{ __('chemical.cat_req') }}",
                     },
                     'subcategory': {
-                        required: "SubCategory is required",
+                        required: "{{ __('chemical.subcatreq') }}",
                     },
                     cont_company: {
-                        required: "Company is Required"
+                        required: "{{ __('common.select_comp') }}"
                     },
                     cont_unit: {
-                        required: "Unit is required"
+                        required: "{{ __('common.select_unit') }}"
                     },
                     employee: {
-                        required: "Employee is required"
+                        required: "{{ __('common.emp_name_req') }}"
                     },
                     cont_location: {
-                        required: "Location is required"
+                        required: "{{ __('common.select_loc') }}"
                     },
                     cont_dept: {
-                        required: "Departmnet is required"
-
+                        required:  "{{ __('common.select_dept') }}"
                     }
                 },
                 errorElement: 'span',
@@ -466,7 +451,7 @@
         });
         $(document).on('change', '#employee', function() {
             $('.cat_id').val('').trigger('change');
-            $('#subcategory').empty().append('<option value="">Select subcategory</option>');
+            $('#subcategory').empty().append('<option value="">{{ __('chemical.select_subcat') }}</option>');
             $('#chemicalTable tbody').empty();
         });
         $(document).ready(function() {
@@ -474,7 +459,7 @@
                 if ($('.chem_box').length <= 1) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'At least one chemical is required',
+                        title:  __('chemical.atleast_one_chem'),
                         confirmButtonText: 'OK'
                     });
                 } else {
@@ -482,14 +467,12 @@
                 }
             });
         });
-
         function getEmployee(departmentId) {
             var url = "{{ admin_url('chemical/return/getEmployee') }}";
             var data = {
                 departmentId: departmentId,
                 _token: '{{ csrf_token() }}'
             };
-
             $.ajax({
                 type: 'GET',
                 url: url,
@@ -497,8 +480,7 @@
                 cache: false,
                 success: function(response) {
                     var $employeeSelect = $('#employee');
-                    $employeeSelect.empty().append('<option value="">Select Employee Name</option>');
-
+                    $employeeSelect.empty().append('<option value="">{{ __('common.select_emp') }}</option>');
                     $.each(response, function(index, employee) {
                         $employeeSelect.append(
                             $('<option>', {
@@ -507,14 +489,13 @@
                             })
                         );
                     });
-
                     var specificEmployee = '';
                     if (specificEmployee !== '') {
                         $employeeSelect.val(specificEmployee).prop('disabled', true);
                     }
                 },
                 error: function(xhr) {
-                    console.log("Error fetching employee list", xhr);
+                    console.log(__('common.er_fet_emp'), xhr);
                 }
             });
         }
@@ -526,7 +507,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -535,11 +516,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert(__('common.er_fet_loc'));
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -551,7 +532,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -559,11 +540,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert(__('common.er_fet_unit'));
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -576,7 +557,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -585,11 +566,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert(__('common.er_fet_dep'));
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

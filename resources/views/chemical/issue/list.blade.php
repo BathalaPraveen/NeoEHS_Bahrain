@@ -82,7 +82,6 @@
                 </div>
             </div>
             <!--end breadcrumb-->
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -105,7 +104,6 @@
                                 </div>
                             </div>
                             <hr />
-
                             <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit"
                                 value="{{ $unit }}">
                             <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc"
@@ -120,8 +118,6 @@
                                 value="{{ $start_date }}">
                             <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
                                 value="{{ $end_date }}">
-
-
                             <div class="card">
                                 <div id="search" class="collapse">
                                     <form action="" id="formsearch" class="filter_form">
@@ -282,7 +278,6 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         $('#end_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -294,19 +289,15 @@
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
         });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
@@ -392,7 +383,6 @@
 
         function getEmployee(empId) {
             var url = "{{ admin_url('chemical/issue/getEmployee') }}";
-
             var data = {
                 empId: empId,
                 _token: '{{ csrf_token() }}'
@@ -406,7 +396,6 @@
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty().append(
                         '<option value="">{{ __('common.select_employee') }}</option>');
-
                     $.each(response, function(index, employee) {
                         $employeeSelect.append(
                             $('<option>', {
@@ -415,7 +404,6 @@
                             })
                         );
                     });
-
                     var specificEmployee = '';
                     if (specificEmployee !== '') {
                         $employeeSelect.val(specificEmployee).prop('disabled', true);
@@ -468,10 +456,8 @@
                 var subcatId = $(this).val();
                 var row = $(this).closest('.filter_form');
                 var chemicalDropdown = row.find('.chem');
-
                 chemicalDropdown.empty().append(
                     '<option value="">{{ __('chemical.select_chem') }}</option>');
-
                 if (subcatId) {
                     getChemicalData(subcatId, chemicalDropdown);
                 }
@@ -501,8 +487,6 @@
                 });
             }
         });
-
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -552,7 +536,6 @@
                         d.dashboard_start_date = $('#dashboard_start_date').val();
                         d.dashboard_end_date = $('#dashboard_end_date').val();
                         d.dashboard_month = $('#dashboard_month').val();
-
                     }
                 },
                 columns: [{
@@ -641,7 +624,6 @@
                                     var dashboard_month = $('#dashboard_month').val();
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -694,8 +676,6 @@
                                     var dashboard_month = $('#dashboard_month').val();
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
-
-
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('chemical/issue/export/excel') }}" +
@@ -745,7 +725,6 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);

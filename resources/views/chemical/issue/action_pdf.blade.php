@@ -5,6 +5,7 @@
         margin-bottom: 80px;
         /* Reserve space for footer */
     }
+
     .section-header {
         background-color: #203669;
         color: white;
@@ -13,6 +14,7 @@
         font-weight: bold;
         margin-bottom: 15px;
     }
+
     .sub-header {
         background-color: orange;
         color: white;
@@ -21,11 +23,13 @@
         font-weight: bold;
         margin-bottom: 10px;
     }
+
     .info-table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 20px;
     }
+
     .info-table td {
         border: 1px solid black;
         padding: 8px;
@@ -34,26 +38,31 @@
         word-break: break-word;
         white-space: pre-wrap;
     }
+
     .label-cell {
         width: 25%;
         background-color: #f2f2f2;
         font-weight: bold;
         text-align: left;
     }
+
     .value-cell {
         width: 25%;
         text-align: left;
     }
+
     .full-value-cell {
         width: 75%;
         text-align: left;
     }
+
     .image-gallery {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
         margin-top: 5px;
     }
+
     .image-container {
         width: 150px;
         height: 120px;
@@ -63,16 +72,19 @@
         align-items: center !important;
         justify-content: center !important;
     }
+
     .status-badge {
         padding: 3px 8px;
         border-radius: 3px;
         font-size: 11px;
         font-weight: bold;
     }
+
     .status-approved {
         color: green;
         font-weight: bold;
     }
+
     .status-rejected {
         color: red;
         font-weight: bold;
@@ -91,7 +103,7 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                   {{__('common.basic_detail')}}
+                    {{ __('common.basic_detail') }}
                 </td>
             </tr>
             <tr>
@@ -122,14 +134,14 @@
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                  {{__('chemical.issue_chem_details')}}
+                    {{ __('chemical.issue_chem_details') }}
                 </td>
             </tr>
             <thead style="background-color: #f2f2f2; text-align: center;">
                 <tr>
                     <th>{{ __('chemical.chemical') }}</th>
                     <th>{{ __('chemical.chem_img') }}</th>
-                    <th>{{__('chemical.quantity_issed')}}</th>
+                    <th>{{ __('chemical.quantity_issed') }}</th>
                     <th>{{ __('chemical.issue_date') }}</th>
                 </tr>
             </thead>

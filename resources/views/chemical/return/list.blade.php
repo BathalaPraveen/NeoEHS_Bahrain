@@ -13,51 +13,41 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
-
         .modal {
             z-index: 1060 !important;
             /* Bootstrap modals use 1050 by default */
         }
-
         .modal-backdrop {
             z-index: 1040 !important;
         }
-
         #disposeForm label {
             font-weight: bold;
         }
-
         label.error {
             color: red;
             font-size: 0.875rem;
@@ -83,7 +73,6 @@
                 </div>
             </div>
             <!--end breadcrumb-->
-
             <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
             <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
             <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept" value="{{ $department }}">
@@ -93,8 +82,6 @@
                 value="{{ $start_date }}">
             <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
                 value="{{ $end_date }}">
-
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -116,7 +103,6 @@
                                 </div>
                             </div>
                             <hr />
-
                             <div class="card">
                                 <div id="search" class="collapse">
                                     <form action="" id="formsearch" class="filter_form">
@@ -282,7 +268,6 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         $('#end_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
@@ -294,21 +279,16 @@
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
             }).on('changeDate', function(e) {
-
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-
         });
-
         function getEmployee(departmentId) {
             var url = "{{ admin_url('chemical/return/getEmployee') }}";
             var data = {
@@ -323,7 +303,6 @@
                 success: function(response) {
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty().append('<option value="">{{ __('common.select_emp') }}</option>');
-
                     $.each(response, function(index, employee) {
                         $employeeSelect.append(
                             $('<option>', {
@@ -368,7 +347,6 @@
                 $('#cont_location').trigger('change.');
             }
         });
-
         $(document).on('change', '#cont_location', function() {
             var locationId = $(this).val();
             if (locationId) {
@@ -425,7 +403,6 @@
             var departmentId = $(this).val();
             getEmployee(departmentId)
         });
-
         $(document).ready(function() {
             $(document).on('change', '.cat_id', function() {
                 var catId = $(this).val();
@@ -433,17 +410,14 @@
                 var row = $(this).closest('.filter_form');
                 var subcategoryDropdown = row.find('.subcat');
                 var chemicalDropdown = row.find('.chem');
-
                 subcategoryDropdown.empty().append(
                     '<option value="">{{ __('chemical.select_subcat') }}</option>');
                 chemicalDropdown.empty().append(
                     '<option value="">{{ __('chemical.select_chem') }}</option>');
-
                 if (catId) {
                     getSubcategoryData(catId, subcategoryDropdown);
                 }
             });
-
             function getSubcategoryData(catId, subcategoryDropdown, callback) {
                 $.ajax({
                     type: 'GET',
@@ -467,20 +441,16 @@
                     }
                 });
             }
-
             $(document).on('change', '.subcat', function() {
                 var subcatId = $(this).val();
                 var row = $(this).closest('.filter_form');
                 var chemicalDropdown = row.find('.chem');
-
                 chemicalDropdown.empty().append(
                     '<option value="">{{ __('chemical.select_chem') }}</option>');
-
                 if (subcatId) {
                     getChemicalData(subcatId, chemicalDropdown);
                 }
             });
-
             function getChemicalData(subcatId, chemicalDropdown, callback) {
                 $.ajax({
                     type: 'GET',
@@ -505,7 +475,6 @@
                 });
             }
         });
-
         function getDepartmentName(locationId) {
             if (locationId) {
                 $.ajax({
@@ -528,7 +497,6 @@
                 $('#department').val('');
             }
         }
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -579,7 +547,6 @@
                         d.dashboard_start_date = $('#dashboard_start_date').val();
                         d.dashboard_end_date = $('#dashboard_end_date').val();
                         d.dashboard_month = $('#dashboard_month').val();
-
                     }
                 },
                 columns: [{
@@ -627,7 +594,6 @@
                         data: 'action',
                         name: 'action',
                     },
-
                 ],
                 language: {
                     paginate: {
@@ -669,7 +635,6 @@
                                     var dashboard_month = $('#dashboard_month').val();
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -700,7 +665,6 @@
                                         '&dashboard_end_date=' + encodeURIComponent(
                                             dashboard_end_date) +
                                         '&end_date=' + encodeURIComponent(end_date);
-
                                 }
                             },
                             {
@@ -764,9 +728,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -779,7 +741,6 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);

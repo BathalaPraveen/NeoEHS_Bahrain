@@ -6,22 +6,18 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -77,7 +73,9 @@
                                                                 id="card-header-box">{{ __('common.basic_detail') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">{{ __('chemical.issue_date') }} </label>
+                                                                    <label
+                                                                        class="form-label">{{ __('chemical.issue_date') }}
+                                                                    </label>
                                                                     <input type="text" readonly name="reported_date"
                                                                         id='reported_date' class="form-control"
                                                                         value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -85,7 +83,8 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">{{ __('chemical.issue_by') }}</label>
+                                                                    <label
+                                                                        class="form-label">{{ __('chemical.issue_by') }}</label>
                                                                     <input type="text" readonly name="DES_NAME"
                                                                         id='DES_NAME' class="form-control"
                                                                         value="{{ $username }}">
@@ -105,8 +104,7 @@
                                                                     <label
                                                                         class="form-label require">{{ __('common.company_name') }}</label>
                                                                     <select name="cont_company" id="cont_company"
-                                                                        class=" form-control select2"
-                                                                        style="width: 100%">
+                                                                        class=" form-control select2" style="width: 100%">
                                                                         <option value="">
                                                                             {{ __('common.select_comp') }}</option>
                                                                         @foreach ($companyList as $company)
@@ -123,8 +121,7 @@
                                                                     <label
                                                                         class="form-label require">{{ __('common.loc_name') }}</label>
                                                                     <select name="cont_location" id="cont_location"
-                                                                        class=" form-control select2"
-                                                                        style="width: 100%">
+                                                                        class=" form-control select2" style="width: 100%">
                                                                         <option value="">
                                                                             {{ __('common.select_loc') }}</option>
                                                                     </select>
@@ -137,8 +134,7 @@
                                                                     <label
                                                                         class="form-label require">{{ __('common.unit_name') }}</label>
                                                                     <select name="cont_unit" id="cont_unit"
-                                                                        class=" form-control select2"
-                                                                        style="width: 100%">
+                                                                        class=" form-control select2" style="width: 100%">
                                                                         <option value="">
                                                                             {{ __('common.select_unit') }}</option>
                                                                     </select>
@@ -151,8 +147,7 @@
                                                                     <label
                                                                         class="form-label require">{{ __('common.dept_name') }}</label>
                                                                     <select name="cont_dept" id="cont_dept"
-                                                                        class=" form-control select2"
-                                                                        style="width: 100%">
+                                                                        class=" form-control select2" style="width: 100%">
                                                                         <option value="">
                                                                             {{ __('common.select_dept') }}</option>
                                                                     </select>
@@ -170,11 +165,12 @@
                                                             </label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">{{ __('common.emp_id') }}</label>
+                                                                    <label
+                                                                        class="form-label require">{{ __('common.emp_id') }}</label>
                                                                     <select name="employee" id="employee"
-                                                                        class="form-control select2"
-                                                                        style="width: 100%">
-                                                                        <option value="">{{ __('common.select_emp') }}
+                                                                        class="form-control select2" style="width: 100%">
+                                                                        <option value="">
+                                                                            {{ __('common.select_emp') }}
                                                                         </option>
                                                                         {{-- @foreach ($employeeList as $key => $value)
                                                                     <option value="{{ $value->id }}">
@@ -187,11 +183,13 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">{{ __('chemical.cat') }}</label>
+                                                                    <label
+                                                                        class="form-label require">{{ __('chemical.cat') }}</label>
                                                                     <select name="category" id="category"
                                                                         class="form-control select2 cat_id"
                                                                         style="width: 100%">
-                                                                        <option value="">{{ __('chemical.select_cat') }}</option>
+                                                                        <option value="">
+                                                                            {{ __('chemical.select_cat') }}</option>
                                                                         @foreach ($category as $key => $value)
                                                                             <option value="{{ $value->id }}">
                                                                                 {{ $value->category }}</option>
@@ -201,16 +199,15 @@
                                                                         style="font-size: 12px;"></span>
                                                                 </div>
                                                             </div>
-
-
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require ">{{ __('chemical.subcat') }}</label>
+                                                                    <label
+                                                                        class="form-label require ">{{ __('chemical.subcat') }}</label>
                                                                     <select name="subcategory" id="subcategory"
                                                                         class="form-control select2 subcat"
                                                                         style="width: 100%">
-                                                                        <option value="">{{ __('chemical.select_subcat') }}</option>
-
+                                                                        <option value="">
+                                                                            {{ __('chemical.select_subcat') }}</option>
                                                                     </select>
                                                                     <span class="text-danger cont_company_error"
                                                                         style="font-size: 12px;"></span>
@@ -225,15 +222,19 @@
                                                                                 <th>{{ __('chemical.supplier') }}</th>
                                                                                 <th>{{ __('chemical.chemical') }}</th>
                                                                                 <th>{{ __('chemical.chem_img') }}</th>
-                                                                                <th>{{ __('chemical.total_quantity') }}</th>
-                                                                                <th>{{ __('chemical.basic_quantity') }}</th>
-                                                                                <th>{{ __('chemical.quantity_quantity') }}</th>
+                                                                                <th>{{ __('chemical.total_quantity') }}
+                                                                                </th>
+                                                                                <th>{{ __('chemical.basic_quantity') }}
+                                                                                </th>
+                                                                                <th>{{ __('chemical.quantity_quantity') }}
+                                                                                </th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td colspan="6" class="text-center">
-                                                                                   {{__('chemical.select_subcat_loaddata')}}</td>
+                                                                                    {{ __('chemical.select_subcat_loaddata') }}
+                                                                                </td>
                                                                             </tr>
                                                                         </tbody>
                                                                     </table>
@@ -266,22 +267,18 @@
                 location.reload();
             });
         });
-
         $(document).ready(function() {
             $(document).on('change', '.cat_id', function() {
                 var catId = $(this).val();
-
                 $('#subcategory').empty()
                     .append($('<option>', {
                         value: '',
-                        text:" {{ __('chemical.select_subcat') }}"
+                        text: " {{ __('chemical.select_subcat') }}"
                     }));
-
                 if (catId) {
                     getSubcategoryData(catId);
                 }
             });
-
             function getSubcategoryData(catId) {
                 $.ajax({
                     type: 'GET',
@@ -301,20 +298,16 @@
                         });
                     },
                     error: function(xhr, status, error) {
-                        console.error("Error fetching subcategories:", status, error);
+                        console.error(__('chemical.err_fet_subcat'), status, error);
                     }
                 });
             }
-
             $(document).on('change', '.subcat', function() {
                 var subcatId = $(this).val();
-
-
                 if (subcatId) {
                     getChemicalData(subcatId);
                 }
             });
-
             function getChemicalData(subcatId) {
                 $.ajax({
                     type: 'GET',
@@ -324,10 +317,8 @@
                     },
                     success: function(response) {
                         console.log(response);
-
                         var tableBody = $('#chemicalTable tbody');
                         tableBody.empty();
-
                         if (response.length > 0) {
                             $.each(response, function(index, item) {
                                 var row = `<tr>
@@ -341,19 +332,14 @@
                          class="form-control chem_quantity "
                          data-issued="${item.balance_quantity}"
                          value="" min="0" autocomplete="off"
-
                             style="width: 100px; height: 45px; border-radius: 8px; border: 1px solid #ccc; padding: 5px;">
-
                             <input type="hidden" name="stock[${index}][fk_chem_id]" value="${item.fk_chem_id}">
                             <input type="hidden" name="stock[${index}][fk_supplier_id]" value="${item.fk_supplier_id}">
                             <input type="hidden" name="stock[${index}][auto_id]" value="${item.id}">
-
                             </td>
                             </tr>`;
                                 tableBody.append(row);
                             });
-
-
                         } else {
                             tableBody.append(
                                 '<tr><td colspan="6" class="text-center">{{ __('common.no_data_found') }}</td></tr>'
@@ -365,12 +351,10 @@
                     }
                 });
             }
-
             $(document).on('input', '.chem_quantity', function() {
                 var issuedQty = parseInt($(this).data('issued')) || 0;
                 var enteredQty = parseInt($(this).val()) || 0;
                 // alert(issuedQty);
-
                 if (enteredQty <= 0) {
                     $(this).val(0);
                     Swal.fire({
@@ -381,8 +365,6 @@
                         confirmButtonText: 'OK'
                     });
                 }
-
-
                 if (enteredQty > issuedQty) {
                     $(this).val(issuedQty);
                     Swal.fire({
@@ -391,11 +373,9 @@
                         text: __('chemical.please_enter_lessthanequal_balance_quan'),
                         confirmButtonColor: '#d33',
                         confirmButtonText: 'OK'
-
                     });
                 }
             });
-
             $('#safetppeadd').validate({
                 rules: {
                     'category': {
@@ -415,23 +395,17 @@
                     },
                     cont_dept: {
                         required: true
-
                     },
                     employee: {
                         required: true
-
                     }
-
                 },
                 messages: {
-
                     'category': {
                         required: "{{ __('chemical.cat_req') }}",
-
                     },
                     'subcategory': {
                         required: "{{ __('chemical.subcatreq') }}",
-
                     },
                     cont_company: {
                         required: "{{ __('common.select_comp') }}"
@@ -447,9 +421,7 @@
                     },
                     cont_dept: {
                         required: "{{ __('common.select_dept') }}"
-
                     }
-
                 },
                 errorElement: 'span',
                 errorPlacement: function(error, element) {
@@ -491,7 +463,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -516,7 +489,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -562,10 +536,8 @@
             var empId = $(this).val();
             getEmployee(empId)
         });
-
         function getEmployee(empId) {
             var url = "{{ admin_url('chemical/issue/getEmployee') }}";
-
             var data = {
                 empId: empId,
                 _token: '{{ csrf_token() }}'
@@ -578,7 +550,6 @@
                 success: function(response) {
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty().append('<option value="">{{ __('common.select_emp') }}</option>');
-
                     $.each(response, function(index, employee) {
                         $employeeSelect.append(
                             $('<option>', {
@@ -587,7 +558,6 @@
                             })
                         );
                     });
-
                     var specificEmployee = '';
                     if (specificEmployee !== '') {
                         $employeeSelect.val(specificEmployee).prop('disabled', true);

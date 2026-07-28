@@ -22,7 +22,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">{{ __('chemical.chem_mang') }}</li>
-                            <li class="breadcrumb-item"><a href="{{ admin_url('chemical/stock') }}" class="">{{ __('chemical.chem_mang_list') }}</a></li>
+                            <li class="breadcrumb-item"><a href="{{ admin_url('chemical/stock') }}"
+                                    class="">{{ __('chemical.chem_mang_list') }}</a></li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.view_chem_stock') }}</li>
                         </ol>
                     </nav>
@@ -45,26 +46,28 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <div class="card">
                                     <div class="card-body ">
                                         <div class="row">
                                             <!-- Personal Details Card -->
                                             <div class="col-12">
                                                 <div class="card p-3">
-                                                    <div class="container-bg p-9"><b>{{ __('common.basic_detail') }}</b></div>
+                                                    <div class="container-bg p-9"><b>{{ __('common.basic_detail') }}</b>
+                                                    </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
                                                             <table class="table " style="width: 100%; margin-bottom: 0;">
                                                                 <tbody>
                                                                     <tr>
-                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('chemical.stock_id') }}</b>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('chemical.stock_id') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $stockData->unique_id }} </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('common.reporter_name') }}</b></td>
+                                                                            <b>{{ __('common.reporter_name') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ isset($username) ? $username : '-' }}
@@ -72,7 +75,8 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('common.reported_date_time') }}</b></td>
+                                                                            <b>{{ __('common.reported_date_time') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ isset($currentDateTime) ? $currentDateTime : '-' }}
@@ -84,7 +88,6 @@
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getCompanyname(isset($selectedcompany) ? $selectedcompany : '-') }}
                                                                         </td>
-
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
@@ -130,7 +133,8 @@
                                                                 <tbody>
                                                                     <tr>
                                                                         <td style="width: 3.6%; text-align: left;">
-                                                                            <b>{{ __('chemical.supplier_comp_name') }}</b></td>
+                                                                            <b>{{ __('chemical.supplier_comp_name') }}</b>
+                                                                        </td>
                                                                         <td style="width: 1%; text-align: center;">:</td>
                                                                         <td style="width: 15%; text-align: left;">
                                                                             @foreach ($supplier as $sup)
@@ -139,16 +143,13 @@
                                                                                 @endif
                                                                             @endforeach
                                                                         </td>
-
                                                                     </tr>
-
                                                                 </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-
                                             {{-- chemical Stock lIST --}}
                                             <div class="col-12">
                                                 <div class="card p-3">
@@ -178,7 +179,6 @@
                                                                         <th
                                                                             style="text-align: center;border:solid 1px #ccc">
                                                                             {{ __('chemical.expiry_date') }}</th>
-
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -221,7 +221,6 @@
                                                                 </tbody>
                                                             </table>
                                                         </div>
-
                                                     </div>
                                                 </div>
                                             </div>

@@ -48,40 +48,9 @@ class Chemical_Dashboard extends Controller
                 in_array(ROLE_SUPERADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_ADMIN, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_NORMALUSER, getUserRoleId(Auth::id())) ||
-                in_array(ROLE_SUPERVISOR, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_VERIFIER, getUserRoleId(Auth::id())) ||
                 in_array(ROLE_APPROVAL, getUserRoleId(Auth::id()))
             ) {
-            $masterLink = [
-                    [
-                        'link' => 'chemical/stock',
-                        'name' => __('chemical.chem_stock'),
-                        'count' => gettotalCount('chemical_stock'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
-                    [
-                        'link' => 'chemical/issue/list',
-                        'name' => __('chemical.chem_issue'),
-                        'count' => gettotalCount('chemical_issue'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
-                    [
-                        'link' => 'chemical/return/list',
-                        'name' => __('chemical.chem_return'),
-                        'count' => gettotalCount('chemical_return'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
-                    [
-                        'link' => 'chemical/usable/list',
-                        'name' => __('chemical.chem_unusable'),
-                        'count' => gettotalCount('chemical_unusable'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
-                ];
                 $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
                 $locationList  = $this->location->select('id', 'location_name')->where('status', '1')->get();
                 $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
@@ -89,7 +58,6 @@ class Chemical_Dashboard extends Controller
                     'companyList' => $companyList,
                     'locationList' => $locationList,
                     'unitList' => $unitList,
-                    'masterLink' => $masterLink,
                 ];
             }
             return view('chemical/dashboard.dashboard', $data);
@@ -105,7 +73,7 @@ class Chemical_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $StockStatus = $this->stock->getStockcount(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id, $location_id,$unit_id, $department_id, $start_date,$end_date
             );
             return response()->json([
                 'StockStatus' => $StockStatus,
@@ -125,7 +93,7 @@ class Chemical_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $IssueStatus = $this->issue_details->getIssuecount(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id, $location_id, $unit_id, $department_id, $start_date,$end_date
             );
             return response()->json([
                 'IssueStatus' => $IssueStatus,
@@ -144,9 +112,7 @@ class Chemical_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $ReturnStatus = $this->return_details->getReturncount(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
-            );
+            $ReturnStatus = $this->return_details->getReturncount( $company_id, $location_id, $unit_id,$department_id,$start_date, $end_date);
             return response()->json([
                 'ReturnStatus' => $ReturnStatus,
             ]);
@@ -165,7 +131,7 @@ class Chemical_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $UnusableStatus = $this->return_details->getUnusablecount(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,$location_id, $unit_id, $department_id, $start_date, $end_date
             );
             return response()->json([
                 'UnusableStatus' => $UnusableStatus,
@@ -184,7 +150,7 @@ class Chemical_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->equip_details->EquipmentCategoryStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->equip_details->EquipmentCategoryStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             return response()->json([
                 'status_data' => $statusData
             ]);
@@ -202,7 +168,7 @@ class Chemical_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->equip_details->EquipmentSubcategoryStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->equip_details->EquipmentSubcategoryStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             return response()->json([
                 'status_data' => $statusData
             ]);
@@ -220,7 +186,7 @@ class Chemical_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->stock->Stockmonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->stock->Stockmonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
