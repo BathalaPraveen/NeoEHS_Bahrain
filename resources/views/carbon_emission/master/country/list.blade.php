@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Country')
+@section('title', __('carbon.country'))
 @section('pageurl', admin_url('carbon/country/list'))
 @section('content')
     <style>
@@ -22,9 +22,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Country</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.country') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,11 +37,11 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Country</h5>
+                                        <h5 class="card-title">{{ __('carbon.country') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
-                                            <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
+                                            <button class="add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
                                                   data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Country</th>
+                                            <th>{{ __('carbon.country') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Country</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('carbon.country_add') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Country</label>
+                                <label class="form-label require">{{ __('carbon.country_name') }}</label>
                                 <input type="text" name="country" id="country" class="form-control"
-                                    placeholder="Enter The Country">
+                                    placeholder="{{ __('carbon.enter_country') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -99,7 +99,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Country</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('carbon.country_edit') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -107,7 +107,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Country</label>
+                            <label class="form-label require">{{ __('carbon.country_name') }}</label>
                             <input type="text" name="edit_country" id="edit_country" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -288,18 +288,18 @@
                     },
                     messages: {
                         country: {
-                            required: "Country  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Country already exists"
+                            required: "{{ __('carbon.country_required') }}",
+                            minlength: "{{ __('common.validate_min_length') }}",
+                            maxlength: "{{ __('common.validate_max_length') }}",
+                            pattern: "{{ __('carbon.country_pattern') }}",
+                            remote: "{{ __('carbon.country_already_exists') }}"
                         },
                         edit_country: {
-                            required: "Country  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Country already exists"
+                            required: "{{ __('carbon.country_required') }}",
+                            minlength: "{{ __('common.validate_min_length') }}",
+                            maxlength: "{{ __('common.validate_max_length') }}",
+                            pattern: "{{ __('carbon.country_pattern') }}",
+                            remote: "{{ __('carbon.country_already_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -334,11 +334,11 @@
                         $("#edit_country").val(response.data.country);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.something_went_wrong') }}");
                 }
             });
         });

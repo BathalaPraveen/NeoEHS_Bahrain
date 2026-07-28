@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Scope 3 Monthly Report')
+@section('title', __('carbon.scope3_monthly_report'))
 @section('pageurl', admin_url('carbon/monthly/report/scope3/list'))
 @section('content')
 
@@ -13,8 +13,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Carbon Emisssion</li>
-                        <li class="breadcrumb-item active" aria-current="page">Scope 3 Monthly Report</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.scope3_monthly_report') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -27,7 +27,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title">Scope 3 Monthly Report</h5>
+                                <h5 class="card-title">{{ __('carbon.scope3_monthly_report') }}</h5>
                             </div>
 
                         </div>
@@ -36,13 +36,13 @@
                     <div class="form-check col-md-5 d-flex" id="export-buttons">
                         <div class="filter_button_top" style="margin-top:38px;">
                             <button type="button" class="btn btn-success saveBtn d-none" style="margin-left: 10px" id="btnExport">
-                                Excel
+                                {{ __('common.excel') }}
                             </button>
                         </div>
 
                         <div class="filter_button_top" style="margin-top:38px;">
                             <button type="button" class="btn btn-danger savepdgBtn d-none" style="margin-left: 10px" id="pdfExport">
-                                PDF
+                                {{ __('common.pdf') }}
                             </button>
                         </div>
                     </div>
@@ -52,10 +52,10 @@
                                 <div class="col-md-12">
                                     <div class="row">
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label">Select Country</label>
-                                            <select name="country" id="country" class=" form-control select2"
+                                            <label class="form-label">{{ __('carbon.select_country') }}</label>
+                                            <select name="country" id="country" class="form-control select2"
                                                 style="width: 100%">
-                                                <option value="">Select Country</option>
+                                                <option value="">{{ __('carbon.select_country') }}</option>
                                                 @foreach ($countryList as $country)
                                                 <option value="{{ ($country->id) }}">
                                                     {{ $country->country }}
@@ -66,27 +66,27 @@
 
 
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label">{{ __('common.loc_name') }}</label>
-                                            <select name="location" id="location" class=" form-control select2"
+                                            <label class="form-label">{{ __('carbon.location_name') }}</label>
+                                            <select name="location" id="location" class="form-control select2"
                                                 style="width: 100%">
-                                                <option value="none">{{ __('common.select_loc') }}</option>
-                                                <option value=''>Overall Location</option>
+                                                <option value="none">{{ __('carbon.select_location') }}</option>
+                                                <option value="">{{ __('carbon.overall_location') }}</option>
 
 
                                             </select>
                                         </div>
                                         <div class="col-md-3 form-input">
-                                            <label class="form-label">Select Year</label>
-                                            <select name="start_date" id="start_date" class=" form-control select2"
+                                            <label class="form-label">{{ __('carbon.select_year') }}</label>
+                                            <select name="start_date" id="start_date" class="form-control select2"
                                                 style="width: 100%">
-                                                <option value="1">Select Year</option>
+                                                <option value="1">{{ __('carbon.select_year') }}</option>
 
                                             </select>
                                         </div>
 
                                         <div class="col-md-12 mt-3 mb-3 d-flex align-items-end gap-2">
                                             <button type="submit" class="btn search-btn" id="searchBtn">
-                                                Search
+                                                {{ __('common.search') }}
                                             </button> <x-button-reset class=""></x-button-reset>
                                         </div>
 
@@ -103,12 +103,6 @@
             </div>
         </div>
 
-        <!-- <div class="row">
-            <div class="col-md-12 d-none" id="note">
-                <div style="text-align: center;"><b>Note <span class="error"> *</span> : Annual Report </b></div>
-            </div>
-
-        </div> -->
     </div>
 </div>
 </div>
@@ -123,10 +117,13 @@
         const currentYear = new Date().getFullYear();
         const dropdown = document.getElementById('start_date');
 
+        // Clear existing options
+        dropdown.innerHTML = '<option value="1">{{ __('carbon.select_year') }}</option>';
+
         for (let year = startYear; year <= currentYear; year++) {
             const option = document.createElement('option');
             option.value = year;
-            option.textContent = `FY ${year} - ${year + 1}`;
+            option.textContent = '{{ __('carbon.fy') }} ' + year + ' - ' + (year + 1);
             dropdown.appendChild(option);
         }
 
@@ -180,7 +177,7 @@
         var location = $('#location').val();
         var start_date = $('#start_date').val();
 
-        $('#btnExport').prop('disabled', true).text('Generating...');
+        $('#btnExport').prop('disabled', true).text('{{ __('carbon.generating') }}...');
 
         var form = $('<form>', {
             action: "{{ admin_url('carbon/monthly/generate_report3') }}",
@@ -217,46 +214,46 @@
 
         setTimeout(function() {
             form.remove();
-            $('#btnExport').prop('disabled', false).text('Excel');
+            $('#btnExport').prop('disabled', false).text('{{ __('common.excel') }}');
         }, 2000);
     }
 
-   function getstateDetailss(country_id) {
-    var country = country_id;
+    function getstateDetailss(country_id) {
+        var country = country_id;
 
-    if (country) {
-        $.ajax({
-            url: "{{ admin_url('carbon/location/ajax-list') }}/" + country + "/0",
-            type: 'GET',
-            dataType: 'json',
-            success: function(data) {
-                console.log(data);
+        if (country) {
+            $.ajax({
+                url: "{{ admin_url('carbon/location/ajax-list') }}/" + country + "/0",
+                type: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                    console.log(data);
 
-                $('#location').empty().append(
-                    '<option value="none">Select Location</option>' +
-                    '<option value="">Overall Location</option>'
-                );
-
-                $.each(data, function(key, value) {
-                    $('#location').append(
-                        '<option value="' + value.id + '">' + value.name + '</option>'
+                    $('#location').empty().append(
+                        '<option value="none">{{ __('carbon.select_location') }}</option>' +
+                        '<option value="">{{ __('carbon.overall_location') }}</option>'
                     );
-                });
 
-                $('#location').trigger('change');
-            },
-            error: function(xhr) {
-                alert('Error fetching Location. Please try again.');
-            }
-        });
-    } else {
-        $('#location').empty().append(
-            '<option value="none">Select Location</option>' +
-            '<option value="">Overall Location</option>'
-        );
-        $('#location').trigger('change');
+                    $.each(data, function(key, value) {
+                        $('#location').append(
+                            '<option value="' + value.id + '">' + value.name + '</option>'
+                        );
+                    });
+
+                    $('#location').trigger('change');
+                },
+                error: function(xhr) {
+                    alert('{{ __('carbon.fetch_error_location') }}');
+                }
+            });
+        } else {
+            $('#location').empty().append(
+                '<option value="none">{{ __('carbon.select_location') }}</option>' +
+                '<option value="">{{ __('carbon.overall_location') }}</option>'
+            );
+            $('#location').trigger('change');
+        }
     }
-}
 
     function loadhsebreakdown(country = '', location = '', start_date = '') {
         var data = {
@@ -293,7 +290,7 @@
         var location = $('#location').val();
         var start_date = $('#start_date').val();
 
-        $('#btnExport').prop('disabled', true).text('Generating...');
+        $('#pdfExport').prop('disabled', true).text('{{ __('carbon.generating') }}...');
 
         var form = $('<form>', {
             action: "{{ admin_url('carbon/monthly/scope3printPdf') }}",
@@ -330,7 +327,7 @@
 
         setTimeout(function() {
             form.remove();
-            $('#btnExport').prop('disabled', false).text('Excel');
+            $('#pdfExport').prop('disabled', false).text('{{ __('common.pdf') }}');
         }, 2000);
     }
 </script>

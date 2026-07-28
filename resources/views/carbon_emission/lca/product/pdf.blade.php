@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'LCA Product Master PDF')
+@section('title', __('carbon.product_pdf'))
 @section('pdf')
 
     <div style="width:100%;">

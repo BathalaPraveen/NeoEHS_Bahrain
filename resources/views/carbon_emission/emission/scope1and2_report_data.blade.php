@@ -17,7 +17,7 @@
                 <div class="icon-box bg-primary">
                     <i class="fa fa-cloud"></i>
                 </div>
-                <h6 class="mt-2">Net Emission</h6>
+                <h6 class="mt-2">{{ __('carbon.net_emission') }}</h6>
                 <h3 class="fw-bold text-primary">
                     {{ number_format($totalEmission, 0) }}
                 </h3>
@@ -33,11 +33,11 @@
                 <div class="icon-box bg-success">
                     <i class="fa fa-industry"></i>
                 </div>
-                <h6 class="mt-2">Total Production</h6>
+                <h6 class="mt-2">{{ __('carbon.total_production') }}</h6>
                 <h3 class="fw-bold text-success">
                     {{ number_format($totalProduction, 0) }}
                 </h3>
-                <small>Units</small>
+                <small>{{ __('carbon.units') }}</small>
             </div>
         </div>
     </div>
@@ -49,7 +49,7 @@
                 <div class="icon-box bg-danger">
                     <i class="fa fa-chart-line"></i>
                 </div>
-                <h6 class="mt-2">Emission Intensity</h6>
+                <h6 class="mt-2">{{ __('carbon.emission_intensity') }}</h6>
                 <h3 class="fw-bold text-danger">
                     {{ number_format($intensity, 2) }}
                 </h3>
@@ -66,22 +66,22 @@
 
         <thead>
             <tr>
-                <th>Data</th>
-                <th>FY {{ $year }} - {{ $year + 1 }}</th>
+                <th>{{ __('common.data') }}</th>
+                <th>{{ __('carbon.fy') }} {{ $year }} - {{ $year + 1 }}</th>
             </tr>
         </thead>
 
         <tbody>
             <tr>
-                <td>Net Emission</td>
+                <td>{{ __('carbon.net_emission') }}</td>
                 <td>{{ number_format($totalEmission, 0) }}</td>
             </tr>
             <tr>
-                <td>Total Production</td>
+                <td>{{ __('carbon.total_production') }}</td>
                 <td>{{ number_format($totalProduction, 0) }}</td>
             </tr>
             <tr>
-                <td>Emission Intensity</td>
+                <td>{{ __('carbon.emission_intensity') }}</td>
                 <td>{{ number_format($intensity, 2) }}</td>
             </tr>
         </tbody>
@@ -90,7 +90,7 @@
 </div>
 
 @else
-    <div class="text-center text-danger">No data found</div>
+    <div class="text-center text-danger">{{ __('common.no_data_found') }}</div>
 @endif
 
 <style>

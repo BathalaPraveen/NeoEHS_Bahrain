@@ -33,7 +33,6 @@ class SummaryController extends Controller
     {
         try {
             $summarydata = $this->particular->summarydata();
-            // dd($summarydata);
             $data = [
                 'scope1' => $summarydata['scope1'] ?? [],
                 'scope1_location_wise' => $summarydata['scope1_location_wise'] ?? [],
@@ -58,7 +57,7 @@ class SummaryController extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => 'Something went wrong while fetching summary data.'
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }

@@ -37,10 +37,10 @@ class Carbon_Location_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/location/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/location/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -52,7 +52,7 @@ class Carbon_Location_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $data = array(
@@ -99,7 +99,7 @@ class Carbon_Location_Controller extends Controller
                 'country' => 'required',
             ];
             $messages = [
-                'country' => 'Please enter the Country',
+                'country' => __('carbon.country_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -107,16 +107,16 @@ class Carbon_Location_Controller extends Controller
             }
             try {
                 $this->carbon_location->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/location/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/location/list'));
         }
     }
@@ -126,7 +126,6 @@ class Carbon_Location_Controller extends Controller
             $id = decryptId($request->id);
             $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
             $location_data  = $this->carbon_location->find($id);
-            // dd($location_data);
             $data = array(
                 'country' => $country,
                 'location_data' => $location_data,
@@ -143,7 +142,7 @@ class Carbon_Location_Controller extends Controller
                 'country' => 'required',
             ];
             $messages = [
-                'country' => 'Please enter the Country',
+                'country' => __('carbon.country_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -151,16 +150,16 @@ class Carbon_Location_Controller extends Controller
             }
             try {
                 $this->carbon_location->updates();
-                Session::flash('success', 'Your data has been updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/location/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/location/list'));
         }
     }
@@ -169,10 +168,10 @@ class Carbon_Location_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->carbon_location->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Location deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.location_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function Location_ExportPdf(Request $request)
@@ -180,18 +179,18 @@ class Carbon_Location_Controller extends Controller
         try {
             $allData = $this->carbon_location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Country',
-                'Location',
+                __('carbon.country'),
+                __('carbon.location'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Carbon Location Details",
+                'pagetitle' => __('carbon.location_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -200,7 +199,7 @@ class Carbon_Location_Controller extends Controller
             $view = view('carbon_emission.master.location.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Carbon Location.pdf";
+            $filename = __('carbon.location_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -212,12 +211,12 @@ class Carbon_Location_Controller extends Controller
         try {
             $allData = $this->carbon_location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Country',
-                'Location',
+                __('carbon.country'),
+                __('carbon.location'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -230,7 +229,7 @@ class Carbon_Location_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Carbon Location.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.location_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -245,7 +244,6 @@ class Carbon_Location_Controller extends Controller
         $country_id = decryptId($country_id);
         $id = decryptId($request->id);
         $locations = $this->carbon_location->ajaxList($country_id, $id);
-        // dd(   $locations);
         return response()->json($locations);
     }
 }

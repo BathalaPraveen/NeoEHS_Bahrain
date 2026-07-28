@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Carbon Production PDF')
+@section('title', __('carbon.usage_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
@@ -52,7 +52,7 @@
                             {{ $value->month }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{getUsername ($value->reported )}}
+                            {{ getUsername($value->reported) }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ Displaydateformat($value->created_at) }}

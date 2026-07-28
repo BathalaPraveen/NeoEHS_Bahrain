@@ -123,10 +123,10 @@ return [
     'description_entered_by_approver' => 'Description Entered by Approver',
 
     'assign_document_email_subject' => 'Document has been Assigned, details are as follows :',
-'assign_doc_update_email_subject' => 'Document has been Updated, details are as follows :',
-'manage_document_email_subject' => 'New Document has been created, details are as follows :',
-'manage_document_approved_subject' => 'Manage Document has been "Approved" and "Closed" the Document, details are as follows:',
-'manage_document_rejected_subject' => 'Manage Document has been "Rejected", details are as follows :',
+    'assign_doc_update_email_subject' => 'Document has been Updated, details are as follows :',
+    'manage_document_email_subject' => 'New Document has been created, details are as follows :',
+    'manage_document_approved_subject' => 'Manage Document has been "Approved" and "Closed" the Document, details are as follows:',
+    'manage_document_rejected_subject' => 'Manage Document has been "Rejected", details are as follows :',
 
 'status_drafted' => 'Drafted',
 'status_new_document' => 'New Document',

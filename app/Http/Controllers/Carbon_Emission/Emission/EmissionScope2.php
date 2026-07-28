@@ -36,14 +36,14 @@ class EmissionScope2 extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => 'Something went wrong while fetching data.'
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
     public function getScope2EmissionIntensityPdf(Request $request)
     {
         try {
-            $title = 'Scope 2 Emission Intensity Report';
+            $title = __('carbon.scope2_emission_intensity_report');
             $reportData = $this->carbon_usage->getScope2EmissionReport($request);
             if (
                 empty($reportData) ||
@@ -53,7 +53,7 @@ class EmissionScope2 extends Controller
                     $reportData['intensity'] == 0
                 )
             ) {
-                return redirect()->back()->with('error', 'No data found ');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $year = $request->start_date;
             $filters = [
@@ -71,7 +71,7 @@ class EmissionScope2 extends Controller
                 }
             }
             if ($request->location == '' || $request->location == 'all') {
-                $filters['location'] = 'Overall Location';
+                $filters['location'] = __('carbon.overall_location');
                 $filters['is_exist'] = true;
             } elseif (!empty($request->location)) {
                 $loc = DB::table(CAR_LOC_MAS)->where('id', $request->location)->first();
@@ -100,7 +100,7 @@ class EmissionScope2 extends Controller
             $view = view('carbon_emission.emission.scope2_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Scope 2 Emission Intensity Report.pdf";
+            $filename = __('carbon.scope2_emission_intensity_report') . ".pdf";
             return response($mpdf->Output($filename, 'S'))
                 ->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
@@ -112,7 +112,7 @@ class EmissionScope2 extends Controller
     public function getScope2EmissionIntensityExcel(Request $request)
     {
         try {
-            $title = 'Scope 2 Emission Intensity Report';
+            $title = __('carbon.scope2_emission_intensity_report');
             $reportData = $this->carbon_usage->getScope2EmissionReport($request);
             if (
                 empty($reportData) ||
@@ -122,7 +122,7 @@ class EmissionScope2 extends Controller
                     $reportData['intensity'] == 0
                 )
             ) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $year = $request->start_date;
             $filters = [
@@ -140,7 +140,7 @@ class EmissionScope2 extends Controller
                 }
             }
             if ($request->location == '' || $request->location == 'all') {
-                $filters['location'] = 'Overall Location';
+                $filters['location'] = __('carbon.overall_location');
                 $filters['is_exist'] = true;
             } elseif (!empty($request->location)) {
                 $loc = DB::table(CAR_LOC_MAS)->where('id', $request->location)->first();
@@ -158,38 +158,38 @@ class EmissionScope2 extends Controller
             $excelData[] = ['<style bgcolor="#BDD7EE">' . $title . '</style>'];
             $excelData[] = [' '];
             if ($filters['is_exist']) {
-                $excelData[] = ['Filter By:'];
+                $excelData[] = [__('common.filter_by') . ':'];
                 if ($filters['country']) {
-                    $excelData[] = ['Country : ' . $filters['country']];
+                    $excelData[] = [__('carbon.country') . ' : ' . $filters['country']];
                 }
                 if ($filters['location']) {
-                    $excelData[] = ['Location : ' . $filters['location']];
+                    $excelData[] = [__('carbon.location') . ' : ' . $filters['location']];
                 }
                 if ($filters['fromdate']) {
-                    $excelData[] = ['Start Date : ' . $filters['fromdate']];
+                    $excelData[] = [__('common.start_date') . ' : ' . $filters['fromdate']];
                 }
                 if ($filters['enddate']) {
-                    $excelData[] = ['End Date : ' . $filters['enddate']];
+                    $excelData[] = [__('common.end_date') . ' : ' . $filters['enddate']];
                 }
             }
             $excelData[] = [' '];
             $excelData[] = [
-                '<style bgcolor="#BDD7EE">Data</style>',
-                '<style bgcolor="#BDD7EE">FY ' . $year . ' - ' . ($year + 1) . '</style>'
+                '<style bgcolor="#BDD7EE">' . __('common.data') . '</style>',
+                '<style bgcolor="#BDD7EE">' . __('carbon.fy') . ' ' . $year . ' - ' . ($year + 1) . '</style>'
             ];
             $excelData[] = [
-                'Net Emission (t CO₂e)',
+                __('carbon.net_emission') . ' (t CO₂e)',
                 round($reportData['net_emission'], 0)
             ];
             $excelData[] = [
-                'Total Production (Units)',
+                __('carbon.total_production_units'),
                 round($reportData['total_production'], 0)
             ];
             $excelData[] = [
-                'Emission Intensity (t CO₂e / unit)',
+                __('carbon.emission_intensity') . ' (t CO₂e / unit)',
                 round($reportData['intensity'], 2)
             ];
-            $filename = "Scope 2 Emission Intensity Report.xlsx";
+            $filename = __('carbon.scope2_emission_intensity_report') . ".xlsx";
             return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
         } catch (\Exception $e) {
             return response()->json([

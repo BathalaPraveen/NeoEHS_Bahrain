@@ -43,12 +43,12 @@ class LCA_Report_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/lca/report/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/lca/report/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) . '"  data-login_id="' . encryptId($row->login_id) . '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
-                            $btn .= ' <a href="' . admin_url('carbon/lca/report/pdf/' . encryptId($row->id)) . '" class="" title="PDF">
+                            $btn .= ' <a href="' . admin_url('carbon/lca/report/pdf/' . encryptId($row->id)) . '" class="" title="' . __('common.pdf') . '">
                             <i class="fas fa-file-pdf"></i>
                             </a>';
                             return $btn;
@@ -61,7 +61,7 @@ class LCA_Report_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -101,16 +101,16 @@ class LCA_Report_Controller extends Controller
                 'footprint' => 'required|numeric|min:0'
             ];
            $messages = [
-                'year.required' => 'Year is required',
-                'year.integer' => 'Year must be a number',
-                'uom.required' => 'Please select UOM Name',
-                'product.required' => 'Please select Product Name',
-                'revision.required' => 'Revision is required',
-                'revision.integer' => 'Revision must be a number',
-                'revision.min' => 'Revision must be at least 1',
-                'footprint.required' => 'Foot Print is required',
-                'footprint.numeric' => 'Foot Print must be a number',
-                'footprint.min' => 'Foot Print cannot be negative',
+                'year.required' => __('carbon.year_required'),
+                'year.integer' => __('carbon.year_must_be_number'),
+                'uom.required' => __('carbon.uom_required'),
+                'product.required' => __('carbon.product_required'),
+                'revision.required' => __('carbon.revision_required'),
+                'revision.integer' => __('carbon.revision_must_be_number'),
+                'revision.min' => __('carbon.revision_min_one'),
+                'footprint.required' => __('carbon.footprint_required'),
+                'footprint.numeric' => __('carbon.footprint_must_be_number'),
+                'footprint.min' => __('carbon.footprint_cannot_negative'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -118,15 +118,15 @@ class LCA_Report_Controller extends Controller
             }
             try {
                 $this->report->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 report($ex);
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/lca/report/list'));
         } catch (Exception $ex) {
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/lca/report/list'));
         }
     }
@@ -163,16 +163,16 @@ class LCA_Report_Controller extends Controller
                 'footprint' => 'required|numeric|min:0'
             ];
             $messages = [
-                'year.required' => 'Year is required',
-                'year.integer' => 'Year must be a number',
-                'uom.required' => 'Please select UOM Name',
-                'product.required' => 'Please select Product Name',
-                'revision.required' => 'Revision is required',
-                'revision.integer' => 'Revision must be a number',
-                'revision.min' => 'Revision must be at least 1',
-                'footprint.required' => 'Foot Print is required',
-                'footprint.numeric' => 'Foot Print must be a number',
-                'footprint.min' => 'Foot Print cannot be negative',
+                'year.required' => __('carbon.year_required'),
+                'year.integer' => __('carbon.year_must_be_number'),
+                'uom.required' => __('carbon.uom_required'),
+                'product.required' => __('carbon.product_required'),
+                'revision.required' => __('carbon.revision_required'),
+                'revision.integer' => __('carbon.revision_must_be_number'),
+                'revision.min' => __('carbon.revision_min_one'),
+                'footprint.required' => __('carbon.footprint_required'),
+                'footprint.numeric' => __('carbon.footprint_must_be_number'),
+                'footprint.min' => __('carbon.footprint_cannot_negative'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -180,16 +180,16 @@ class LCA_Report_Controller extends Controller
             }
             try {
                 $this->report->updates($id);
-                Session::flash('success', 'Your data has been updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/lca/report/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/lca/report/list'));
         }
     }
@@ -200,7 +200,7 @@ class LCA_Report_Controller extends Controller
             $LcaReportData = $this->report->find($id);
             $data = array(
                 'LcaReportData' => $LcaReportData,
-                'pagetitle' => "Product Carbon Footprint",
+                'pagetitle' => __('carbon.product_carbon_footprint'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -209,7 +209,7 @@ class LCA_Report_Controller extends Controller
             $view = view('carbon_emission.lca.report.action_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "LCA Report.pdf";
+            $filename = __('carbon.lca_report_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -221,11 +221,11 @@ class LCA_Report_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->report->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'LCA Report deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.lca_report_deleted_success')], 200);
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
  public function ExportExcel(Request $request)
@@ -233,14 +233,14 @@ class LCA_Report_Controller extends Controller
         try {
             $allData = $this->report->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Product',
-                'UOM',
-                'Foot Print',
-                'Year',
+                __('carbon.product'),
+                __('carbon.uom'),
+                __('carbon.footprint'),
+                __('carbon.year'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -255,7 +255,7 @@ class LCA_Report_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('LCA Report.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.lca_report_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -269,20 +269,20 @@ class LCA_Report_Controller extends Controller
         try {
             $allData = $this->report->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                  __("common.sno"),
-                'Product',
-                'UOM',
-                'Foot Print',
-                'Year',
+                __('carbon.product'),
+                __('carbon.uom'),
+                __('carbon.footprint'),
+                __('carbon.year'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "LCA Report Details",
+                'pagetitle' => __('carbon.lca_report_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -291,7 +291,7 @@ class LCA_Report_Controller extends Controller
             $view = view('carbon_emission.lca.report.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "LCA Report.pdf";
+            $filename = __('carbon.lca_report_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

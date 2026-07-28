@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit LCA Report')
+@section('title', __('carbon.lca_report_edit'))
 @section('pageurl', admin_url('carbon/lca/report/list'))
 @section('content')
  <div class="main-content app-content">
@@ -13,10 +13,10 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
 
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">LCA</li>
-                            <li class="breadcrumb-item" aria-current="page">LCA Report</li>
-                            <li class="breadcrumb-item active" aria-current="page">LCA Report Edit</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca_report') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.lca_report_edit') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -31,7 +31,7 @@
 
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit LCA Report</h5>
+                                            <h5 class="card-title">{{ __('carbon.lca_report_edit') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('carbon/lca/report/list') }}"></x-button-back>
@@ -50,19 +50,18 @@
                                          <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
-                                                style="color:white; font-size:18px;" id="card-header-box">Basic
-                                                Details</label>
+                                                style="color:white; font-size:18px;" id="card-header-box">{{ __('common.basic_detail') }}</label>
 
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label">Reported By</label>
+                                                    <label class="form-label">{{ __('carbon.reported_by') }}</label>
                                                     <input type="text" readonly name="DES_NAME" id='DES_NAME'
                                                         class="form-control" value="{{ $username }}">
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label">Reported Date & Time</label>
+                                                    <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                     <input type="text" readonly name="reported_date" id='reported_date'
                                                         class="form-control"
                                                         value="{{ Displaydatetimeformat($reportdata->date) }}">
@@ -74,9 +73,9 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Select Year</label>
+                                                    <label class="form-label require">{{ __('carbon.select_year') }}</label>
                                                     <select class="form-control select2" id="year" name="year">
-                                                        <option value="" selected>Select Year</option>
+                                                        <option value="" selected>{{ __('carbon.select_year') }}</option>
                                                     </select>
                                                     <span id="year_error" class="error-message"></span>
                                                 </div>
@@ -87,16 +86,15 @@
                                        <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
-                                                style="color:white; font-size:18px;" id="card-header-box">LCA
-                                                Details</label>
+                                                style="color:white; font-size:18px;" id="card-header-box">{{ __('carbon.lca_details') }}</label>
 
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">UOM Name</label>
-                                                    <select name="uom" id="uom" class=" form-control select2"
+                                                    <label class="form-label require">{{ __('carbon.uom_name') }}</label>
+                                                    <select name="uom" id="uom" class="form-control select2"
                                                         style="width: 100%">
                                                         <option value="">
-                                                            Select UOM</option>
+                                                            {{ __('carbon.select_uom') }}</option>
 
                                                          @foreach ($uomList as $uom)
                                                             <option value="{{ encryptId($uom->id) }}"
@@ -110,28 +108,28 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Product Name</label>
-                                                    <select name="product" id="product" class=" form-control select2"
+                                                    <label class="form-label require">{{ __('carbon.product_name') }}</label>
+                                                    <select name="product" id="product" class="form-control select2"
                                                         style="width: 100%">
                                                         <option value="">
-                                                            Select Product Name</option>
+                                                            {{ __('carbon.select_product_name') }}</option>
                                                     </select>
                                                     <span class="text-danger product_error" style="font-size: 12px;"></span>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Revision</label>
+                                                    <label class="form-label require">{{ __('carbon.revision') }}</label>
                                                     <input type="text" name="revision" id="revision"
-                                                        class="form-control" placeholder="Enter Revision" value="{{ $reportdata->revision}}">
+                                                        class="form-control" placeholder="{{ __('carbon.enter_revision') }}" value="{{ $reportdata->revision}}">
                                                     <span class="invalid-feedback" id="revision_error"></span>
                                                 </div>
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Foot Print</label>
+                                                    <label class="form-label require">{{ __('carbon.footprint') }}</label>
                                                     <input type="text" name="footprint" id="footprint"
-                                                        class="form-control" placeholder="Enter Foot Print"value="{{ $reportdata->footprint}}">
+                                                        class="form-control" placeholder="{{ __('carbon.enter_footprint') }}" value="{{ $reportdata->footprint}}">
                                                     <span class="invalid-feedback" id="footprint_error"></span>
                                                 </div>
                                             </div>
@@ -193,7 +191,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#product').empty().append(
-                                '<option value="">Select Product Name</option>');
+                                '<option value="">{{ __('carbon.select_product_name') }}</option>');
                             $.each(data, function(key, value) {
                                 $('#product').append('<option value="' + value.id +
                                     '">' +
@@ -203,11 +201,11 @@
                             $('#product').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('Error fetching Product Name. Please try again.');
+                            alert('{{ __('carbon.error_fetching_product_name') }}');
                         }
                     });
                 } else {
-                    $('#product').empty().append('<option value="">Select Product Name</option>');
+                    $('#product').empty().append('<option value="">{{ __('carbon.select_product_name') }}</option>');
                     $('#product').trigger('change.');
                 }
             });
@@ -234,7 +232,7 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#product').empty().append(
-                                '<option value="">Select Product Name</option>');
+                                '<option value="">{{ __('carbon.select_product_name') }}</option>');
                             $.each(data, function(key, value) {
                                 var selected = (value.id == preselectedUomId) ?
                                     'selected' : '';
@@ -245,7 +243,7 @@
                         }
                     });
                 } else {
-                    $('#product').empty().append('<option value="">Select Product Name</option>');
+                    $('#product').empty().append('<option value="">{{ __('carbon.select_product_name') }}</option>');
                 }
             }
         });
@@ -256,12 +254,12 @@
             const currentYear = new Date().getFullYear();
             const dropdown = document.getElementById('year');
 
-            dropdown.innerHTML = '<option value="">Select Year</option>';
+            dropdown.innerHTML = '<option value="">{{ __('carbon.select_year') }}</option>';
 
             for (let year = startYear; year <= currentYear; year++) {
                 const option = document.createElement('option');
                 option.value = year;
-                option.textContent = `FY ${year} - ${year + 1}`;
+                option.textContent = `{{ __('carbon.fy') }} ${year} - ${year + 1}`;
 
                 if (selectedyear == year) option.selected = true;
 
@@ -301,22 +299,22 @@
 
                 messages: {
                     year: {
-                        required: "Year is required",
-                        digits: "Invalid year"
+                        required: "{{ __('carbon.year_required') }}",
+                        digits: "{{ __('carbon.invalid_year') }}"
                     },
                     uom: {
-                        required: "UOM Name is Required",
+                        required: "{{ __('carbon.uom_required') }}",
                     },
                     product: {
-                        required: "Product Name is Required",
+                        required: "{{ __('carbon.product_required') }}",
                     },
                     revision: {
-                        required: "Revision is Required",
-                        digits: "Only numbers allowed"
+                        required: "{{ __('carbon.revision_required') }}",
+                        digits: "{{ __('carbon.only_numbers_allowed') }}"
                     },
                     footprint: {
-                        required: "Footprint is Required",
-                        number: "Only numeric values allowed"
+                        required: "{{ __('carbon.footprint_required') }}",
+                        number: "{{ __('carbon.only_numeric_allowed') }}"
                     }
                 },
                 errorElement: 'span',

@@ -29,18 +29,18 @@
             <thead>
                 <tr>
                     <th style="width: 250px; text-align: center; background-color: #f2f2f2 !important;">
-                        PARTICULARS (t CO₂e)
+                        {{ __('carbon.particulars_tco2e') }}
                     </th>
 
                     @if(!empty($uniqueYears))
                         @foreach($uniqueYears as $year)
                             <th style="text-align: center; background-color: #f2f2f2 !important;">
-                            FY {{ $financialYearLabel }}
+                            {{ __('carbon.fy') }} {{ $financialYearLabel }}
                             </th>
                         @endforeach
                     @else
                         <th style="text-align: center; background-color: #f2f2f2 !important;">
-                            No Data Found
+                            {{ __('common.no_data_found') }}
                         </th>
                     @endif
                 </tr>
@@ -104,7 +104,7 @@
 
             <tfoot>
                 <tr style="font-weight: bold; background-color: #f2f2f2;">
-                    <td style="text-align: right; background-color: #f2f2f2 !important;">Total</td>
+                    <td style="text-align: right; background-color: #f2f2f2 !important;">{{ __('common.total') }}</td>
 
                     @if(!empty($uniqueYears))
                         @foreach($uniqueYears as $year)
@@ -120,7 +120,7 @@
         </table>
     </div>
 @else
-    <div class="text-center text-danger">No data found</div>
+    <div class="text-center text-danger">{{ __('common.no_data_found') }}</div>
 @endif
 
 <style>
@@ -144,4 +144,4 @@
     .table-bordered td {
         vertical-align: middle;
     }
-</style>
+</style> 
