@@ -82,8 +82,8 @@ class ProductController extends Controller
                 'product' => 'required',
             ];
             $messages = [
-                'uom_id.required' => __('carbon.please_enter_uom_name'),
-                'product.required' => __('carbon.please_enter_product_name'),
+                'uom_id.required' => __('carbon.uom_name_required'),
+                'product.required' => __('carbon.product_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -126,8 +126,8 @@ class ProductController extends Controller
                 'product' => 'required',
             ];
             $messages = [
-                'uom_id.required' => __('carbon.please_enter_uom_name'),
-                'product.required' => __('carbon.please_enter_product_name'),
+                'uom_id.required' => __('carbon.uom_name_required'),
+                'product.required' => __('carbon.product_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -158,7 +158,7 @@ class ProductController extends Controller
         try {
             $allData = $this->product->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
@@ -176,7 +176,7 @@ class ProductController extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.lca_product_master_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.lca_product_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -190,7 +190,7 @@ class ProductController extends Controller
         try {
             $allData = $this->product->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                  __("common.sno"),
@@ -201,7 +201,7 @@ class ProductController extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.lca_product_pdf_details_title'),
+                'pagetitle' => __('carbon.lca_product_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -210,7 +210,7 @@ class ProductController extends Controller
             $view = view('carbon_emission.lca.product.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.lca_product_master_pdf_filename');
+            $filename = __('carbon.lca_product_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

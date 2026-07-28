@@ -310,10 +310,12 @@ return [
     'irrelevant' => 'Irrelevant',
     'waiting_for_approval' => 'Waiting For Approval',
     'rejected_approver' => 'Rejected - Approver',
-    
-// g
+
+    // g
     'status_req' => 'Status is required.',
 
     'uploads' => 'Uploads',
     'des' => 'Designation',
+    // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
+    'scope1and2and3_emission_intensity_report' => 'Scope 1 and Scope 2 and Scope 3 Emission Intensity Report',
 ];

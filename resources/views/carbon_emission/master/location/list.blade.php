@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Location List')
+@section('title', __('carbon.location_list'))
 @section('pageurl', admin_url('carbon/location/list'))
 @section('content')
 
@@ -13,9 +13,9 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                    <li class="breadcrumb-item" aria-current="page">Master</li>
-                    <li class="breadcrumb-item active" aria-current="page">Location</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.location') }}</li>
                 </ol>
             </nav>
         </div>
@@ -27,7 +27,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Location List</h5>
+                            <h5 class="card-title">{{ __('carbon.location_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('carbon/location/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -42,8 +42,8 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Country</th>
-                                        <th>Location</th>
+                                        <th>{{ __('carbon.country') }}</th>
+                                        <th>{{ __('carbon.location') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -104,7 +104,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'country',
                         name: 'country',

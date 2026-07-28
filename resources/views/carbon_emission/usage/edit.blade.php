@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Usage')
+@section('title', __('carbon.usage_edit'))
 @section('pageurl', admin_url('carbon/usage/list'))
 @section('content')
     <style>
@@ -37,10 +37,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
                             <li class="breadcrumb-item active" aria-current="page"><a
-                                    href="{{ admin_url('carbon/usage/list') }}">Usage List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Edit Usage</li>
+                                    href="{{ admin_url('carbon/usage/list') }}">{{ __('carbon.usage_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.usage_edit') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -54,7 +54,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Usage</h5>
+                                            <h5 class="card-title">{{ __('carbon.usage_edit') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('carbon/usage/list') }}"></x-button-back>
@@ -62,7 +62,6 @@
                                     </div>
                                 </div>
                                 <hr />
-                                {{-- @dd($carbonusagedatas); --}}
                                 <form id="usageadd" novalidate method="POST"
                                     action="{{ admin_url('carbon/usage/update') }}" autocomplete="off"
                                     enctype="multipart/form-data" novalidate>
@@ -70,12 +69,11 @@
                                     <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
-                                                style="color:white; font-size:18px;" id="card-header-box">Basic
-                                                Details</label>
+                                                style="color:white; font-size:18px;" id="card-header-box">{{ __('carbon.basic_details') }}</label>
                                         <input type="hidden"name='id' value='{{ $carbonusagedatas->id }}'>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label">Reported By</label>
+                                                    <label class="form-label">{{ __('carbon.reported_by') }}</label>
                                                     <input type="text" readonly name="reported_byname"
                                                         id='reported_byname' class="form-control"
                                                         value="{{ getUsername($carbonusagedatas->reported) }}">
@@ -88,7 +86,7 @@
                                                 class="form-control" value="{{ Displaydatetimeformat($currentDateTime) }}">
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label">Reported Date & Time</label>
+                                                    <label class="form-label">{{ __('carbon.reported_date_time') }}</label>
                                                     <input type="text" readonly name="reported_date" id='reported_date'
                                                         class="form-control"
                                                         value="{{ Displaydatetimeformat($carbonusagedatas->date) }}">
@@ -97,10 +95,10 @@
                                             </div>
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
-                                                     <label class="form-label require">Month</label>
+                                                     <label class="form-label require">{{ __('carbon.month') }}</label>
                                                     <input type="text" name="monthPicker" id="monthPicker"
                                                         class="form-control" value="{{ $carbonusagedatas->month }}"
-                                                        placeholder="Select Month">
+                                                        placeholder="{{ __('carbon.select_month') }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -108,14 +106,13 @@
                                     <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
-                                                style="color:white; font-size:18px;" id="card-header-box">Usage
-                                                Details</label>
+                                                style="color:white; font-size:18px;" id="card-header-box">{{ __('carbon.usage_details') }}</label>
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Category</label>
-                                                    <select name="category" id="category" class=" form-control select2"
+                                                    <label class="form-label require">{{ __('carbon.category') }}</label>
+                                                    <select name="category" id="category" class="form-control select2"
                                                         style="width: 100%">
-                                                        <option value="">Select Category
+                                                        <option value="">{{ __('carbon.select_category') }}
                                                         </option>
                                                         @foreach ($categoryList as $category)
                                                             <option value="{{ encryptId($category->id) }}"
@@ -129,10 +126,10 @@
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Sub Category</label>
+                                                    <label class="form-label require">{{ __('carbon.subcategory') }}</label>
                                                     <select name="subcategory" id="subcategory"
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Sub Category
+                                                        class="form-control select2" style="width: 100%">
+                                                        <option value="">{{ __('carbon.select_sub_category') }}
                                                         </option>
 
                                                     </select>
@@ -142,10 +139,10 @@
                                             </div>
                                             <div class="col-md-4 mb-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Sub Category Data</label>
+                                                    <label class="form-label require">{{ __('carbon.subcategory_data') }}</label>
                                                     <select name="subcategorydata" id="subcategorydata"
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Sub Category
+                                                        class="form-control select2" style="width: 100%">
+                                                        <option value="">{{ __('carbon.select_sub_category_data') }}
                                                         </option>
 
                                                     </select>
@@ -156,10 +153,10 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Country</label>
-                                                    <select name="country" id="country" class=" form-control select2"
+                                                    <label class="form-label require">{{ __('carbon.country') }}</label>
+                                                    <select name="country" id="country" class="form-control select2"
                                                         style="width: 100%">
-                                                        <option value="">Select Country</option>
+                                                        <option value="">{{ __('carbon.select_country') }}</option>
 
                                                         @foreach ($country as $cou)
                                                             <option value="{{ encryptId($cou->id) }}"
@@ -171,20 +168,20 @@
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                                    <label class="form-label require">{{ __('carbon.location_name') }}</label>
                                                     <select name="carbon_location" id="carbon_location"
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Location</option>
+                                                        class="form-control select2" style="width: 100%">
+                                                        <option value="">{{ __('carbon.select_location') }}</option>
                                                     </select>
                                                 </div>
                                             </div>
 
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Particular </label>
+                                                    <label class="form-label require">{{ __('carbon.particular_name') }}</label>
                                                     <select name="carbon_particular" id="carbon_particular"
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select Particular </option>
+                                                        class="form-control select2" style="width: 100%">
+                                                        <option value="">{{ __('carbon.select_particular') }}</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -193,100 +190,100 @@
                                                 <input type="hidden" id="uom" name="uom">
                                                 <!-- UOM -->
                                                 <div class="col-md-4">
-                                                    <label class="form-label">UOM</label>
+                                                    <label class="form-label">{{ __('carbon.uom') }}</label>
                                                     <input type="text" id="uom_display" name="uom_display"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- MT -->
                                                 <div class="col-md-4" id="mtField" style="display:none;">
-                                                    <label class="form-label">MT Conversion</label>
+                                                    <label class="form-label">{{ __('carbon.mt_conversion') }}</label>
                                                     <input type="text" id="mt_value" name="mt_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- GJ -->
                                                 <div class="col-md-4" id="gjField" style="display:none;">
-                                                    <label class="form-label">GJ Conversion</label>
+                                                    <label class="form-label">{{ __('carbon.gj_conversion') }}</label>
                                                     <input type="text" id="gj_value"name="gj_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- USD -->
                                                 <div class="col-md-4" id="usdField" style="display:none;">
-                                                    <label class="form-label">USD Conversion</label>
+                                                    <label class="form-label">{{ __('carbon.usd_conversion') }}</label>
                                                     <input type="text" id="usd_value"name="usd_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- EF CO2 -->
                                                 <div class="col-md-4">
-                                                    <label class="form-label">Emission Factor (CO2)</label>
+                                                    <label class="form-label">{{ __('carbon.emission_factor_co2') }}</label>
                                                     <input type="text" id="ef_value"name="ef_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- EF CH4 -->
                                                 <div class="col-md-4">
-                                                    <label class="form-label">Emission Factor (CH4)</label>
+                                                    <label class="form-label">{{ __('carbon.emission_factor_ch4') }}</label>
                                                     <input type="text" id="ch_ef_value"name="ch_ef_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- EF N2O -->
                                                 <div class="col-md-4">
-                                                    <label class="form-label">Emission Factor (N2O)</label>
+                                                    <label class="form-label">{{ __('carbon.emission_factor_n2o') }}</label>
                                                     <input type="text" id="n_ef_value"name="n_ef_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- Database -->
                                                 <div class="col-md-6">
-                                                    <label class="form-label">Database Details</label>
+                                                    <label class="form-label">{{ __('carbon.database_details') }}</label>
                                                     <input type="text" id="db_value"name="db_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- Activity -->
                                                 <div class="col-md-6">
-                                                    <label class="form-label">Activity Details</label>
+                                                    <label class="form-label">{{ __('carbon.activity_details') }}</label>
                                                     <input type="text" id="activity_value"name="activity_value"
                                                         class="form-control" readonly>
                                                 </div>
 
                                                 <!-- Note -->
                                                 <div class="col-md-12">
-                                                    <label class="form-label">Note</label>
+                                                    <label class="form-label">{{ __('common.note') }}</label>
                                                     <textarea id="description"name="description" class="form-control" rows="3" readonly></textarea>
                                                 </div>
 
                                                 <div class="col-md-4">
-                                                    <label class="form-label require">Usage Quantity</label>
+                                                    <label class="form-label require">{{ __('carbon.usage_quantity') }}</label>
                                                     <input type="number" step="any" id="usage_qty" name="usage_qty"
-                                                        class="form-control">
+                                                        class="form-control" value="{{ $carbonusagedatas->usage_number }}">
                                                 </div>
                                                 <div class="col-md-4">
                                                    <label id="co2_label">tCO₂ / GJ</label>
                                                     <input type="text" id="co2_result"name="co2_result"
-                                                        class="form-control" readonly>
+                                                        class="form-control" readonly value="{{ $carbonusagedatas->co2_result }}">
                                                 </div>
 
-                                                <div class="col-md-4">
-                                                    <label>CH₄</label>
+                                                <div class="col-md-4" id="ch4_block">
+                                                    <label>{{ __('carbon.ch4') }}</label>
                                                     <input type="text" id="ch4_result"name="ch4_result"
-                                                        class="form-control" readonly>
+                                                        class="form-control" readonly value="{{ $carbonusagedatas->ch4_result }}">
                                                 </div>
 
-                                                <div class="col-md-4">
-                                                    <label>N₂O</label>
+                                                <div class="col-md-4" id="n2o_block">
+                                                    <label>{{ __('carbon.n2o') }}</label>
                                                     <input type="text" id="n2o_result"name="n2o_result"
-                                                        class="form-control" readonly>
+                                                        class="form-control" readonly value="{{ $carbonusagedatas->n2o_result }}">
                                                 </div>
 
                                                 <div class="col-md-4">
-                                                    <label>Total Emission</label>
+                                                    <label>{{ __('carbon.total_emission') }}</label>
                                                     <input type="text" id="total_emission"name="total_emission"
-                                                        class="form-control" readonly>
+                                                        class="form-control" readonly value="{{ $carbonusagedatas->overall_result }}">
                                                 </div>
                                             </div>
 
@@ -352,7 +349,7 @@
 
             function loadSubCategory(categoryId, selectedId = '', callback = null) {
                 $.get("{{ admin_url('carbon/ajax-list') }}/" + categoryId, function(res) {
-                    $('#subcategory').html('<option value="">Select Sub Category</option>');
+                    $('#subcategory').html('<option value="">{{ __('carbon.select_sub_category') }}</option>');
                     $.each(res.subcategoryList, function(k, v) {
                         let sel = (v.id == selectedId) ? 'selected' : '';
                         $('#subcategory').append(
@@ -364,7 +361,7 @@
 
             function loadSubCategoryData(id, selectedId = '', callback = null) {
                 $.get("{{ admin_url('carbon/getsubcatdata') }}/" + id, function(res) {
-                    $('#subcategorydata').html('<option value="">Select Sub Category Data</option>');
+                    $('#subcategorydata').html('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
                     $.each(res.subcategorydataList, function(k, v) {
                         let sel = (v.id == selectedId) ? 'selected' : '';
                         $('#subcategorydata').append(
@@ -376,7 +373,7 @@
 
             function loadLocation(countryId, selectedId = '', callback = null) {
                 $.get("{{ admin_url('carbon/location/ajax-list') }}/" + countryId + "/0", function(res) {
-                    $('#carbon_location').html('<option value="">Select Location</option>');
+                    $('#carbon_location').html('<option value="">{{ __('carbon.select_location') }}</option>');
                     $.each(res, function(k, v) {
                         let sel = (v.id == selectedId) ? 'selected' : '';
                         $('#carbon_location').append(
@@ -395,7 +392,7 @@
                     $.get("{{ admin_url('carbon/location/getparticulardata') }}/" + loc + "/" + subdata, function(
                         res) {
 
-                        $('#carbon_particular').html('<option value="">Select Particular</option>');
+                        $('#carbon_particular').html('<option value="">{{ __('carbon.select_particular') }}</option>');
 
                         $.each(res.carbon_particularList, function(k, v) {
                             let sel = (v.id == selectedId) ? 'selected' : '';
@@ -483,9 +480,9 @@
             function resetAllFields() {
 
                 // ONLY CATEGORY RELATED
-                $('#subcategory').html('<option value="">Select Sub Category</option>');
-                $('#subcategorydata').html('<option value="">Select Sub Category Data</option>');
-                $('#carbon_particular').html('<option value="">Select Particular</option>');
+                $('#subcategory').html('<option value="">{{ __('carbon.select_sub_category') }}</option>');
+                $('#subcategorydata').html('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
+                $('#carbon_particular').html('<option value="">{{ __('carbon.select_particular') }}</option>');
 
                 // ❌ DO NOT RESET LOCATION HERE
                 // ❌ DO NOT RESET COUNTRY
@@ -532,8 +529,8 @@
                 let subId = $(this).val();
 
                 // Always reset dependent fields
-                $('#subcategorydata').html('<option value="">Select Sub Category Data</option>');
-                $('#carbon_particular').html('<option value="">Select Particular</option>');
+                $('#subcategorydata').html('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
+                $('#carbon_particular').html('<option value="">{{ __('carbon.select_particular') }}</option>');
                 $('#dynamicFields').hide();
 
                 if (!subId) {
@@ -553,7 +550,7 @@
 
                 let subDataId = $(this).val();
 
-                $('#carbon_particular').html('<option value="">Select Particular</option>');
+                $('#carbon_particular').html('<option value="">{{ __('carbon.select_particular') }}</option>');
                 $('#dynamicFields').hide();
 
                 if (!subDataId) {
@@ -567,8 +564,8 @@
                 let countryId = $(this).val();
 
                 // Always reset location + particular
-                $('#carbon_location').html('<option value="">Select Location</option>');
-                $('#carbon_particular').html('<option value="">Select Particular</option>');
+                $('#carbon_location').html('<option value="">{{ __('carbon.select_location') }}</option>');
+                $('#carbon_particular').html('<option value="">{{ __('carbon.select_particular') }}</option>');
                 $('#dynamicFields').hide();
 
                 if (!countryId) {
@@ -581,7 +578,7 @@
             });
             $('#carbon_location').change(function() {
 
-                $('#carbon_particular').html('<option value="">Select Particular</option>');
+                $('#carbon_particular').html('<option value="">{{ __('carbon.select_particular') }}</option>');
                 $('#dynamicFields').hide();
 
                 loadParticulars();
@@ -738,30 +735,30 @@
 
                 messages: {
                     monthPicker: {
-                        required: "Month is required"
+                        required: "{{ __('carbon.month_required') }}"
                     },
                     category: {
-                        required: "Category is required"
+                        required: "{{ __('carbon.category_required') }}"
                     },
                     subcategory: {
-                        required: "Sub Category is required"
+                        required: "{{ __('carbon.subcategory_required') }}"
                     },
                     subcategorydata: {
-                        required: "Sub Category Data is required"
+                        required: "{{ __('carbon.subcategory_data_required') }}"
                     },
                     country: {
-                        required: "Country is required"
+                        required: "{{ __('carbon.country_required') }}"
                     },
                     carbon_location: {
-                        required: "Location is required"
+                        required: "{{ __('carbon.location_required') }}"
                     },
                     carbon_particular: {
-                        required: "Particular is required"
+                        required: "{{ __('carbon.particular_required') }}"
                     },
                     usage_qty: {
-                        required: "Usage Quantity is required",
-                        number: "Enter valid number",
-                        min: "Negative values not allowed"
+                        required: "{{ __('carbon.usage_quantity_required') }}",
+                        number: "{{ __('carbon.enter_valid_number') }}",
+                        min: "{{ __('carbon.negative_values_not_allowed') }}"
                     }
                 },
 

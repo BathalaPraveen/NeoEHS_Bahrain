@@ -36,14 +36,14 @@ class EmissionScope1 extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_data')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
     public function getScope1EmissionIntensityPdf(Request $request)
     {
         try {
-            $title = __('carbon.scope1_emission_intensity_report_title');
+            $title = __('carbon.scope1_emission_intensity_report');
             $reportData = $this->carbon_usage->getScope1EmissionReport($request);
             if (
                 empty($reportData) ||
@@ -53,7 +53,7 @@ class EmissionScope1 extends Controller
                     $reportData['intensity'] == 0
                 )
             ) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $year = $request->start_date;
             $filters = [
@@ -100,7 +100,7 @@ class EmissionScope1 extends Controller
             $view = view('carbon_emission.emission.scope1_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.scope1_emission_pdf_filename');
+            $filename = __('carbon.scope1_emission_intensity_report') . ".pdf";
             return response($mpdf->Output($filename, 'S'))
                 ->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
@@ -112,7 +112,7 @@ class EmissionScope1 extends Controller
     public function getScope1EmissionIntensityExcel(Request $request)
     {
         try {
-            $title = __('carbon.scope1_emission_intensity_report_title');
+            $title = __('carbon.scope1_emission_intensity_report');
             $reportData = $this->carbon_usage->getScope1EmissionReport($request);
             if (
                 empty($reportData) ||
@@ -122,7 +122,7 @@ class EmissionScope1 extends Controller
                     $reportData['intensity'] == 0
                 )
             ) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $year = $request->start_date;
             $filters = [
@@ -158,27 +158,27 @@ class EmissionScope1 extends Controller
             $excelData[] = ['<style bgcolor="#BDD7EE">' . $title . '</style>'];
             $excelData[] = [' '];
             if ($filters['is_exist']) {
-                $excelData[] = [__('carbon.filter_by')];
+                $excelData[] = [__('common.filter_by') . ':'];
                 if ($filters['country']) {
-                    $excelData[] = [__('carbon.country_label') . $filters['country']];
+                    $excelData[] = [__('carbon.country') . ' : ' . $filters['country']];
                 }
                 if ($filters['location']) {
-                    $excelData[] = [__('carbon.location_label') . $filters['location']];
+                    $excelData[] = [__('carbon.location') . ' : ' . $filters['location']];
                 }
                 if ($filters['fromdate']) {
-                    $excelData[] = [__('carbon.start_date_label') . $filters['fromdate']];
+                    $excelData[] = [__('common.start_date') . ' : ' . $filters['fromdate']];
                 }
                 if ($filters['enddate']) {
-                    $excelData[] = [__('carbon.end_date_label') . $filters['enddate']];
+                    $excelData[] = [__('common.end_date') . ' : ' . $filters['enddate']];
                 }
             }
             $excelData[] = [' '];
             $excelData[] = [
-                '<style bgcolor="#BDD7EE">' . __('carbon.data_label') . '</style>',
-                '<style bgcolor="#BDD7EE">FY ' . $year . ' - ' . ($year + 1) . '</style>'
+                '<style bgcolor="#BDD7EE">' . __('common.data') . '</style>',
+                '<style bgcolor="#BDD7EE">' . __('carbon.fy') . ' ' . $year . ' - ' . ($year + 1) . '</style>'
             ];
             $excelData[] = [
-                __('carbon.net_emission_tco2e'),
+                __('carbon.net_emission') . ' (t CO₂e)',
                 round($reportData['net_emission'], 0)
             ];
             $excelData[] = [
@@ -186,10 +186,10 @@ class EmissionScope1 extends Controller
                 round($reportData['total_production'], 0)
             ];
             $excelData[] = [
-                __('carbon.emission_intensity_unit'),
+                __('carbon.emission_intensity') . ' (t CO₂e / unit)',
                 round($reportData['intensity'], 2)
             ];
-            $filename = __('carbon.scope1_emission_excel_filename');
+            $filename = __('carbon.scope1_emission_intensity_report') . ".xlsx";
             return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
         } catch (\Exception $e) {
             return response()->json([

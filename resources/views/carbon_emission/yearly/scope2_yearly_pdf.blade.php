@@ -1,6 +1,6 @@
 @extends('admin.layouts.pdf-layout')
 
-@section('title', 'Scope 2 Yearly Report')
+@section('title', __('carbon.scope2_yearly_report'))
 
 @section('styles')
 
@@ -75,26 +75,26 @@
         text-align: center;
     }
 </style>
-<div class="container-bg">Scope 2 Yearly Report</div>
+<div class="container-bg">{{ __('carbon.scope2_yearly_report') }}</div>
 
 @if($filters['is_exist'])
 <div class="filters">
-    <strong>Filter By:</strong>
+    <strong>{{ __('common.filter_by') }}:</strong>
 
     @if(!empty($filters['country']))
-    <p>Country : {{ $filters['country'] }}</p>
+    <p>{{ __('carbon.country') }} : {{ $filters['country'] }}</p>
     @endif
 
     @if(!empty($filters['location']))
-    <p>Location : {{ $filters['location'] }}</p>
+    <p>{{ __('carbon.location') }} : {{ $filters['location'] }}</p>
     @endif
 
     @if(!empty($filters['fromdate']))
-    <p>Start Date : {{ $filters['fromdate'] }}</p>
+    <p>{{ __('common.start_date') }} : {{ $filters['fromdate'] }}</p>
     @endif
 
     @if(!empty($filters['enddate']))
-    <p>End Date : {{ $filters['enddate'] }}</p>
+    <p>{{ __('common.end_date') }} : {{ $filters['enddate'] }}</p>
     @endif
 </div>
 @endif
@@ -115,9 +115,9 @@ $totalColumns = count($displayYears) + 1;
 <table class="report-table">
     <thead>
         <tr>
-            <th>PARTICULARS (tCO₂e)</th>
+            <th>{{ __('carbon.particulars_tco2e') }}</th>
             @foreach($displayYears as $year)
-            <th>FY {{ $filters['year'] }}-{{ $filters['year'] + 1 }}</th>
+            <th>{{ __('carbon.fy') }} {{ $filters['year'] }}-{{ $filters['year'] + 1 }}</th>
             @endforeach
         </tr>
     </thead>
@@ -158,21 +158,21 @@ $totalColumns = count($displayYears) + 1;
 
         {{-- Total Row --}}
         <tr class="total-row">
-            <td>Total</td>
+            <td>{{ __('common.total') }}</td>
             @foreach($displayYears as $year)
             <td>{{ number_format(round($safeYearlyTotals[$year] ?? 0, 2), 2) }}</td>
             @endforeach
         </tr>
         @else
         <tr class="no-data-row">
-            <td>No Data Found</td>
+            <td>{{ __('common.no_data_found') }}</td>
             @foreach($displayYears as $year)
             <td>0.00</td>
             @endforeach
         </tr>
 
         <tr class="total-row">
-            <td>Total</td>
+            <td>{{ __('common.total') }}</td>
             @foreach($displayYears as $year)
             <td>0.00</td>
             @endforeach

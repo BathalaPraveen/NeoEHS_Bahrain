@@ -80,7 +80,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function IssueDisplayCardDashboard(Request $request)
@@ -100,7 +100,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function ReturnDisplayDashboardCount(Request $request)
@@ -118,7 +118,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function UnusableDisplayDashboardCount(Request $request)
@@ -138,7 +138,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function CategoryStatusCount(Request $request)
@@ -156,7 +156,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function SubcategoryStatusCount(Request $request)
@@ -174,7 +174,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function StockMonthCount(Request $request)
@@ -208,7 +208,7 @@ class Chemical_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('common.something_went_wrong')], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
 }

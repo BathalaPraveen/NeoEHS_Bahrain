@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Praduct')
+@section('title', __('carbon.product_add'))
 @section('pageurl', admin_url('carbon/lca/product/add'))
 @section('content')
 <div class="main-content app-content">
@@ -12,11 +12,11 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                        <li class="breadcrumb-item" aria-current="page">LCA</li>
-                        <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item" aria-current="page">Product</li>
-                        <li class="breadcrumb-item active" aria-current="page">Product Add</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.product') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.product_add') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -33,7 +33,7 @@
 
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Product Add</h5>
+                                        <h5 class="card-title">{{ __('carbon.product_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('carbon/lca/product/list') }}"></x-button-back>
@@ -50,10 +50,10 @@
                                         <div class="row">
                                             <div class="col-md-4 mb-3 mt-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">UOM Name</label>
+                                                    <label class="form-label require">{{ __('carbon.uom_name') }}</label>
                                                     <select name="uom_id" id="uom_id"
-                                                        class=" form-control select2" style="width: 100%">
-                                                        <option value="">Select UOM</option>
+                                                        class="form-control select2" style="width: 100%">
+                                                        <option value="">{{ __('carbon.select_uom') }}</option>
                                                         @foreach ($uomList as $uom)
                                                         <option value="{{ encryptId($uom->id) }}">
                                                             {{ $uom->uom }}
@@ -66,9 +66,9 @@
 
                                             <div class="col-md-4 mb-3 mt-2">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Product Name</label>
+                                                    <label class="form-label require">{{ __('carbon.product_name') }}</label>
                                                     <input type="text" name="product" id="product"
-                                                        class="form-control" placeholder="Product Name">
+                                                        class="form-control" placeholder="{{ __('carbon.enter_product_name') }}">
                                                     <span class="invalid-feedback" id="product_error"></span>
                                                 </div>
                                             </div>
@@ -151,14 +151,14 @@
             },
             messages: {
                 uom_id: {
-                    required: "{{ __('UOM Name is Required') }}",
+                    required: "{{ __('carbon.uom_required') }}",
                 },
                 product: {
-                    required: "{{ __('Product Name is Required') }}",
+                    required: "{{ __('carbon.product_required') }}",
                     minlength: "{{ __('common.validate_min_length') }}",
-                    maxlength: "Maximum Characters should not exceed 20",
-                    pattern: "The first three characters must be alphanumeric.",
-                    remote: "{{ __('Product Name should be unique') }}"
+                    maxlength: "{{ __('carbon.max_20_characters') }}",
+                    pattern: "{{ __('carbon.product_pattern') }}",
+                    remote: "{{ __('carbon.product_already_exists') }}"
                 },
 
             },

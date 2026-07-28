@@ -117,7 +117,7 @@ class Carbon_Particulars_Controller extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_subcategories')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -139,7 +139,7 @@ class Carbon_Particulars_Controller extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_subcategories_data')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -161,7 +161,7 @@ class Carbon_Particulars_Controller extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => __('common.something_went_wrong_short')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -201,7 +201,7 @@ class Carbon_Particulars_Controller extends Controller
             report($ex);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_location')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -224,14 +224,14 @@ class Carbon_Particulars_Controller extends Controller
                 'description' => 'required'
             ];
             $messages = [
-                'category.required' => __('carbon.please_select_category'),
-                'subcategory.required' => __('carbon.please_select_subcategory'),
-                'subcategorydata.required' => __('carbon.please_select_subcategory_data'),
-                'country.required' => __('carbon.please_select_country'),
-                'location.required' => __('carbon.please_select_location'),
-                'particular.required' => __('carbon.please_enter_particular'),
-                'particular.min' => __('common.minchar'),
-                'particular.max' => __('carbon.max_char_50'),
+                'category.required' => __('carbon.category_required'),
+                'subcategory.required' => __('carbon.subcategory_required'),
+                'subcategorydata.required' => __('carbon.subcategory_data_required'),
+                'country.required' => __('carbon.country_required'),
+                'location.required' => __('carbon.location_required'),
+                'particular.required' => __('carbon.particular_required'),
+                'particular.min' => __('common.validate_min_length'),
+                'particular.max' => __('carbon.max_50_characters'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -243,12 +243,12 @@ class Carbon_Particulars_Controller extends Controller
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', __('carbon.something_went_wrong_sometime'));
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/particulars/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', __('common.went_wrong'));
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/particulars/list'));
         }
     }
@@ -271,14 +271,14 @@ class Carbon_Particulars_Controller extends Controller
                 'description' => 'required'
             ];
             $messages = [
-                'category.required' => __('carbon.please_select_category'),
-                'subcategory.required' => __('carbon.please_select_subcategory'),
-                'subcategorydata.required' => __('carbon.please_select_subcategory_data'),
-                'country.required' => __('carbon.please_select_country'),
-                'location.required' => __('carbon.please_select_location'),
-                'particular.required' => __('carbon.please_enter_particular'),
-                'particular.min' => __('common.minchar'),
-                'particular.max' => __('carbon.max_char_50'),
+                'category.required' => __('carbon.category_required'),
+                'subcategory.required' => __('carbon.subcategory_required'),
+                'subcategorydata.required' => __('carbon.subcategory_data_required'),
+                'country.required' => __('carbon.country_required'),
+                'location.required' => __('carbon.location_required'),
+                'particular.required' => __('carbon.particular_required'),
+                'particular.min' => __('common.validate_min_length'),
+                'particular.max' => __('carbon.max_50_characters'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -290,7 +290,7 @@ class Carbon_Particulars_Controller extends Controller
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', __('carbon.something_went_wrong_sometime'));
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/particulars/list'));
         } catch (Exception $ex) {
@@ -324,7 +324,7 @@ class Carbon_Particulars_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->particular->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => __('carbon.particulars_deleted_success')], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.particular_deleted_success')], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
@@ -334,23 +334,23 @@ class Carbon_Particulars_Controller extends Controller
         try {
             $allData = $this->particular->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.category'),
-                __('carbon.sub_category'),
+                __('carbon.subcategory'),
                 __('carbon.subcategory_data'),
-                __('carbon.particular'),
+                __('carbon.particular_name'),
                 __('carbon.country'),
-                __('common.loc'),
+                __('carbon.location'),
                 __('carbon.emission_factor'),
                 __('carbon.db_details'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.particulars_pdf_details_title'),
+                'pagetitle' => __('carbon.particular_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -360,7 +360,7 @@ class Carbon_Particulars_Controller extends Controller
             $view = view('carbon_emission.master.particular.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.particulars_pdf_filename');
+            $filename = __('carbon.particular_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -372,16 +372,16 @@ class Carbon_Particulars_Controller extends Controller
         try {
             $allData = $this->particular->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.category'),
-                __('carbon.sub_category'),
+                __('carbon.subcategory'),
                 __('carbon.subcategory_data'),
-                __('carbon.particular'),
+                __('carbon.particular_name'),
                 __('carbon.country'),
-                __('common.loc'),
+                __('carbon.location'),
                 __('carbon.emission_factor'),
                 __('carbon.db_details'),
             ];
@@ -400,7 +400,7 @@ class Carbon_Particulars_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.particulars_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.particular_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

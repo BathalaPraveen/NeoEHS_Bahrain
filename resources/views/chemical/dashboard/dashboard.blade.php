@@ -46,7 +46,7 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('chemical.chemical') }}</li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.chem_dashboard') }}</li>
                         </ol>
                     </nav>
@@ -225,7 +225,7 @@
                 <div class="col-md-6 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">{{ __('chemical.chem_rep_bas_category') }}</h5>
+                            <h5 class="card-title">{{ __('chemical.chem_stock_report_category') }}</h5>
                         </div>
                         <div class="card-body" id="category_status"></div>
                     </div>
@@ -233,7 +233,7 @@
                 <div class="col-md-6 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">{{ __('chemical.chem_rep_bas_subcategory') }}</h5>
+                            <h5 class="card-title">{{ __('chemical.chem_stock_report_subcategory') }}</h5>
                         </div>
                         <div class="card-body" id="subcategory_status"></div>
                     </div>
@@ -243,7 +243,7 @@
                 <div class="col-md-12 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">{{ __('chemical.chem_rep_bas_month') }}</h5>
+                            <h5 class="card-title">{{ __('chemical.chem_stock_report_month') }}</h5>
                         </div>
                         <div class="card-body" id="stock_month"></div>
                     </div>
@@ -312,7 +312,7 @@
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -339,7 +339,7 @@
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -366,7 +366,7 @@
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -393,7 +393,7 @@
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.error("Error fetching data: ", error);
+                    console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
@@ -437,7 +437,7 @@
                     }
                     let container = document.querySelector("#category_status");
                     if (!container) {
-                        console.error("Chart container not found");
+                        console.error("{{ __('chemical.chart_container_not_found') }}");
                         return;
                     }
                     let dynamicColors = [
@@ -456,15 +456,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "{{ __('chemical.chem_category_csv_file') }}",
-                                        headerCategory: "{{ __('common.status') }}",
-                                        headerValue: "{{ __('common.total') }}"
+                                        filename: "{{ __('chemical.chem_stock_category_chart') }}",
+                                        headerCategory: "{{ __('chemical.chart_status') }}",
+                                        headerValue: "{{ __('chemical.chart_count') }}"
                                     },
                                     svg: {
-                                        filename: "{{ __('chemical.chem_category_svg_file') }}"
+                                        filename: "{{ __('chemical.chem_stock_category_chart') }}"
                                     },
                                     png: {
-                                        filename: "{{ __('chemical.chem_category_png_file') }}"
+                                        filename: "{{ __('chemical.chem_stock_category_chart') }}"
                                     }
                                 },
                             },
@@ -543,7 +543,7 @@
                     }
                     let container = document.querySelector("#subcategory_status");
                     if (!container) {
-                        console.error("Chart container not found");
+                        console.error("{{ __('chemical.chart_container_not_found') }}");
                         return;
                     }
                     let dynamicColors = [
@@ -562,15 +562,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "{{ __('chemical.chem_subcategory_csv_file') }}",
-                                        headerCategory: "{{ __('common.status') }}",
-                                        headerValue: "{{ __('common.total') }}"
+                                        filename: "{{ __('chemical.chem_stock_subcategory_chart') }}",
+                                        headerCategory: "{{ __('chemical.chart_status') }}",
+                                        headerValue: "{{ __('chemical.chart_count') }}"
                                     },
                                     svg: {
-                                        filename: "{{ __('chemical.chem_subcategory_svg_file') }}"
+                                        filename: "{{ __('chemical.chem_stock_subcategory_chart') }}"
                                     },
                                     png: {
-                                        filename: "{{ __('chemical.chem_subcategory_png_file') }}"
+                                        filename: "{{ __('chemical.chem_stock_subcategory_chart') }}"
                                     }
                                 },
                             },
@@ -645,7 +645,6 @@
                         return;
                     }
                     let chartData = prepareMonthChartData(formattedData);
-                    let maxValue = Math.max(...chartData.series[0].data);
                     stockMonthchart = new ApexCharts(
                         document.querySelector("#stock_month"), {
                             chart: {
@@ -659,15 +658,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "{{ __('chemical.chem_stock_month_csv_file') }}",
-                                            headerCategory: "{{ __('common.month') }}",
+                                            filename: "{{ __('chemical.chem_stock_chart') }}",
+                                            headerCategory: "{{ __('chemical.chart_month') }}",
                                             headerValue: "{{ __('chemical.chem_stock') }}"
                                         },
                                         svg: {
-                                            filename: "{{ __('chemical.chem_stock_month_svg_file') }}"
+                                            filename: "{{ __('chemical.chem_stock_chart') }}"
                                         },
                                         png: {
-                                            filename: "{{ __('chemical.chem_stock_month_png_file') }}"
+                                            filename: "{{ __('chemical.chem_stock_chart') }}"
                                         }
                                     }
                                 },
@@ -679,12 +678,12 @@
                                         if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
                                             month: chartData.months[index],
-                                            company_id,
-                                            location_id,
-                                            unit_id,
-                                            department_id,
-                                            start_date,
-                                            end_date,
+                                            company_id: company_id,
+                                            location_id: location_id,
+                                            unit_id: unit_id,
+                                            department_id: department_id,
+                                            start_date: start_date,
+                                            end_date: end_date,
                                         });
                                         window.location.href =
                                             "{{ admin_url('chemical/stock') }}?" +
@@ -702,6 +701,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 opposite: window.isRtl,
@@ -726,7 +726,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " {{ __('chemical.chem_stock') }}"
+                                    formatter: val => val + "{{ __('chemical.chem_stock') }}"
                                 }
                             }
                         }
@@ -749,8 +749,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append(
-                            '<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -758,7 +757,7 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert("{{ __('common.error_fetch_locations') }}");
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
@@ -774,8 +773,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append(
-                            '<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -783,7 +781,7 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
@@ -810,8 +808,8 @@
                         $('#department_id').trigger('change');
                     },
                     error: function(xhr, status, error) {
-                        console.error("Error fetching departments:", status, error);
-                        alert("{{ __('common.error_fetch_department') }}");
+                        console.error("{{ __('chemical.error_fetching_department_name') }}", status, error);
+                        alert('{{ __('common.er_fet_dep') }}');
                     },
                 });
             } else {

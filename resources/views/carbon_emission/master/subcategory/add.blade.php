@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Subcategory')
+@section('title', __('carbon.subcategory_add'))
 @section('pageurl', admin_url('carbon/subcat/list'))
 @section('content')
     <style>
@@ -37,10 +37,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('carbon/subcat/list') }}">Sub Category List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Subcategory</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('carbon/subcat/list') }}">{{ __('carbon.subcategory_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.subcategory_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -56,7 +56,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Subcategory</h5>
+                                            <h5 class="card-title">{{ __('carbon.subcategory_add') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('carbon/subcat/list') }}"></x-button-back>
@@ -71,10 +71,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1 mt-0 mb-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Category</label>
-                                                <select name="cat_id" id="cat_id" class=" form-control select2"
+                                                <label class="form-label require">{{ __('carbon.category') }}</label>
+                                                <select name="cat_id" id="cat_id" class="form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('carbon.select_category') }}</option>
                                                     @foreach ($category as $cat)
                                                         <option value="{{ encryptId($cat->id) }}">
                                                             {{ $cat->category }}</option>
@@ -87,9 +87,9 @@
                                                 id="card-header-box">
 
                                                 <h5>
-                                                    Sub Category</h5>
+                                                    {{ __('carbon.subcategory_name') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="col-md-12 mt-3 subcat-box">
@@ -97,7 +97,7 @@
                                                     <div class="flex-grow-1">
                                                         <input type="text" name="sub_cat[1]"
                                                             class="form-control subcat-field"
-                                                            placeholder="Enter SubCategory">
+                                                            placeholder="{{ __('carbon.enter_subcategory') }}">
 
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-subcat"
@@ -152,7 +152,7 @@
 
             return !isDuplicate;
 
-        }, "Duplicate Sub Category in the form");
+        }, "{{ __('carbon.duplicate_subcategory') }}");
         $('#subcatdata').validate({
             rules: {
                 cat_id: {
@@ -183,13 +183,13 @@
             },
             messages: {
                 cat_id: {
-                    required: "Category is required",
+                    required: "{{ __('carbon.category_required') }}",
                 },
                 'sub_cat[1]': {
-                    required: "Sub Category is required",
-                    minlength: "Minimum 3 characters",
-                    maxlength: "Maximum 20 characters",
-                    remote: "Sub Category already exists for selected category"
+                    required: "{{ __('carbon.subcategory_required') }}",
+                    minlength: "{{ __('common.validate_min_length') }}",
+                    maxlength: "{{ __('common.validate_max_length') }}",
+                    remote: "{{ __('carbon.subcategory_already_exists') }}"
                 }
             },
             errorElement: 'span',
@@ -219,7 +219,7 @@
                     <div class="flex-grow-1">
                         <input type="text" name="${inputName}"
                             class="form-control subcat-field"
-                            placeholder="Enter Subcategory">
+                            placeholder="{{ __('carbon.enter_subcategory') }}">
                     </div>
                     <button type="button" class="btn btn-danger delete-subcat">
                         <i class="fa fa-trash"></i>
@@ -252,10 +252,10 @@
                 }
             },
             messages: {
-                required: "Sub Category is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 20 characters",
-                remote: "Sub Category already exists for selected category"
+                required: "{{ __('carbon.subcategory_required') }}",
+                minlength: "{{ __('common.validate_min_length') }}",
+                maxlength: "{{ __('common.validate_max_length') }}",
+                remote: "{{ __('carbon.subcategory_already_exists') }}"
             }
         });
     });
@@ -267,7 +267,7 @@
         } else {
             Swal.fire({
                 icon: 'warning',
-                title: 'At least one Sub Category is required!',
+                title: '{{ __('carbon.at_least_one_subcategory') }}',
                 confirmButtonText: 'OK'
             });
         }

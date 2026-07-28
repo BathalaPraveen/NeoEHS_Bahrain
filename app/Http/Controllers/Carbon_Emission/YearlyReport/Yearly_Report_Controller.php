@@ -56,7 +56,7 @@ class Yearly_Report_Controller extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_location')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -73,14 +73,14 @@ class Yearly_Report_Controller extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_data')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
     public function generate_report(Request $request)
     {
         try {
-            $title = __('carbon.scope1_yearly_report_title');
+            $title = __('carbon.scope1_yearly_report');
             $country_id = $request->country;
             $location = $request->location;
             $start_date = $request->start_date;
@@ -144,25 +144,25 @@ class Yearly_Report_Controller extends Controller
             }
             $excelData[] = $titleRow;
             if ($filters['is_exist']) {
-                $excelData[] = [__('carbon.filter_by')];
+                $excelData[] = [__('common.filter_by') . ':'];
                 if (!empty($filters['country'])) {
-                    $excelData[] = [__('carbon.country_label') . $filters['country']];
+                    $excelData[] = [__('carbon.country') . ' : ' . $filters['country']];
                 }
                 if (!empty($filters['location'])) {
-                    $excelData[] = [__('carbon.location_label') . $filters['location']];
+                    $excelData[] = [__('carbon.location') . ' : ' . $filters['location']];
                 }
                 if (!empty($filters['fromdate'])) {
-                    $excelData[] = [__('carbon.start_date_label') . $filters['fromdate']];
+                    $excelData[] = [__('common.start_date') . ' : ' . $filters['fromdate']];
                 }
                 if (!empty($filters['enddate'])) {
-                    $excelData[] = [__('carbon.end_date_label') . $filters['enddate']];
+                    $excelData[] = [__('common.end_date') . ' : ' . $filters['enddate']];
                 }
             }
             $excelData[] = [' '];
             $headerRow = ['<style bgcolor="#D9E1F2"><b>' . __('carbon.particulars_tco2e') . '</b></style>'];
             $displayYear = $start_date . '-' . ($start_date + 1);
             foreach ($uniqueYears as $year) {
-                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $displayYear . '</b></style>';
+                $headerRow[] = '<style bgcolor="#D9E1F2"><b>' . __('carbon.fy') . ' ' . $displayYear . '</b></style>';
             }
             $excelData[] = $headerRow;
             if (!empty($scope1data)) {
@@ -196,7 +196,7 @@ class Yearly_Report_Controller extends Controller
                         }
                     }
                 }
-                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('carbon.total') . '</b></style>'];
+                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('common.total') . '</b></style>'];
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>' . round($yearlyTotals[$year], 2) . '</b></style>';
                 }
@@ -207,7 +207,7 @@ class Yearly_Report_Controller extends Controller
                     $noDataRow[] = '<style bgcolor="#FCE4D6"><b>0.00</b></style>';
                 }
                 $excelData[] = $noDataRow;
-                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('carbon.total') . '</b></style>'];
+                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('common.total') . '</b></style>'];
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>0.00</b></style>';
                 }
@@ -225,13 +225,13 @@ class Yearly_Report_Controller extends Controller
     public function scope1YearlyPdf(Request $request)
     {
         try {
-            $title = __('carbon.scope1_yearly_report_title');
+            $title = __('carbon.scope1_yearly_report');
             $country_id = $request->country;
             $location   = $request->location;
             $start_date = $request->start_date;
             $scope1data = $this->particular->overallscope1_generate_report();
             if (empty($scope1data)) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $filters = [
                 'country'   => '',
@@ -294,7 +294,7 @@ class Yearly_Report_Controller extends Controller
                 }
             }
             $data = [
-                'pagetitle' => __('carbon.scope1_yearly_report_title'),
+                'pagetitle' => __('carbon.scope1_yearly_report'),
                 'scope1data'   => $scope1data,
                 'filters'      => $filters,
                 'uniqueYears'  => $uniqueYears,
@@ -338,14 +338,14 @@ class Yearly_Report_Controller extends Controller
             dd($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_data')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
     public function scope2_generate_report(Request $request)
     {
         try {
-            $title = __('carbon.scope2_yearly_report_title');
+            $title = __('carbon.scope2_yearly_report');
             $country_id = $request->country;
             $location = $request->location;
             $start_date = $request->start_date;
@@ -409,25 +409,25 @@ class Yearly_Report_Controller extends Controller
             }
             $excelData[] = $titleRow;
             if ($filters['is_exist']) {
-                $excelData[] = [__('carbon.filter_by')];
+                $excelData[] = [__('common.filter_by') . ':'];
                 if (!empty($filters['country'])) {
-                    $excelData[] = [__('carbon.country_label') . $filters['country']];
+                    $excelData[] = [__('carbon.country') . ' : ' . $filters['country']];
                 }
                 if (!empty($filters['location'])) {
-                    $excelData[] = [__('carbon.location_label') . $filters['location']];
+                    $excelData[] = [__('carbon.location') . ' : ' . $filters['location']];
                 }
                 if (!empty($filters['fromdate'])) {
-                    $excelData[] = [__('carbon.start_date_label') . $filters['fromdate']];
+                    $excelData[] = [__('common.start_date') . ' : ' . $filters['fromdate']];
                 }
                 if (!empty($filters['enddate'])) {
-                    $excelData[] = [__('carbon.end_date_label') . $filters['enddate']];
+                    $excelData[] = [__('common.end_date') . ' : ' . $filters['enddate']];
                 }
             }
             $excelData[] = [' '];
             $headerRow = ['<style bgcolor="#D9E1F2"><b>' . __('carbon.particulars_tco2e') . '</b></style>'];
             $displayYear = $start_date . '-' . ($start_date + 1);
             foreach ($uniqueYears as $year) {
-                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $displayYear . '</b></style>';
+                $headerRow[] = '<style bgcolor="#D9E1F2"><b>' . __('carbon.fy') . ' ' . $displayYear . '</b></style>';
             }
             $excelData[] = $headerRow;
             if (!empty($scope2data)) {
@@ -461,7 +461,7 @@ class Yearly_Report_Controller extends Controller
                         }
                     }
                 }
-                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('carbon.total') . '</b></style>'];
+                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('common.total') . '</b></style>'];
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>' . round($yearlyTotals[$year], 2) . '</b></style>';
                 }
@@ -472,7 +472,7 @@ class Yearly_Report_Controller extends Controller
                     $noDataRow[] = '<style bgcolor="#FCE4D6"><b>0.00</b></style>';
                 }
                 $excelData[] = $noDataRow;
-                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('carbon.total') . '</b></style>'];
+                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('common.total') . '</b></style>'];
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>0.00</b></style>';
                 }
@@ -490,13 +490,13 @@ class Yearly_Report_Controller extends Controller
     public function scope2YearlyPdf(Request $request)
     {
         try {
-            $title = __('carbon.scope2_yearly_report_title');
+            $title = __('carbon.scope2_yearly_report');
             $country_id = $request->country;
             $location   = $request->location;
             $start_date = $request->start_date;
             $scope2data = $this->particular->overallscope2_generate_report();
             if (empty($scope2data)) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $filters = [
                 'country'   => '',
@@ -559,7 +559,7 @@ class Yearly_Report_Controller extends Controller
                 }
             }
             $data = [
-                'pagetitle' => __('carbon.scope2_yearly_report_title'),
+                'pagetitle' => __('carbon.scope2_yearly_report'),
                 'scope2data'   => $scope2data,
                 'filters'      => $filters,
                 'uniqueYears'  => $uniqueYears,
@@ -603,14 +603,14 @@ class Yearly_Report_Controller extends Controller
             dd($error);
             return response()->json([
                 'status' => false,
-                'message' => __('carbon.something_went_wrong_fetching_data')
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
     public function scope3_generate_report(Request $request)
     {
         try {
-            $title = __('carbon.scope3_yearly_report_title');
+            $title = __('carbon.scope3_yearly_report');
             $country_id = $request->country;
             $location = $request->location;
             $start_date = $request->start_date;
@@ -674,25 +674,25 @@ class Yearly_Report_Controller extends Controller
             }
             $excelData[] = $titleRow;
             if ($filters['is_exist']) {
-                $excelData[] = [__('carbon.filter_by')];
+                $excelData[] = [__('common.filter_by') . ':'];
                 if (!empty($filters['country'])) {
-                    $excelData[] = [__('carbon.country_label') . $filters['country']];
+                    $excelData[] = [__('carbon.country') . ' : ' . $filters['country']];
                 }
                 if (!empty($filters['location'])) {
-                    $excelData[] = [__('carbon.location_label') . $filters['location']];
+                    $excelData[] = [__('carbon.location') . ' : ' . $filters['location']];
                 }
                 if (!empty($filters['fromdate'])) {
-                    $excelData[] = [__('carbon.start_date_label') . $filters['fromdate']];
+                    $excelData[] = [__('common.start_date') . ' : ' . $filters['fromdate']];
                 }
                 if (!empty($filters['enddate'])) {
-                    $excelData[] = [__('carbon.end_date_label') . $filters['enddate']];
+                    $excelData[] = [__('common.end_date') . ' : ' . $filters['enddate']];
                 }
             }
             $excelData[] = [' '];
             $headerRow = ['<style bgcolor="#D9E1F2"><b>' . __('carbon.particulars_tco2e') . '</b></style>'];
             $displayYear = $start_date . '-' . ($start_date + 1);
             foreach ($uniqueYears as $year) {
-                $headerRow[] = '<style bgcolor="#D9E1F2"><b>FY ' . $displayYear . '</b></style>';
+                $headerRow[] = '<style bgcolor="#D9E1F2"><b>' . __('carbon.fy') . ' ' . $displayYear . '</b></style>';
             }
             $excelData[] = $headerRow;
             if (!empty($scope3data)) {
@@ -726,7 +726,7 @@ class Yearly_Report_Controller extends Controller
                         }
                     }
                 }
-                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('carbon.total') . '</b></style>'];
+                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('common.total') . '</b></style>'];
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>' . round($yearlyTotals[$year], 2) . '</b></style>';
                 }
@@ -737,7 +737,7 @@ class Yearly_Report_Controller extends Controller
                     $noDataRow[] = '<style bgcolor="#FCE4D6"><b>0.00</b></style>';
                 }
                 $excelData[] = $noDataRow;
-                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('carbon.total') . '</b></style>'];
+                $totalRow = ['<style bgcolor="#BDD7EE"><b>' . __('common.total') . '</b></style>'];
                 foreach ($uniqueYears as $year) {
                     $totalRow[] = '<style bgcolor="#BDD7EE"><b>0.00</b></style>';
                 }
@@ -755,13 +755,13 @@ class Yearly_Report_Controller extends Controller
     public function scope3YearlyPdf(Request $request)
     {
         try {
-            $title = __('carbon.scope3_yearly_report_title');
+            $title = __('carbon.scope3_yearly_report');
             $country_id = $request->country;
             $location   = $request->location;
             $start_date = $request->start_date;
             $scope3data = $this->particular->scope3_generate_report();
             if (empty($scope3data)) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $filters = [
                 'country'   => '',
@@ -809,7 +809,7 @@ class Yearly_Report_Controller extends Controller
                 }
             }
             $data = [
-                'pagetitle' => __('carbon.scope3_yearly_report_title'),
+                'pagetitle' => __('carbon.scope3_yearly_report'),
                 'scope3data'    => $scope3data,
                 'filters'       => $filters,
                 'monthlyTotals' => $monthlyTotals,

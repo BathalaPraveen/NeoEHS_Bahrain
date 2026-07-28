@@ -69,7 +69,7 @@ class Carbon_Uom_Controller extends Controller
                 'uom' => 'required',
             ];
             $messages = [
-                'uom' => __('carbon.please_enter_the_uom'),
+                'uom' => __('carbon.enter_uom'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -109,7 +109,7 @@ class Carbon_Uom_Controller extends Controller
                 'edit_uom' => 'required',
             ];
             $messages = [
-                'edit_uom.required' => __('carbon.please_enter_uom'),
+                'edit_uom.required' => __('carbon.uom_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -140,17 +140,17 @@ class Carbon_Uom_Controller extends Controller
         try {
             $allData = $this->carbon_uom->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                 __('carbon.uom'),
+                __('carbon.uom'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.uom_pdf_details_title'),
+                'pagetitle' => __('carbon.uom_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -161,7 +161,7 @@ class Carbon_Uom_Controller extends Controller
             $view = view('carbon_emission.master.uom.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.uom_pdf_filename');
+            $filename = __('carbon.uom_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -172,7 +172,7 @@ class Carbon_Uom_Controller extends Controller
         try {
             $allData = $this->carbon_uom->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
@@ -188,7 +188,7 @@ class Carbon_Uom_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.uom_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.uom_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

@@ -123,15 +123,15 @@ class Carbon_Usage_Controller extends Controller
             ];
             $messages = [
                 'monthPicker.required' => __('carbon.month_required'),
-                'category.required' => __('carbon.category_field_required'),
-                'subcategory.required' => __('carbon.subcategory_field_required'),
+                'category.required' => __('carbon.category_required'),
+                'subcategory.required' => __('carbon.subcategory_required'),
                 'subcategorydata.required' => __('carbon.subcategory_data_required'),
                 'country.required' => __('carbon.country_required'),
                 'carbon_location.required' => __('carbon.location_required'),
                 'carbon_particular.required' => __('carbon.particular_required'),
-                'usage_qty.required' => __('carbon.usage_qty_required'),
-                'usage_qty.numeric' => __('carbon.usage_qty_must_be_number'),
-                'usage_qty.min' => __('carbon.usage_qty_cannot_be_negative'),
+                'usage_qty.required' => __('carbon.usage_quantity_required'),
+                'usage_qty.numeric' => __('carbon.usage_quantity_must_be_number'),
+                'usage_qty.min' => __('carbon.usage_quantity_cannot_negative'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -178,7 +178,6 @@ class Carbon_Usage_Controller extends Controller
     }
        public function Update(Request $request)
     {
-        // dd( $request);
         try {
            $rules = [
                 'monthPicker' => 'required',
@@ -198,15 +197,15 @@ class Carbon_Usage_Controller extends Controller
             ];
             $messages = [
                 'monthPicker.required' => __('carbon.month_required'),
-                'category.required' => __('carbon.category_field_required'),
-                'subcategory.required' => __('carbon.subcategory_field_required'),
+                'category.required' => __('carbon.category_required'),
+                'subcategory.required' => __('carbon.subcategory_required'),
                 'subcategorydata.required' => __('carbon.subcategory_data_required'),
                 'country.required' => __('carbon.country_required'),
                 'carbon_location.required' => __('carbon.location_required'),
                 'carbon_particular.required' => __('carbon.particular_required'),
-                'usage_qty.required' => __('carbon.usage_qty_required'),
-                'usage_qty.numeric' => __('carbon.usage_qty_must_be_number'),
-                'usage_qty.min' => __('carbon.usage_qty_cannot_be_negative'),
+                'usage_qty.required' => __('carbon.usage_quantity_required'),
+                'usage_qty.numeric' => __('carbon.usage_quantity_must_be_number'),
+                'usage_qty.min' => __('carbon.usage_quantity_cannot_negative'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -218,7 +217,7 @@ class Carbon_Usage_Controller extends Controller
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', __('carbon.something_went_wrong_sometime'));
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/usage/list'));
         } catch (Exception $ex) {
@@ -256,18 +255,18 @@ class Carbon_Usage_Controller extends Controller
         try {
             $allData = $this->carbon_usage->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.category'),
-                __('carbon.sub_category'),
+                __('carbon.subcategory'),
                 __('carbon.subcategory_data'),
                 __('carbon.country'),
-                __('common.loc'),
-                __('carbon.particular'),
+                __('carbon.location'),
+                __('carbon.particular_name'),
                 __('carbon.usage_quantity'),
-                __('carbon.emission_factor_usage'),
+                __('carbon.emission_factor'),
                 __('carbon.overall_result'),
                 __('carbon.year'),
                 __('carbon.reported_by'),
@@ -276,7 +275,7 @@ class Carbon_Usage_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.carbon_usage_pdf_details_title'),
+                'pagetitle' => __('carbon.usage_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -285,7 +284,7 @@ class Carbon_Usage_Controller extends Controller
             $view = view('carbon_emission.usage.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.carbon_usage_pdf_filename');
+            $filename = __('carbon.usage_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -297,18 +296,18 @@ class Carbon_Usage_Controller extends Controller
         try {
             $allData = $this->carbon_usage->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                  __("common.sno"),
                 __('carbon.category'),
-                __('carbon.sub_category'),
+                __('carbon.subcategory'),
                 __('carbon.subcategory_data'),
                 __('carbon.country'),
-                __('common.loc'),
-                __('carbon.particular'),
+                __('carbon.location'),
+                __('carbon.particular_name'),
                 __('carbon.usage_quantity'),
-                __('carbon.emission_factor_usage'),
+                __('carbon.emission_factor'),
                 __('carbon.overall_result'),
                 __('carbon.year'),
                 __('carbon.reported_by'),
@@ -333,7 +332,7 @@ class Carbon_Usage_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.carbon_usage_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.usage_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

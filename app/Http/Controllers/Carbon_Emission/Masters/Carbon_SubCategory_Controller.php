@@ -78,7 +78,7 @@ class Carbon_SubCategory_Controller extends Controller
                 'cat_id' => 'required',
             ];
             $messages = [
-                'cat_id' => __('carbon.please_enter_the_category'),
+                'cat_id' => __('carbon.category_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -124,7 +124,7 @@ class Carbon_SubCategory_Controller extends Controller
                 'cat_id' => 'required',
             ];
             $messages = [
-                'cat_id.required' => __('carbon.enter_the_category'),
+                'cat_id.required' => __('carbon.category_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -144,7 +144,7 @@ class Carbon_SubCategory_Controller extends Controller
         try {
             $id = $request->id;
             $this->Carbon_Subcat->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => __('carbon.subcategory_deleted_success_alt')], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.subcategory_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
@@ -177,7 +177,6 @@ class Carbon_SubCategory_Controller extends Controller
                     ->where('id', '!=', decryptId($id))
                     ->exists();
             }
-            // dd($exists);
             return response()->json(!$exists);
         }
     }
@@ -186,18 +185,18 @@ class Carbon_SubCategory_Controller extends Controller
         try {
             $allData = $this->Carbon_Subcat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.category'),
-                __('carbon.sub_category'),
+                __('carbon.subcategory'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.subcategory_pdf_details_title'),
+                'pagetitle' => __('carbon.subcategory_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -206,7 +205,7 @@ class Carbon_SubCategory_Controller extends Controller
             $view = view('carbon_emission.master.subcategory.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.subcategory_pdf_filename');
+            $filename = __('carbon.subcategory_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -218,12 +217,12 @@ class Carbon_SubCategory_Controller extends Controller
         try {
             $allData = $this->Carbon_Subcat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.category'),
-                __('carbon.sub_category'),
+                __('carbon.subcategory'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -236,7 +235,7 @@ class Carbon_SubCategory_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.subcategory_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.subcategory_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

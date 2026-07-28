@@ -99,7 +99,7 @@ class Carbon_Location_Controller extends Controller
                 'country' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.please_enter_the_country'),
+                'country' => __('carbon.country_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -126,7 +126,6 @@ class Carbon_Location_Controller extends Controller
             $id = decryptId($request->id);
             $country  = $this->carbon_country->select('id', 'country')->where('status', '1')->get();
             $location_data  = $this->carbon_location->find($id);
-            // dd($location_data);
             $data = array(
                 'country' => $country,
                 'location_data' => $location_data,
@@ -143,7 +142,7 @@ class Carbon_Location_Controller extends Controller
                 'country' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.please_enter_the_country'),
+                'country' => __('carbon.country_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -180,18 +179,18 @@ class Carbon_Location_Controller extends Controller
         try {
             $allData = $this->carbon_location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.country'),
-                __('common.loc'),
+                __('carbon.location'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.carbon_location_pdf_details_title'),
+                'pagetitle' => __('carbon.location_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -200,7 +199,7 @@ class Carbon_Location_Controller extends Controller
             $view = view('carbon_emission.master.location.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.carbon_location_pdf_filename');
+            $filename = __('carbon.location_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -212,12 +211,12 @@ class Carbon_Location_Controller extends Controller
         try {
             $allData = $this->carbon_location->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.country'),
-                __('common.loc'),
+                __('carbon.location'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -230,7 +229,7 @@ class Carbon_Location_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.carbon_location_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.location_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -245,7 +244,6 @@ class Carbon_Location_Controller extends Controller
         $country_id = decryptId($country_id);
         $id = decryptId($request->id);
         $locations = $this->carbon_location->ajaxList($country_id, $id);
-        // dd(   $locations);
         return response()->json($locations);
     }
 }

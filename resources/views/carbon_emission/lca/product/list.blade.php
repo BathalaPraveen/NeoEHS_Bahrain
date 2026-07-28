@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'LCA Product Master')
+@section('title', __('carbon.product_master'))
 @section('pageurl', admin_url('carbon/lca/product/list'))
 @section('content')
     <div class="main-content app-content">
@@ -11,10 +11,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">LCA</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Product</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.product') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -25,7 +25,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Product List</h5>
+                                    <h5 class="card-title">{{ __('carbon.product_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
@@ -42,10 +42,10 @@
                                             <div class="row">
                                                 <div class="col-md-3">
                                                     <div class="form-group form-input">
-                                                        <label class="form-label">UOM Name</label>
+                                                        <label class="form-label">{{ __('carbon.uom_name') }}</label>
                                                         <select name="uom_id" id="uom_id"
-                                                            class=" form-control select2" style="width: 100%">
-                                                            <option value="">Select UOM</option>
+                                                            class="form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('carbon.select_uom') }}</option>
                                                             @foreach ($uomList as $uom)
                                                                 <option value="{{ encryptId($uom->id) }}">
                                                                     {{ $uom->uom }}</option>
@@ -69,8 +69,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>UOM</th>
-                                            <th>Product</th>
+                                            <th>{{ __('carbon.uom') }}</th>
+                                            <th>{{ __('carbon.product_name') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>

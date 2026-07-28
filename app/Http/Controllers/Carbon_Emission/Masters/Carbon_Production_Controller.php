@@ -92,10 +92,10 @@ class Carbon_Production_Controller extends Controller
                 'production' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.please_enter_the_country'),
-                'carbon_location' => __('carbon.please_enter_the_location'),
-                'year' => __('carbon.please_enter_the_year'),
-                'production' => __('carbon.please_enter_the_production')
+                'country' => __('carbon.country_required'),
+                'carbon_location' => __('carbon.location_required'),
+                'year' => __('carbon.year_required'),
+                'production' => __('carbon.production_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -142,10 +142,10 @@ class Carbon_Production_Controller extends Controller
                 'production' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.please_enter_the_country'),
-                'carbon_location' => __('carbon.please_enter_the_location'),
-                'year' => __('carbon.please_enter_the_year'),
-                'production' => __('carbon.please_enter_the_production')
+                'country' => __('carbon.country_required'),
+                'carbon_location' => __('carbon.location_required'),
+                'year' => __('carbon.year_required'),
+                'production' => __('carbon.production_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -182,12 +182,12 @@ class Carbon_Production_Controller extends Controller
         try {
             $allData = $this->carbon_production->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.country'),
-                __('common.loc'),
+                __('carbon.location'),
                 __('carbon.year'),
                 __('carbon.total_production'),
                 __("common.created_date"),
@@ -195,7 +195,7 @@ class Carbon_Production_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.carbon_production_pdf_details_title'),
+                'pagetitle' => __('carbon.production_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -204,7 +204,7 @@ class Carbon_Production_Controller extends Controller
             $view = view('carbon_emission.master.production.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.carbon_production_pdf_filename');
+            $filename = __('carbon.production_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -216,12 +216,12 @@ class Carbon_Production_Controller extends Controller
         try {
             $allData = $this->carbon_production->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
                 __('carbon.country'),
-                __('common.loc'),
+                __('carbon.location'),
                 __('carbon.year'),
                 __('carbon.total_production'),
                 __("common.created_date")
@@ -238,7 +238,7 @@ class Carbon_Production_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.carbon_production_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.production_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

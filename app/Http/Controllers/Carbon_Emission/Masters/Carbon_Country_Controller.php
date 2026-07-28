@@ -69,7 +69,7 @@ class Carbon_Country_Controller extends Controller
                 'country' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.please_enter_the_category'),
+                'country' => __('carbon.enter_country'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -109,7 +109,7 @@ class Carbon_Country_Controller extends Controller
                 'edit_country' => 'required',
             ];
             $messages = [
-                'edit_country.required' => __('carbon.please_enter_country'),
+                'edit_country.required' => __('carbon.country_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -140,17 +140,17 @@ class Carbon_Country_Controller extends Controller
         try {
             $allData = $this->carbon_country->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                 __('carbon.country'),
+                __('carbon.country'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => __('carbon.country_pdf_details_title'),
+                'pagetitle' => __('carbon.country_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -161,7 +161,7 @@ class Carbon_Country_Controller extends Controller
             $view = view('carbon_emission.master.country.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('carbon.country_pdf_filename');
+            $filename = __('carbon.country_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -172,7 +172,7 @@ class Carbon_Country_Controller extends Controller
         try {
             $allData = $this->carbon_country->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('common.nodata'));
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
@@ -188,7 +188,7 @@ class Carbon_Country_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('carbon.country_excel_filename'))
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.country_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
