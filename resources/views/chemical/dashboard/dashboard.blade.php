@@ -7,28 +7,20 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
-
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
-
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
-
         }
-
         .countclass {
             font-size: 30px;
-            /* color: black; */
         }
-
         .dashboard_metric_name {
             font-weight: bold;
-            /* color: #fff; */
             text-transform: uppercase;
         }
-
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -40,7 +32,6 @@
             border-radius: 10px;
             font-size: 40px;
         }
-
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -120,14 +111,12 @@
                                                 class="form-control end_date dates">
                                         </div>
                                     </div>
-
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
                                             {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
-
                                 </div>
                             </div>
                         </div>
@@ -138,14 +127,14 @@
                     <div class="card radius-10 p-2">
                         <div class="card-body">
                             <div class="row">
-                                <div class="col col-md-4 stock_total" style="cursor: pointer;">
-                                    <div class="card card-dashbaord " style="border-radius: 10px;">
+                                <div class="col-md-4 stock_total" style="cursor: pointer;">
+                                    <div class="card card-dashbaord" style="border-radius: 10px;">
                                         <div class="card-body">
                                             <div class="d-flex align-items-center">
                                                 <div class="flex-grow-1">
                                                     <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                            {{ isset($masterLink[0]['name']) ? $masterLink[0]['name'] : '' }}
+                                                            {{ __('chemical.chem_stock') }}
                                                         </p>
                                                         <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
                                                             id="stock_total">
@@ -154,21 +143,21 @@
                                                     </div>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
-                                                    style="background-color:#FFEDBF;"><i
-                                                        class="dashboardmetriciconfas fas fa-boxes mr-1"></i>
+                                                    style="background-color:#FFEDBF;">
+                                                    <i class="dashboardmetriciconfas fas fa-boxes mr-1"></i>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col col-md-4 issue_total" style="cursor: pointer;">
-                                    <div class="card card-dashbaord " style="border-radius: 10px;">
+                                <div class="col-md-4 issue_total" style="cursor: pointer;">
+                                    <div class="card card-dashbaord" style="border-radius: 10px;">
                                         <div class="card-body">
                                             <div class="d-flex align-items-center">
                                                 <div class="flex-grow-1">
                                                     <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                            {{ isset($masterLink[1]['name']) ? $masterLink[1]['name'] : '' }}
+                                                            {{ __('chemical.issue_chem_list') }}
                                                         </p>
                                                         <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
                                                             id="issue_total">
@@ -177,21 +166,22 @@
                                                     </div>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
-                                                    style="background-color:#FFEDBF;"><i
+                                                    style="background-color:#FFEDBF;">
+                                                    <i
                                                         class="dashboardmetriciconfas fas fa-arrow-up-right-from-square mr-1"></i>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col col-md-4 return_total" style="cursor: pointer;">
-                                    <div class="card card-dashbaord " style="border-radius: 10px;">
+                                <div class="col-md-4 return_total" style="cursor: pointer;">
+                                    <div class="card card-dashbaord" style="border-radius: 10px;">
                                         <div class="card-body">
                                             <div class="d-flex align-items-center">
                                                 <div class="flex-grow-1">
                                                     <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                            {{ isset($masterLink[2]['name']) ? $masterLink[2]['name'] : '' }}
+                                                            {{ __('chemical.chem_return_list') }}
                                                         </p>
                                                         <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
                                                             id="return_total">
@@ -200,21 +190,21 @@
                                                     </div>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
-                                                    style="background-color:#FFEDBF;"><i
-                                                        class="dashboardmetriciconfas fas fa-undo mr-1"></i>
+                                                    style="background-color:#FFEDBF;">
+                                                    <i class="dashboardmetriciconfas fas fa-undo mr-1"></i>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col col-md-4 unusable_total" style="cursor: pointer;">
-                                    <div class="card card-dashbaord " style="border-radius: 10px;">
+                                <div class="col-md-4 unusable_total" style="cursor: pointer;">
+                                    <div class="card card-dashbaord" style="border-radius: 10px;">
                                         <div class="card-body">
                                             <div class="d-flex align-items-center">
                                                 <div class="flex-grow-1">
                                                     <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                            {{ isset($masterLink[3]['name']) ? $masterLink[3]['name'] : '' }}
+                                                            {{ __('chemical.unusable_chem_list') }}
                                                         </p>
                                                         <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
                                                             id="unusable_total">
@@ -223,8 +213,8 @@
                                                     </div>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
-                                                    style="background-color:#FFEDBF;"><i
-                                                        class="dashboardmetriciconfas fas fa-ban mr-1"></i>
+                                                    style="background-color:#FFEDBF;">
+                                                    <i class="dashboardmetriciconfas fas fa-ban mr-1"></i>
                                                 </div>
                                             </div>
                                         </div>
@@ -306,39 +296,29 @@
             CategoryStatusCount();
             SubcategoryStatusCount();
             DisplayStockMonthCount();
-
         });
-
         function StockDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('chemical/dashboard/StockDisplayCardDashboard') }}";
-
-            // Reset UI
             $.ajax({
                 type: 'get',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 cache: false,
                 success: function(response) {
-
                     if (response.StockStatus) {
-
                         let ps = response.StockStatus;
-
                         let stock_total = parseInt(ps.stock_total) || 0;
-
                         $('#stock_total').html(stock_total);
                     }
                 },
-
                 error: function(xhr, status, error) {
                     console.error("{{ __('common.er_fet_data') }}", error);
                 }
@@ -347,33 +327,26 @@
 
         function IssueDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('chemical/dashboard/IssueDisplayCardDashboard') }}";
-
-            // Reset UI
             $.ajax({
                 type: 'get',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 cache: false,
                 success: function(response) {
                     if (response.IssueStatus) {
-
                         let ps = response.IssueStatus;
-
                         let issue_total = parseInt(ps.issue_total) || 0;
-
                         $('#issue_total').html(issue_total);
                     }
                 },
-
                 error: function(xhr, status, error) {
                     console.error("{{ __('common.er_fet_data') }}", error);
                 }
@@ -382,34 +355,26 @@
 
         function ReturnDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('chemical/dashboard/ReturnDisplayDashboardCount') }}";
-
-            // Reset UI
             $.ajax({
                 type: 'get',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 cache: false,
                 success: function(response) {
-
                     if (response.ReturnStatus) {
-
                         let ps = response.ReturnStatus;
-
                         let return_total = parseInt(ps.return_total) || 0;
-
                         $('#return_total').html(return_total);
                     }
                 },
-
                 error: function(xhr, status, error) {
                     console.error("{{ __('common.er_fet_data') }}", error);
                 }
@@ -418,106 +383,79 @@
 
         function UnusableDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
-
             var url = "{{ admin_url('chemical/dashboard/UnusableDisplayDashboardCount') }}";
-
-            // Reset UI
             $.ajax({
                 type: 'get',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 cache: false,
                 success: function(response) {
-
                     if (response.UnusableStatus) {
-
                         let ps = response.UnusableStatus;
-
                         let unusable_total = parseInt(ps.unusable_total) || 0;
-
                         $('#unusable_total').html(unusable_total);
                     }
                 },
-
                 error: function(xhr, status, error) {
                     console.error("{{ __('common.er_fet_data') }}", error);
                 }
             });
         }
-
         var Categorystatuschart = null;
 
         function CategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
             end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/CategoryStatusCount') }}";
             $('#category_status').html("");
-
             if (Categorystatuschart) {
                 Categorystatuschart.destroy();
                 Categorystatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#category_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.category);
                     let values = data.map(item => Number(item.total));
                     let total = values.reduce((a, b) => a + b, 0);
                     let categoryIds = data.map(item => item.category_id);
-
                     if (total === 0) {
                         $('#category_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let container = document.querySelector("#category_status");
-
                     if (!container) {
                         console.error("{{ __('chemical.chart_container_not_found') }}");
                         return;
                     }
-
-                    // 🎨 Auto generate colors (better for dynamic categories)
                     let dynamicColors = [
-                        '#3498db',
-                        '#2ecc71',
-                        '#f39c12',
-                        '#e74c3c',
-                        '#9b59b6',
-                        '#1abc9c',
-                        '#34495e',
-                        '#d35400',
-                        '#16a085'
+                        '#3498db', '#2ecc71', '#f39c12', '#e74c3c', '#9b59b6',
+                        '#1abc9c', '#34495e', '#d35400', '#16a085'
                     ];
-
                     Categorystatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'pie',
@@ -544,11 +482,7 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-
-                                    let selectedCategory =
-                                        chartContext.w.globals.labels[config.dataPointIndex];
                                     let selectedCategoryId = categoryIds[config.dataPointIndex];
-
                                     let params = new URLSearchParams({
                                         category: selectedCategoryId, //category
                                         company_id: company_id,
@@ -558,7 +492,6 @@
                                         start_date: start_date,
                                         end_date: end_date,
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('chemical/chem_list') }}?" +
                                         params.toString();
@@ -570,12 +503,10 @@
                         legend: {
                             position: 'bottom'
                         },
-                        colors: dynamicColors.slice(0, labels.length) // match count
+                        colors: dynamicColors.slice(0, labels.length)
                     });
-
                     Categorystatuschart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#category_status').html(
@@ -584,73 +515,54 @@
                 }
             });
         }
-
         var Subcategorystatuschart = null;
 
         function SubcategoryStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date = "") {
             var url = "{{ admin_url('chemical/dashboard/SubcategoryStatusCount') }}";
             $('#subcategory_status').html("");
-
             if (Subcategorystatuschart) {
                 Subcategorystatuschart.destroy();
                 Subcategorystatuschart = null;
             }
-
             $.ajax({
                 type: 'GET',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 success: function(response) {
-
                     let data = response.status_data || [];
-
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#subcategory_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let labels = data.map(item => item.subcategory);
                     let values = data.map(item => Number(item.total));
                     let total = values.reduce((a, b) => a + b, 0);
                     let subcategoryIds = data.map(item => item.subcategory_id);
-
                     if (total === 0) {
                         $('#subcategory_status').html(
                             "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
-
                     let container = document.querySelector("#subcategory_status");
-
                     if (!container) {
                         console.error("{{ __('chemical.chart_container_not_found') }}");
                         return;
                     }
-
-                    // 🎨 Auto generate colors (better for dynamic categories)
                     let dynamicColors = [
-                        '#3498db',
-                        '#2ecc71',
-                        '#f39c12',
-                        '#e74c3c',
-                        '#9b59b6',
-                        '#1abc9c',
-                        '#34495e',
-                        '#d35400',
-                        '#16a085'
+                        '#3498db', '#2ecc71', '#f39c12', '#e74c3c', '#9b59b6',
+                        '#1abc9c', '#34495e', '#d35400', '#16a085'
                     ];
-
                     Subcategorystatuschart = new ApexCharts(container, {
                         chart: {
                             type: 'donut',
@@ -692,7 +604,6 @@
                                         start_date: start_date,
                                         end_date: end_date,
                                     });
-
                                     window.location.href =
                                         "{{ admin_url('chemical/chem_list') }}?" +
                                         params.toString();
@@ -704,12 +615,10 @@
                         legend: {
                             position: 'bottom'
                         },
-                        colors: dynamicColors.slice(0, labels.length) // match count
+                        colors: dynamicColors.slice(0, labels.length)
                     });
-
                     Subcategorystatuschart.render();
                 },
-
                 error: function(xhr) {
                     console.error("Error fetching status chart:", xhr.responseText);
                     $('#subcategory_status').html(
@@ -718,7 +627,6 @@
                 }
             });
         }
-
         var stockMonthchart = null;
 
         function DisplayStockMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
@@ -733,12 +641,12 @@
                 type: 'GET',
                 url: url,
                 data: {
-                    company_id: company_id,
-                    location_id: location_id,
-                    unit_id: unit_id,
-                    department_id: department_id,
-                    start_date: start_date,
-                    end_date: end_date,
+                    company_id,
+                    location_id,
+                    unit_id,
+                    department_id,
+                    start_date,
+                    end_date,
                 },
                 dataType: 'json',
                 success: function(formattedData) {
@@ -815,6 +723,7 @@
                                 opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
+                                opposite: window.isRtl,
                                 labels: {
                                     formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
@@ -841,7 +750,6 @@
                             }
                         }
                     );
-
                     stockMonthchart.render();
                 },
                 error: function(xhr) {
@@ -852,9 +760,6 @@
                 }
             });
         }
-
-
-
         $(document).on('change', '#company_id', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -934,17 +839,14 @@
                 $('#department_id').trigger('change');
             }
         });
-
         // filter dashboard
         function filterDashboard() {
-
             let company_id = $("#company_id").val();
             let location_id = $("#location_id").val();
             let unit_id = $('#unit_id').val();
             let department_id = $('#department_id').val();
             let start_date = $('#start_date').val();
             let end_date = $('#end_date').val();
-
             StockDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             IssueDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             ReturnDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
@@ -953,14 +855,11 @@
             SubcategoryStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayStockMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         }
-
-
         $('#formsearch').submit(function(e) {
             e.preventDefault();
             searchApplied = true;
             filterDashboard();
         });
-
         $(document).on('click', '#resetform', function() {
             $('#formsearch .select2').val(null).trigger('change');
             $('#formsearch .date-reset').val('').trigger('change');
@@ -974,18 +873,15 @@
         let searchApplied = false;
 
         function cardRedirectUrl(url) {
-
             let form = $('<form>', {
                 method: 'POST',
                 action: url
             });
-
             form.append($('<input>', {
                 type: 'hidden',
                 name: '_token',
                 value: "{{ csrf_token() }}"
             }));
-
             if (searchApplied) {
                 let company_id = $('#company_id').val();
                 let location_id = $('#location_id').val();
@@ -1012,11 +908,9 @@
                     form.append('<input type="hidden" name="end_date" value="' + end_date + '">');
                 }
             }
-
             $('body').append(form);
             form.submit();
         }
-
         $('.stock_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('chemical/stock') }}");
         });
