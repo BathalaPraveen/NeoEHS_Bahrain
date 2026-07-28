@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Chemicals;
+
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -21,6 +23,7 @@ use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
 use Exception;
+
 class Chem_Main_Controller extends Controller
 {
     private $stock;
@@ -83,7 +86,7 @@ class Chem_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -183,18 +186,16 @@ class Chem_Main_Controller extends Controller
                 'expiry_date.*' => 'required|date'
             ];
             $messages = [
-                'cont_company.required' => 'company is required.',
-                'cont_unit.required' => 'Unit is required.',
-                'cont_location.required' => 'Location is required.',
-                'cont_dept.required' => 'Department is required.',
-                'chemical.*.required' => 'Equipment is required.',
-                'category.*.required' => 'Category is required.',
-                'subcategory.*.required' => 'Subcategory is required.',
-                'quantity.*.required' => 'Quantity is required.',
-                'purchase_date.*.required' => 'Purchase date is required.',
-                'expiry_date.*.required' => 'Expiry date is required.',
-                'waste.quantity_to_dispose.required' => 'Quantity to dispose is required.',
-                'waste.vendor_name.required' => 'Vendor Name is required.',
+                'cont_company.required' => __('administration.company_required'),
+                'cont_unit.required' =>__('administration.unit_required'),
+                'cont_location.required' => __('administration.location_required'),
+                'cont_dept.required' => __('administration.department_req'),
+                'chemical.*.required' => __('chemical.chem_req'),
+                'category.*.required' => __('chemical.cat_req'),
+                'subcategory.*.required' => __('chemical.subcatreq'),
+                'quantity.*.required' => __('chemical.quantity_req'),
+                'purchase_date.*.required' => __('chemical.purchase_date_req'),
+                'expiry_date.*.required' => __('chemical.expiry_date_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -204,16 +205,16 @@ class Chem_Main_Controller extends Controller
                 $storedata = $this->stock->store();
                 $stock_id = $storedata->id;
                 $chem_storedata = $this->chem_details->store($stock_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success',__('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',__('common.something_went_wrong'));
             }
             return redirect(admin_url('chemical/stock'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',__('common.something_went_wrong'));
             return redirect(admin_url('chemical/stock'));
         }
     }
@@ -271,7 +272,7 @@ class Chem_Main_Controller extends Controller
             report($error->getMessage());
         }
     }
-   public function stock_update(Request $request)
+    public function stock_update(Request $request)
     {
         try {
             $supplier_id = $request->supplier_id;
@@ -304,12 +305,12 @@ class Chem_Main_Controller extends Controller
                     $supplier_id
                 );
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('chemical/stock'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/stock'));
         }
     }
@@ -318,12 +319,12 @@ class Chem_Main_Controller extends Controller
         try {
             $id = $request->id;
             $this->chem_details->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'chemical deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.chem_delete_succ')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-     public function view_stock(Request $request)
+    public function view_stock(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -381,9 +382,9 @@ class Chem_Main_Controller extends Controller
             $id = decryptId($request->id);
             $this->stock->deleterecord($id);
             $this->chem_details->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Chemical Stock  deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.chem_stock_delete_succ')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function stock_exportPdf(Request $request)
@@ -419,7 +420,7 @@ class Chem_Main_Controller extends Controller
             $view = view('chemical.stock.stock_export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('chemical.chem_mang_report').".pdf";
+            $filename = __('chemical.chem_mang_report') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -451,8 +452,8 @@ class Chem_Main_Controller extends Controller
                 $export[] =  $i;
                 $export[] =  $data->supplier_un_id;
                 $export[] =  $data->company_name;
-                $export[] =  $data->email_id ? : '-';
-                $export[] =  $data->phone_number ? : '-';
+                $export[] =  $data->email_id ?: '-';
+                $export[] =  $data->phone_number ?: '-';
                 $export[] =   $data->mas_company_name;
                 $export[] =   $data->unit_name;
                 $export[] =   $data->location_name;
@@ -461,7 +462,7 @@ class Chem_Main_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('chemical.chem_mang_report').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.chem_mang_report') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -470,7 +471,7 @@ class Chem_Main_Controller extends Controller
             report($ex);
         }
     }
-     public function chem_list(Request $request)
+    public function chem_list(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -481,7 +482,7 @@ class Chem_Main_Controller extends Controller
                         ->addColumn('purchase_date', function ($row) {
                             return Displaydateformat($row->purchase_date);
                         })
-                         ->addColumn('expiry_date', function ($row) {
+                        ->addColumn('expiry_date', function ($row) {
                             return Displaydateformat($row->expiry_date);
                         })
                         ->addColumn('action', function ($row) {
@@ -499,7 +500,7 @@ class Chem_Main_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'purchase_date','expiry_date'])
+                        ->rawColumns(['action', 'purchase_date', 'expiry_date'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -507,7 +508,7 @@ class Chem_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -571,7 +572,7 @@ class Chem_Main_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Chemical.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.chem_mang_report').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -611,7 +612,7 @@ class Chem_Main_Controller extends Controller
             $view = view('chemical.stock.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename =__("chemical.chem_mang_report"). ".pdf";
+            $filename = __("chemical.chem_mang_report") . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

@@ -28,7 +28,7 @@ class Chem_Master_Controller extends Controller
         $this->chemical = new Chem_Chemical_Model;
         $this->supplier = new Chem_Supplier_Model;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -68,7 +68,7 @@ class Chem_Master_Controller extends Controller
         $data = array(
             'delete_url' => admin_url('chemical/cat/delete'),
         );
-        return view('chemical.category.list_category',$data);
+        return view('chemical.category.list_category', $data);
     }
     public function Store(Request $request)
     {
@@ -106,7 +106,7 @@ class Chem_Master_Controller extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' =>__('common.nodata')]);
+            return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
     public function update(Request $request)
@@ -124,7 +124,7 @@ class Chem_Master_Controller extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->category->updates($id);
-            Session::flash('success',__('common.created_success_msg'));
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('chemical/cat'));
         } catch (Exception $ex) {
             dd($ex);
@@ -169,7 +169,7 @@ class Chem_Master_Controller extends Controller
             $view = view('chemical.category.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('chemical.cat').".pdf";
+            $filename = __('chemical.cat') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -196,7 +196,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('chemical.cat').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.cat') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -205,7 +205,7 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
- public function CatUniquecheck(Request $request)
+    public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $category = $request->category;
@@ -259,7 +259,7 @@ class Chem_Master_Controller extends Controller
         $data = array(
             'delete_url' => admin_url('chemical/subcat/delete'),
         );
-        return view('chemical.subcategory.list',$data);
+        return view('chemical.subcategory.list', $data);
     }
     public function Sub_Add()
     {
@@ -407,7 +407,7 @@ class Chem_Master_Controller extends Controller
             $view = view('chemical.subcategory.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('chemical.subcat').".pdf";
+            $filename = __('chemical.subcat') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -436,7 +436,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('chemical.subcat').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.subcat') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -475,21 +475,21 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $data = array(
             'delete_url' => admin_url('chemical/chem/delete'),
         );
-        return view('chemical.chemical.list',$data);
+        return view('chemical.chemical.list', $data);
     }
     public function chemical_delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->chemical->deletechem($id);
-            return response()->json(['status' => 'success', 'msg' =>__('chemical.chem_delete_msg')], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.chem_delete_msg')], 200);
         } catch (Exception $ex) {
             dd($ex);
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
@@ -500,7 +500,7 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->chemical->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error',__('common.nodata'));
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
@@ -512,7 +512,7 @@ class Chem_Master_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' =>__('chemical.chem_details'),
+                'pagetitle' => __('chemical.chem_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -523,7 +523,7 @@ class Chem_Master_Controller extends Controller
             $view = view('chemical.chemical.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('chemical.chemical').".pdf";
+            $filename = __('chemical.chemical') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -554,7 +554,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('chemical.chemicals').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.chemicals') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -649,7 +649,7 @@ class Chem_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-     public function chemicalUnique(Request $request)
+    public function chemicalUnique(Request $request)
     {
         if ($request->ajax()) {
             $chemical = trim($request->chemical);
@@ -681,7 +681,7 @@ class Chem_Master_Controller extends Controller
             ];
             $messages = [
                 'cat_id.required' => __('chemical.please_enter_cat'),
-                'subcat_id.required' =>__('chemical.enter_subcat'),
+                'subcat_id.required' => __('chemical.enter_subcat'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -726,9 +726,9 @@ class Chem_Master_Controller extends Controller
         try {
             $id = $request->id;
             $this->chemical->deletee($id);
-            return response()->json(['status' => 'success', 'msg' =>__('chemical.chem_delete_msg')], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.chem_delete_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     // supplier
@@ -762,7 +762,7 @@ class Chem_Master_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date','contact_person','email_id'])
+                        ->rawColumns(['action', 'created_date', 'contact_person', 'email_id'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -770,14 +770,14 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $data = array(
             'delete_url' => admin_url('chemical/supplier/delete'),
         );
-        return view('chemical.supplier.list',$data);
+        return view('chemical.supplier.list', $data);
     }
     public function supplier_Add()
     {
@@ -794,7 +794,7 @@ class Chem_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name' =>__('chemical.enter_supp_comp_name'),
+                'company_name' => __('chemical.enter_supp_comp_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -815,7 +815,7 @@ class Chem_Master_Controller extends Controller
             return redirect(admin_url('chemical/supplier'));
         }
     }
- public function supplier_edit(Request $request)
+    public function supplier_edit(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -838,7 +838,7 @@ class Chem_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name.required' =>__('chemical.enter_supp_comp_name'),
+                'company_name.required' => __('chemical.enter_supp_comp_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -861,10 +861,10 @@ class Chem_Master_Controller extends Controller
             return response()->json(['status' => 'success', 'msg' => __('chemical.supplier_delete_msg')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' =>__('common.tryafter')], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-   public function supplier_view(Request $request)
+    public function supplier_view(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -907,7 +907,7 @@ class Chem_Master_Controller extends Controller
             $view = view('chemical.supplier.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = __('chemical.supplier').".pdf";
+            $filename = __('chemical.supplier') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -940,7 +940,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(__('chemical.supplier').'.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.supplier') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -949,22 +949,22 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
- public function Uniquecheck(Request $request)
-{
-    if ($request->ajax()) {
-        $company_name = $request->company_name;
-        $id = $request->id;
-        if (empty($id)) {
-            $exists = $this->supplier
-                ->where('company_name', $company_name)
-                ->exists();
-        } else {
-            $exists = $this->supplier
-                ->where('company_name', $company_name)
-                ->where('id', '!=', $id) 
-                ->exists();
+    public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $company_name = $request->company_name;
+            $id = $request->id;
+            if (empty($id)) {
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->exists();
+            } else {
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->where('id', '!=', $id)
+                    ->exists();
+            }
+            return response()->json(!$exists);
         }
-        return response()->json(!$exists);
     }
-}
 }

@@ -83,7 +83,6 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <div class="card">
                                     <div class="card-body ">
                                         <div class="row">
@@ -143,7 +142,6 @@
                                                                         <td colspan="4"
                                                                             style="width: 25%; text-align: left;">
                                                                             {{ $catname->category ?? '-' }}
-
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -161,7 +159,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
