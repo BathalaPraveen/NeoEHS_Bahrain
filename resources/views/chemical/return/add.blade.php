@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Chemical Return')
+@section('title', __('chemical.add_return_chem'))
 @section('pageurl', admin_url('chemical/return/list'))
 @section('content')
     <style>
@@ -37,11 +37,11 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a
-                                    href="{{ admin_url('chemical/return/list') }}" class="">Return Chemical List</a>
+                                    href="{{ admin_url('chemical/return/list') }}" class="">{{ __('chemical.chem_return_list') }}</a>
                             </li>
-                            <li class="breadcrumb-item active" aria-current="page">Return Chemical Add</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.add_return_chem') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -55,7 +55,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Return Chemical</h5>
+                                            <h5 class="card-title">{{ __('chemical.add_return_chem') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('chemical/return/list') }}"></x-button-back>
@@ -76,10 +76,10 @@
                                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                             <label for="" class="fw-bold p-2 bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Basic Details</label>
+                                                                id="card-header-box">{{ __('common.basic_detail') }}</label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Returnd Date</label>
+                                                                    <label class="form-label">{{ __('chemical.return_date') }}</label>
                                                                     <input type="text" readonly name="reported_date"
                                                                         id='reported_date' class="form-control"
                                                                         value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -87,7 +87,7 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label">Returnd By</label>
+                                                                    <label class="form-label">{{ __('chemical.return_by') }}</label>
                                                                     <input type="text" readonly name="DES_NAME"
                                                                         id='DES_NAME' class="form-control"
                                                                         value="{{ $username }}">
@@ -101,7 +101,7 @@
                                                         <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                             <label for="" class="fw-bold p-2 bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Operating Management Details</label>
+                                                                id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                             <div class="col-md-3">
                                                                 <div class="form-group form-input">
                                                                     <label
@@ -168,14 +168,14 @@
                                                         <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                             <label for="" class="fw-bold p-2 bg-primary"
                                                                 style="color:white; font-size:18px;"
-                                                                id="card-header-box">Chemical Item List
+                                                                id="card-header-box">{{ __('chemical.chem_item_list') }}
                                                             </label>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Employee Name</label>
+                                                                    <label class="form-label require">{{ __('common.emp_name') }}</label>
                                                                     <select name="employee" id="employee"
                                                                         class="form-control select2" style="width: 100%">
-                                                                        <option value="">Select Employee Name
+                                                                        <option value="">{{ __('common.select_emp') }}
                                                                         </option>
                                                                     </select>
                                                                     <span class="text-danger cont_company_error"
@@ -184,11 +184,11 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require">Category</label>
+                                                                    <label class="form-label require">{{ __('chemical.cat') }}</label>
                                                                     <select name="category" id="category"
                                                                         class="form-control select2 cat_id"
                                                                         style="width: 100%">
-                                                                        <option value="">Select Category</option>
+                                                                        <option value="">{{ __('chemical.select_cat') }}</option>
                                                                         @foreach ($category as $key => $value)
                                                                             <option value="{{ $value->id }}">
                                                                                 {{ $value->category }}</option>
@@ -200,11 +200,11 @@
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
-                                                                    <label class="form-label require "> SubCategory</label>
+                                                                    <label class="form-label require "> {{ __('chemical.subcat') }}</label>
                                                                     <select name="subcategory" id="subcategory"
                                                                         class="form-control select2 subcat"
                                                                         style="width: 100%">
-                                                                        <option value="">Select SubCategory</option>
+                                                                        <option value="">{{ __('chemical.select_subcat') }}</option>
 
                                                                     </select>
                                                                     <span class="text-danger cont_company_error"
@@ -217,19 +217,18 @@
                                                                         id="chemicalTable">
                                                                         <thead>
                                                                             <tr>
-                                                                                <th>Supplier Name</th>
-                                                                                <th>Chemical Name</th>
-                                                                                <th>Chemical Image</th>
-                                                                                <th>Quantity Issued</th>
-                                                                                <th>Quantity Returned</th>
-                                                                                <th>Chemical Status</th>
+                                                                                <th>{{ __('chemical.supplier_comp_name') }}</th>
+                                                                                <th>{{ __('chemical.chemical') }}</th>
+                                                                                <th>{{ __('chemical.chem_img') }}</th>
+                                                                                <th>{{ __('chemical.quantity_issed') }}</th>
+                                                                                <th>{{ __('chemical.quantity_return') }}</th>
+                                                                                <th>{{ __('chemical.chem_status') }}</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
                                                                             <tr>
                                                                                 <td colspan="6" class="text-center">
-                                                                                    Select a
-                                                                                    subcategory to load data</td>
+                                                                                   {{__('chemical.select_subcat_loaddata')}}</td>
                                                                             </tr>
                                                                         </tbody>
                                                                     </table>

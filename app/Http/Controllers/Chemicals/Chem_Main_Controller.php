@@ -391,24 +391,24 @@ class Chem_Main_Controller extends Controller
         try {
             $allData = $this->supplier->stock_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier ID',
-                'Supplier Name',
-                'Email ID',
-                'Phone Number',
-                __('common.company_name'),
-                __("common.unit_name"),
+                __("common.sno"),
+                __("chemical.supplier_id"),
+                __("chemical.supplier_comp_name"),
+                __("chemical.email_id"),
+                __("chemical.phone_no"),
+                __("common.company_name"),
                 __("common.loc_name"),
+                __("common.unit_name"),
                 __("common.dept_name"),
-                'Created Date',
+                __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Chemical Management Report",
+                'pagetitle' => __("chemical.chem_mang_report"),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -419,7 +419,7 @@ class Chem_Main_Controller extends Controller
             $view = view('chemical.stock.stock_export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Chemical Management.pdf";
+            $filename = __('chemical.chem_mang_report').".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -431,19 +431,19 @@ class Chem_Main_Controller extends Controller
         try {
             $allData = $this->supplier->stock_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier ID',
-                'Supplier Name',
-                'Email ID',
-                'Phone Number',
+                __("common.sno"),
+                __("chemical.supplier_id"),
+                __("chemical.supplier_comp_name"),
+                __("chemical.email_id"),
+                __("chemical.phone_no"),
                 __('common.company_name'),
-                __("common.unit_name"),
                 __("common.loc_name"),
+                __("common.unit_name"),
                 __("common.dept_name"),
-                'Created Date',
+                __("common.created_date"),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -461,7 +461,7 @@ class Chem_Main_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Chemical Management.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.chem_mang_report').'.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -545,17 +545,17 @@ class Chem_Main_Controller extends Controller
         try {
             $allData = $this->chem_details->chem_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier Name',
-                'Category Name',
-                'SubCategory Name',
-                'Chemical Name',
-                'Total Quantity',
-                'Purchase Date',
-                'Expiry Date',
+                __("common.sno"),
+                __("chemical.supplier_comp_name"),
+                __("chemical.cat"),
+                __("chemical.subcat"),
+                __("chemical.chemical"),
+                __("chemical.total_quantity"),
+                __("chemical.purchase_date"),
+                __("chemical.expiry_date"),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -585,22 +585,22 @@ class Chem_Main_Controller extends Controller
         try {
             $allData = $this->chem_details->chem_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',  __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier Name',
-                'Category Name',
-                'SubCategory Name',
-                'Chemical Name',
-                'Total Quantity',
-                'Purchase Date',
-                'Expiry Date',
+                __("common.sno"),
+                __("chemical.supplier_comp_name"),
+                __("chemical.cat"),
+                __("chemical.subcat"),
+                __("chemical.chemical"),
+                __("chemical.total_quantity"),
+                __("chemical.purchase_date"),
+                __("chemical.expiry_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Chemical Management Report",
+                'pagetitle' => __("chemical.chem_mang_report"),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -611,7 +611,7 @@ class Chem_Main_Controller extends Controller
             $view = view('chemical.stock.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Chemical.pdf";
+            $filename =__("chemical.chem_mang_report"). ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Supplier')
+@section('title', __('safety_ppe.add_supplier'))
 @section('pageurl', admin_url('safety/ppe/supplier'))
 @section('content')
     <style>
@@ -37,10 +37,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/supplier') }}">Supplier List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Supplier</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/supplier') }}">{{ __('safety_ppe.supplier_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_ppe.add_supplier') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -56,7 +56,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Supplier</h5>
+                                            <h5 class="card-title">{{ __('safety_ppe.add_supplier') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('safety/ppe/supplier') }}"></x-button-back>
@@ -72,79 +72,79 @@
 
                                         <div class="col-md-4 ">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Supplier Company Name</label>
+                                                <label class="form-label require">{{ __('safety_ppe.supplier_company_name') }}</label>
                                                 <input type="text" name="company_name" id='company_name'
-                                                    class="form-control" placeholder="Enter Supplier Company Name">
+                                                    class="form-control" placeholder="{{ __('safety_ppe.enter_supplier_company_name') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Contact Person</label>
+                                                <label class="form-label">{{ __('safety_ppe.contact_person') }}</label>
                                                 <input type="text" name="contact_person" id='contact_person'
-                                                    class="form-control" placeholder="Enter Contact Person">
+                                                    class="form-control" placeholder="{{ __('safety_ppe.enter_contact_person') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Mobile Number</label>
+                                                <label class="form-label">{{ __('safety_ppe.mobile_number_label') }}</label>
                                                 <input type="text" name="mobile_number" id='mobile_number'
-                                                    class="form-control" placeholder="Enter Mobile Number">
+                                                    class="form-control" placeholder="{{ __('safety_ppe.enter_mobile_number') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Phone Number</label>
+                                                <label class="form-label">{{ __('common.ph_num') }}</label>
                                                 <input type="text" name="phone_number" id='phone_number'
-                                                    class="form-control" placeholder="Enter Phone Number">
+                                                    class="form-control" placeholder="{{ __('safety_ppe.enter_phone_number') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Email ID</label>
+                                                <label class="form-label">{{ __('safety_ppe.email_id_label') }}</label>
                                                 <input type="text" name="email" id='email' class="form-control"
-                                                    placeholder="Enter email Id">
+                                                    placeholder="{{ __('safety_ppe.enter_email_id') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Address 1</label>
+                                                <label class="form-label">{{ __('safety_ppe.address_1_label') }}</label>
                                                 <input type="text" name="address1" id='address1' class="form-control"
-                                                    placeholder="Enter Address 1">
+                                                    placeholder="{{ __('safety_ppe.enter_address_1') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Address 2</label>
+                                                <label class="form-label">{{ __('safety_ppe.address_2_label') }}</label>
                                                 <input type="text" name="address2" id='address2' class="form-control"
-                                                    placeholder="Enter Address 2">
+                                                    placeholder="{{ __('safety_ppe.enter_address_2') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">City</label>
+                                                <label class="form-label">{{ __('safety_ppe.city_label') }}</label>
                                                 <input type="text" name="city" id='city' class="form-control"
-                                                    placeholder="Enter city">
+                                                    placeholder="{{ __('safety_ppe.enter_city') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">State</label>
+                                                <label class="form-label">{{ __('safety_ppe.state_label') }}</label>
                                                 <input type="text" name="state" id='state' class="form-control"
-                                                    placeholder="Enter Sate">
+                                                    placeholder="{{ __('safety_ppe.enter_state') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Country</label>
+                                                <label class="form-label">{{ __('safety_ppe.country_label') }}</label>
                                                 <input type="text" name="country" id='country' class="form-control"
-                                                    placeholder="Enter Country">
+                                                    placeholder="{{ __('safety_ppe.enter_country') }}">
                                             </div>
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Zip Code</label>
+                                                <label class="form-label">{{ __('safety_ppe.zip_code_label') }}</label>
                                                 <input type="text" name="zip_code" id='zip_code'
-                                                    class="form-control" placeholder="Enter Zipcode">
+                                                    class="form-control" placeholder="{{ __('safety_ppe.enter_zipcode') }}">
                                             </div>
                                         </div>
                                     </div>
@@ -201,9 +201,9 @@ $(document).ready(function () {
 
         messages: {
             company_name: {
-                required: "Supplier Company Name is required",
-                minlength: "Minimum 3 characters required",
-                remote: "Supplier Company Name already exists"
+                required: "{{ __('safety_ppe.supplier_company_name_required') }}",
+                minlength: "{{ __('common.minchar') }}",
+                remote: "{{ __('safety_ppe.supplier_company_name_already_exists') }}"
             }
         },
 

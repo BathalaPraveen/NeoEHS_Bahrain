@@ -223,7 +223,7 @@ class Montly_Report_Controller extends Controller
                 $excelData[] = [__('common.no_data_found'), '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'];
             }
             $currentDateTime = now()->format('Y-m-d_H-i-s');
-            $filename = "scope1_report_{$currentDateTime}.xlsx";
+            $filename = __('carbon.monthly_scope1_excel_prefix') . "{$currentDateTime}.xlsx";
             return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
         } catch (\Exception $e) {
             return response()->json([
@@ -303,7 +303,7 @@ class Montly_Report_Controller extends Controller
             $view = view('carbon_emission.monthly.scope1_monthly_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Scope1_Monthly_Report_" . now()->format('Ymd_His') . ".pdf";
+            $filename = __('carbon.monthly_scope1_pdf_prefix') . now()->format('Ymd_His') . ".pdf";
             return response($mpdf->Output($filename, 'S'))
                 ->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
@@ -505,7 +505,7 @@ class Montly_Report_Controller extends Controller
                 $excelData[] = [__('common.no_data_found'), '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'];
             }
             $currentDateTime = now()->format('Y-m-d_H-i-s');
-            $filename = "scope2_report_{$currentDateTime}.xlsx";
+            $filename = __('carbon.monthly_scope2_excel_prefix') . "{$currentDateTime}.xlsx";
             return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
         } catch (\Exception $e) {
             return response()->json([
@@ -584,7 +584,7 @@ class Montly_Report_Controller extends Controller
             $view = view('carbon_emission.monthly.scope2_monthly_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Scope2_Monthly_Report_" . now()->format('Ymd_His') . ".pdf";
+            $filename = __('carbon.monthly_scope2_pdf_prefix') . now()->format('Ymd_His') . ".pdf";
             return response($mpdf->Output($filename, 'S'))
                 ->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
@@ -786,7 +786,7 @@ class Montly_Report_Controller extends Controller
                 $excelData[] = [__('common.no_data_found'), '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-', '-'];
             }
             $currentDateTime = now()->format('Y-m-d_H-i-s');
-            $filename = "scope3_report_{$currentDateTime}.xlsx";
+            $filename = __('carbon.monthly_scope3_excel_prefix') . "{$currentDateTime}.xlsx";
             return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
         } catch (\Exception $e) {
             return response()->json([
@@ -865,7 +865,7 @@ class Montly_Report_Controller extends Controller
             $view = view('carbon_emission.monthly.scope3_monthly_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Scope3_Monthly_Report_" . now()->format('Ymd_His') . ".pdf";
+            $filename = __('carbon.monthly_scope3_pdf_prefix') . now()->format('Ymd_His') . ".pdf";
             return response($mpdf->Output($filename, 'S'))
                 ->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');

@@ -1,12 +1,10 @@
 <?php
-
 return [
     'document_type' => 'Jenis Dokumen',
     'document_type_id' => 'ID Jenis Dokumen',
     'document_type_details' => 'Butiran Jenis Dokumen',
     'document_type_required' => 'Sila masukkan Jenis Dokumen',
     'document_type_deleted_success' => 'Jenis Dokumen berjaya dipadam',
-
     'manage_document' => 'Pengurusan Dokumen',
     'manage_document_id' => 'ID Pengurusan Dokumen',
     'manage_document_details' => 'Butiran Pengurusan Dokumen',
@@ -15,7 +13,6 @@ return [
     'reporter_name' => 'Nama Pelapor',
     'document_status' => 'Status Dokumen',
     'document_report' => 'Laporan Dokumen',
-
     'new_document_created' => 'Dokumen baharu telah dicipta',
     'document_has_been_updated' => 'Dokumen telah dikemas kini',
     'has_created_new_document' => ' telah mencipta Dokumen Baharu pada ',
@@ -37,10 +34,8 @@ return [
     'reported_date_time' => ' Tarikh & Masa Laporan ',
     'assign_document_deleted_success' => 'Penugasan Dokumen berjaya dipadam',
     'expired' => 'Tamat Tempoh',
-
     'document' => 'Dokumen',
     'assign_document' => 'Penugasan Dokumen',
-
     'document_management' => 'Pengurusan Dokumen',
     'assign_document_add' => 'Tambah Penugasan Dokumen',
     'manage_document_master_edit' => 'Sunting Induk Pengurusan Dokumen',
@@ -79,7 +74,6 @@ return [
     'enter_document_type' => 'Masukkan Jenis Dokumen',
     'document_type_already_exists' => 'Jenis Dokumen telah wujud',
     'document_type_pdf' => 'PDF Jenis Dokumen',
-
     'manage_document_add' => 'Tambah Pengurusan Dokumen',
     'management_document_add' => 'Tambah Dokumen Pengurusan',
     'add_manage_document' => 'Tambah Pengurusan Dokumen',
@@ -99,31 +93,26 @@ return [
     'approver_name' => 'Nama Pelulus',
     'approval_status' => 'Status Kelulusan',
     'manage_document_list' => 'Senarai Pengurusan Dokumen',
-
     'document_dashboard' => 'Papan Pemuka Dokumen',
     'document_based_on_months' => 'Dokumen - Berdasarkan Bulan',
     'document_based_on_status' => 'Dokumen - Berdasarkan Status',
     'assign_document_based_on_months' => 'Penugasan Dokumen - Berdasarkan Bulan',
     'assign_document_based_on_status' => 'Penugasan Dokumen - Berdasarkan Status',
-
     'document_assign_details' => 'Butiran Penugasan Dokumen',
     'reporter_designation' => 'Jawatan Pelapor',
     'document_manage_id' => 'ID Pengurusan Dokumen',
     'hse_category' => 'Kategori HSE',
     'document_approval_details' => 'Butiran Kelulusan Dokumen',
     'description_entered_by_approver' => 'Penerangan Dimasukkan oleh Pelulus',
-
     'assign_document_email_subject' => 'Dokumen telah ditugaskan, butirannya adalah seperti berikut:',
     'assign_doc_update_email_subject' => 'Dokumen telah dikemas kini, butirannya adalah seperti berikut:',
     'manage_document_email_subject' => 'Dokumen baharu telah dicipta, butirannya adalah seperti berikut:',
     'manage_document_approved_subject' => 'Pengurusan Dokumen telah "Meluluskan" dan "Menutup" dokumen, butirannya adalah seperti berikut:',
     'manage_document_rejected_subject' => 'Pengurusan Dokumen telah "Menolak" dokumen, butirannya adalah seperti berikut:',
-
     'status_drafted' => 'Draf',
     'status_new_document' => 'Dokumen Baharu',
     'status_document_approved' => 'Dokumen Diluluskan',
     'status_document_rejected' => 'Dokumen Ditolak',
-
     'status_submitted' => 'Dihantar',
     'manage_document_view' => 'Paparan Pengurusan Dokumen',
     'document_management_view' => 'Paparan Pengurusan Dokumen',
@@ -131,7 +120,6 @@ return [
     'remarks_required' => 'Ulasan Diperlukan',
     'view_manage_document' => 'Lihat Pengurusan Dokumen',
     'approval' => 'Kelulusan',
-
     'document_desc_required' => 'Penerangan Dokumen diperlukan',
     'create_new_doc_required' => 'Penerangan Dokumen Baharu diperlukan',
     'valid_image_pdf_only' => 'Hanya imej (JPG, PNG, GIF, WEBP) dan fail PDF dibenarkan.'

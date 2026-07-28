@@ -1,5 +1,4 @@
 <?php
-
 return [
     // Document Type Module
     'document_type' => 'Document Type',
@@ -7,7 +6,6 @@ return [
     'document_type_details' => 'Document Type Details',
     'document_type_required' => 'Please enter Document Type',
     'document_type_deleted_success' => 'Document Type deleted successfully',
-
     // Document Management Module
     'manage_document' => 'Manage Document',
     'manage_document_id' => 'Manage Document ID',
@@ -17,7 +15,6 @@ return [
     'reporter_name' => 'Reporter Name',
     'document_status' => 'Document Status',
     'document_report' => 'Document Report',
-
     // Notification Messages
     'new_document_created' => 'New Document has been created',
     'document_has_been_updated' => 'Document has been updated',
@@ -25,10 +22,8 @@ return [
     'and_reported_date_time' => ' and Reported Date & Time ',
     'document_approved_closed' => 'Document Management has been "Approved" and "Closed" the Document',
     'document_rejected' => 'Document Management has been "Rejected"',
-
     // Delete Message
     'document_deleted_success' => 'Manage Document deleted successfully',
-
     // Document Assign Module
     'document_assign' => 'Document Assign',
     'document_assign_id' => 'Document Assign ID',
@@ -44,11 +39,9 @@ return [
     'reported_date_time' => ' Reported Date & Time ',
     'assign_document_deleted_success' => 'Assign Document deleted successfully',
     'expired' => 'Expired',
-
     // Dashboard Module
     'document' => 'Document',
     'assign_document' => 'Assign Document',
-
     // Assign Document Add/Edit/PDF Views
     'document_management' => 'Document Management',
     'assign_document_add' => 'Assign Document Add',
@@ -88,7 +81,6 @@ return [
     'enter_document_type' => 'Enter Document Type',
     'document_type_already_exists' => 'Document Type already exists',
     'document_type_pdf' => 'Document Type PDF',
-
     'manage_document_add' => 'Manage Document Add',
     'management_document_add' => 'Management Document Add',
     'add_manage_document' => 'Add Manage Document',
@@ -108,40 +100,34 @@ return [
     'approver_name' => 'Approver Name',
     'approval_status' => 'Approval Status',
     'manage_document_list' => 'Manage Document List',
-
     'document_dashboard' => 'Document Dashboard',
     'document_based_on_months' => 'Document - Based on Months',
     'document_based_on_status' => 'Document - Based on Status',
     'assign_document_based_on_months' => 'Assign Document - Based on Months',
     'assign_document_based_on_status' => 'Assign Document - Based on Status',
-
     'document_assign_details' => 'Document Assign Details',
     'reporter_designation' => 'Reporter Designation',
     'document_manage_id' => 'Document Manage Id',
     'hse_category' => 'HSE Category',
     'document_approval_details' => 'Document Approval Details',
     'description_entered_by_approver' => 'Description Entered by Approver',
-
     'assign_document_email_subject' => 'Document has been Assigned, details are as follows :',
     'assign_doc_update_email_subject' => 'Document has been Updated, details are as follows :',
     'manage_document_email_subject' => 'New Document has been created, details are as follows :',
     'manage_document_approved_subject' => 'Manage Document has been "Approved" and "Closed" the Document, details are as follows:',
     'manage_document_rejected_subject' => 'Manage Document has been "Rejected", details are as follows :',
-
-'status_drafted' => 'Drafted',
-'status_new_document' => 'New Document',
-'status_document_approved' => 'Document Approved',
-'status_document_rejected' => 'Document Rejected',
-
-'status_submitted' => 'Submitted',
-'manage_document_view' => 'Manage Document view',
-'document_management_view' => 'Document Management View',
-'create_new_description' => 'Create New Description',
-'remarks_required' => 'Remarks Required',
-'view_manage_document' => 'View Manage Document',
-'approval' => 'Approval',
-
-'document_desc_required' => 'Document Description is Required',
+    'status_drafted' => 'Drafted',
+    'status_new_document' => 'New Document',
+    'status_document_approved' => 'Document Approved',
+    'status_document_rejected' => 'Document Rejected',
+    'status_submitted' => 'Submitted',
+    'manage_document_view' => 'Manage Document view',
+    'document_management_view' => 'Document Management View',
+    'create_new_description' => 'Create New Description',
+    'remarks_required' => 'Remarks Required',
+    'view_manage_document' => 'View Manage Document',
+    'approval' => 'Approval',
+    'document_desc_required' => 'Document Description is Required',
     'create_new_doc_required' => 'Create New Document Description is Required',
     'valid_image_pdf_only' => 'Only images (JPG, PNG, GIF, WEBP) and PDFs are allowed.'
 ];

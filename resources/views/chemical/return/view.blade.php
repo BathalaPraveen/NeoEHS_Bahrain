@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Returned Chemical')
+@section('title', __('chemical.view_return_chem'))
 @section('pageurl', admin_url('chemical/return/list'))
 @push('style')
     <style>
@@ -57,11 +57,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Chemical Management</li>
+                            <li class="breadcrumb-item">{{ __('chemical.chem_mang') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('chemical/return/list') }}"
-                                    class="">Chemical Return
-                                    List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Chemical Return View</li>
+                                    class="">{{__('chemical.chem_return_list')}}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.view_return_chem') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -75,7 +74,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Return Chemical</h5>
+                                            <h5 class="card-title">{{ __('chemical.view_return_chem') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('chemical/return/list') }}"></x-button-back>
@@ -89,8 +88,7 @@
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                      <div class="container-bg p-9">
-                                                        <b>Basic
-                                                            Details</b></div>
+                                                        <b>{{__('common.basic_detail')}}</b></div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
                                                             <table class="table " style="width: 100%; margin-bottom: 0;">
@@ -128,15 +126,13 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Employee
-                                                                                Name</b></td>
+                                                                            <b>{{__('common.emp_name')}}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getUsername($listreturndata[0]->emp_id) }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Category
-                                                                                Name</b></td>
+                                                                            <b>{{__('chemical.cat')}}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td colspan="4"
                                                                             style="width: 25%; text-align: left;">
@@ -144,9 +140,7 @@
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td style="width: 20%; text-align: left;"><b>Sub
-                                                                                Category
-                                                                                Name</b></td>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{__('chemical.subcat')}}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td colspan="4"
                                                                             style="width: 25%; text-align: left;">
@@ -162,7 +156,7 @@
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Chemical Details</b>
+                                                        <b>{{ __('chemical.chem_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         @if (!empty($viewchemdata) && count($viewchemdata) > 0)
@@ -173,24 +167,20 @@
                                                                         <tr>
                                                                             <th
                                                                                 style="width: 20%; text-align: center ;border:solid 1px #ccc;">
-                                                                                Chemical
-                                                                                Name</th>
+                                                                               {{__('chemical.chemical')}}</th>
                                                                             <th
                                                                                 style="width: 20%; text-align: center;border:solid 1px #ccc;">
-                                                                                Chemical
-                                                                                Image</th>
+                                                                                {{__('chemical.chem_img')}}</th>
                                                                             <th
                                                                                 style="width: 20%; text-align: center;border:solid 1px #ccc;">
-                                                                                Quantity
-                                                                                Returned</th>
+                                                                                {{__('chemical.quantity_return')}}</th>
                                                                             <th
                                                                                 style="width: 20%; text-align: center;border:solid 1px #ccc;">
-                                                                                IS Usable
+                                                                               {{__('chemical.is_usable')}}
                                                                             </th>
                                                                             <th
                                                                                 style="width: 20%; text-align: center;border:solid 1px #ccc;">
-                                                                                Returned
-                                                                                Date</th>
+                                                                                {{__('chemical.return_date')}}</th>
                                                                         </tr>
 
                                                                     </thead>
@@ -234,7 +224,7 @@
                                                                 </table>
                                                             </div>
                                                         @else
-                                                            <p class="text-center m-2">No data found</p>
+                                                            <p class="text-center m-2">{{ __('common.nodata') }}</p>
                                                         @endif
                                                     </div>
                                                 </div>

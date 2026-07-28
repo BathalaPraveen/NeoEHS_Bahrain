@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Safety Equipment Return List')
+@section('title', __('safety_ppe.return_list_title'))
 @section('pageurl', admin_url('safety/return/list'))
 @section('content')
     <style>
@@ -75,8 +75,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Safety /PPE Equipments</li>
-                    <li class="breadcrumb-item active">Safety Equipment Return List</li>
+                    <li class="breadcrumb-item">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                    <li class="breadcrumb-item active">{{ __('safety_ppe.return_list_title') }}</li>
                 </ol>
             </nav>
         </div>
@@ -88,7 +88,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Safety Equipment Return List</h5>
+                            <h5 class="card-title">{{ __('safety_ppe.return_list_title') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                                 <x-button-add href="{{ admin_url('safety/return/add') }}" dataId=""
@@ -148,10 +148,10 @@
 
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Category</label>
+                                                <label class="form-label">{{ __('safety_ppe.category') }}</label>
                                                 <select name="category" id="category"
                                                     class="form-control select2 cat_id" style="width: 100%">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('safety_ppe.select_category_opt') }}</option>
                                                     @foreach ($categories as $category)
                                                         <option value="{{ $category->id }}">
                                                             {{ $category->category }}
@@ -162,10 +162,10 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group form-input">
-                                                <label class="form-label"> SubCategory</label>
+                                                <label class="form-label"> {{ __('safety_ppe.sub_category') }}</label>
                                                 <select name="subcategory" id="subcategory"
                                                     class="form-control select2 subcat" style="width: 100%">
-                                                    <option value="">Select SubCategory</option>
+                                                    <option value="">{{ __('safety_ppe.select_subcategory_opt') }}</option>
                                                 </select>
                                                 <span class="text-danger cont_company_error"
                                                     style="font-size: 12px;"></span>
@@ -173,10 +173,10 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group form-input">
-                                                <label class="form-label"> Equipment </label>
+                                                <label class="form-label"> {{ __('safety_ppe.equipments_title') }} </label>
                                                 <select name="equipment" id="equipment"
                                                     class="form-control select2 equip" style="width: 100%">
-                                                    <option value="">Select Equipment </option>
+                                                    <option value="">{{ __('safety_ppe.select_equipment_opt') }} </option>
                                                 </select>
                                                 <span class="text-danger cont_company_error"
                                                     style="font-size: 12px;"></span>
@@ -184,10 +184,10 @@
                                         </div>
                                         <div class="col-md-3">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Employee Name</label>
+                                                <label class="form-label">{{ __('common.emp_name') }}</label>
                                                 <select name="employee" id="employee" class="form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Employee Name</option>
+                                                    <option value="">{{ __('safety_ppe.select_employee_name_opt') }}</option>
                                                 </select>
                                                 <span class="text-danger cont_company_error"
                                                     style="font-size: 12px;"></span>
@@ -195,7 +195,7 @@
                                         </div>
                                         <div class="col-md-3 ">
                                             <div class="form-group form-input">
-                                                <label class="form-label">From Date
+                                                <label class="form-label">{{ __('safety_ppe.from_date_label') }}
                                                 </label>
                                                 <input type="text" name ="start_date" id="start_date"
                                                     class="form-control start_date dates">
@@ -203,7 +203,7 @@
                                         </div>
                                         <div class="col-md-3 ">
                                             <div class="form-group form-input">
-                                                <label class="form-label">To Date</label>
+                                                <label class="form-label">{{ __('safety_ppe.to_date_label') }}</label>
                                                 <input type="text" id='end_date' name="end_date"
                                                     class="form-control end_date dates">
                                             </div>
@@ -226,15 +226,15 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Employee Name</th>
+                                        <th>{{ __('common.emp_name') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Category</th>
-                                        <th>Sub Category</th>
-                                        <th>Equipment Name</th>
-                                        <th>{{ __('created_date') }}</th>
+                                        <th>{{ __('safety_ppe.category') }}</th>
+                                        <th>{{ __('safety_ppe.sub_category') }}</th>
+                                        <th>{{ __('safety_ppe.equipment_name_label') }}</th>
+                                        <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
@@ -294,7 +294,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('safety_ppe.select_location_opt') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -303,11 +303,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('safety_ppe.select_location_opt') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -319,7 +319,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('safety_ppe.select_unit_opt') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -327,11 +327,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('safety_ppe.select_unit_opt') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -344,7 +344,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('safety_ppe.select_department_opt') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -353,11 +353,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('safety_ppe.select_department_opt') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -379,7 +379,7 @@
                 cache: false,
                 success: function(response) {
                     var $employeeSelect = $('#employee');
-                    $employeeSelect.empty().append('<option value="">Select Employee Name</option>');
+                    $employeeSelect.empty().append('<option value="">{{ __('safety_ppe.select_employee_name_opt') }}</option>');
                     $.each(response, function(index, employee) {
                         $employeeSelect.append(
                             $('<option>', {
@@ -394,7 +394,7 @@
                     }
                 },
                 error: function(xhr) {
-                    console.log("Error fetching employee list", xhr);
+                    console.log("{{ __('common.er_fet_emp') }}", xhr);
                 }
             });
         }
@@ -406,8 +406,8 @@
                 var subcategoryDropdown = row.find('.subcat');
                 var equipmentDropdown = row.find('.equip');
 
-                subcategoryDropdown.empty().append('<option value="">Select Subcategory</option>');
-                equipmentDropdown.empty().append('<option value="">Select Equipment</option>');
+                subcategoryDropdown.empty().append('<option value="">{{ __('safety_ppe.select_subcategory_opt') }}</option>');
+                equipmentDropdown.empty().append('<option value="">{{ __('safety_ppe.select_equipment_opt') }}</option>');
 
                 if (catId) {
                     getSubcategoryData(catId, subcategoryDropdown);
@@ -443,7 +443,7 @@
                     var row = $(this).closest('.filter_form');
                     var equipmentDropdown = row.find('.equip');
 
-                    equipmentDropdown.empty().append(' <option value = ""> Select Equipment </option>');
+                    equipmentDropdown.empty().append(' <option value = "">{{ __('safety_ppe.select_equipment_opt') }}</option>');
 
                         if (subcatId) {
                             getEquipmentData(subcatId, equipmentDropdown);
