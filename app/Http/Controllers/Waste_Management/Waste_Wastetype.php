@@ -29,7 +29,6 @@ class Waste_Wastetype extends Controller
             if ($request->ajax()) {
                 try {
                     $data =  $this->waste_wastetype->list();
-// dd( $data);
                     $datatables = Datatables::of($data['data'])
                         ->addIndexColumn()
                         ->addColumn('created_at', function ($row) {
@@ -195,7 +194,7 @@ class Waste_Wastetype extends Controller
                 __("common.sno"),
                 __('waste_management.waste_category_col'),
                 __('waste_management.waste_subcategory_col'),
-                 __('waste_management.waste_type_name_col'),
+                __('waste_management.waste_type_name_col'),
                 __("common.created_date"),
             ];
             $data = array(
@@ -229,7 +228,7 @@ class Waste_Wastetype extends Controller
                 __("common.sno"),
                 __('waste_management.waste_category_col'),
                 __('waste_management.waste_subcategory_col'),
-                 __('waste_management.waste_type_name_col'),
+                __('waste_management.waste_type_name_col'),
                 __("common.created_date"),
             ];
             $i = 1;

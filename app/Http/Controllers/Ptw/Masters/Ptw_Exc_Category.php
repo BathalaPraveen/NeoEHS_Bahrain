@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Ptw\Masters;
-
 use App\Http\Controllers\Controller;
 use App\Models\Ptw\Masters\Ptw_Category_Model;
 use Illuminate\Support\Facades\Validator;
@@ -10,12 +8,10 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Ptw_Exc_Category extends Controller
 {
     private $ptw_Category;
@@ -46,7 +42,6 @@ class Ptw_Exc_Category extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -66,7 +61,6 @@ class Ptw_Exc_Category extends Controller
         );
         return view('ptw.master.category.list', $data);
     }
-
     public function Store(Request $request)
     {
         try {
@@ -103,18 +97,15 @@ class Ptw_Exc_Category extends Controller
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
-
     public function checkUnique(Request $request)
     {
         $exists = $this->ptw_Category->checkUnique($request->ptw_cat, decryptId($request->category_id));
-
         if ($exists) {
             return response()->json(false);
         } else {
             return response()->json(true);
         }
     }
-
     public function edit($id)
     {
         $ptw_cat_id = $id;
@@ -126,7 +117,6 @@ class Ptw_Exc_Category extends Controller
             return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
-
     public function update(Request $request)
     {
         try {
@@ -142,7 +132,6 @@ class Ptw_Exc_Category extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $data = [];
-
             $data = [
                 'category' => $request->ptw_cat,
                 'updated_by' => Auth::id(),
@@ -156,7 +145,6 @@ class Ptw_Exc_Category extends Controller
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -201,7 +189,6 @@ class Ptw_Exc_Category extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {

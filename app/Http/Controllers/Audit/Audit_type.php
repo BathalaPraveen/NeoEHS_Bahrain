@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
-
 use App\Models\Audit\Audit_type_model;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -12,7 +10,6 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Audit_type extends Controller
 {
     private $audit_type;
@@ -36,11 +33,9 @@ class Audit_type extends Controller
                             $btn .= '<a href="#" class="edit-btn" data-id="' . $row->audit_id . '" data-bs-toggle="modal" data-bs-target="#editModal">
                                         <i class="fa-solid fa-pen-to-square text-info"></i>
                                     </a>';
-
                             $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->audit_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_at'])
@@ -51,7 +46,6 @@ class Audit_type extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
