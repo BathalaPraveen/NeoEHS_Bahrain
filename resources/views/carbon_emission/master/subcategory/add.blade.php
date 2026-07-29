@@ -6,22 +6,18 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -44,17 +40,14 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">{{ __('carbon.subcategory_add') }}</h5>
                                         </div>
@@ -85,7 +78,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4" id="subcat-section">
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
                                                 <h5>
                                                     {{ __('carbon.subcategory_name') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
@@ -98,7 +90,6 @@
                                                         <input type="text" name="sub_cat[1]"
                                                             class="form-control subcat-field"
                                                             placeholder="{{ __('carbon.enter_subcategory') }}">
-
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-subcat"
                                                         style="height: 100%;">
@@ -134,24 +125,16 @@
             });
         });
         $(document).ready(function () {
-
-
         $.validator.addMethod("uniqueSubcatInForm", function (value, element) {
-
             let currentVal = value.trim().toLowerCase();
             let isDuplicate = false;
-
             $('input[name^="sub_cat"]').not(element).each(function () {
-
                 if ($(this).val().trim().toLowerCase() === currentVal) {
                     isDuplicate = true;
                     return false;
                 }
-
             });
-
             return !isDuplicate;
-
         }, "{{ __('carbon.duplicate_subcategory') }}");
         $('#subcatdata').validate({
             rules: {
@@ -204,15 +187,11 @@
                 $(element).removeClass('is-invalid');
             }
         });
-
     // Add More Subcategories
     let id = 1;
-
     $('.addMorcerti').click(function () {
         id++;
-
         let inputName = `sub_cat[${id}]`;
-
         let inputGroup = `
             <div class="col-md-12 mt-3 subcat-box">
                 <div class="d-flex gap-2">
@@ -227,9 +206,7 @@
                 </div>
             </div>
         `;
-
         $('#subcat-section').append(inputGroup);
-
         $(`input[name="${inputName}"]`).rules("add", {
             required: true,
             minlength: 3,
@@ -259,7 +236,6 @@
             }
         });
     });
-
     // Delete Subcategory
     $(document).on('click', '.delete-subcat', function () {
         if ($('.subcat-box').length > 1) {
@@ -272,7 +248,6 @@
             });
         }
     });
-
 });
     </script>
 @endpush

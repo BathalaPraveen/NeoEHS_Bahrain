@@ -1,5 +1,4 @@
 <?php
-
 return [
     'category' => 'الفئة',
     'category_list' => 'قائمة الفئات',
@@ -13,23 +12,17 @@ return [
     'category_add_success' => 'تمت إضافة الفئة بنجاح',
     'category_update_success' => 'تم تحديث الفئة بنجاح',
     'category_delete_success' => 'تم حذف الفئة بنجاح',
-
     'carbon_emission' => 'انبعاثات الكربون',
     'master' => 'الرئيسي',
-
     'export_pdf' => 'تصدير PDF',
     'export_excel' => 'تصدير Excel',
-
     'category_min_length' => 'الحد الأدنى 3 أحرف مطلوبة',
     'category_max_length' => 'الحد الأقصى 100 حرف مسموح به',
     'category_pattern' => 'يجب أن تكون الأحرف الثلاثة الأولى أبجدية رقمية.',
-
     'showing_records' => 'عرض _START_ إلى _END_ من _TOTAL_ سجل',
     'showing_zero_records' => 'عرض 0 إلى 0 من 0 سجل',
     'filtered_records' => '(تمت التصفية من إجمالي _MAX_ سجل)',
     'show_records' => 'عرض :count سجل',
-
-
     'country' => 'الدولة',
     'country_list' => 'قائمة الدول',
     'country_pdf' => 'PDF الدولة',
@@ -48,7 +41,6 @@ return [
     'enter_location' => 'أدخل الموقع',
     'location_already_exists' => 'الموقع موجود بالفعل للدولة المحددة',
     'select_country' => 'اختر الدولة',
-
     'particulars' => 'التفاصيل',
     'particulars_list' => 'قائمة التفاصيل',
     'particulars_pdf' => 'PDF التفاصيل',
@@ -96,7 +88,6 @@ return [
     'fetch_error_location' => 'خطأ في جلب الموقع. يرجى المحاولة مرة أخرى.',
     'emission' => 'الانبعاث',
     'db_details' => 'تفاصيل قاعدة البيانات',
-
     'production' => 'الإنتاج',
     'production_list' => 'قائمة الإنتاج',
     'production_pdf' => 'PDF الإنتاج',
@@ -111,7 +102,6 @@ return [
     'fetch_error_locations' => 'خطأ في جلب المواقع. يرجى المحاولة مرة أخرى.',
     'location_required' => 'الموقع مطلوب',
     'fy' => 'السنة المالية',
-
     'subcategory' => 'الفئة الفرعية',
     'subcategory_list' => 'قائمة الفئات الفرعية',
     'subcategory_pdf' => 'PDF الفئات الفرعية',
@@ -130,7 +120,6 @@ return [
     'minimum_3_characters' => 'الحد الأدنى 3 أحرف',
     'maximum_20_characters' => 'الحد الأقصى 20 حرفًا',
     'add_more' => 'إضافة المزيد',
-
     'subcategory_data' => 'بيانات الفئة الفرعية',
     'subcategory_data_list' => 'قائمة بيانات الفئة الفرعية',
     'subcategory_data_pdf' => 'PDF بيانات الفئة الفرعية',
@@ -142,7 +131,6 @@ return [
     'subcategory_data_already_exists' => 'بيانات الفئة الفرعية موجودة بالفعل لهذه الفئة والفئة الفرعية',
     'at_least_one_subcategory_data' => 'يجب أن يكون هناك سجل واحد على الأقل',
     'delete_subcategory_data_confirm' => 'هل تريد حذف بيانات الفئة الفرعية هذه',
-
     'uom' => 'وحدة القياس (UOM)',
     'uom_list' => 'قائمة وحدات القياس',
     'uom_pdf' => 'PDF وحدات القياس',
@@ -154,8 +142,6 @@ return [
     'uom_already_exists' => 'وحدة القياس موجودة بالفعل',
     'uom_pattern' => 'يجب أن يكون الحرفان الأولان أبجديين رقميين.',
     'minimum_1_characters' => 'الحد الأدنى حرف واحد مطلوب',
-
-
     'scope1_monthly_report' => 'تقرير النطاق 1 الشهري',
     'particulars_tco2e' => 'التفاصيل (t CO₂e)',
     'apr' => 'أبريل',
@@ -203,11 +189,9 @@ return [
     'usage_quantity' => 'كمية الاستخدام',
     'usage_quantity_required' => 'كمية الاستخدام مطلوبة',
     'negative_values_not_allowed' => 'لا يُسمح بالقيم السالبة',
-
     'mt_conversion' => 'تحويل MT',
     'gj_conversion' => 'تحويل GJ',
     'usd_conversion' => 'تحويل USD',
-
     'select_particular' => 'اختر التفصيل',
     'error_fetching_subcategories' => 'خطأ في جلب الفئات الفرعية. يرجى المحاولة مرة أخرى.',
     'error_fetching_locations' => 'خطأ في جلب المواقع. يرجى المحاولة مرة أخرى.',
@@ -280,7 +264,6 @@ return [
     'data' => 'البيانات',
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2_emission_intensity_report' => 'تقرير كثافة انبعاثات النطاق 1 والنطاق 2',
-
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'تقرير كثافة انبعاثات النطاق 1 والنطاق 2 والنطاق 3',
@@ -314,7 +297,6 @@ return [
     'value' => 'القيمة',
     'failed_load_data' => 'فشل تحميل البيانات',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
-
     'overall_location' => 'الموقع الإجمالي',
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
     'assign_policy' => 'تعيين السياسة',
@@ -325,9 +307,7 @@ return [
     'uom_deleted_success_msg' => 'تم حذف وحدة القياس بنجاح',
     'lca_uom_details' => 'تفاصيل وحدة قياس LCA',
     'lca_uom_excel' => 'وحدة قياس LCA',
-
     // ===== LCA REPORT STRINGS (Add these to carbon.php) =====0........................................................................................................................................................................................................................................................................................
-
     'lca_report_deleted_success' => 'تم حذف تقرير LCA بنجاح',
     'lca_report_details' => 'تفاصيل تقرير LCA',
     'lca_report_excel' => 'تقرير LCA',
@@ -340,51 +320,43 @@ return [
     'category_details' => 'تفاصيل الفئة',
     'category_excel' => 'الفئة',
     'category_deleted_success' => 'تم حذف الفئة بنجاح',
-
     // ===== COUNTRY STRINGS (Add these to carbon.php) =====
     'country_details' => 'تفاصيل الدولة',
     'country_excel' => 'الدولة',
     'country_deleted_success' => 'تم حذف الدولة بنجاح',
-
     // ===== LOCATION STRINGS =====
-'location_details' => 'تفاصيل موقع الكربون',
-'location_excel' => 'موقع الكربون',
-'location_deleted_success' => 'تم حذف الموقع بنجاح',
-'location_pdf' => 'PDF موقع الكربون',
-
-// ===== PARTICULARS STRINGS =====
-'particular_details' => 'تفاصيل التفاصيل',
-'particular_excel' => 'التفاصيل',
-'particular_pdf' => 'PDF التفاصيل',
-'particular_deleted_success' => 'تم حذف التفاصيل بنجاح',
-'max_50_characters' => 'الحد الأقصى 50 حرفًا مسموح به',
-// ===== PRODUCTION STRINGS =====
-'production_details' => 'تفاصيل إنتاج الكربون',
-'production_excel' => 'إنتاج الكربون',
-'production_deleted_success' => 'تم حذف الإنتاج بنجاح',
-
-// ===== SUBCATEGORY STRINGS =====
-'subcategory_details' => 'تفاصيل الفئة الفرعية',
-'subcategory_excel' => 'الفئة الفرعية',
-'subcategory_deleted_success' => 'تم حذف الفئة الفرعية بنجاح',
-
-
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-'subcategory_data_deleted_success' => 'تم حذف بيانات الفئة الفرعية بنجاح',
-'subcategory_data_details' => 'تفاصيل بيانات الفئة الفرعية',
-'subcategory_data_excel' => 'بيانات الفئة الفرعية',
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-// ===== UOM STRINGS (Add these to carbon.php) =====
-'uom_details' => 'تفاصيل وحدة القياس',
-'uom_excel' => 'وحدة القياس',
-'uom_deleted_success' => 'تم حذف وحدة القياس بنجاح',
-
-// ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
-'monthly_report' => 'التقرير الشهري',
-// ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
-'usage_excel' => 'استخدام الكربون',
-'usage_deleted_success' => 'تم حذف الاستخدام بنجاح',
-'usage_quantity_must_be_number' => 'يجب أن تكون كمية الاستخدام رقمًا',
-'usage_quantity_cannot_negative' => 'لا يمكن أن تكون كمية الاستخدام سالبة',
-
+    'location_details' => 'تفاصيل موقع الكربون',
+    'location_excel' => 'موقع الكربون',
+    'location_deleted_success' => 'تم حذف الموقع بنجاح',
+    'location_pdf' => 'PDF موقع الكربون',
+    // ===== PARTICULARS STRINGS =====
+    'particular_details' => 'تفاصيل التفاصيل',
+    'particular_excel' => 'التفاصيل',
+    'particular_pdf' => 'PDF التفاصيل',
+    'particular_deleted_success' => 'تم حذف التفاصيل بنجاح',
+    'max_50_characters' => 'الحد الأقصى 50 حرفًا مسموح به',
+    // ===== PRODUCTION STRINGS =====
+    'production_details' => 'تفاصيل إنتاج الكربون',
+    'production_excel' => 'إنتاج الكربون',
+    'production_deleted_success' => 'تم حذف الإنتاج بنجاح',
+    // ===== SUBCATEGORY STRINGS =====
+    'subcategory_details' => 'تفاصيل الفئة الفرعية',
+    'subcategory_excel' => 'الفئة الفرعية',
+    'subcategory_deleted_success' => 'تم حذف الفئة الفرعية بنجاح',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    'subcategory_data_deleted_success' => 'تم حذف بيانات الفئة الفرعية بنجاح',
+    'subcategory_data_details' => 'تفاصيل بيانات الفئة الفرعية',
+    'subcategory_data_excel' => 'بيانات الفئة الفرعية',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    // ===== UOM STRINGS (Add these to carbon.php) =====
+    'uom_details' => 'تفاصيل وحدة القياس',
+    'uom_excel' => 'وحدة القياس',
+    'uom_deleted_success' => 'تم حذف وحدة القياس بنجاح',
+    // ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
+    'monthly_report' => 'التقرير الشهري',
+    // ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
+    'usage_excel' => 'استخدام الكربون',
+    'usage_deleted_success' => 'تم حذف الاستخدام بنجاح',
+    'usage_quantity_must_be_number' => 'يجب أن تكون كمية الاستخدام رقمًا',
+    'usage_quantity_cannot_negative' => 'لا يمكن أن تكون كمية الاستخدام سالبة',
 ];

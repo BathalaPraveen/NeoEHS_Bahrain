@@ -4,13 +4,13 @@
 @section('content')
     <style>
         .custom-add-btn {
-        background-color: #4b65fb;
-        color: #ffffff;
-    }
-    .custom-add-btn:hover {
-        background-color: #9ea3ea !important;
-        color: #ffffff;
-    }
+            background-color: #4b65fb;
+            color: #ffffff;
+        }
+        .custom-add-btn:hover {
+            background-color: #9ea3ea !important;
+            color: #ffffff;
+        }
     </style>
     <div class="main-content app-content">
         <div class="container-fluid">
@@ -42,7 +42,7 @@
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <button class="add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
-                                                  data-bs-target="#add">{{ __('common.add') }}</button>
+                                                data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
                                 </div>
@@ -243,7 +243,6 @@
                     table.draw();
                 }, 150);
             });
-
         });
         $(document).ready(function() {
             function validateForms(formId) {
@@ -255,7 +254,7 @@
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{2}[a-zA-Z0-9\s\-_'"/()]*$/,
                             remote: {
-                                url: "{{ admin_url('carbon/uom/unique')}}",
+                                url: "{{ admin_url('carbon/uom/unique') }}",
                                 type: 'post',
                                 data: {
                                     uom: function() {
@@ -271,7 +270,7 @@
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{2}[a-zA-Z0-9\s\-_'"/()]*$/,
                             remote: {
-                                url: "{{ admin_url('carbon/uom/unique')}}",
+                                url: "{{ admin_url('carbon/uom/unique') }}",
                                 type: 'post',
                                 data: {
                                     uom: function() {
@@ -283,7 +282,6 @@
                                     _token: '{{ csrf_token() }}'
                                 }
                             }
-
                         },
                     },
                     messages: {

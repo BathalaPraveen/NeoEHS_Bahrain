@@ -1,4 +1,4 @@
-@if(!empty($scope1data))
+@if (!empty($scope1data))
     <div class="table-responsive">
         <table class="table table-bordered report-table" id="reportTable">
             <thead>
@@ -22,39 +22,35 @@
                 @php
                     $monthlyTotals = array_fill(1, 12, 0);
                 @endphp
-                
-                @foreach($scope1data as $category => $subcategories)
+                @foreach ($scope1data as $category => $subcategories)
                     <!-- Category Row (if you want to show category) -->
-                    @if(!empty($category))
+                    @if (!empty($category))
                         <tr style="background-color: #BDD7EE;">
                             <td colspan="13" style="text-align: left; font-weight: bold;">
                                 {{ $category }}
                             </td>
                         </tr>
                     @endif
-                    
-                    @foreach($subcategories as $subcategory => $subcategorydatas)
+                    @foreach ($subcategories as $subcategory => $subcategorydatas)
                         <!-- Subcategory Row -->
-                        @if(!empty($subcategory))
+                        @if (!empty($subcategory))
                             <tr style="background-color: #ED7D31;">
                                 <td colspan="13" style="text-align: left; font-weight: bold;">
                                     {{ $subcategory }}
                                 </td>
                             </tr>
                         @endif
-                        
-                        @foreach($subcategorydatas as $subcategorydata => $particulars)
+                        @foreach ($subcategorydatas as $subcategorydata => $particulars)
                             <!-- Subcategory Data Row -->
-                            @if(!empty($subcategorydata))
+                            @if (!empty($subcategorydata))
                                 <tr style="background-color: #d2d8cf;">
                                     <td colspan="13" style="padding-left: 20px; font-weight: 500;">
                                         {{ $subcategorydata }}
                                     </td>
                                 </tr>
                             @endif
-                            
                             <!-- Particulars Rows -->
-                            @foreach($particulars as $particular => $months)
+                            @foreach ($particulars as $particular => $months)
                                 <tr>
                                     <td style="padding-left: 40px;">{{ $particular }}</td>
                                     @php
@@ -70,7 +66,6 @@
                                         $value1 = round($months[1] ?? 0, 2);
                                         $value2 = round($months[2] ?? 0, 2);
                                         $value3 = round($months[3] ?? 0, 2);
-                                        
                                         $monthlyTotals[4] += $value4;
                                         $monthlyTotals[5] += $value5;
                                         $monthlyTotals[6] += $value6;
@@ -124,25 +119,21 @@
 @else
     <div class="text-center text-danger">{{ __('common.no_data_found') }}</div>
 @endif
-
 <style>
     .table-bordered {
         border: 2px solid black;
         border-collapse: collapse;
         width: 100%;
     }
-
     .table-bordered th,
     .table-bordered td {
         border: 1px solid black;
         padding: 8px;
     }
-
     .table-bordered th {
         background-color: #f2f2f2;
         text-align: center;
     }
-    
     .table-bordered td {
         vertical-align: middle;
     }

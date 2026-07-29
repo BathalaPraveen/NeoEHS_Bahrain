@@ -23,17 +23,14 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
                     <div class="card border-top border-0 border-4 border-primary">
-
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('carbon.particulars_edit') }}</h5>
                                     </div>
@@ -65,7 +62,6 @@
                                             <span class="text-danger category_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.sub_category') }}</label>
@@ -76,7 +72,6 @@
                                             <span class="text-danger subcategory_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.sub_category_data') }}</label>
@@ -87,7 +82,6 @@
                                             <span class="text-danger subcategorydata_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.country') }}</label>
@@ -104,7 +98,6 @@
                                             <span class="text-danger country_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.location_name') }}</label>
@@ -115,7 +108,6 @@
                                             <span class="text-danger location_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.particular_name') }}</label>
@@ -125,7 +117,6 @@
                                             <span class="invalid-feedback" id="particular_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.uom') }}</label>
@@ -142,7 +133,6 @@
                                             <span class="text-danger uom_error" style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3 mt-gj-field" style="display:none;">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.mt_conversion_factor') }}</label>
@@ -167,7 +157,6 @@
                                             <span class="invalid-feedback" id="usd_value_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.emission_factor_co2') }}</label>
@@ -177,7 +166,6 @@
                                             <span class="invalid-feedback" id="ef_value_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.emission_factor_ch4') }}</label>
@@ -187,7 +175,6 @@
                                             <span class="invalid-feedback" id="ch_ef_value_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.emission_factor_n2o') }}</label>
@@ -197,7 +184,6 @@
                                             <span class="invalid-feedback" id="n_ef_value_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.database_details') }}</label>
@@ -207,7 +193,6 @@
                                             <span class="invalid-feedback" id="db_value_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.activity_details') }}</label>
@@ -217,7 +202,6 @@
                                             <span class="invalid-feedback" id="activity_value_error"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-12 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.note') }}</label>
@@ -228,7 +212,6 @@
                                     </div>
                                 </div>
                                 <input type="hidden" name="id" id="id" value="{{encryptId($particulardatas->id)}}">
-
                                 <div class="row card-bottom d-flex">
                                     <div class="col-12 mt-2 mb-3 text-center">
                                         <hr>
@@ -246,28 +229,20 @@
     </div>
 </div>
 @stop
-
 @push('script')
 <script type="text/javascript" nonce="projectcab">
     jQuery.validator.addMethod("firstcharletter", function(value, element) {
         return this.optional(element) || /^[A-Za-z]/.test(value);
     }, "{{ __('carbon.first_char_letter') }}");
-
     jQuery.validator.addMethod("noInitialSpaces", function(value, element) {
         return this.optional(element) || !/^\s{1,3}/.test(value);
     }, "{{ __('carbon.no_initial_spaces') }}");
-
     var selectedCategoryId, selectedSubcategoryId, selectedSubcategoryDataId, selectedCountryId, selectedLocationId;
-
     $(document).ready(function() {
-
-
         function toggleFields() {
             var uomValue = $('#uom').val();
-
             $('.mt-gj-field').hide();
             $('.usd-field').hide();
-
             if (uomValue == '9') {
                 $('.mt-gj-field').show();
                 $('.usd-field').hide();
@@ -279,9 +254,7 @@
                 $('.usd-field').hide();
             }
         }
-
         toggleFields();
-
         $('#uom').change(function() {
             toggleFields();
         });
@@ -290,26 +263,21 @@
         selectedSubcategoryDataId = "{{ $particulardatas->subcategorydata_id }}";
         selectedCountryId = "{{ $particulardatas->country_id }}";
         selectedLocationId = "{{ $particulardatas->state_id }}";
-
         console.log("Selected Category ID: " + selectedCategoryId);
         console.log("Selected Subcategory ID: " + selectedSubcategoryId);
         console.log("Selected Subcategory Data ID: " + selectedSubcategoryDataId);
         console.log("Selected Country ID: " + selectedCountryId);
         console.log("Selected Location ID: " + selectedLocationId);
-
         if (selectedCategoryId) {
             loadSubCategories(selectedCategoryId);
         }
-
         if (selectedCountryId) {
             loadLocations(selectedCountryId);
         }
-
         $('#resetform').on('click', function(e) {
             e.preventDefault();
             location.reload();
         });
-
         $('#particularsedit').validate({
             rules: {
                 category: {
@@ -407,7 +375,6 @@
                     required: "{{ __('carbon.particular_required') }}",
                     minlength: "{{ __('common.validate_min_length') }}",
                     remote: "{{ __('carbon.particular_already_exists') }}"
-
                 },
                 uom: {
                     required: "{{ __('carbon.uom_required') }}"
@@ -443,7 +410,6 @@
             errorElement: 'span',
             errorPlacement: function(error, element) {
                 error.addClass('invalid-feedback');
-
                 var errorSpanId = element.attr('id') + '_error';
                 if ($('#' + errorSpanId).length) {
                     $('#' + errorSpanId).html(error.html()).show();
@@ -464,7 +430,6 @@
                 if ($(element).hasClass('select2-hidden-accessible')) {
                     $(element).next('.select2-container').find('.select2-selection').removeClass('is-invalid');
                 }
-
                 var errorSpanId = $(element).attr('id') + '_error';
                 $('#' + errorSpanId).html('');
             },
@@ -476,7 +441,6 @@
             }
         });
     });
-
     function loadSubCategories(categoryId) {
         if (categoryId) {
             $.ajax({
@@ -486,7 +450,6 @@
                 success: function(data) {
                     $('#subcategory').empty().append(
                         '<option value="">{{ __('carbon.select_sub_category') }}</option>');
-
                     if (data.subcategoryList && data.subcategoryList.length > 0) {
                         $.each(data.subcategoryList, function(key, value) {
                             var selected = (selectedSubcategoryId && value.id == selectedSubcategoryId) ? 'selected' : '';
@@ -494,9 +457,7 @@
                                 value.subcategory + '</option>');
                         });
                     }
-
                     $('#subcategory').trigger('change');
-
                     if (selectedSubcategoryId) {
                         loadSubCategoryData(selectedSubcategoryId);
                     }
@@ -508,7 +469,6 @@
             });
         }
     }
-
     function loadSubCategoryData(subcategoryId) {
         if (subcategoryId) {
             $.ajax({
@@ -518,7 +478,6 @@
                 success: function(data) {
                     $('#subcategorydata').empty().append(
                         '<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
-
                     if (data.subcategorydataList && data.subcategorydataList.length > 0) {
                         $.each(data.subcategorydataList, function(key, value) {
                             var selected = (selectedSubcategoryDataId && value.id == selectedSubcategoryDataId) ? 'selected' : '';
@@ -526,7 +485,6 @@
                                 value.subcategorydata + '</option>');
                         });
                     }
-
                     $('#subcategorydata').trigger('change');
                 },
                 error: function(xhr) {
@@ -538,7 +496,6 @@
             $('#subcategorydata').empty().append('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
         }
     }
-
     function loadLocations(countryId) {
         if (countryId) {
             $.ajax({
@@ -548,7 +505,6 @@
                 success: function(data) {
                     $('#location').empty().append(
                         '<option value="">{{ __('carbon.select_location') }}</option>');
-
                     if (data.countryList && data.countryList.length > 0) {
                         $.each(data.countryList, function(key, value) {
                             var selected = (selectedLocationId && value.id == selectedLocationId) ? 'selected' : '';
@@ -556,7 +512,6 @@
                                 value.location + '</option>');
                         });
                     }
-
                     $('#location').trigger('change');
                 },
                 error: function(xhr) {
@@ -568,7 +523,6 @@
             $('#location').empty().append('<option value="">{{ __('carbon.select_location') }}</option>');
         }
     }
-
     $(document).on('change', '#category', function() {
         var categoryId = $(this).val();
         $('#subcategory').empty().append('<option value="">{{ __('carbon.select_sub_category') }}</option>');
@@ -577,7 +531,6 @@
             loadSubCategories(categoryId);
         }
     });
-
     $(document).on('change', '#subcategory', function() {
         var subcategoryId = $(this).val();
         if (subcategoryId) {
@@ -586,7 +539,6 @@
             $('#subcategorydata').empty().append('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
         }
     });
-
     $(document).on('change', '#country', function() {
         var countryId = $(this).val();
         if (countryId) {

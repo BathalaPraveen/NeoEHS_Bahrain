@@ -113,7 +113,7 @@ return [
     'chem_issue' => 'Chemical Issue',
     'chem_return' => 'Chemical Return',
     'chem_unusable' => 'Chemical Unusable',
-    
+
     'issue_chem_list' => 'Issue Chemical List',
     'add_issue_chem' => 'Add Issue Chemical',
     'issue_date' => 'Issued Date',
@@ -152,7 +152,6 @@ return [
     'unsuable_chem_details' => 'Unusable Chemical Details',
 
     // Dashboard labels (newly added — used in chemical/dashboard blade)
-    'chem_dashboard' => 'Chemical Dashboard',
     'chem_rep_bas_category' => 'Chemical Stock Report - Based on Category',
     'chem_rep_bas_subcategory' => 'Chemical Stock Report - Based on Sub Category',
     'chem_rep_bas_month' => 'Chemical Stock Report - Based on Month',

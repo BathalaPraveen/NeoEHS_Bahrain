@@ -1,5 +1,4 @@
 <?php
-
 return [
     'category' => 'Kategori',
     'category_list' => 'Senarai Kategori',
@@ -13,23 +12,17 @@ return [
     'category_add_success' => 'Kategori berjaya ditambah',
     'category_update_success' => 'Kategori berjaya dikemas kini',
     'category_delete_success' => 'Kategori berjaya dipadam',
-
     'carbon_emission' => 'Pelepasan Karbon',
     'master' => 'Induk',
-
     'export_pdf' => 'Eksport PDF',
     'export_excel' => 'Eksport Excel',
-
     'category_min_length' => 'Minimum 3 aksara diperlukan',
     'category_max_length' => 'Maksimum 100 aksara dibenarkan',
     'category_pattern' => 'Tiga aksara pertama mestilah abjad angka.',
-
     'showing_records' => 'Menunjukkan _START_ hingga _END_ daripada _TOTAL_ rekod',
     'showing_zero_records' => 'Menunjukkan 0 hingga 0 daripada 0 rekod',
     'filtered_records' => '(ditapis daripada jumlah _MAX_ rekod)',
     'show_records' => 'Tunjukkan :count rekod',
-
-
     'country' => 'Negara',
     'country_list' => 'Senarai Negara',
     'country_pdf' => 'PDF Negara',
@@ -48,7 +41,6 @@ return [
     'enter_location' => 'Masukkan Lokasi',
     'location_already_exists' => 'Lokasi sudah wujud untuk Negara yang Dipilih',
     'select_country' => 'Pilih Negara',
-
     'particulars' => 'Butiran',
     'particulars_list' => 'Senarai Butiran',
     'particulars_pdf' => 'PDF Butiran',
@@ -96,7 +88,6 @@ return [
     'fetch_error_location' => 'Ralat mendapatkan Lokasi. Sila cuba lagi.',
     'emission' => 'Pelepasan',
     'db_details' => 'Butiran DB',
-
     'production' => 'Pengeluaran',
     'production_list' => 'Senarai Pengeluaran',
     'production_pdf' => 'PDF Pengeluaran',
@@ -111,7 +102,6 @@ return [
     'fetch_error_locations' => 'Ralat mendapatkan lokasi. Sila cuba lagi.',
     'location_required' => 'Lokasi diperlukan',
     'fy' => 'TK',
-
     'subcategory' => 'Subkategori',
     'subcategory_list' => 'Senarai Subkategori',
     'subcategory_pdf' => 'PDF Subkategori',
@@ -130,7 +120,6 @@ return [
     'minimum_3_characters' => 'Minimum 3 aksara',
     'maximum_20_characters' => 'Maksimum 20 aksara',
     'add_more' => 'Tambah Lagi',
-
     'subcategory_data' => 'Data Subkategori',
     'subcategory_data_list' => 'Senarai Data Subkategori',
     'subcategory_data_pdf' => 'PDF Data Subkategori',
@@ -142,7 +131,6 @@ return [
     'subcategory_data_already_exists' => 'Data Subkategori sudah wujud untuk Kategori dan Subkategori ini',
     'at_least_one_subcategory_data' => 'Sekurang-kurangnya satu rekod mesti hadir',
     'delete_subcategory_data_confirm' => 'Anda mahu memadam Data subkategori ini',
-
     'uom' => 'UOM',
     'uom_list' => 'Senarai UOM',
     'uom_pdf' => 'PDF UOM',
@@ -154,8 +142,6 @@ return [
     'uom_already_exists' => 'UOM sudah wujud',
     'uom_pattern' => 'Dua aksara pertama mestilah abjad angka.',
     'minimum_1_characters' => 'Minimum 1 aksara diperlukan',
-
-
     'scope1_monthly_report' => 'Laporan Bulanan Skop 1',
     'particulars_tco2e' => 'BUTIRAN (t CO₂e)',
     'apr' => 'APR',
@@ -203,11 +189,9 @@ return [
     'usage_quantity' => 'Kuantiti Penggunaan',
     'usage_quantity_required' => 'Kuantiti Penggunaan diperlukan',
     'negative_values_not_allowed' => 'Nilai negatif tidak dibenarkan',
-
     'mt_conversion' => 'Penukaran MT',
     'gj_conversion' => 'Penukaran GJ',
     'usd_conversion' => 'Penukaran USD',
-
     'select_particular' => 'Pilih Butiran',
     'error_fetching_subcategories' => 'Ralat mendapatkan subkategori. Sila cuba lagi.',
     'error_fetching_locations' => 'Ralat mendapatkan lokasi. Sila cuba lagi.',
@@ -280,7 +264,6 @@ return [
     'data' => 'Data',
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2_emission_intensity_report' => 'Laporan Keamatan Pelepasan Skop 1 dan Skop 2',
-
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'Laporan Keamatan Pelepasan Skop 1, Skop 2 dan Skop 3',
@@ -314,7 +297,6 @@ return [
     'value' => 'Nilai',
     'failed_load_data' => 'Gagal memuatkan data',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
-
     'overall_location' => 'Lokasi Keseluruhan',
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
     'assign_policy' => 'Tetapkan Polisi',
@@ -325,9 +307,7 @@ return [
     'uom_deleted_success_msg' => 'UOM berjaya dipadam',
     'lca_uom_details' => 'Butiran UOM LCA',
     'lca_uom_excel' => 'UOM LCA',
-
     // ===== LCA REPORT STRINGS (Add these to carbon.php) =====0........................................................................................................................................................................................................................................................................................
-
     'lca_report_deleted_success' => 'Laporan LCA berjaya dipadam',
     'lca_report_details' => 'Butiran Laporan LCA',
     'lca_report_excel' => 'Laporan LCA',
@@ -340,51 +320,43 @@ return [
     'category_details' => 'Butiran Kategori',
     'category_excel' => 'Kategori',
     'category_deleted_success' => 'Kategori berjaya dipadam',
-
     // ===== COUNTRY STRINGS (Add these to carbon.php) =====
     'country_details' => 'Butiran Negara',
     'country_excel' => 'Negara',
     'country_deleted_success' => 'Negara berjaya dipadam',
-
     // ===== LOCATION STRINGS =====
-'location_details' => 'Butiran Lokasi Karbon',
-'location_excel' => 'Lokasi Karbon',
-'location_deleted_success' => 'Lokasi berjaya dipadam',
-'location_pdf' => 'PDF Lokasi Karbon',
-
-// ===== PARTICULARS STRINGS =====
-'particular_details' => 'Butiran Perkara',
-'particular_excel' => 'Butiran',
-'particular_pdf' => 'PDF Butiran',
-'particular_deleted_success' => 'Butiran berjaya dipadam',
-'max_50_characters' => 'Maksimum 50 aksara dibenarkan',
-// ===== PRODUCTION STRINGS =====
-'production_details' => 'Butiran Pengeluaran Karbon',
-'production_excel' => 'Pengeluaran Karbon',
-'production_deleted_success' => 'Pengeluaran berjaya dipadam',
-
-// ===== SUBCATEGORY STRINGS =====
-'subcategory_details' => 'Butiran Subkategori',
-'subcategory_excel' => 'Subkategori',
-'subcategory_deleted_success' => 'Subkategori berjaya dipadam',
-
-
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-'subcategory_data_deleted_success' => 'Data Subkategori berjaya dipadam',
-'subcategory_data_details' => 'Butiran Data Subkategori',
-'subcategory_data_excel' => 'Data Subkategori',
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-// ===== UOM STRINGS (Add these to carbon.php) =====
-'uom_details' => 'Butiran UOM',
-'uom_excel' => 'UOM',
-'uom_deleted_success' => 'UOM berjaya dipadam',
-
-// ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
-'monthly_report' => 'Laporan Bulanan',
-// ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
-'usage_excel' => 'Penggunaan Karbon',
-'usage_deleted_success' => 'Penggunaan berjaya dipadam',
-'usage_quantity_must_be_number' => 'Kuantiti Penggunaan mestilah nombor',
-'usage_quantity_cannot_negative' => 'Kuantiti Penggunaan tidak boleh negatif',
-
+    'location_details' => 'Butiran Lokasi Karbon',
+    'location_excel' => 'Lokasi Karbon',
+    'location_deleted_success' => 'Lokasi berjaya dipadam',
+    'location_pdf' => 'PDF Lokasi Karbon',
+    // ===== PARTICULARS STRINGS =====
+    'particular_details' => 'Butiran Perkara',
+    'particular_excel' => 'Butiran',
+    'particular_pdf' => 'PDF Butiran',
+    'particular_deleted_success' => 'Butiran berjaya dipadam',
+    'max_50_characters' => 'Maksimum 50 aksara dibenarkan',
+    // ===== PRODUCTION STRINGS =====
+    'production_details' => 'Butiran Pengeluaran Karbon',
+    'production_excel' => 'Pengeluaran Karbon',
+    'production_deleted_success' => 'Pengeluaran berjaya dipadam',
+    // ===== SUBCATEGORY STRINGS =====
+    'subcategory_details' => 'Butiran Subkategori',
+    'subcategory_excel' => 'Subkategori',
+    'subcategory_deleted_success' => 'Subkategori berjaya dipadam',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    'subcategory_data_deleted_success' => 'Data Subkategori berjaya dipadam',
+    'subcategory_data_details' => 'Butiran Data Subkategori',
+    'subcategory_data_excel' => 'Data Subkategori',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    // ===== UOM STRINGS (Add these to carbon.php) =====
+    'uom_details' => 'Butiran UOM',
+    'uom_excel' => 'UOM',
+    'uom_deleted_success' => 'UOM berjaya dipadam',
+    // ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
+    'monthly_report' => 'Laporan Bulanan',
+    // ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
+    'usage_excel' => 'Penggunaan Karbon',
+    'usage_deleted_success' => 'Penggunaan berjaya dipadam',
+    'usage_quantity_must_be_number' => 'Kuantiti Penggunaan mestilah nombor',
+    'usage_quantity_cannot_negative' => 'Kuantiti Penggunaan tidak boleh negatif',
 ];
