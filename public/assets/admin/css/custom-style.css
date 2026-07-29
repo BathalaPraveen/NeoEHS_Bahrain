@@ -169,7 +169,7 @@ li.slides:hover {
 }
 
 [data-theme-mode=light] .main-sidebar .main-menu .side-menu__item {
-    padding: 15px 0px 15px 3px;
+    padding: 5px 0px 5px 3px;
 }
 
 [data-theme-mode=light] .app-sidebar .slide-menu.child1 li,
