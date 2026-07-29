@@ -12,7 +12,6 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-
                             <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca') }}</li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca_report') }}</li>
@@ -28,19 +27,16 @@
                         <div class="card border-top border-0 border-4 border-primary">
                             <div class="card-body">
                                 <div class="card-header">
-
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
                                             <h5 class="card-title">{{ __('carbon.lca_report_edit') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('carbon/lca/report/list') }}"></x-button-back>
-
                                         </div>
                                     </div>
                                 </div>
                                 <hr />
-
                                 <form id="lcareportedit" novalidate method="POST"
                                     action="{{ admin_url('carbon/lca/report/edit/submit') }}" autocomplete="off">
                                     <div class="p-4 border rounded">
@@ -51,7 +47,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
                                                 style="color:white; font-size:18px;" id="card-header-box">{{ __('common.basic_detail') }}</label>
-
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label">{{ __('carbon.reported_by') }}</label>
@@ -82,12 +77,10 @@
                                             </div>
                                         </div>
                                     </div>
-
                                        <div>
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
                                                 style="color:white; font-size:18px;" id="card-header-box">{{ __('carbon.lca_details') }}</label>
-
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('carbon.uom_name') }}</label>
@@ -95,7 +88,6 @@
                                                         style="width: 100%">
                                                         <option value="">
                                                             {{ __('carbon.select_uom') }}</option>
-
                                                          @foreach ($uomList as $uom)
                                                             <option value="{{ encryptId($uom->id) }}"
                                                                 @if ($reportdata->uom == $uom->id) selected @endif>
@@ -141,8 +133,6 @@
                                                 <x-button-submit></x-button-submit>
                                             </div>
                                         </div>
-
-
                                 </form>
                             </div>
                         </div>
@@ -156,8 +146,6 @@
     </div>
     </div>
     </div>
-
-
 @stop
 @push('script')
 <script type="text/javascript" nonce="projectcab">
@@ -173,7 +161,6 @@
             if (typeof param === "string") param = new RegExp(param);
             return param.test(value);
         }, "Invalid format.");
-
             $(document).on('click', '#resetform', function() {
                 $('#lcareportedit .select2').val('');
                 $('#lcareportedit .select2').trigger('change');
@@ -181,7 +168,6 @@
                     table.draw();
                 }, 150);
             });
-
             $(document).on('change', '#uom', function() {
                 var uomId = $(this).val();
                 if (uomId) {
@@ -247,22 +233,16 @@
                 }
             }
         });
-
              var selectedyear = "{{ $reportdata->year ?? '' }}";
-
             const startYear = 2020;
             const currentYear = new Date().getFullYear();
             const dropdown = document.getElementById('year');
-
             dropdown.innerHTML = '<option value="">{{ __('carbon.select_year') }}</option>';
-
             for (let year = startYear; year <= currentYear; year++) {
                 const option = document.createElement('option');
                 option.value = year;
                 option.textContent = `{{ __('carbon.fy') }} ${year} - ${year + 1}`;
-
                 if (selectedyear == year) option.selected = true;
-
                 dropdown.appendChild(option);
             }
             $('#year').trigger('change');
@@ -296,7 +276,6 @@
                         }
                     }
                 },
-
                 messages: {
                     year: {
                         required: "{{ __('carbon.year_required') }}",
@@ -330,7 +309,6 @@
                 },
                 submitHandler: function(form) {
                     form.submit();
-
                 },
                 invalidHandler: function(event, validator) {
                     var errors = validator.numberOfInvalids();

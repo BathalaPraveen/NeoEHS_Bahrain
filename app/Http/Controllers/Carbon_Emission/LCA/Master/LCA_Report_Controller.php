@@ -53,7 +53,7 @@ class LCA_Report_Controller extends Controller
                             </a>';
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date','year'])
+                        ->rawColumns(['action', 'created_date', 'year'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -68,11 +68,11 @@ class LCA_Report_Controller extends Controller
         $uomList  = $this->carbon_lca_uom->where('status', '1')->get();
         $data = array(
             'uomList' => $uomList,
-            'delete_url'=> admin_url('carbon/lca/report/delete')
+            'delete_url' => admin_url('carbon/lca/report/delete')
         );
         return view('carbon_emission.lca.report.list', $data);
     }
-        public function Add(Request $request)
+    public function Add(Request $request)
     {
         try {
             $user_id = Auth::id();
@@ -90,7 +90,7 @@ class LCA_Report_Controller extends Controller
             report($ex);
         }
     }
-      public function Store(Request $request)
+    public function Store(Request $request)
     {
         try {
             $rules = [
@@ -100,7 +100,7 @@ class LCA_Report_Controller extends Controller
                 'revision' => 'required|integer|min:1',
                 'footprint' => 'required|numeric|min:0'
             ];
-           $messages = [
+            $messages = [
                 'year.required' => __('carbon.year_required'),
                 'year.integer' => __('carbon.year_must_be_number'),
                 'uom.required' => __('carbon.uom_required'),
@@ -130,7 +130,7 @@ class LCA_Report_Controller extends Controller
             return redirect(admin_url('carbon/lca/report/list'));
         }
     }
-     public function Edit(Request $request)
+    public function Edit(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -151,10 +151,10 @@ class LCA_Report_Controller extends Controller
             report($error->getMessage());
         }
     }
-      public function Update(Request $request)
+    public function Update(Request $request)
     {
         try {
-              $id = decryptId($request->id);
+            $id = decryptId($request->id);
             $rules = [
                 'year' => 'required|integer',
                 'uom' => 'required',
@@ -228,7 +228,7 @@ class LCA_Report_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
- public function ExportExcel(Request $request)
+    public function ExportExcel(Request $request)
     {
         try {
             $allData = $this->report->exportdata();
@@ -272,7 +272,7 @@ class LCA_Report_Controller extends Controller
                 return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
-                 __("common.sno"),
+                __("common.sno"),
                 __('carbon.product'),
                 __('carbon.uom'),
                 __('carbon.footprint'),

@@ -6,22 +6,18 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -43,13 +39,11 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
@@ -135,36 +129,28 @@
         $(document).ready(function() {
             var initialCountryId = $('#country').val();
             var preselectedLocationId = "{{ $production_data->location_id ?? '0' }}";
-
             if (initialCountryId) {
                 $('#carbon_location').empty()
                     .append('<option value="">{{ __('carbon.select_location') }}</option>')
                     .trigger('change')
                     .prop('disabled', true);
-
                 fetchLocations(initialCountryId, preselectedLocationId);
             }
-
             $('#country').on('change', function() {
                 var country = $(this).val();
-
                 $('#carbon_location').empty()
                     .append('<option value="">{{ __('carbon.select_location') }}</option>')
                     .trigger('change');
-
                 if (country) {
                     $('#carbon_location').empty()
                         .append('<option value="">{{ __('carbon.select_location') }}</option>')
                         .trigger('change')
                         .prop('disabled', true);
-
                     fetchLocations(country, '0');
                 }
             });
-
             function fetchLocations(country, selectedId) {
                 if (!country) return;
-
                 $.ajax({
                     url: "{{ admin_url('carbon/location/ajax-list/') }}" + country + '/' + selectedId,
                     type: 'GET',
@@ -172,20 +158,17 @@
                     success: function(data) {
                         $('#carbon_location').empty()
                             .append('<option value="">{{ __('carbon.select_location') }}</option>');
-
                         $.each(data, function(key, value) {
                             var isSelected = (selectedId && selectedId != '0' && value.id == selectedId) ? 'selected' : '';
                             $('#carbon_location').append(
                                 '<option value="' + value.id + '" ' + isSelected + '>' + value.name + '</option>'
                             );
                         });
-
                         if (selectedId && selectedId != '0') {
                             $('#carbon_location').val(selectedId);
                         } else {
                             $('#carbon_location').val('');
                         }
-
                         $('#carbon_location').prop('disabled', false).trigger('change');
                     },
                     error: function() {
@@ -197,30 +180,20 @@
                 });
             }
         });
-
         var selectedyear = "{{ $production_data->year ?? '' }}";
-
         const startYear = 2017;
         const currentYear = new Date().getFullYear();
         const dropdown = document.getElementById('year');
-
         dropdown.innerHTML = '<option value="">{{ __('carbon.select_year') }}</option>';
-
         for (let year = startYear; year <= currentYear; year++) {
             const option = document.createElement('option');
             option.value = year;
             option.textContent = '{{ __('carbon.fy') }} ' + year + ' - ' + (year + 1);
-
             if (selectedyear == year) option.selected = true;
-
             dropdown.appendChild(option);
         }
-
         $('#year').trigger('change');
-
         $(document).ready(function() {
-
-
             $('#productiondata').validate({
                 rules: {
                     country: {

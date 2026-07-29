@@ -58,7 +58,7 @@ class ProductController extends Controller
         $uomList  = $this->carbon_lca_uom->where('status', '1')->get();
         $data = array(
             'uomList' => $uomList,
-            'delete_url'=> admin_url('carbon/lca/product/delete')
+            'delete_url' => admin_url('carbon/lca/product/delete')
         );
         return view('carbon_emission.lca.product.list', $data);
     }
@@ -193,7 +193,7 @@ class ProductController extends Controller
                 return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
-                 __("common.sno"),
+                __("common.sno"),
                 __('carbon.uom'),
                 __('carbon.product'),
                 __("common.created_date"),
@@ -216,7 +216,7 @@ class ProductController extends Controller
             report($ex);
         }
     }
-  public function list(Request $request, $uomId)
+    public function list(Request $request, $uomId)
     {
         $uomId = decryptId($uomId);
         $id = decryptId($request->id);

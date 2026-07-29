@@ -2,10 +2,8 @@
 @section('title', __('carbon.subcategory_list'))
 @section('pageurl', admin_url('carbon/subcat/list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -19,11 +17,9 @@
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
@@ -50,12 +46,10 @@
                                 </thead>
                             </table>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 @stop
@@ -172,9 +166,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

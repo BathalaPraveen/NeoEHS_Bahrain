@@ -44,7 +44,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
                                                 style="color:white; font-size:18px;" id="card-header-box">{{ __('common.basic_detail') }}</label>
-
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label">{{ __('carbon.reported_by') }}</label>
@@ -76,7 +75,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4">
                                             <label for="" class="fw-bold p-2 bg-primary"
                                                 style="color:white; font-size:18px;" id="card-header-box">{{ __('carbon.lca_details') }}</label>
-
                                             <div class="col-md-4">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('carbon.uom_name') }}</label>
@@ -166,26 +164,20 @@
                 }, 150);
             });
             var selectedyear = "{{ $production->year ?? '' }}";
-
             const startYear = 2020;
             const currentYear = new Date().getFullYear();
             const dropdown = document.getElementById('year');
-
             // Clear existing options except first
             dropdown.innerHTML = '<option value="" selected>{{ __('carbon.select_year') }}</option>';
-
             for (let year = startYear; year <= currentYear; year++) {
                 const option = document.createElement('option');
                 option.value = year;
                 option.textContent = `{{ __('carbon.fy') }} ${year} - ${year + 1}`;
-
                 if (selectedyear && selectedyear == year) {
                     option.selected = true;
                 }
-
                 dropdown.appendChild(option);
             }
-
             $(document).on('change', '#uom', function() {
                 var uomId = $(this).val();
                 if (uomId) {
@@ -228,7 +220,6 @@
                     product: {
                         required: true,
                     },
-
                     revision: {
                         required: true,
                         digits: true,
@@ -236,7 +227,6 @@
                             return $.trim(value);
                         }
                     },
-
                     footprint: {
                         required: true,
                         number: true,

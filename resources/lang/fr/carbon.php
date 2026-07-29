@@ -1,5 +1,4 @@
 <?php
-
 return [
     'category' => 'Catégorie',
     'category_list' => 'Liste des Catégories',
@@ -13,23 +12,17 @@ return [
     'category_add_success' => 'Catégorie ajoutée avec succès',
     'category_update_success' => 'Catégorie mise à jour avec succès',
     'category_delete_success' => 'Catégorie supprimée avec succès',
-
     'carbon_emission' => 'Émission de Carbone',
     'master' => 'Principal',
-
     'export_pdf' => 'Exporter en PDF',
     'export_excel' => 'Exporter en Excel',
-
     'category_min_length' => 'Minimum 3 caractères requis',
     'category_max_length' => 'Maximum 100 caractères autorisés',
     'category_pattern' => 'Les trois premiers caractères doivent être alphanumériques.',
-
     'showing_records' => 'Affichage de _START_ à _END_ sur _TOTAL_ enregistrements',
     'showing_zero_records' => 'Affichage de 0 à 0 sur 0 enregistrement',
     'filtered_records' => '(filtré à partir de _MAX_ enregistrements au total)',
     'show_records' => 'Afficher :count enregistrements',
-
-
     'country' => 'Pays',
     'country_list' => 'Liste des Pays',
     'country_pdf' => 'PDF du Pays',
@@ -48,7 +41,6 @@ return [
     'enter_location' => 'Entrez l\'Emplacement',
     'location_already_exists' => 'L\'emplacement existe déjà pour le Pays sélectionné',
     'select_country' => 'Sélectionner le Pays',
-
     'particulars' => 'Détails',
     'particulars_list' => 'Liste des Détails',
     'particulars_pdf' => 'PDF des Détails',
@@ -96,7 +88,6 @@ return [
     'fetch_error_location' => 'Erreur lors de la récupération de l\'emplacement. Veuillez réessayer.',
     'emission' => 'Émission',
     'db_details' => 'Détails DB',
-
     'production' => 'Production',
     'production_list' => 'Liste de Production',
     'production_pdf' => 'PDF de Production',
@@ -111,7 +102,6 @@ return [
     'fetch_error_locations' => 'Erreur lors de la récupération des emplacements. Veuillez réessayer.',
     'location_required' => 'L\'emplacement est requis',
     'fy' => 'AF',
-
     'subcategory' => 'Sous-catégorie',
     'subcategory_list' => 'Liste des Sous-catégories',
     'subcategory_pdf' => 'PDF des Sous-catégories',
@@ -130,7 +120,6 @@ return [
     'minimum_3_characters' => 'Minimum 3 caractères',
     'maximum_20_characters' => 'Maximum 20 caractères',
     'add_more' => 'Ajouter Plus',
-
     'subcategory_data' => 'Données de Sous-catégorie',
     'subcategory_data_list' => 'Liste des Données de Sous-catégorie',
     'subcategory_data_pdf' => 'PDF des Données de Sous-catégorie',
@@ -142,7 +131,6 @@ return [
     'subcategory_data_already_exists' => 'Les données de sous-catégorie existent déjà pour cette Catégorie et Sous-catégorie',
     'at_least_one_subcategory_data' => 'Au moins un enregistrement doit être présent',
     'delete_subcategory_data_confirm' => 'Vous voulez supprimer ces données de sous-catégorie',
-
     'uom' => 'UOM',
     'uom_list' => 'Liste des UOM',
     'uom_pdf' => 'PDF des UOM',
@@ -154,8 +142,6 @@ return [
     'uom_already_exists' => 'L\'UOM existe déjà',
     'uom_pattern' => 'Les deux premiers caractères doivent être alphanumériques.',
     'minimum_1_characters' => 'Minimum 1 caractère requis',
-
-
     'scope1_monthly_report' => 'Rapport Mensuel Scope 1',
     'particulars_tco2e' => 'DÉTAILS (t CO₂e)',
     'apr' => 'AVR',
@@ -203,11 +189,9 @@ return [
     'usage_quantity' => 'Quantité Utilisée',
     'usage_quantity_required' => 'La quantité utilisée est requise',
     'negative_values_not_allowed' => 'Les valeurs négatives ne sont pas autorisées',
-
     'mt_conversion' => 'Conversion MT',
     'gj_conversion' => 'Conversion GJ',
     'usd_conversion' => 'Conversion USD',
-
     'select_particular' => 'Sélectionner le Détail',
     'error_fetching_subcategories' => 'Erreur lors de la récupération des sous-catégories. Veuillez réessayer.',
     'error_fetching_locations' => 'Erreur lors de la récupération des emplacements. Veuillez réessayer.',
@@ -280,7 +264,6 @@ return [
     'data' => 'Données',
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2_emission_intensity_report' => 'Rapport d\'Intensité d\'Émission Scope 1 et Scope 2',
-
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'Rapport d\'Intensité d\'Émission Scope 1, Scope 2 et Scope 3',
@@ -314,7 +297,6 @@ return [
     'value' => 'Valeur',
     'failed_load_data' => 'Échec du chargement des données',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
-
     'overall_location' => 'Emplacement Global',
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
     'assign_policy' => 'Attribuer une Politique',
@@ -325,9 +307,7 @@ return [
     'uom_deleted_success_msg' => 'UOM supprimée avec succès',
     'lca_uom_details' => 'Détails UOM ACV',
     'lca_uom_excel' => 'UOM ACV',
-
     // ===== LCA REPORT STRINGS (Add these to carbon.php) =====0........................................................................................................................................................................................................................................................................................
-
     'lca_report_deleted_success' => 'Rapport ACV supprimé avec succès',
     'lca_report_details' => 'Détails du Rapport ACV',
     'lca_report_excel' => 'Rapport ACV',
@@ -340,51 +320,43 @@ return [
     'category_details' => 'Détails de la Catégorie',
     'category_excel' => 'Catégorie',
     'category_deleted_success' => 'Catégorie supprimée avec succès',
-
     // ===== COUNTRY STRINGS (Add these to carbon.php) =====
     'country_details' => 'Détails du Pays',
     'country_excel' => 'Pays',
     'country_deleted_success' => 'Pays supprimé avec succès',
-
     // ===== LOCATION STRINGS =====
-'location_details' => 'Détails de l\'Emplacement Carbone',
-'location_excel' => 'Emplacement Carbone',
-'location_deleted_success' => 'Emplacement supprimé avec succès',
-'location_pdf' => 'PDF de l\'Emplacement Carbone',
-
-// ===== PARTICULARS STRINGS =====
-'particular_details' => 'Détails des Particularités',
-'particular_excel' => 'Détails',
-'particular_pdf' => 'PDF des Détails',
-'particular_deleted_success' => 'Détails supprimés avec succès',
-'max_50_characters' => 'Maximum 50 caractères autorisés',
-// ===== PRODUCTION STRINGS =====
-'production_details' => 'Détails de la Production de Carbone',
-'production_excel' => 'Production de Carbone',
-'production_deleted_success' => 'Production supprimée avec succès',
-
-// ===== SUBCATEGORY STRINGS =====
-'subcategory_details' => 'Détails de la Sous-catégorie',
-'subcategory_excel' => 'Sous-catégorie',
-'subcategory_deleted_success' => 'Sous-catégorie supprimée avec succès',
-
-
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-'subcategory_data_deleted_success' => 'Données de sous-catégorie supprimées avec succès',
-'subcategory_data_details' => 'Détails des Données de Sous-catégorie',
-'subcategory_data_excel' => 'Données de Sous-catégorie',
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-// ===== UOM STRINGS (Add these to carbon.php) =====
-'uom_details' => 'Détails UOM',
-'uom_excel' => 'UOM',
-'uom_deleted_success' => 'UOM supprimée avec succès',
-
-// ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
-'monthly_report' => 'Rapport Mensuel',
-// ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
-'usage_excel' => 'Utilisation du Carbone',
-'usage_deleted_success' => 'Utilisation supprimée avec succès',
-'usage_quantity_must_be_number' => 'La quantité utilisée doit être un nombre',
-'usage_quantity_cannot_negative' => 'La quantité utilisée ne peut pas être négative',
-
+    'location_details' => 'Détails de l\'Emplacement Carbone',
+    'location_excel' => 'Emplacement Carbone',
+    'location_deleted_success' => 'Emplacement supprimé avec succès',
+    'location_pdf' => 'PDF de l\'Emplacement Carbone',
+    // ===== PARTICULARS STRINGS =====
+    'particular_details' => 'Détails des Particularités',
+    'particular_excel' => 'Détails',
+    'particular_pdf' => 'PDF des Détails',
+    'particular_deleted_success' => 'Détails supprimés avec succès',
+    'max_50_characters' => 'Maximum 50 caractères autorisés',
+    // ===== PRODUCTION STRINGS =====
+    'production_details' => 'Détails de la Production de Carbone',
+    'production_excel' => 'Production de Carbone',
+    'production_deleted_success' => 'Production supprimée avec succès',
+    // ===== SUBCATEGORY STRINGS =====
+    'subcategory_details' => 'Détails de la Sous-catégorie',
+    'subcategory_excel' => 'Sous-catégorie',
+    'subcategory_deleted_success' => 'Sous-catégorie supprimée avec succès',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    'subcategory_data_deleted_success' => 'Données de sous-catégorie supprimées avec succès',
+    'subcategory_data_details' => 'Détails des Données de Sous-catégorie',
+    'subcategory_data_excel' => 'Données de Sous-catégorie',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    // ===== UOM STRINGS (Add these to carbon.php) =====
+    'uom_details' => 'Détails UOM',
+    'uom_excel' => 'UOM',
+    'uom_deleted_success' => 'UOM supprimée avec succès',
+    // ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
+    'monthly_report' => 'Rapport Mensuel',
+    // ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
+    'usage_excel' => 'Utilisation du Carbone',
+    'usage_deleted_success' => 'Utilisation supprimée avec succès',
+    'usage_quantity_must_be_number' => 'La quantité utilisée doit être un nombre',
+    'usage_quantity_cannot_negative' => 'La quantité utilisée ne peut pas être négative',
 ];

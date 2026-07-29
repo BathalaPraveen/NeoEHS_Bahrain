@@ -33,7 +33,7 @@ class Carbon_Production_Controller extends Controller
                 try {
                     $data = $this->carbon_production->list();
                     $datatables = Datatables::of($data['data'])
-                       ->addIndexColumn()
+                        ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })
@@ -50,7 +50,7 @@ class Carbon_Production_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date','year'])
+                        ->rawColumns(['action', 'created_date', 'year'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()

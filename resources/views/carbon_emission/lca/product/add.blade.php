@@ -20,24 +20,20 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
         <!--end breadcrumb-->
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
-
                     <div class="card border-top border-0 border-4 border-primary">
                         <div class="card-body">
                             <div class="card-header">
-
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('carbon.product_add') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('carbon/lca/product/list') }}"></x-button-back>
-
                                     </div>
                                 </div>
                             </div>
@@ -63,7 +59,6 @@
                                                     <span class="invalid-feedback" id="businees_unit_id_error"></span>
                                                 </div>
                                             </div>
-
                                             <div class="col-md-4 mb-3 mt-2">
                                                 <div class="form-group form-input">
                                                     <label class="form-label require">{{ __('carbon.product_name') }}</label>
@@ -72,8 +67,6 @@
                                                     <span class="invalid-feedback" id="product_error"></span>
                                                 </div>
                                             </div>
-
-
                                         </div>
                                     </div>
                                     <div class="row card-bottom d-flex">
@@ -83,8 +76,6 @@
                                             <x-button-submit></x-button-submit>
                                         </div>
                                     </div>
-
-
                             </form>
                         </div>
                     </div>
@@ -95,7 +86,6 @@
     <!--end row-->
 </div>
 </div>
-
 @stop
 @push('script')
 <script type="text/javascript" nonce="projectcab">
@@ -147,7 +137,6 @@
                         }
                     }
                 },
-
             },
             messages: {
                 uom_id: {
@@ -160,7 +149,6 @@
                     pattern: "{{ __('carbon.product_pattern') }}",
                     remote: "{{ __('carbon.product_already_exists') }}"
                 },
-
             },
             errorElement: 'span',
             errorPlacement: function(error, element) {
@@ -175,7 +163,6 @@
             },
             submitHandler: function(form) {
                 form.submit();
-
             },
             invalidHandler: function(event, validator) {
                 var errors = validator.numberOfInvalids();

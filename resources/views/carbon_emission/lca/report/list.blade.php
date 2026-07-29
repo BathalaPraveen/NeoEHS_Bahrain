@@ -96,7 +96,6 @@
                     },
                     data: function(d) {
                         d.uom_id = $('#uom_id').val();
-
                     }
                 },
                 columns: [{
@@ -108,7 +107,6 @@
                         data: 'product',
                         name: 'product'
                     },
-
                     {
                         data: 'uom',
                         name: 'uom'
@@ -121,7 +119,6 @@
                         data: 'year',
                         name: 'year'
                     },
-
                     {
                         data: 'created_at',
                         name: 'created_at'

@@ -1,5 +1,4 @@
 <?php
-
 return [
     'category' => 'பிரிவு',
     'category_list' => 'பிரிவு பட்டியல்',
@@ -13,23 +12,17 @@ return [
     'category_add_success' => 'பிரிவு வெற்றிகரமாக சேர்க்கப்பட்டது',
     'category_update_success' => 'பிரிவு வெற்றிகரமாக புதுப்பிக்கப்பட்டது',
     'category_delete_success' => 'பிரிவு வெற்றிகரமாக நீக்கப்பட்டது',
-
     'carbon_emission' => 'கார்பன் உமிழ்வு',
     'master' => 'மாஸ்டர்',
-
     'export_pdf' => 'PDF ஏற்றுமதி',
     'export_excel' => 'Excel ஏற்றுமதி',
-
     'category_min_length' => 'குறைந்தபட்சம் 3 எழுத்துகள் தேவை',
     'category_max_length' => 'அதிகபட்சம் 100 எழுத்துகள் அனுமதிக்கப்படும்',
     'category_pattern' => 'முதல் மூன்று எழுத்துகள் எழுத்தெண் வடிவில் இருக்க வேண்டும்.',
-
     'showing_records' => '_START_ இலிருந்து _END_ வரை (மொத்தம் _TOTAL_ பதிவுகள்) காட்டப்படுகிறது',
     'showing_zero_records' => '0 இல் 0 முதல் 0 வரை காட்டப்படுகிறது',
     'filtered_records' => '(_MAX_ மொத்த பதிவுகளில் இருந்து வடிகட்டப்பட்டது)',
     'show_records' => ':count பதிவுகளைக் காட்டு',
-
-
     'country' => 'நாடு',
     'country_list' => 'நாடு பட்டியல்',
     'country_pdf' => 'நாடு PDF',
@@ -48,7 +41,6 @@ return [
     'enter_location' => 'இடத்தை உள்ளிடவும்',
     'location_already_exists' => 'தேர்ந்தெடுக்கப்பட்ட நாட்டிற்கு இந்த இடம் ஏற்கனவே உள்ளது',
     'select_country' => 'நாட்டைத் தேர்ந்தெடுக்கவும்',
-
     'particulars' => 'விவரங்கள்',
     'particulars_list' => 'விவரங்கள் பட்டியல்',
     'particulars_pdf' => 'விவரங்கள் PDF',
@@ -96,7 +88,6 @@ return [
     'fetch_error_location' => 'இடத்தைப் பெறுவதில் பிழை. மீண்டும் முயற்சிக்கவும்.',
     'emission' => 'உமிழ்வு',
     'db_details' => 'DB விவரங்கள்',
-
     'production' => 'உற்பத்தி',
     'production_list' => 'உற்பத்தி பட்டியல்',
     'production_pdf' => 'உற்பத்தி PDF',
@@ -111,7 +102,6 @@ return [
     'fetch_error_locations' => 'இடங்களைப் பெறுவதில் பிழை. மீண்டும் முயற்சிக்கவும்.',
     'location_required' => 'இடம் தேவை',
     'fy' => 'நிதியாண்டு',
-
     'subcategory' => 'துணைப்பிரிவு',
     'subcategory_list' => 'துணைப்பிரிவு பட்டியல்',
     'subcategory_pdf' => 'துணைப்பிரிவு PDF',
@@ -130,7 +120,6 @@ return [
     'minimum_3_characters' => 'குறைந்தபட்சம் 3 எழுத்துகள்',
     'maximum_20_characters' => 'அதிகபட்சம் 20 எழுத்துகள்',
     'add_more' => 'மேலும் சேர்',
-
     'subcategory_data' => 'துணைப்பிரிவு தரவு',
     'subcategory_data_list' => 'துணைப்பிரிவு தரவு பட்டியல்',
     'subcategory_data_pdf' => 'துணைப்பிரிவு தரவு PDF',
@@ -142,7 +131,6 @@ return [
     'subcategory_data_already_exists' => 'இந்த பிரிவு மற்றும் துணைப்பிரிவிற்கு துணைப்பிரிவு தரவு ஏற்கனவே உள்ளது',
     'at_least_one_subcategory_data' => 'குறைந்தது ஒரு பதிவு இருக்க வேண்டும்',
     'delete_subcategory_data_confirm' => 'இந்த துணைப்பிரிவு தரவை நீக்க விரும்புகிறீர்களா',
-
     'uom' => 'UOM',
     'uom_list' => 'UOM பட்டியல்',
     'uom_pdf' => 'UOM PDF',
@@ -154,8 +142,6 @@ return [
     'uom_already_exists' => 'UOM ஏற்கனவே உள்ளது',
     'uom_pattern' => 'முதல் இரண்டு எழுத்துகள் எழுத்தெண் வடிவில் இருக்க வேண்டும்.',
     'minimum_1_characters' => 'குறைந்தபட்சம் 1 எழுத்து தேவை',
-
-
     'scope1_monthly_report' => 'ஸ்கோப் 1 மாதாந்திர அறிக்கை',
     'particulars_tco2e' => 'விவரங்கள் (t CO₂e)',
     'apr' => 'ஏப்',
@@ -203,11 +189,9 @@ return [
     'usage_quantity' => 'பயன்பாட்டு அளவு',
     'usage_quantity_required' => 'பயன்பாட்டு அளவு தேவை',
     'negative_values_not_allowed' => 'எதிர்மறை மதிப்புகள் அனுமதிக்கப்படாது',
-
     'mt_conversion' => 'MT மாற்றம்',
     'gj_conversion' => 'GJ மாற்றம்',
     'usd_conversion' => 'USD மாற்றம்',
-
     'select_particular' => 'விவரத்தைத் தேர்ந்தெடுக்கவும்',
     'error_fetching_subcategories' => 'துணைப்பிரிவுகளைப் பெறுவதில் பிழை. மீண்டும் முயற்சிக்கவும்.',
     'error_fetching_locations' => 'இடங்களைப் பெறுவதில் பிழை. மீண்டும் முயற்சிக்கவும்.',
@@ -280,7 +264,6 @@ return [
     'data' => 'தரவு',
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2_emission_intensity_report' => 'ஸ்கோப் 1 மற்றும் ஸ்கோப் 2 உமிழ்வு தீவிர அறிக்கை',
-
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'ஸ்கோப் 1 மற்றும் ஸ்கோப் 2 மற்றும் ஸ்கோப் 3 உமிழ்வு தீவிர அறிக்கை',
@@ -314,7 +297,6 @@ return [
     'value' => 'மதிப்பு',
     'failed_load_data' => 'தரவை ஏற்றுவதில் தோல்வி',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
-
     'overall_location' => 'ஒட்டுமொத்த இடம்',
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
     'assign_policy' => 'கொள்கையை ஒதுக்கு',
@@ -325,9 +307,7 @@ return [
     'uom_deleted_success_msg' => 'UOM வெற்றிகரமாக நீக்கப்பட்டது',
     'lca_uom_details' => 'LCA UOM விவரங்கள்',
     'lca_uom_excel' => 'LCA UOM',
-
     // ===== LCA REPORT STRINGS (Add these to carbon.php) =====0........................................................................................................................................................................................................................................................................................
-
     'lca_report_deleted_success' => 'LCA அறிக்கை வெற்றிகரமாக நீக்கப்பட்டது',
     'lca_report_details' => 'LCA அறிக்கை விவரங்கள்',
     'lca_report_excel' => 'LCA அறிக்கை',
@@ -340,51 +320,43 @@ return [
     'category_details' => 'பிரிவு விவரங்கள்',
     'category_excel' => 'பிரிவு',
     'category_deleted_success' => 'பிரிவு வெற்றிகரமாக நீக்கப்பட்டது',
-
     // ===== COUNTRY STRINGS (Add these to carbon.php) =====
     'country_details' => 'நாடு விவரங்கள்',
     'country_excel' => 'நாடு',
     'country_deleted_success' => 'நாடு வெற்றிகரமாக நீக்கப்பட்டது',
-
     // ===== LOCATION STRINGS =====
-'location_details' => 'கார்பன் இட விவரங்கள்',
-'location_excel' => 'கார்பன் இடம்',
-'location_deleted_success' => 'இடம் வெற்றிகரமாக நீக்கப்பட்டது',
-'location_pdf' => 'கார்பன் இடம் PDF',
-
-// ===== PARTICULARS STRINGS =====
-'particular_details' => 'விவரங்கள் தகவல்',
-'particular_excel' => 'விவரங்கள்',
-'particular_pdf' => 'விவரங்கள் PDF',
-'particular_deleted_success' => 'விவரங்கள் வெற்றிகரமாக நீக்கப்பட்டது',
-'max_50_characters' => 'அதிகபட்சம் 50 எழுத்துகள் அனுமதிக்கப்படும்',
-// ===== PRODUCTION STRINGS =====
-'production_details' => 'கார்பன் உற்பத்தி விவரங்கள்',
-'production_excel' => 'கார்பன் உற்பத்தி',
-'production_deleted_success' => 'உற்பத்தி வெற்றிகரமாக நீக்கப்பட்டது',
-
-// ===== SUBCATEGORY STRINGS =====
-'subcategory_details' => 'துணைப்பிரிவு விவரங்கள்',
-'subcategory_excel' => 'துணைப்பிரிவு',
-'subcategory_deleted_success' => 'துணைப்பிரிவு வெற்றிகரமாக நீக்கப்பட்டது',
-
-
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-'subcategory_data_deleted_success' => 'துணைப்பிரிவு தரவு வெற்றிகரமாக நீக்கப்பட்டது',
-'subcategory_data_details' => 'துணைப்பிரிவு தரவு விவரங்கள்',
-'subcategory_data_excel' => 'துணைப்பிரிவு தரவு',
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-// ===== UOM STRINGS (Add these to carbon.php) =====
-'uom_details' => 'UOM விவரங்கள்',
-'uom_excel' => 'UOM',
-'uom_deleted_success' => 'UOM வெற்றிகரமாக நீக்கப்பட்டது',
-
-// ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
-'monthly_report' => 'மாதாந்திர அறிக்கை',
-// ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
-'usage_excel' => 'கார்பன் பயன்பாடு',
-'usage_deleted_success' => 'பயன்பாடு வெற்றிகரமாக நீக்கப்பட்டது',
-'usage_quantity_must_be_number' => 'பயன்பாட்டு அளவு ஒரு எண்ணாக இருக்க வேண்டும்',
-'usage_quantity_cannot_negative' => 'பயன்பாட்டு அளவு எதிர்மறையாக இருக்க முடியாது',
-
+    'location_details' => 'கார்பன் இட விவரங்கள்',
+    'location_excel' => 'கார்பன் இடம்',
+    'location_deleted_success' => 'இடம் வெற்றிகரமாக நீக்கப்பட்டது',
+    'location_pdf' => 'கார்பன் இடம் PDF',
+    // ===== PARTICULARS STRINGS =====
+    'particular_details' => 'விவரங்கள் தகவல்',
+    'particular_excel' => 'விவரங்கள்',
+    'particular_pdf' => 'விவரங்கள் PDF',
+    'particular_deleted_success' => 'விவரங்கள் வெற்றிகரமாக நீக்கப்பட்டது',
+    'max_50_characters' => 'அதிகபட்சம் 50 எழுத்துகள் அனுமதிக்கப்படும்',
+    // ===== PRODUCTION STRINGS =====
+    'production_details' => 'கார்பன் உற்பத்தி விவரங்கள்',
+    'production_excel' => 'கார்பன் உற்பத்தி',
+    'production_deleted_success' => 'உற்பத்தி வெற்றிகரமாக நீக்கப்பட்டது',
+    // ===== SUBCATEGORY STRINGS =====
+    'subcategory_details' => 'துணைப்பிரிவு விவரங்கள்',
+    'subcategory_excel' => 'துணைப்பிரிவு',
+    'subcategory_deleted_success' => 'துணைப்பிரிவு வெற்றிகரமாக நீக்கப்பட்டது',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    'subcategory_data_deleted_success' => 'துணைப்பிரிவு தரவு வெற்றிகரமாக நீக்கப்பட்டது',
+    'subcategory_data_details' => 'துணைப்பிரிவு தரவு விவரங்கள்',
+    'subcategory_data_excel' => 'துணைப்பிரிவு தரவு',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    // ===== UOM STRINGS (Add these to carbon.php) =====
+    'uom_details' => 'UOM விவரங்கள்',
+    'uom_excel' => 'UOM',
+    'uom_deleted_success' => 'UOM வெற்றிகரமாக நீக்கப்பட்டது',
+    // ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
+    'monthly_report' => 'மாதாந்திர அறிக்கை',
+    // ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
+    'usage_excel' => 'கார்பன் பயன்பாடு',
+    'usage_deleted_success' => 'பயன்பாடு வெற்றிகரமாக நீக்கப்பட்டது',
+    'usage_quantity_must_be_number' => 'பயன்பாட்டு அளவு ஒரு எண்ணாக இருக்க வேண்டும்',
+    'usage_quantity_cannot_negative' => 'பயன்பாட்டு அளவு எதிர்மறையாக இருக்க முடியாது',
 ];

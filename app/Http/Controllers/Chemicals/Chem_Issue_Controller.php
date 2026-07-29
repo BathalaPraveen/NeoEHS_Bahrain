@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Chemicals;
-
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -25,7 +23,6 @@ use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
-
 class Chem_Issue_Controller extends Controller
 {
     private $stock;

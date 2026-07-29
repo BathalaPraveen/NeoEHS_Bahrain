@@ -1,7 +1,6 @@
 @extends('admin.layouts.pdf-layout')
 @section('title', __('carbon.lca_report_pdf'))
 @section('pdf')
-
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
             <thead>
@@ -22,7 +21,6 @@
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}
                         </td>
-
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->product }}
                         </td>
@@ -47,5 +45,4 @@
         </table>
         <br>
     </div>
-
 @stop
