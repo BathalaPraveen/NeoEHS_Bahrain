@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Safety Equipment Stock List')
+@section('title', __('safety_ppe.stock_list_title'))
 @section('pageurl', admin_url('safety/ppe/stock'))
 @section('content')
 
@@ -13,8 +13,8 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                    <li class="breadcrumb-item" aria-current="page">Safety Equipment Stock List</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.stock_list_title') }}</li>
                 </ol>
             </nav>
         </div>
@@ -26,18 +26,18 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Safety Equipment Stock List</h5>
+                            <h5 class="card-title">{{ __('safety_ppe.stock_list_title') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search" href=""></x-button-filter>
                                 @if (CheckUserPermission('view'))
                                     <x-button-view dataId="" class="btn btn-success"
                                         href="{{ admin_url('safety/ppe/equip_list') }}">
-                                        View Stock
+                                        {{ __('common.view_stock') }}
                                     </x-button-view>
                                 @endif
                                 @if (CheckUserPermission('add'))
                                     <x-button-add dataId="" class="" href="{{ admin_url('safety/ppe/stock/add') }}">
-                                        Add
+                                        {{ __('common.add') }}
                                     </x-button-add>
                                 @endif
 
@@ -94,10 +94,10 @@
                                     </div>
                                     <div class="col-md-3 mt-2 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">Supplier</label>
+                                                <label class="form-label">{{ __('safety_ppe.supplier_name_label') }}</label>
                                                 <select name="supplier_data" id="supplier_data"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Supplier</option>
+                                                    <option value="">{{ __('safety_ppe.select_supplier_opt') }}</option>
                                                     @foreach ($supplier as $sup)
                                                         <option value="{{ $sup->id }}">
                                                             {{ $sup->company_name }}
@@ -134,14 +134,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Supplier ID</th>
+                                        <th>{{ __('safety_ppe.supplier_id_col') }}</th>
                                         <th>{{ __('common.company_name') }}</th>
                                         <th>{{ __('common.loc_name') }}</th>
                                         <th>{{ __('common.unit_name') }}</th>
                                         <th>{{ __('common.dept_name') }}</th>
-                                        <th>Supplier Name</th>
+                                        <th>{{ __('safety_ppe.supplier_name_label') }}</th>
                                         <th>{{ __('common.email') }}</th>
-                                        <th>Phone Number</th>
+                                        <th>{{ __('common.ph_num') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -202,7 +202,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('safety_ppe.select_location_opt') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -211,11 +211,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('common.er_fet_loc') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('safety_ppe.select_location_opt') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -227,7 +227,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('safety_ppe.select_unit_opt') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -235,11 +235,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('common.er_fet_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('safety_ppe.select_unit_opt') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -252,7 +252,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('safety_ppe.select_department_opt') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -261,11 +261,11 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('common.er_fet_dep') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('safety_ppe.select_department_opt') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

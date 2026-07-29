@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Subcategory')
+@section('title', __('safety_ppe.add_subcategory'))
 @section('pageurl', admin_url('safety/ppe/subcat'))
 @section('content')
     <style>
@@ -37,10 +37,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/subcat') }}">Sub Category List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Subcategory</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/subcat') }}">{{ __('safety_ppe.sub_category_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_ppe.add_subcategory') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -56,7 +56,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Subcategory</h5>
+                                            <h5 class="card-title">{{ __('safety_ppe.add_subcategory') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('safety/ppe/subcat') }}"></x-button-back>
@@ -71,10 +71,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1 mt-0 mb-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Category</label>
+                                                <label class="form-label require">{{ __('safety_ppe.category') }}</label>
                                                 <select name="cat_id" id="cat_id" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('safety_ppe.select_category_opt') }}</option>
                                                     @foreach ($category as $cat)
                                                         <option value="{{ encryptId($cat->id) }}">
                                                             {{ $cat->category }}</option>
@@ -87,9 +87,9 @@
                                                 id="card-header-box">
 
                                                 <h5>
-                                                    Sub Category</h5>
+                                                    {{ __('safety_ppe.sub_category') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="col-md-12 mt-3 subcat-box">
@@ -97,7 +97,7 @@
                                                     <div class="flex-grow-1">
                                                         <input type="text" name="sub_cat[1]"
                                                             class="form-control subcat-field"
-                                                            placeholder="Enter SubCategory">
+                                                            placeholder="{{ __('safety_ppe.enter_subcategory') }}">
 
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-subcat"
@@ -164,13 +164,13 @@
         },
         messages: {
             cat_id: {
-                required: "Category is required",
+                required: "{{ __('safety_ppe.category_required') }}",
             },
             'sub_cat[1]': {
-                required: "SubCategory is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+                required: "{{ __('safety_ppe.subcategory_required') }}",
+                minlength: "{{ __('safety_ppe.min_3_chars_short') }}",
+                maxlength: "{{ __('safety_ppe.max_20_chars') }}",
+                remote: "{{ __('safety_ppe.subcategory_already_exists_for_category') }}"
             }
         },
         errorElement: 'span',
@@ -206,7 +206,7 @@
             <div class="flex-grow-1">
                 <input type="text" name="${inputName}"
                     class="form-control subcat-field"
-                    placeholder="Enter Subcategory">
+                    placeholder="{{ __('safety_ppe.enter_subcategory') }}">
             </div>
             <button type="button" class="btn btn-danger delete-subcat" style="height: 38px;">
                 <i class="fa fa-trash"></i>
@@ -238,10 +238,10 @@
                 }
             },
             messages: {
-                required: "SubCategory is required",
-                minlength: "Minimum 3 characters",
-                maxlength: "Maximum 20 characters",
-                remote: "SubCategory already exists for selected category"
+                required: "{{ __('safety_ppe.subcategory_required') }}",
+                minlength: "{{ __('safety_ppe.min_3_chars_short') }}",
+                maxlength: "{{ __('safety_ppe.max_20_chars') }}",
+                remote: "{{ __('safety_ppe.subcategory_already_exists_for_category') }}"
             }
         });
     });
@@ -253,8 +253,8 @@
         } else {
             Swal.fire({
                 icon: 'warning',
-                title: 'At least one subcategory is required!',
-                confirmButtonText: 'OK'
+                title: '{{ __('safety_ppe.at_least_one_subcategory_required') }}',
+                confirmButtonText: '{{ __('common.ok') }}'
             });
         }
     });

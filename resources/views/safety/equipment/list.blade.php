@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Equipments')
+@section('title', __('safety_ppe.equipments_title'))
 @section('pageurl', admin_url('safety/ppe/equipment'))
 @section('content')
 
@@ -13,9 +13,9 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                    <li class="breadcrumb-item" aria-current="page">Master</li>
-                    <li class="breadcrumb-item" aria-current="page">Equipment List</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.equipment_list_breadcrumb') }}</li>
                 </ol>
             </nav>
         </div>
@@ -27,7 +27,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Equipment List</h5>
+                            <h5 class="card-title">{{ __('safety_ppe.equipment_list_breadcrumb') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('safety/ppe/equipment/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -42,9 +42,9 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th> Sub Category</th>
-                                        <th>Equipments</th>
+                                        <th>{{ __('safety_ppe.category') }}</th>
+                                        <th>{{ __('safety_ppe.sub_category') }}</th>
+                                        <th>{{ __('safety_ppe.equipments_title') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>

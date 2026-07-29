@@ -17,11 +17,10 @@
                     $i = 1;
                 @endphp
                 @foreach ($content as $key => $value)
-                      <tr>
+                    <tr>
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}
                         </td>
-
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->category }}
                         </td>

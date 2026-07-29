@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Chemical Management')
+@section('title', __('chemical.chem_mang'))
 @section('pageurl', admin_url('chemical/stock'))
 @section('content')
     <style>
@@ -65,9 +65,9 @@
             display: block;
         }
     </style>
- <div class="main-content app-content">
+    <div class="main-content app-content">
         <div class="container-fluid">
-           <!--breadcrumb-->
+            <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -75,14 +75,13 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Chemical list</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.chemlist') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
             <!--end breadcrumb-->
-
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -90,152 +89,153 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Chemical Management List</h5>
+                                        <h5 class="card-title">{{ __('chemical.chem_mang_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-filter dataId="" class="search" href=""></x-button-filter>
-                                @if (CheckUserPermission('view'))
-                                    <x-button-view dataId="" class="btn btn-success"
-                                        href="{{ admin_url('chemical/chem_list') }}">
-                                        View Stock
-                                    </x-button-view>
-                                @endif
-                                @if (CheckUserPermission('add'))
-                                    <x-button-add dataId="" class="add btn btn-primary"
-                                        href="{{ admin_url('chemical/stock/add') }}">
-                                        Add
-                                    </x-button-add>
-                                @endif
+                                        @if (CheckUserPermission('view'))
+                                            <x-button-view dataId="" class="btn btn-success"
+                                                href="{{ admin_url('chemical/chem_list') }}">
+                                                View Stock
+                                            </x-button-view>
+                                        @endif
+                                        @if (CheckUserPermission('add'))
+                                            <x-button-add dataId="" class="add btn btn-primary"
+                                                href="{{ admin_url('chemical/stock/add') }}">
+                                                Add
+                                            </x-button-add>
+                                        @endif
                                     </div>
                                 </div>
                             </div>
                             <hr />
-
-                <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
-                <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
-                <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept" value="{{ $department }}">
-                <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
-                    value="{{ $month }}">
-                <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
-                <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
-                <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date" value="{{ $end_date }}">
-
-                <div class="card">
-                    <div id="search" class="collapse">
-                        <form action="" id="formsearch">
-                            <div class="card-body">
-                                <div class="col-md-12">
-                                    <div class="row">
-                                        <div class="col-md-3 mb-3 form-input">
-                                            <label for="cont_company"
-                                                class="form-label ">{{ __('common.company_name') }}</label>
-                                            <select name="cont_company" id="cont_company"
-                                                class=" form-control select2" style="width: 100%">
-                                                <option value="">{{ __('common.select_comp') }}</option>
-                                                @foreach ($companyList as $company)
-                                                    <option value="{{ encryptId($company->id) }}">
-                                                        {{ $company->company_name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-input">
-                                            <label for="cont_location"
-                                                class="form-label ">{{ __('common.loc_name') }}</label>
-                                            <select name="cont_location" id="cont_location"
-                                                class=" form-control select2" style="width: 100%">
-                                                <option value="">{{ __('common.select_loc') }}</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-input">
-                                            <label for="cont_unit" class="form-label ">{{ __('common.unit_name') }}</label>
-                                            <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_unit') }}</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3 mb-3 form-input">
-                                            <label for="cont_dept" class="form-label ">{{ __('common.dept_name') }}</label>
-                                            <select name="cont_dept" id="cont_dept" class=" form-control select2"
-                                                style="width: 100%">
-                                                <option value="">{{ __('common.select_dept') }}</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-3 form-input">
-                                            <div class="form-group form-input">
-                                                <label class="form-label">Supplier</label>
-                                                <select name="supplier_data" id="supplier_data"
-                                                    class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Supplier</option>
-                                                    @foreach ($supplier as $sup)
-                                                        <option value="{{ $sup->id }}">
-                                                            {{ $sup->company_name }}
-                                                        </option>
-                                                    @endforeach
-                                                </select>
+                            <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit"
+                                value="{{ $unit }}">
+                            <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc"
+                                value="{{ $location }}">
+                            <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept"
+                                value="{{ $department }}">
+                            <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
+                                value="{{ $month }}">
+                            <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp"
+                                value="{{ $company }}">
+                            <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
+                                value="{{ $start_date }}">
+                            <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
+                                value="{{ $end_date }}">
+                            <div class="card">
+                                <div id="search" class="collapse">
+                                    <form action="" id="formsearch">
+                                        <div class="card-body">
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_company"
+                                                            class="form-label ">{{ __('common.company_name') }}</label>
+                                                        <select name="cont_company" id="cont_company"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_comp') }}</option>
+                                                            @foreach ($companyList as $company)
+                                                                <option value="{{ encryptId($company->id) }}">
+                                                                    {{ $company->company_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_location"
+                                                            class="form-label ">{{ __('common.loc_name') }}</label>
+                                                        <select name="cont_location" id="cont_location"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_loc') }}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_unit"
+                                                            class="form-label ">{{ __('common.unit_name') }}</label>
+                                                        <select name="cont_unit" id="cont_unit"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_unit') }}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_dept"
+                                                            class="form-label ">{{ __('common.dept_name') }}</label>
+                                                        <select name="cont_dept" id="cont_dept"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_dept') }}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 form-input">
+                                                        <div class="form-group form-input">
+                                                            <label
+                                                                class="form-label">{{ __('chemical.supplier') }}</label>
+                                                            <select name="supplier_data" id="supplier_data"
+                                                                class="form-control select2" style="width: 100%">
+                                                                <option value="">
+                                                                    {{ __('chemical.select_supplier') }}</option>
+                                                                @foreach ($supplier as $sup)
+                                                                    <option value="{{ $sup->id }}">
+                                                                        {{ $sup->company_name }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">{{ __('chemical.fromdate') }}
+                                                            </label>
+                                                            <input type="text" name ="start_date" id="start_date"
+                                                                class="form-control start_date dates">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 ">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">To Date</label>
+                                                            <input type="text" id='end_date' name="end_date"
+                                                                class="form-control end_date dates">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-3">
+                                                        <x-button-search></x-button-search>
+                                                        <x-button-reset></x-button-reset>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-
-                                        <div class="col-md-3">
-                                            <div class="form-group form-input">
-                                                <label class="form-label">From Date
-                                                </label>
-                                                <input type="text" name ="start_date" id="start_date"
-                                                    class="form-control start_date dates">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3 ">
-                                            <div class="form-group form-input">
-                                                <label class="form-label">To Date</label>
-                                                <input type="text" id='end_date' name="end_date"
-                                                    class="form-control end_date dates">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-3 mt-3">
-                                            <x-button-search></x-button-search>
-                                            <x-button-reset></x-button-reset>
-                                        </div>
+                                        <hr>
+                                    </form>
+                                </div>
+                                {{-- <hr> --}}
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table id="datatable-list"
+                                            class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                            <thead class="thead-primary">
+                                                <tr>
+                                                    <th>{{ __('common.sno') }}</th>
+                                                    <th>{{ __('chemical.supplier_id') }}</th>
+                                                    <th>{{ __('chemical.supplier_comp_name') }}</th>
+                                                    <th>{{ __('chemical.email_id') }}</th>
+                                                    <th>{{ __('chemical.phone_no') }}</th>
+                                                    <th>{{ __('common.company_name') }}</th>
+                                                    <th>{{ __('common.loc_name') }}</th>
+                                                    <th>{{ __('common.unit_name') }}</th>
+                                                    <th>{{ __('common.dept_name') }}</th>
+                                                    <th>{{ __('common.created_at') }} </th>
+                                                    <th>{{ __('common.action') }}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
                                     </div>
-
                                 </div>
                             </div>
-                            <hr>
-                        </form>
-                    </div>
-
-
-
-                    {{-- <hr> --}}
-
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>S.No</th>
-                                        <th>Supplier ID</th>
-                                        <th>Supplier Name</th>
-                                        <th>Email ID</th>
-                                        <th>Phone Number</th>
-                                        <th>{{ __('common.company_name') }}</th>
-                                        <th>{{ __('common.loc_name') }}</th>
-                                        <th>{{ __('common.unit_name') }}</th>
-                                        <th>{{ __('common.dept_name') }}</th>
-                                        <th>{{ __('common.created_at') }} </th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
-    </div>
-    </div>
-    </div>
     </div>
     </div>
 @stop
@@ -250,32 +250,27 @@
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-
         $('#end_date').datepicker({
             autoclose: true,
             format: 'dd-mm-yyyy',
             todayHighlight: true
         });
-             $(document).ready(function () {
-        $('.start_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
-
-            $('.end_date').datepicker('setStartDate', e.date);
+        $(document).ready(function() {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
         });
-
-        $('.end_date').datepicker({
-            format: 'dd-mm-yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
-
-            $('.start_date').datepicker('setEndDate', e.date);
-        });
-
-    });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -505,8 +500,6 @@
                                     var dashboard_month = $('#dashboard_month').val();
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
-
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -519,12 +512,12 @@
                                         '&supplier_data=' + encodeURIComponent(supplier_data) +
                                         '&start_date=' + encodeURIComponent(start_date) +
                                         '&dashboard_comp=' + encodeURIComponent(
-                                        dashboard_comp) +
+                                            dashboard_comp) +
                                         '&dashboard_unit=' + encodeURIComponent(
-                                        dashboard_unit) +
+                                            dashboard_unit) +
                                         '&dashboard_loc=' + encodeURIComponent(dashboard_loc) +
                                         '&dashboard_dept=' + encodeURIComponent(
-                                        dashboard_dept) +
+                                            dashboard_dept) +
                                         '&dashboard_month=' + encodeURIComponent(
                                             dashboard_month) +
                                         '&dashboard_start_date=' + encodeURIComponent(
@@ -553,8 +546,6 @@
                                     var dashboard_month = $('#dashboard_month').val();
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
-
-
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('chemical/stock/export/excel') }}" +
@@ -566,18 +557,18 @@
                                         '&supplier_data=' + encodeURIComponent(supplier_data) +
                                         '&start_date=' + encodeURIComponent(start_date) +
                                         '&dashboard_comp=' + encodeURIComponent(
-                                        dashboard_comp) +
+                                            dashboard_comp) +
                                         '&dashboard_unit=' + encodeURIComponent(
-                                        dashboard_unit) +
+                                            dashboard_unit) +
                                         '&dashboard_loc=' + encodeURIComponent(dashboard_loc) +
                                         '&dashboard_dept=' + encodeURIComponent(
-                                        dashboard_dept) +
+                                            dashboard_dept) +
                                         '&dashboard_month=' + encodeURIComponent(
-                                         dashboard_month) +
+                                            dashboard_month) +
                                         '&dashboard_start_date=' + encodeURIComponent(
-                                        dashboard_start_date) +
+                                            dashboard_start_date) +
                                         '&dashboard_end_date=' + encodeURIComponent(
-                                        dashboard_end_date) +
+                                            dashboard_end_date) +
                                         '&end_date=' + encodeURIComponent(end_date);
                                 }
                             }
@@ -596,12 +587,11 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-              $(document).on('click', '#resetform', function() {
+            $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);

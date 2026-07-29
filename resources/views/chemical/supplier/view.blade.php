@@ -105,13 +105,15 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.email_id') }}</b></td>
+                                                                            <b>{{ __('chemical.email_id') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->email_id ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.address1') }}</b></td>
+                                                                            <b>{{ __('chemical.address1') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->address_1 ?: '-' }}
@@ -119,13 +121,15 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.cont_person') }}</b></td>
+                                                                            <b>{{ __('chemical.cont_person') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->contact_person ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.mobile_no') }}</b></td>
+                                                                            <b>{{ __('chemical.mobile_no') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->mobile_number ?: '-' }}
@@ -133,13 +137,15 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.phone_no') }}</b></td>
+                                                                            <b>{{ __('chemical.phone_no') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->phone_number ?: '-' }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.city') }}</b></td>
+                                                                            <b>{{ __('chemical.city') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->city ?: '-' }}
@@ -147,7 +153,8 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>{{ __('chemical.state') }}</b></td>
+                                                                            <b>{{ __('chemical.state') }}</b>
+                                                                        </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ $listSupplierdata->state ?: '-' }}

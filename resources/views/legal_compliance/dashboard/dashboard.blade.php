@@ -422,7 +422,7 @@
                     }
                 });
                 let values = data.map(v => Number(v.count));
-                // ✅ Check if all values are 0
+                let statuses = data.map(item => item.status);  
                 let total = values.reduce((a, b) => a + b, 0);
                 if (total === 0) {
                     $('#legalpiechart').html(

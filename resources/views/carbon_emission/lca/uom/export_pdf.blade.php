@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Country PDF')
+@section('title', __('carbon.lca_uom_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">

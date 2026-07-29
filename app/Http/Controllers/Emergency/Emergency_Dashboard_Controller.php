@@ -76,18 +76,22 @@ class Emergency_Dashboard_Controller extends Controller
             $end_date = $request->input('end_date');
 
             $EmergencyStatus = $this->emergency_alert->getEmergencyCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
 
             return response()->json([
                 'EmergencyStatus' => $EmergencyStatus,
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-    'error' => __('common.something_went_wrong')
-], 500);
+                'error' => __('common.something_went_wrong')
+            ], 500);
         }
     }
     public function EmergencyMonthCount(Request $request)
@@ -101,7 +105,7 @@ class Emergency_Dashboard_Controller extends Controller
             $end_date = $request->end_date;
 
             // Fetch DB data
-            $rows = $this->emergency_alert->getEmergencyByMonth($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->emergency_alert->getEmergencyByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
 
             $categories = [];
@@ -130,8 +134,8 @@ class Emergency_Dashboard_Controller extends Controller
             dd($ex);
             report($ex);
             return response()->json([
-    'error' => __('common.something_went_wrong')
-], 500);
+                'error' => __('common.something_went_wrong')
+            ], 500);
         }
     }
 
@@ -145,18 +149,17 @@ class Emergency_Dashboard_Controller extends Controller
             $start_date      = $request->start_date;
             $end_date = $request->end_date;
 
-            $statusData = $this->emergency_alert->getEmergencyStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->emergency_alert->getEmergencyStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd($statusData);
 
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-    'error' => __('common.something_went_wrong')
-], 500);
+                'error' => __('common.something_went_wrong')
+            ], 500);
         }
     }
 
@@ -170,7 +173,7 @@ class Emergency_Dashboard_Controller extends Controller
             $start_date      = $request->start_date;
             $end_date = $request->end_date;
 
-            $data = $this->emergency_alert->getEmergencyTypeMonthReport($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $data = $this->emergency_alert->getEmergencyTypeMonthReport($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd($statusData);
             $months = [
                 'January',
@@ -216,43 +219,12 @@ class Emergency_Dashboard_Controller extends Controller
                 'months' => $months,
                 'series' => $series
             ]);
-
         } catch (\Exception $ex) {
             dd($ex);
             report($ex);
             return response()->json([
-    'error' => __('common.something_went_wrong')
-], 500);
+                'error' => __('common.something_went_wrong')
+            ], 500);
         }
     }
-
-    function getFilteredProjectCount($type, $request = null)
-    {
-        switch ($type) {
-            case 'Monthly':
-                $query = Project_Model::where('status', '1');
-                if ($request) {
-                    if ($request->has('company') && $request->company) {
-                        $query->where('company_id', decryptId($request->company));
-                    }
-                    if ($request->has('location') && $request->location) {
-                        $query->where('location_id', decryptId($request->location));
-                    }
-                    if ($request->has('unit') && $request->unit) {
-                        $query->where('plant_id', decryptId($request->unit));
-                    }
-
-                    if ($request->has('department') && $request->department) {
-                        $query->where('department', decryptId($request->department));
-                    }
-                }
-                $count = $query->count();
-                break;
-            default:
-                $count = 0;
-                break;
-        }
-        return $count;
-    }
-
 }

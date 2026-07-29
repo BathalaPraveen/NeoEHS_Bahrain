@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'UOM')
+@section('title', __('carbon.uom'))
 @section('pageurl', admin_url('carbon/uom/list'))
 @section('content')
     <style>
@@ -22,9 +22,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">UOM</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.uom') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,11 +37,11 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">UOM</h5>
+                                        <h5 class="card-title">{{ __('carbon.uom') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
-                                            <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
+                                            <button class="add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
                                                   data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>UOM</th>
+                                            <th>{{ __('carbon.uom') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add UOM</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('carbon.uom_add') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">UOM</label>
+                                <label class="form-label require">{{ __('carbon.uom_name') }}</label>
                                 <input type="text" name="uom" id="uom" class="form-control"
-                                    placeholder="Enter The UOM">
+                                    placeholder="{{ __('carbon.enter_uom') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -99,7 +99,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit UOM</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('carbon.uom_edit') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -107,7 +107,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">UOM</label>
+                            <label class="form-label require">{{ __('carbon.uom_name') }}</label>
                             <input type="text" name="edit_uom" id="edit_uom" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -288,18 +288,18 @@
                     },
                     messages: {
                         uom: {
-                            required: "UOM  is required",
-                            minlength: "Minimum 1 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "UOM already exists"
+                            required: "{{ __('carbon.uom_required') }}",
+                            minlength: "{{ __('carbon.minimum_1_characters') }}",
+                            maxlength: "{{ __('common.validate_max_length') }}",
+                            pattern: "{{ __('carbon.uom_pattern') }}",
+                            remote: "{{ __('carbon.uom_already_exists') }}"
                         },
                         edit_uom: {
-                            required: "UOM  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "UOM already exists"
+                            required: "{{ __('carbon.uom_required') }}",
+                            minlength: "{{ __('carbon.minimum_3_characters') }}",
+                            maxlength: "{{ __('common.validate_max_length') }}",
+                            pattern: "{{ __('carbon.uom_pattern') }}",
+                            remote: "{{ __('carbon.uom_already_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -334,11 +334,11 @@
                         $("#edit_uom").val(response.data.uom);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.something_went_wrong') }}");
                 }
             });
         });

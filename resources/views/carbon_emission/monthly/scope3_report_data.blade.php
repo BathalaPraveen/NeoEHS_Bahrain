@@ -3,19 +3,19 @@
         <table class="table table-bordered report-table" id="reportTable">
             <thead>
                 <tr style="background-color: #f2f2f2;">
-                    <th style="width: 250px;">PARTICULARS (t CO₂e)</th>
-                    <th>APR</th>
-                    <th>MAY</th>
-                    <th>JUN</th>
-                    <th>JUL</th>
-                    <th>AUG</th>
-                    <th>SEP</th>
-                    <th>OCT</th>
-                    <th>NOV</th>
-                    <th>DEC</th>
-                    <th>JAN</th>
-                    <th>FEB</th>
-                    <th>MAR</th>
+                    <th style="width: 250px;">{{ __('carbon.particulars_tco2e') }}</th>
+                    <th>{{ __('carbon.apr') }}</th>
+                    <th>{{ __('carbon.may') }}</th>
+                    <th>{{ __('carbon.jun') }}</th>
+                    <th>{{ __('carbon.jul') }}</th>
+                    <th>{{ __('carbon.aug') }}</th>
+                    <th>{{ __('carbon.sep') }}</th>
+                    <th>{{ __('carbon.oct') }}</th>
+                    <th>{{ __('carbon.nov') }}</th>
+                    <th>{{ __('carbon.dec') }}</th>
+                    <th>{{ __('carbon.jan') }}</th>
+                    <th>{{ __('carbon.feb') }}</th>
+                    <th>{{ __('carbon.mar') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -100,7 +100,7 @@
             </tbody>
             <tfoot>
                 <tr style="font-weight: bold; background-color: #f2f2f2;">
-                    <td style="text-align: right;">Total</td>
+                    <td style="text-align: right;">{{ __('common.total') }}</td>
                     <td style="text-align: right;">{{ number_format($monthlyTotals[4], 2) }}</td>
                     <td style="text-align: right;">{{ number_format($monthlyTotals[5], 2) }}</td>
                     <td style="text-align: right;">{{ number_format($monthlyTotals[6], 2) }}</td>
@@ -118,7 +118,7 @@
         </table>
     </div>
 @else
-    <div class="text-center text-danger">No data found</div>
+    <div class="text-center text-danger">{{ __('common.no_data_found') }}</div>
 @endif
 
 <style>

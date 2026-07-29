@@ -13,34 +13,28 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
@@ -89,7 +83,7 @@
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
                                             <th>{{ __('chemical.cat') }}</th>
-                                            <th>{{ __('chemical.subcat')}}</th>
+                                            <th>{{ __('chemical.subcat') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -154,7 +148,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'category',
                         name: 'category',
@@ -223,9 +216,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

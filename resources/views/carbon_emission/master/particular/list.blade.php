@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Particulars')
+@section('title', __('carbon.particulars_list'))
 @section('pageurl', admin_url('carbon/particulars/list'))
 @section('content')
     <style>
@@ -55,9 +55,9 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Carbon Emission</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">Particulars List</li>
+                    <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
+                    <li class="breadcrumb-item">{{ __('carbon.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('carbon.particulars_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -69,7 +69,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Particulars List</h5>
+                            <h5 class="card-title">{{ __('carbon.particulars_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('carbon/particulars/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -84,14 +84,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>Sub Category</th>
-                                        <th>Sub Category Data</th>
-                                        <th>Particular</th>
-                                        <th>Country</th>
-                                        <th>Location</th>
-                                        <th>Emission </th>
-                                        <th>DB Details </th>
+                                        <th>{{ __('carbon.category') }}</th>
+                                        <th>{{ __('carbon.sub_category') }}</th>
+                                        <th>{{ __('carbon.sub_category_data') }}</th>
+                                        <th>{{ __('carbon.particular_name') }}</th>
+                                        <th>{{ __('carbon.country') }}</th>
+                                        <th>{{ __('carbon.location') }}</th>
+                                        <th>{{ __('carbon.emission') }}</th>
+                                        <th>{{ __('carbon.db_details') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
@@ -105,8 +105,6 @@
 
     </div>
 </div>
-
-
 
 @stop
 @push('script')
@@ -191,8 +189,7 @@
                         data: 'db_value',
                         name: 'db_value',
                     },
-                   
-                      {
+                    {
                         data: 'action',
                         name: 'action',
                         orderable: false,

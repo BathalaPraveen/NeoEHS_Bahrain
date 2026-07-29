@@ -1,6 +1,6 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Task')
-@section('pageurl', admin_url('meeting/task_list'))
+@section('title', __('safety_ppe.view_supplier_details'))
+@section('pageurl', admin_url('safety/ppe/supplier'))
 @push('style')
     <style>
         .table td {
@@ -56,10 +56,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/supplier') }}">Supplier List</a></li>
-                            <li class="breadcrumb-item" aria-current="page">View Supplier Details</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/supplier') }}">{{ __('safety_ppe.supplier_list') }}</a></li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.view_supplier_details') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -74,7 +74,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Supplier Details</h5>
+                                            <h5 class="card-title">{{ __('safety_ppe.view_supplier_details') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('safety/ppe/supplier') }}"></x-button-back>
@@ -89,67 +89,61 @@
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Supplier ID</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.supplier_id_col') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->supplier_un_id ?: '-' }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Supplier
-                                                                        Name</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.supplier_name_col') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->company_name ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Supplier
-                                                                        Email</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.supplier_email_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->email_id ?: '-' }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Supplier
-                                                                        Address</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.supplier_address_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->address_1 ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Contact
-                                                                        Person</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.contact_person') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->contact_person ?: '-' }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Mobile
-                                                                        Number</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.mobile_number_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->mobile_number ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Phone
-                                                                        Number</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.ph_num') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->phone_number ?: '-' }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>City</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.city_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->city ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>State</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.state_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $listSupplierdata->state ?: '-' }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Country</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.country_label') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -157,7 +151,7 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Zip Code</b>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.zip_code_label') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;">

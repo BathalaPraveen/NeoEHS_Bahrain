@@ -55,28 +55,28 @@ class Safety_Dashboard extends Controller
             $masterLink = [
                     [
                         'link' => 'safety/ppe/stock',
-                        'name' => 'Safety Equipment Stock',
+                        'name' => __('safety_ppe.safety_equipment_stock'),
                         'count' => gettotalCount('safety_stock'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'safety/issue/list',
-                        'name' => 'Safety Equipment Issue',
+                        'name' => __('safety_ppe.safety_equipment_issue'),
                         'count' => gettotalCount('safety_issue'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'safety/return/list',
-                        'name' => 'Safety Equipment Return',
+                        'name' => __('safety_ppe.safety_equipment_return'),
                         'count' => gettotalCount('safety_return'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'safety/usable/list',
-                        'name' => 'Safety Equipment Unusable',
+                        'name' => __('safety_ppe.safety_equipment_unusable'),
                         'count' => gettotalCount('safety_unusable'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -112,7 +112,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function IssueDisplayCardDashboard(Request $request)
@@ -132,7 +132,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function ReturnDisplayDashboardCount(Request $request)
@@ -152,7 +152,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function UnusableDisplayDashboardCount(Request $request)
@@ -172,7 +172,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function CategoryStatusCount(Request $request)
@@ -190,7 +190,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function SubcategoryStatusCount(Request $request)
@@ -208,7 +208,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function StockMonthCount(Request $request)
@@ -234,7 +234,7 @@ class Safety_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Equipment Stock',
+                        'name' => __('safety_ppe.equipment_stock_chart_series'),
                         'data' => $data
                     ]
                 ],
@@ -242,7 +242,7 @@ class Safety_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
 }

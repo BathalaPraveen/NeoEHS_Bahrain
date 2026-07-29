@@ -1,6 +1,6 @@
 @extends('admin.layouts.pdf-layout')
 
-@section('title', 'Scope 1 Monthly Report')
+@section('title', __('carbon.scope1_monthly_report'))
 
 @section('pdf')
 <style>
@@ -64,26 +64,26 @@
     }
 </style>
 
-<div class="container-bg">Scope 1 Monthly Report</div>
+<div class="container-bg">{{ __('carbon.scope1_monthly_report') }}</div>
 
 @if($filters['is_exist'])
 <div class="filters">
-    <strong>Filter By:</strong>
+    <strong>{{ __('common.filter_by') }}:</strong>
 
     @if(!empty($filters['country']))
-    <p>Country : {{ $filters['country'] }}</p>
+    <p>{{ __('carbon.country') }} : {{ $filters['country'] }}</p>
     @endif
 
     @if(!empty($filters['location']))
-    <p>Location : {{ $filters['location'] }}</p>
+    <p>{{ __('carbon.location') }} : {{ $filters['location'] }}</p>
     @endif
 
     @if(!empty($filters['fromdate']))
-    <p>Start Date : {{ $filters['fromdate'] }}</p>
+    <p>{{ __('common.start_date') }} : {{ $filters['fromdate'] }}</p>
     @endif
 
     @if(!empty($filters['enddate']))
-    <p>End Date : {{ $filters['enddate'] }}</p>
+    <p>{{ __('common.end_date') }} : {{ $filters['enddate'] }}</p>
     @endif
 </div>
 @endif
@@ -91,19 +91,19 @@
 <table class="report-table">
     <thead>
         <tr>
-            <th>PARTICULARS (tCO₂e)</th>
-            <th>APR</th>
-            <th>MAY</th>
-            <th>JUN</th>
-            <th>JUL</th>
-            <th>AUG</th>
-            <th>SEP</th>
-            <th>OCT</th>
-            <th>NOV</th>
-            <th>DEC</th>
-            <th>JAN</th>
-            <th>FEB</th>
-            <th>MAR</th>
+            <th>{{ __('carbon.particulars_tco2e') }}</th>
+            <th>{{ __('carbon.apr') }}</th>
+            <th>{{ __('carbon.may') }}</th>
+            <th>{{ __('carbon.jun') }}</th>
+            <th>{{ __('carbon.jul') }}</th>
+            <th>{{ __('carbon.aug') }}</th>
+            <th>{{ __('carbon.sep') }}</th>
+            <th>{{ __('carbon.oct') }}</th>
+            <th>{{ __('carbon.nov') }}</th>
+            <th>{{ __('carbon.dec') }}</th>
+            <th>{{ __('carbon.jan') }}</th>
+            <th>{{ __('carbon.feb') }}</th>
+            <th>{{ __('carbon.mar') }}</th>
         </tr>
     </thead>
     <tbody>
@@ -145,7 +145,7 @@
         @endforeach
 
         <tr class="total-row">
-            <td>Total</td>
+            <td>{{ __('common.total') }}</td>
             <td>{{ round($monthlyTotals[4] ?? 0, 2) }}</td>
             <td>{{ round($monthlyTotals[5] ?? 0, 2) }}</td>
             <td>{{ round($monthlyTotals[6] ?? 0, 2) }}</td>
@@ -161,7 +161,7 @@
         </tr>
         @else
         <tr>
-            <td colspan="13">No Data Found</td>
+            <td colspan="13">{{ __('common.no_data_found') }}</td>
         </tr>
         @endif
     </tbody>

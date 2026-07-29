@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', ' Sub Category Data')
+@section('title', __('carbon.subcategory_data_list'))
 @section('pageurl', admin_url('carbon/subcatdata/list'))
 @section('content')
     <style>
@@ -55,9 +55,9 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Carbon Emission</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">Sub Category Data List</li>
+                    <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
+                    <li class="breadcrumb-item">{{ __('carbon.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('carbon.subcategory_data_list') }}</li>
                 </ol>
             </nav>
         </div>
@@ -69,7 +69,7 @@
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Sub Category Data List</h5>
+                            <h5 class="card-title">{{ __('carbon.subcategory_data_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('carbon/subcatdata/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -84,9 +84,9 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>Sub Category</th>
-                                        <th>Sub Category Data</th>
+                                        <th>{{ __('carbon.category') }}</th>
+                                        <th>{{ __('carbon.subcategory') }}</th>
+                                        <th>{{ __('carbon.subcategory_data_name') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -101,8 +101,6 @@
 
     </div>
 </div>
-
-
 
 @stop
 @push('script')

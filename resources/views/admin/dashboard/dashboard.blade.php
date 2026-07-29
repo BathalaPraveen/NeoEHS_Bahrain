@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Admin Dasboard')
+@section('title', __('dashboard.admin_dashboard_title'))
 @section('pageurl', admin_url('dashboard'))
 @section('content')
 <style>
@@ -54,8 +54,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item " aria-current="page">Admin</li>
-                        <li class="breadcrumb-item active" aria-current="page">Admin Dashboard</li>
+                        <li class="breadcrumb-item " aria-current="page">{{ __('dashboard.admin_breadcrumb') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('dashboard.admin_dashboard_heading') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -63,7 +63,7 @@
         <div class="card mainCard border-top border-0 border-4 border-primary">
             <div class="card-header">
                 <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                    <h5 class="card-title mb-0">Admin Dashboard</h5>
+                    <h5 class="card-title mb-0">{{ __('dashboard.admin_dashboard_heading') }}</h5>
                     <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                 </div>
             </div>
@@ -73,10 +73,10 @@
                         <div class="col-md-12">
                             <div class="row location-group-data">
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="company_id" class="form-label ">Company Name</label>
+                                    <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                     <select name="company_id" id="company_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Company Name</option>
+                                        <option value="">{{ __('common.select_comp') }}</option>
                                         @foreach ($companyList as $company)
                                         <option value="{{ encryptId($company->id) }}">
                                             {{ $company->company_name }}
@@ -85,24 +85,24 @@
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="location_id" class="form-label ">Location Name </label>
+                                    <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                     <select name="location_id" id="location_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Location Name</option>
+                                        <option value="">{{ __('common.select_loc') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="unit_id" class="form-label ">Unit Name </label>
+                                    <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                     <select name="unit_id" id="unit_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Unit Name</option>
+                                        <option value="">{{ __('common.select_unit') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
-                                    <label for="department_id" class="form-label ">Department Name </label>
+                                    <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                     <select name="department_id" id="department_id" class=" form-control select2"
                                         style="width: 100%">
-                                        <option value="">Select Department Name</option>
+                                        <option value="">{{ __('common.select_dept') }}</option>
                                     </select>
                                 </div>
                                 <div class="col-md-3 mb-3 form-input">
@@ -121,7 +121,7 @@
                                 </div>
                                 <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                     <button type="submit" class="btn search-btn" id="searchBtn">
-                                        Search
+                                        {{ __('common.search') }}
                                     </button>
                                     <x-button-reset class="ms-1"></x-button-reset>
                                 </div>
@@ -282,12 +282,12 @@
                                         <div class="d-flex align-items-center">
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">Project
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">{{ __('dashboard.project_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="project_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="project_pending_count">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13" id="project_pending_count">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="insp_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -306,7 +306,7 @@
                                         <div class="d-flex align-items-center">
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">Hira
+                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">{{ __('dashboard.hira_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
                                                         id="report_total">
@@ -339,7 +339,7 @@
                                                         {{ isset($masterLink[6]['count']) ? $masterLink[6]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="observation_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -359,13 +359,13 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        Incident
+                                                        {{ __('dashboard.incident_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
                                                         id="incident_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14"
                                                         id="incident_pending_count">0.00</span>%
                                                 </p>
@@ -391,7 +391,7 @@
                                                         {{ isset($masterLink[7]['count']) ? $masterLink[7]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="meeting_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -410,12 +410,12 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        Total HSE Induction Total
+                                                        {{ __('dashboard.hse_induction_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="induction_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="induc_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -434,12 +434,12 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        Total Visitor Induction
+                                                        {{ __('dashboard.visitor_induction_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="vst_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="vst_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -458,12 +458,12 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        Total HSE Training
+                                                        {{ __('dashboard.hse_training_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="trng_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="trng_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -482,12 +482,12 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        Total Toolbox Talk Meeting
+                                                        {{ __('dashboard.toolbox_talk_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="tool_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="tool_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -539,7 +539,7 @@
                                                         {{ isset($masterLink[9]['count']) ? $masterLink[9]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="inspection_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -564,7 +564,7 @@
                                                         {{ isset($masterLink[10]['count']) ? $masterLink[10]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure Percentage <span
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
                                                         class="text-success font-14" id="general_closer">0.00</span>%
                                                 </p>
                                             </div>
@@ -765,7 +765,7 @@
                                             <div class="flex-grow-1">
                                                 <div class="media-body m-0" style="flex: 1; text-align: left;">
                                                     <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        Emergency
+                                                        {{ __('dashboard.emergency_card_label') }}
                                                     </p>
                                                     <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
                                                         id="emergency_total">
@@ -789,7 +789,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Project Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.project_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="projectMonth"></div>
                 </div>
@@ -799,7 +799,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">HIRA - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.hira_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="hiraMonthwise"></div>
                 </div>
@@ -809,7 +809,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Observation Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.observation_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="observation_month"></div>
                 </div>
@@ -819,7 +819,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Incident Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.incident_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="incidentChart"></div>
                 </div>
@@ -829,7 +829,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Training Calendar</h5>
+                        <h5 class="card-title">{{ __('dashboard.training_calendar_title') }}</h5>
                     </div>
                     <div class="card-body" id="trainingCalender"></div>
                 </div>
@@ -839,7 +839,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Audit Plan - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.audit_plan_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="auditplanmonth"></div>
                 </div>
@@ -849,7 +849,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Inspection Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.inspection_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="insection_month_chart"></div>
                 </div>
@@ -859,7 +859,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">General Permit - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.general_permit_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="general_permit_month"></div>
                 </div>
@@ -869,7 +869,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Policy Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.policy_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="policybarchat"></div>
                 </div>
@@ -879,7 +879,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">PPE Stock Report - Based on Month</h5>
+                        <h5 class="card-title">{{ __('dashboard.ppe_stock_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="stock_month"></div>
                 </div>
@@ -889,7 +889,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Chemical Stock Report - Based on Month</h5>
+                        <h5 class="card-title">{{ __('dashboard.chemical_stock_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="chemical_stock_month_chart"></div>
                 </div>
@@ -899,7 +899,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Waste Stoke Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.waste_stoke_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="wastestoke"></div>
                 </div>
@@ -909,7 +909,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Safety Meeting - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.safety_meeting_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="meeting_month"></div>
                 </div>
@@ -919,7 +919,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Machinery Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.machinery_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="machinebarchat"></div>
                 </div>
@@ -929,7 +929,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Legal Compliance Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.legal_compliance_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="legalbarchat"></div>
                 </div>
@@ -937,7 +937,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Document Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.document_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="docbarchat"></div>
                 </div>
@@ -947,7 +947,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Emergency Report - Based on Months</h5>
+                        <h5 class="card-title">{{ __('dashboard.emergency_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="emergencyMonth"></div>
                 </div>
@@ -1213,10 +1213,10 @@
         // Reset UI
 
         $('#project_pending_count').html(
-            'Closure Percentage <span class="text-success font-14">0.00</span>%'
+            '{{ __('common.cls_perc') }} <span class="text-success font-14">0.00</span>%'
         );
         $('#task_pending_count').html(
-            'Closure Percentage <span class="text-success font-14">0.00</span>%'
+            '{{ __('common.cls_perc') }} <span class="text-success font-14">0.00</span>%'
         );
 
         $.ajax({
@@ -1247,7 +1247,7 @@
 
                     $('#project_total').html(projectTotal);
                     $('#project_pending_count').html(
-                        'Closure Percentage <span class="text-success font-14">' +
+                        '{{ __('common.cls_perc') }} <span class="text-success font-14">' +
                         projectClosure +
                         '</span>%'
                     );
@@ -1266,7 +1266,7 @@
 
                     $('#task_total').html(taskTotal);
                     $('#task_pending_count').html(
-                        'Closure Percentage <span class="text-success font-14">' +
+                        '{{ __('common.cls_perc') }} <span class="text-success font-14">' +
                         taskClosure +
                         '</span>%'
                     );
@@ -1317,17 +1317,20 @@
                 ) {
                     $('#projectMonth').html(`
                         <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                            No Data Found
+                            {{ __('common.no_data_found') }}
                         </div>
                     `);
                     return;
                 }
+
+                let chartData = prepareMonthChartData(formattedData);
 
                 projectMonthChart = new ApexCharts(
                     document.querySelector("#projectMonth"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1335,15 +1338,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Project_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Count"
+                                        filename: "{{ __('dashboard.project_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('common.count') }}"
                                     },
                                     svg: {
-                                        filename: "Project_Monthwise"
+                                        filename: "{{ __('dashboard.project_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Project_Monthwise"
+                                        filename: "{{ __('dashboard.project_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -1352,8 +1355,8 @@
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
 
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
 
                                     if (!months[index] || count === 0) return;
 
@@ -1373,9 +1376,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -1392,7 +1398,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + " Projects"
+                                formatter: val => val + "{{ __('dashboard.projects_suffix') }}"
                             }
                         }
                     }
@@ -1403,7 +1409,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#projectMonth').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -1441,16 +1447,19 @@
                 ) {
                     $('#observation_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 ObservationMonthchart = new ApexCharts(
                     document.querySelector("#observation_month"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1458,15 +1467,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Observation_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Observation Count"
+                                        filename: "{{ __('dashboard.observation_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.observation_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "Observation_Monthwise"
+                                        filename: "{{ __('dashboard.observation_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Observation_Monthwise"
+                                        filename: "{{ __('dashboard.observation_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -1474,8 +1483,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         dashboard_month: months[index],
@@ -1492,9 +1501,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -1504,6 +1513,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -1525,7 +1535,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Observation"
+                                formatter: val => val + "{{ __('dashboard.observation_suffix') }}"
                             }
                         }
                     }
@@ -1536,7 +1546,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#observation_month').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -1579,19 +1589,22 @@
                 ) {
                     $('#incidentChart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return; // Stop chart creation
                 }
 
                 // Create new chart and save to global variable
+                let chartData = prepareMonthChartData(formattedData);
+
                 incidentMonthChart = new ApexCharts(
                     document.querySelector("#incidentChart"), {
                         chart: {
                             type: 'bar',
                             height: 350,
                             stacked: true,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true
                             },
@@ -1600,8 +1613,8 @@
                                     var index = config.dataPointIndex;
                                     if (index < 0) return;
 
-                                    var months = formattedData.months || [];
-                                    var counts = formattedData.series[0].data || [];
+                                    var months = chartData.months || [];
+                                    var counts = chartData.series[0].data || [];
 
                                     if (!months[index] || counts[index] === 0) return;
 
@@ -1622,9 +1635,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -1644,7 +1660,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + " incident"
+                                formatter: val => val + "{{ __('dashboard.incident_suffix') }}"
                             }
                         }
                     }
@@ -1654,7 +1670,7 @@
             },
             error: function(xhr, status, error) {
                 console.error("AJAX error:", xhr.status, xhr.responseText);
-                $('#incidentChart').html("<div class='no-data'>Failed to load data</div>");
+                $('#incidentChart').html("<div class='no-data'>{{ __('common.failed_load_data') }}</div>");
             }
         });
     }
@@ -1690,16 +1706,19 @@
                 ) {
                     $('#auditplanmonth').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 auditPlanMonthchart = new ApexCharts(
                     document.querySelector("#auditplanmonth"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1707,15 +1726,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Audit_Plan_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Audit Count"
+                                        filename: "{{ __('dashboard.audit_plan_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.audit_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "Audit_Plan_Monthwise"
+                                        filename: "{{ __('dashboard.audit_plan_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Audit_Plan_Monthwise"
+                                        filename: "{{ __('dashboard.audit_plan_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -1723,8 +1742,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -1740,9 +1759,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -1752,6 +1771,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -1773,7 +1793,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Audit Plan"
+                                formatter: val => val + "{{ __('dashboard.audit_plan_suffix') }}"
                             }
                         }
                     }
@@ -1784,7 +1804,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#projectMonth').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -1825,18 +1845,21 @@
 
                     $('#insection_month_chart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
                 }
 
                 let maxValue = Math.max(...formattedData.series[0].data);
+                let chartData = prepareMonthChartData(formattedData);
+
                 inspectionMonthchart = new ApexCharts(
                     document.querySelector("#insection_month_chart"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1844,15 +1867,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Inspection_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Inspection Count"
+                                        filename: "{{ __('dashboard.inspection_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.inspection_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "Inspection_Monthwise"
+                                        filename: "{{ __('dashboard.inspection_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Inspection_Monthwise"
+                                        filename: "{{ __('dashboard.inspection_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -1862,8 +1885,8 @@
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
 
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
 
                                     if (!months[index] || count === 0) return;
 
@@ -1884,10 +1907,10 @@
                             }
                         },
 
-                        series: formattedData.series,
+                        series: chartData.series,
 
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -1898,6 +1921,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -1925,7 +1949,7 @@
                         tooltip: {
                             y: {
                                 formatter: function(val) {
-                                    return val + " Inspection";
+                                    return val + "{{ __('dashboard.inspection_suffix') }}";
                                 }
                             }
                         }
@@ -1938,7 +1962,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#insection_month_chart').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -1975,16 +1999,19 @@
                 ) {
                     $('#general_permit_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 generalMonthchart = new ApexCharts(
                     document.querySelector("#general_permit_month"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1992,15 +2019,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "General_Permit_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "General Permit Count"
+                                        filename: "{{ __('dashboard.general_permit_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.general_permit_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "General_Permit_Monthwise"
+                                        filename: "{{ __('dashboard.general_permit_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "General_Permit_Monthwise"
+                                        filename: "{{ __('dashboard.general_permit_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -2008,8 +2035,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2026,9 +2053,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2038,6 +2065,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2059,7 +2087,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "General Permit"
+                                formatter: val => val + "{{ __('dashboard.general_permit_suffix') }}"
                             }
                         }
                     }
@@ -2070,7 +2098,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#general_permit_month').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2108,16 +2136,19 @@
                 ) {
                     $('#policybarchat').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 PolicyMonthChart = new ApexCharts(
                     document.querySelector("#policybarchat"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2125,15 +2156,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Policy_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Policy"
+                                        filename: "{{ __('dashboard.policy_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.policy_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "Policy_Monthwise"
+                                        filename: "{{ __('dashboard.policy_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Policy_Monthwise"
+                                        filename: "{{ __('dashboard.policy_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -2141,8 +2172,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2159,9 +2190,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2171,6 +2202,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2192,7 +2224,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Policy"
+                                formatter: val => val + "{{ __('dashboard.policy_suffix') }}"
                             }
                         }
                     }
@@ -2202,7 +2234,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#policybarchat').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2238,16 +2270,19 @@
                 ) {
                     $('#stock_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 stockMonthchart = new ApexCharts(
                     document.querySelector("#stock_month"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2255,15 +2290,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Equipment_Stock",
-                                        headerCategory: "Month",
-                                        headerValue: "Equipment Stock"
+                                        filename: "{{ __('dashboard.equipment_stock_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.equipment_stock_label') }}"
                                     },
                                     svg: {
-                                        filename: "Equipment_Stock"
+                                        filename: "{{ __('dashboard.equipment_stock_filename') }}"
                                     },
                                     png: {
-                                        filename: "Equipment_Stock"
+                                        filename: "{{ __('dashboard.equipment_stock_filename') }}"
                                     }
                                 }
                             },
@@ -2271,8 +2306,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2289,9 +2324,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2301,6 +2336,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2322,7 +2358,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Equipment Stock"
+                                formatter: val => val + "{{ __('dashboard.equipment_stock_suffix') }}"
                             }
                         }
                     }
@@ -2332,7 +2368,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#stock_month').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2371,17 +2407,20 @@
                 ) {
                     $('#chemical_stock_month_chart').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+
+                let chartData = prepareMonthChartData(formattedData);
 
                 chemicalStockMonthChart = new ApexCharts(
                     document.querySelector("#chemical_stock_month_chart"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2389,15 +2428,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Chemical_Stock",
-                                        headerCategory: "Month",
-                                        headerValue: "Chemical Stock"
+                                        filename: "{{ __('dashboard.chemical_stock_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.chemical_stock_label') }}"
                                     },
                                     svg: {
-                                        filename: "Chemical_Stock"
+                                        filename: "{{ __('dashboard.chemical_stock_filename') }}"
                                     },
                                     png: {
-                                        filename: "Chemical_Stock"
+                                        filename: "{{ __('dashboard.chemical_stock_filename') }}"
                                     }
                                 }
                             },
@@ -2406,8 +2445,8 @@
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
 
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
 
                                     if (!months[index] || count === 0) return;
 
@@ -2427,9 +2466,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2439,6 +2478,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2460,7 +2500,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + " Chemical Stock"
+                                formatter: val => val + "{{ __('dashboard.chemical_stock_suffix') }}"
                             }
                         }
                     }
@@ -2471,7 +2511,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#chemical_stock_month_chart').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2510,16 +2550,19 @@
                 ) {
                     $('#wastestoke').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 WasteStokeMonthChart = new ApexCharts(
                     document.querySelector("#wastestoke"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2527,15 +2570,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Waste_Stoke_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Waste"
+                                        filename: "{{ __('dashboard.waste_stoke_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.waste_label') }}"
                                     },
                                     svg: {
-                                        filename: "Waste_Stoke_Monthwise"
+                                        filename: "{{ __('dashboard.waste_stoke_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Waste_Stoke_Monthwise"
+                                        filename: "{{ __('dashboard.waste_stoke_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -2543,8 +2586,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2561,9 +2604,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2573,6 +2616,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2594,7 +2638,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Waste Stoke"
+                                formatter: val => val + "{{ __('dashboard.waste_stoke_suffix') }}"
                             }
                         }
                     }
@@ -2604,7 +2648,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#wastestoke').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2640,16 +2684,19 @@
                 ) {
                     $('#meeting_month').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 meetingMonthchart = new ApexCharts(
                     document.querySelector("#meeting_month"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2657,15 +2704,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Meeting_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Meeting Count"
+                                        filename: "{{ __('dashboard.meeting_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.meeting_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "Meeting_Monthwise"
+                                        filename: "{{ __('dashboard.meeting_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Meeting_Monthwise"
+                                        filename: "{{ __('dashboard.meeting_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -2673,8 +2720,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2691,9 +2738,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2703,6 +2750,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2724,7 +2772,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Meeting"
+                                formatter: val => val + "{{ __('dashboard.meeting_suffix') }}"
                             }
                         }
                     }
@@ -2735,7 +2783,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#meeting_month').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2773,16 +2821,19 @@
                 ) {
                     $('#machinebarchat').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 MachineMonthchart = new ApexCharts(
                     document.querySelector("#machinebarchat"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2790,15 +2841,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Machine_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Machine"
+                                        filename: "{{ __('dashboard.machine_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.machine_label') }}"
                                     },
                                     svg: {
-                                        filename: "Machine_Monthwise"
+                                        filename: "{{ __('dashboard.machine_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Machine_Monthwise"
+                                        filename: "{{ __('dashboard.machine_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -2806,8 +2857,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2824,9 +2875,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2836,6 +2887,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -2857,7 +2909,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Machine"
+                                formatter: val => val + "{{ __('dashboard.machine_suffix') }}"
                             }
                         }
                     }
@@ -2867,7 +2919,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#machinebarchat').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -2907,16 +2959,19 @@
                 ) {
                     $('#hiraMonthwise').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 hiraMonthwisechart = new ApexCharts(
                     document.querySelector("#hiraMonthwise"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -2924,15 +2979,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Hira_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Hira Count"
+                                        filename: "{{ __('dashboard.hira_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.hira_count_label') }}"
                                     },
                                     svg: {
-                                        filename: "Hira_Monthwise"
+                                        filename: "{{ __('dashboard.hira_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Hira_Monthwise"
+                                        filename: "{{ __('dashboard.hira_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -2940,8 +2995,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -2959,9 +3014,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -2971,6 +3026,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function (val) {
                                     return Number.isInteger(val) ? val : '';
@@ -3003,7 +3059,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#hiraMonthwise').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -3042,16 +3098,19 @@
                 ) {
                     $('#legalbarchat').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 LegalMonthChart = new ApexCharts(
                     document.querySelector("#legalbarchat"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -3059,15 +3118,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Legal_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Legal"
+                                        filename: "{{ __('dashboard.legal_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.legal_label') }}"
                                     },
                                     svg: {
-                                        filename: "Legal_Monthwise"
+                                        filename: "{{ __('dashboard.legal_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Legal_Monthwise"
+                                        filename: "{{ __('dashboard.legal_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -3075,8 +3134,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -3093,9 +3152,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -3105,6 +3164,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -3126,7 +3186,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Legal"
+                                formatter: val => val + "{{ __('dashboard.legal_suffix') }}"
                             }
                         }
                     }
@@ -3136,7 +3196,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#legalbarchat').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -3173,16 +3233,19 @@
                 ) {
                     $('#docbarchat').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                     return;
                 }
+                let chartData = prepareMonthChartData(formattedData);
+
                 DocumentMonthChart = new ApexCharts(
                     document.querySelector("#docbarchat"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -3190,15 +3253,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Document_Monthwise",
-                                        headerCategory: "Month",
-                                        headerValue: "Document"
+                                        filename: "{{ __('dashboard.document_monthwise_filename') }}",
+                                        headerCategory: "{{ __('dashboard.month') }}",
+                                        headerValue: "{{ __('dashboard.document_label') }}"
                                     },
                                     svg: {
-                                        filename: "Document_Monthwise"
+                                        filename: "{{ __('dashboard.document_monthwise_filename') }}"
                                     },
                                     png: {
-                                        filename: "Document_Monthwise"
+                                        filename: "{{ __('dashboard.document_monthwise_filename') }}"
                                     }
                                 }
                             },
@@ -3206,8 +3269,8 @@
                                 dataPointSelection: function(event, chartContext, config) {
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
                                     if (!months[index] || count === 0) return;
                                     let params = new URLSearchParams({
                                         month: months[index],
@@ -3224,9 +3287,9 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories,
+                            categories: chartData.categories,
                             labels: {
                                 rotate: -45,
                                 hideOverlappingLabels: false
@@ -3236,6 +3299,7 @@
                             min: 0,
                             tickAmount: maxValue <= 5 ? maxValue : 6,
                             forceNiceScale: true,
+                            opposite: window.isRtl,
                             labels: {
                                 formatter: function(val) {
                                     return Number.isInteger(val) ? val : '';
@@ -3257,7 +3321,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + "Document"
+                                formatter: val => val + "{{ __('dashboard.document_suffix') }}"
                             }
                         }
                     }
@@ -3267,7 +3331,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#docbarchat').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -3305,7 +3369,7 @@
                 if (!events || events.length === 0) {
                     $('#trainingCalender').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
@@ -3318,7 +3382,13 @@
                         expandRows: true, // fill available space
                         contentHeight: 'auto', // no internal scroll
                         aspectRatio: 1.8, // optional: controls height/width ratio
-                        headerToolbar: {
+                        direction: getCalendarDirection(),
+                        locale: getCalendarLocale(),
+                        headerToolbar: window.isRtl ? {
+                            right: 'prev,next today',
+                            center: 'title',
+                            left: ''
+                        } : {
                             left: 'prev,next today',
                             center: 'title',
                             right: ''
@@ -3349,7 +3419,7 @@
             error: function(xhr) {
                 console.error("Calendar error:", xhr.responseText);
                 $('#trainingCalender').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -3392,17 +3462,20 @@
                 ) {
                     $('#emergencyMonth').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                     return;
                 }
+
+                let chartData = prepareMonthChartData(formattedData);
 
                 emergencyMonthChart = new ApexCharts(
                     document.querySelector("#emergencyMonth"), {
                         chart: {
                             type: 'bar',
                             height: 320,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -3410,15 +3483,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Emergency_Report",
-                                        headerCategory: "Status",
-                                        headerValue: "Count"
+                                        filename: "{{ __('dashboard.emergency_report_filename') }}",
+                                        headerCategory: "{{ __('common.status') }}",
+                                        headerValue: "{{ __('common.count') }}"
                                     },
                                     svg: {
-                                        filename: "Emergency_Report"
+                                        filename: "{{ __('dashboard.emergency_report_filename') }}"
                                     },
                                     png: {
-                                        filename: "Emergency_Report"
+                                        filename: "{{ __('dashboard.emergency_report_filename') }}"
                                     }
                                 },
                             },
@@ -3427,8 +3500,8 @@
                                     let index = config.dataPointIndex;
                                     if (index < 0) return;
 
-                                    let months = formattedData.months || [];
-                                    let count = formattedData.series[0].data[index];
+                                    let months = chartData.months || [];
+                                    let count = chartData.series[0].data[index];
 
                                     if (!months[index] || count === 0) return;
 
@@ -3448,9 +3521,12 @@
                                 }
                             }
                         },
-                        series: formattedData.series,
+                        series: chartData.series,
                         xaxis: {
-                            categories: formattedData.categories
+                            categories: chartData.categories
+                        },
+                        yaxis: {
+                            opposite: window.isRtl
                         },
                         plotOptions: {
                             bar: {
@@ -3467,7 +3543,7 @@
                         },
                         tooltip: {
                             y: {
-                                formatter: val => val + " Emergency"
+                                formatter: val => val + "{{ __('dashboard.emergency_suffix') }}"
                             }
                         }
                     }
@@ -3478,7 +3554,7 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#emergencyMonth').html(
-                    "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
@@ -3493,7 +3569,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#location_id').empty().append('<option value="">Select Location</option>');
+                    $('#location_id').empty().append('<option value="">{{ __('dashboard.select_location_short') }}</option>');
                     $.each(data, function(key, value) {
                         $('#location_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -3501,11 +3577,11 @@
                     $('#location_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching locations. Please try again.');
+                    alert('{{ __('common.er_fet_loc') }}');
                 }
             });
         } else {
-            $('#location_id').empty().append('<option value="">Select Location</option>');
+            $('#location_id').empty().append('<option value="">{{ __('dashboard.select_location_short') }}</option>');
             $('#location_id').trigger('change.');
         }
     });
@@ -3517,7 +3593,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                    $('#unit_id').empty().append('<option value="">{{ __('dashboard.select_unit_short') }}</option>');
                     $.each(data, function(key, value) {
                         $('#unit_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -3525,11 +3601,11 @@
                     $('#unit_id').trigger('change.');
                 },
                 error: function(xhr) {
-                    alert('Error fetching unit. Please try again.');
+                    alert('{{ __('common.er_fet_unit') }}');
                 }
             });
         } else {
-            $('#unit_id').empty().append('<option value="">Select Unit</option>');
+            $('#unit_id').empty().append('<option value="">{{ __('dashboard.select_unit_short') }}</option>');
             $('#unit_id').trigger('change.');
         }
     });
@@ -3542,7 +3618,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#department_id').empty().append(
-                        '<option value="">Select Department</option>');
+                        '<option value="">{{ __('dashboard.select_department_short') }}</option>');
                     $.each(data, function(index, department) {
                         $('#department_id').append(
                             '<option value="' + department.id + '">' + department.name +
@@ -3553,11 +3629,11 @@
                 },
                 error: function(xhr, status, error) {
                     console.error("Error fetching departments:", status, error);
-                    alert('Error fetching Department. Please try again.');
+                    alert('{{ __('common.er_fet_dep') }}');
                 },
             });
         } else {
-            $('#department_id').empty().append('<option value="">Select Department</option>');
+            $('#department_id').empty().append('<option value="">{{ __('dashboard.select_department_short') }}</option>');
             $('#department_id').trigger('change');
         }
     });

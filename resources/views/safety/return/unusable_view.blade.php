@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Unusable Equipment')
+@section('title', __('safety_ppe.view_unusable_equipment'))
 @section('pageurl', admin_url('safety/usable/list'))
 @push('style')
     <style>
@@ -56,9 +56,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('safety/usable/list') }}">Safety Equipment Unusable List</a></li>
-                            <li class="breadcrumb-item" aria-current="page">View Unusable Equipment</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                            <li class="breadcrumb-item active"><a href="{{ admin_url('safety/usable/list') }}">{{ __('safety_ppe.unusable_list_title') }}</a></li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.view_unusable_equipment') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -72,7 +72,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Unusable Equipment</h5>
+                                            <h5 class="card-title">{{ __('safety_ppe.view_unusable_equipment') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('safety/usable/list') }}"></x-button-back>
@@ -83,8 +83,7 @@
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>Basic
-                                                    Details</h5>
+                                                <h5>{{ __('common.basic_detail') }}</h5>
                                             </div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive table-bordered">
@@ -122,22 +121,19 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Employee
-                                                                        Name</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.emp_name') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getUsername($listunusabledata[0]->emp_id) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>Category
-                                                                        Name</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.category_name_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ !empty($category_name) ? $category_name : '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>Sub Category
-                                                                        Name</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_ppe.subcategory_name_label') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;"
                                                                     colspan="4">
@@ -151,7 +147,7 @@
                                         </div>
                                         <div class="card p-3">
                                             <div class="container-bg p-9">
-                                                <h5>Equipment Details</h5>
+                                                <h5>{{ __('safety_ppe.equipment_details') }}</h5>
                                             </div>
                                             <div class="card-body p-0">
                                                 @if (!empty($viewequipdata) && count($viewequipdata) > 0)
@@ -162,16 +158,16 @@
                                                                 <tr>
                                                                     <th
                                                                         style="width: 25%; text-align: center;border: 1px solid #ccc;">
-                                                                        Equipment Name</th>
+                                                                        {{ __('safety_ppe.equipment_name_label') }}</th>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Equipment Image</th>
+                                                                        {{ __('safety_ppe.equipment_image_label') }}</th>
                                                                     <th
                                                                         style="width: 20%; text-align: center;border: 1px solid #ccc;">
-                                                                        Quantity Returned</th>
+                                                                        {{ __('safety_ppe.quantity_returned_label') }}</th>
                                                                     <th
                                                                         style="width: 25%; text-align: center;border: 1px solid #ccc;">
-                                                                        Returned Date</th>
+                                                                        {{ __('safety_ppe.returned_date_label') }}</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
@@ -205,7 +201,7 @@
                                                         </table>
                                                     </div>
                                                 @else
-                                                    <p class="text-center m-2">No data found</p>
+                                                    <p class="text-center m-2">{{ __('common.nodata') }}</p>
                                                 @endif
                                             </div>
                                         </div>

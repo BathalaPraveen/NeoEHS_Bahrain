@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'LCA PDF')
+@section('title', __('carbon.lca_pdf'))
 
 <style>
     body {
@@ -97,9 +97,9 @@
     <!-- HEADER -->
     <table class="table-border">
         <tr>
-            <td class="gray">Revision No: {{ $LcaReportData->revision }}</td>
+            <td class="gray">{{ __('carbon.revision_no') }}: {{ $LcaReportData->revision }}</td>
             <td class="gray" style="text-align:left;">
-                Year : {{ getFinancialYear($LcaReportData->year) }}
+                {{ __('carbon.year') }} : {{ getFinancialYear($LcaReportData->year) }}
             </td>
         </tr>
     </table>
@@ -107,19 +107,19 @@
     <!-- MAIN TABLE -->
     <table class="table-border">
         <tr>
-            <td class="gray" style="width:25%;">Product Name:</td>
+            <td class="gray" style="width:25%;">{{ __('carbon.product_name') }}:</td>
             <td colspan="3">{{ getLCAProductname($LcaReportData->product) }}</td>
         </tr>
 
         <tr>
             <td colspan="4" class="green-header">
-                Product Environmental Indicators
+                {{ __('carbon.product_environmental_indicators') }}
             </td>
         </tr>
 
         <tr>
             <td class="light-green" style="width:35%;">
-                Product Carbon Footprint
+                {{ __('carbon.product_carbon_footprint') }}
             </td>
 
             <td class="light-green" style="text-align:center; width:25%;">
@@ -137,7 +137,7 @@
 
         <tr>
             <td colspan="4" class="note">
-                The Carbon Footprint of the Product (CFP) has been calculated following the principles of ISO 14067
+                {{ __('carbon.cfp_note') }}
             </td>
         </tr>
     </table>
@@ -146,18 +146,18 @@
     <table class="box-table">
         <tr>
             <td class="box" style="width:48%;">
-                <div class="box-title">Approach Adopted:</div>
+                <div class="box-title">{{ __('carbon.approach_adopted') }}:</div>
                 <p>
-                    NeoEhs adopts approach "Gate to Gate" means all emissions from Raw material extraction to Product manufacturing is considered.
+                    {{ __('carbon.approach_description') }}
                 </p>
             </td>
 
             <td style="width:4%;"></td>
 
             <td class="box" style="width:48%;">
-                <div class="box-title">Standards & Methods:</div>
+                <div class="box-title">{{ __('carbon.standards_methods') }}:</div>
                 <p>
-                    Calculation is formulated by external Life Cycle Assessment (LCA) experts following the principles of ISO 14040 (LCA) & ISO 14067
+                    {{ __('carbon.standards_description') }}
                 </p>
             </td>
         </tr>
@@ -165,8 +165,8 @@
 
     <!-- DISCLAIMER -->
     <div class="disclaimer">
-        <div class="disclaimer-title">Disclaimer:</div>
-        The carbon footprint information presented here is based on internal data and analysis. The data is dependent on data from various stakeholders in the value chain. We are constantly working to improve the quality of the data. Please note that this information is provided as a reference for the product and without guarantee or warranty. We are not liable for any deviations from the data presented.
+        <div class="disclaimer-title">{{ __('carbon.disclaimer') }}:</div>
+        {{ __('carbon.disclaimer_text') }}
     </div>
 
 </div>

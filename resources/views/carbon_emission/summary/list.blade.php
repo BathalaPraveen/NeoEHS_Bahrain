@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Summary')
+@section('title', __('carbon.summary'))
 @section('pageurl', admin_url('carbon/summary/list'))
 @section('content')
 
@@ -14,8 +14,8 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                        <li class="breadcrumb-item active" aria-current="page">Summary</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.summary') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -28,7 +28,7 @@
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
                             <div class="position-relative">
-                                <h5 class="card-title mb-0">Scope 1</h5>
+                                <h5 class="card-title mb-0">{{ __('carbon.scope1') }}</h5>
                             </div>
                         </div>
                     </div>
@@ -48,16 +48,16 @@
                             <table class="table table-bordered report-table" id="reportTable" style="font-size: 12px;">
                                 <thead>
                                     <tr>
-                                        <th style="text-align: left; width: 5%; padding-left:5px;">S.No</th>
-                                        <th style="text-align: left; width: 15%; padding-left:5px;">Particulars</th>
-                                        <th style="text-align: left; padding-left:5px;">Units</th>
+                                        <th style="text-align: left; width: 5%; padding-left:5px;">{{ __('common.sno') }}</th>
+                                        <th style="text-align: left; width: 15%; padding-left:5px;">{{ __('carbon.particulars') }}</th>
+                                        <th style="text-align: left; padding-left:5px;">{{ __('carbon.units') }}</th>
 
                                         @if(!empty($years))
                                         @foreach($years as $year)
-                                        <th style='text-align: left; padding-left:5px;'>FY {{ $year }}</th>
+                                        <th style='text-align: left; padding-left:5px;'>{{ __('carbon.fy') }} {{ $year }}</th>
                                         @endforeach
                                         @else
-                                        <th style='text-align: left; padding-left:5px;'>No Data Found</th>
+                                        <th style='text-align: left; padding-left:5px;'>{{ __('common.no_data_found') }}</th>
                                         @endif
                                     </tr>
                                 </thead>
@@ -66,7 +66,7 @@
                                     @if(empty($scope1))
                                     <tr>
                                         <td colspan="{{ count($years) + 3 }}" style="text-align: center; font-weight: bold;">
-                                            No Data Found
+                                            {{ __('common.no_data_found') }}
                                         </td>
                                     </tr>
                                     @else
@@ -103,7 +103,7 @@
                                 <tfoot>
                                     <tr>
                                         <th style="text-align: center; font-weight: bold; background-color:#b8cce4;"></th>
-                                        <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">Total Scope 1 Emission</th>
+                                        <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">{{ __('carbon.total_scope1_emission') }}</th>
                                         <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">tCO<sub>2</sub>e</th>
 
                                         @if(!empty($years))
@@ -145,17 +145,17 @@
                                     <tr>
                                         <th style="text-align: left; padding-left:5px; width: 5%; background-color:{{ $headerColor }};"></th>
                                         <th style="text-align: left; padding-left:5px; width: 15%; background-color:{{ $headerColor }};">{{ strtoupper($location) }}</th>
-                                        <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">Units</th>
+                                        <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">{{ __('carbon.units') }}</th>
 
                                         @foreach($locationYears as $year)
-                                        <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">FY {{ $year }}</th>
+                                        <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">{{ __('carbon.fy') }} {{ $year }}</th>
                                         @endforeach
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
                                         <td style="text-align: left; padding-left:5px; font-weight: bold;"></td>
-                                        <td style="text-align: left; padding-left:5px; font-weight: bold;">Total Scope 1 Emission</td>
+                                        <td style="text-align: left; padding-left:5px; font-weight: bold;">{{ __('carbon.total_scope1_emission') }}</td>
                                         <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e</td>
 
                                         @foreach($locationYears as $year)
@@ -173,18 +173,18 @@
                                 <thead>
                                     <tr style="color: white !important;">
                                         <th style="text-align: left; padding-left:5px; width: 5%; background-color: #1f497d;"></th>
-                                        <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">Total Emissions</th>
-                                        <th style="text-align: left; padding-left:5px; background-color: #1f497d;">Units</th>
+                                        <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">{{ __('carbon.total_emissions') }}</th>
+                                        <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.units') }}</th>
 
                                         @foreach($years as $year)
-                                        <th style="text-align: left; padding-left:5px; background-color: #1f497d;">FY {{ $year }}</th>
+                                        <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.fy') }} {{ $year }}</th>
                                         @endforeach
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
                                         <td style="text-align: left; padding-left:5px; font-weight: bold;"></td>
-                                        <td style="text-align: left; padding-left:5px; font-weight: bold;">Total Scope 1 Emission</td>
+                                        <td style="text-align: left; padding-left:5px; font-weight: bold;">{{ __('carbon.total_scope1_emission') }}</td>
                                         <td style="text-align: left; padding-left:5px; font-weight: bold;">tCO<sub>2</sub>e</td>
 
                                         @if(!empty($years))
@@ -209,7 +209,7 @@
             <div class="card-header">
                 <div class="d-lg-flex align-items-center gap-3">
                     <div class="position-relative">
-                        <h5 class="card-title mb-0">Scope 2</h5>
+                        <h5 class="card-title mb-0">{{ __('carbon.scope2') }}</h5>
                     </div>
                 </div>
             </div>
@@ -227,16 +227,16 @@
                     <table class="table table-bordered report-table" style="font-size: 12px;">
                         <thead>
                             <tr>
-                                <th style="text-align: left; width: 5%; padding-left:5px;">S.No</th>
-                                <th style="text-align: left; width: 15%; padding-left:5px;">Particulars</th>
-                                <th style="text-align: left; padding-left:5px;">Units</th>
+                                <th style="text-align: left; width: 5%; padding-left:5px;">{{ __('common.sno') }}</th>
+                                <th style="text-align: left; width: 15%; padding-left:5px;">{{ __('carbon.particulars') }}</th>
+                                <th style="text-align: left; padding-left:5px;">{{ __('carbon.units') }}</th>
 
                                 @if(!empty($years))
                                 @foreach($years as $year)
-                                <th style='text-align: left; padding-left:5px;'>FY {{ $year }}</th>
+                                <th style='text-align: left; padding-left:5px;'>{{ __('carbon.fy') }} {{ $year }}</th>
                                 @endforeach
                                 @else
-                                <th style='text-align: left; padding-left:5px;'>No Data Found</th>
+                                <th style='text-align: left; padding-left:5px;'>{{ __('common.no_data_found') }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -245,7 +245,7 @@
                             @if(empty($scope2))
                             <tr>
                                 <td colspan="{{ count($years) + 3 }}" style="text-align: center; font-weight: bold;">
-                                    No Data Found
+                                    {{ __('common.no_data_found') }}
                                 </td>
                             </tr>
                             @else
@@ -282,7 +282,7 @@
                         <tfoot>
                             <tr>
                                 <th style="text-align: center; font-weight: bold; background-color:#b8cce4;"></th>
-                                <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">Total Scope 2 Emission</th>
+                                <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">{{ __('carbon.total_scope2_emission') }}</th>
                                 <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">tCO<sub>2</sub>e</th>
 
                                 @if(!empty($years))
@@ -324,17 +324,17 @@
                             <tr>
                                 <th style="text-align: left; padding-left:5px; width: 5%; background-color:{{ $headerColor2 }};"></th>
                                 <th style="text-align: left; padding-left:5px; width: 15%; background-color:{{ $headerColor2 }};">{{ strtoupper($location) }}</th>
-                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor2 }};">Units</th>
+                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor2 }};">{{ __('carbon.units') }}</th>
 
                                 @foreach($locationYears2 as $year)
-                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor2 }};">FY {{ $year }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor2 }};">{{ __('carbon.fy') }} {{ $year }}</th>
                                 @endforeach
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td style="text-align: left; padding-left:5px; font-weight: bold;"></td>
-                                <td style="text-align: left; padding-left:5px; font-weight: bold;">Total Scope 2 Emission</td>
+                                <td style="text-align: left; padding-left:5px; font-weight: bold;">{{ __('carbon.total_scope2_emission') }}</td>
                                 <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e</td>
 
                                 @foreach($locationYears2 as $year)
@@ -352,18 +352,18 @@
                         <thead>
                             <tr style="color: white !important;">
                                 <th style="text-align: left; padding-left:5px; width: 5%; background-color: #1f497d;"></th>
-                                <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">Total Emissions</th>
-                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">Units</th>
+                                <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">{{ __('carbon.total_emissions') }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.units') }}</th>
 
                                 @foreach($years as $year)
-                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">FY {{ $year }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.fy') }} {{ $year }}</th>
                                 @endforeach
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td style="text-align: left; padding-left:5px; font-weight: bold;"></td>
-                                <td style="text-align: left; padding-left:5px; font-weight: bold;">Total Scope 2 Emission</td>
+                                <td style="text-align: left; padding-left:5px; font-weight: bold;">{{ __('carbon.total_scope2_emission') }}</td>
                                 <td style="text-align: left; padding-left:5px; font-weight: bold;">tCO<sub>2</sub>e</td>
 
                                 @if(!empty($years))
@@ -388,7 +388,7 @@
             <div class="card-header">
                 <div class="d-lg-flex align-items-center gap-3">
                     <div class="position-relative">
-                        <h5 class="card-title mb-0">Scope 3</h5>
+                        <h5 class="card-title mb-0">{{ __('carbon.scope3') }}</h5>
                     </div>
                 </div>
             </div>
@@ -413,16 +413,16 @@
                                     <table class="table table-bordered report-table" style="font-size: 11px;">
                                         <thead>
                                             <tr>
-                                                <th style="text-align: left; width: 7%; padding-left:5px;">S.No</th>
-                                                <th style="text-align: left; width: 65%; padding-left:5px;">Particulars</th>
-                                                <th style="text-align: left; padding-left:5px;">Units</th>
+                                                <th style="text-align: left; width: 7%; padding-left:5px;">{{ __('common.sno') }}</th>
+                                                <th style="text-align: left; width: 65%; padding-left:5px;">{{ __('carbon.particulars') }}</th>
+                                                <th style="text-align: left; padding-left:5px;">{{ __('carbon.units') }}</th>
 
                                                 @if(!empty($years3))
                                                 @foreach($years3 as $year)
-                                                <th style="text-align: left; padding-left:5px;">FY {{ $year }}</th>
+                                                <th style="text-align: left; padding-left:5px;">{{ __('carbon.fy') }} {{ $year }}</th>
                                                 @endforeach
                                                 @else
-                                                <th style="text-align: left; padding-left:5px;">No Data Found</th>
+                                                <th style="text-align: left; padding-left:5px;">{{ __('common.no_data_found') }}</th>
                                                 @endif
                                             </tr>
                                         </thead>
@@ -431,7 +431,7 @@
                                             @if(empty($scope3))
                                             <tr>
                                                 <td colspan="{{ count($years3) + 3 }}" style="text-align: center; font-weight: bold;">
-                                                    No Data Found
+                                                    {{ __('common.no_data_found') }}
                                                 </td>
                                             </tr>
                                             @else
@@ -460,7 +460,7 @@
                                         <tfoot>
                                             <tr>
                                                 <th style="text-align: center; font-weight: bold; background-color:#b8cce4;"></th>
-                                                <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">Total Scope 3 Emission</th>
+                                                <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">{{ __('carbon.total_scope3_emission') }}</th>
                                                 <th style="text-align: left; font-weight: bold; background-color:#b8cce4; padding-left:5px;">tCO<sub>2</sub>e</th>
 
                                                 @if(!empty($years3))
@@ -515,17 +515,17 @@
                                             <tr>
                                                 <th style="text-align: left; padding-left:5px; width: 7%; background-color:{{ $headerColor }};"></th>
                                                 <th style="text-align: left; padding-left:5px; width: 55%; background-color:{{ $headerColor }};">{{ strtoupper($location) }}</th>
-                                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">Units</th>
+                                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">{{ __('carbon.units') }}</th>
 
                                                 @foreach($years3 as $year)
-                                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">FY {{ $year }}</th>
+                                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColor }};">{{ __('carbon.fy') }} {{ $year }}</th>
                                                 @endforeach
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
                                                 <td style="text-align: left; padding-left:5px; font-weight: bold;"></td>
-                                                <td style="text-align: left; padding-left:5px; font-weight: bold;">Total Scope 3 Emission</td>
+                                                <td style="text-align: left; padding-left:5px; font-weight: bold;">{{ __('carbon.total_scope3_emission') }}</td>
                                                 <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e</td>
 
                                                 @foreach($years3 as $year)
@@ -544,18 +544,18 @@
                                         <thead>
                                             <tr style="color: white !important;">
                                                 <th style="text-align: left; padding-left:5px; width: 5%; background-color: #1f497d;"></th>
-                                                <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">Total Emissions</th>
-                                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">Units</th>
+                                                <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">{{ __('carbon.total_emissions') }}</th>
+                                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.units') }}</th>
 
                                                 @foreach($years3 as $year)
-                                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">FY {{ $year }}</th>
+                                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.fy') }} {{ $year }}</th>
                                                 @endforeach
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
                                                 <td style="text-align: left; padding-left:5px; font-weight: bold;"></td>
-                                                <td style="text-align: left; padding-left:5px; font-weight: bold;">Total Scope 3 Emission</td>
+                                                <td style="text-align: left; padding-left:5px; font-weight: bold;">{{ __('carbon.total_scope3_emission') }}</td>
                                                 <td style="text-align: left; padding-left:5px; font-weight: bold;">tCO<sub>2</sub>e</td>
 
                                                 @if(!empty($years3))
@@ -584,7 +584,7 @@
             <div class="card-header">
                 <div class="d-lg-flex align-items-center gap-3">
                     <div class="position-relative">
-                        <h5 class="card-title mb-0">Total Emission</h5>
+                        <h5 class="card-title mb-0">{{ __('carbon.total_emission') }}</h5>
                     </div>
                 </div>
             </div>
@@ -611,7 +611,6 @@
                     @endphp
 
                     {{-- LOCATION WISE OVERALL TABLES --}}
-                    {{-- LOCATION WISE OVERALL TABLES --}}
                     @if(!empty($overall_location_wise))
                     @foreach($overall_location_wise as $location => $yearData)
                     @php
@@ -623,21 +622,21 @@
                             <tr>
                                 <th style="text-align: left; padding-left:5px; width: 5%; background-color:{{ $headerColorOverall }};"></th>
                                 <th style="text-align: left; padding-left:5px; width: 15%; background-color:{{ $headerColorOverall }};">{{ strtoupper($location) }}</th>
-                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorOverall }};">Units</th>
+                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorOverall }};">{{ __('carbon.units') }}</th>
 
                                 @if(!empty($overallYears))
                                 @foreach($overallYears as $year)
-                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorOverall }};">FY {{ $year }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorOverall }};">{{ __('carbon.fy') }} {{ $year }}</th>
                                 @endforeach
                                 @else
-                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorOverall }};">No Data Found</th>
+                                <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorOverall }};">{{ __('common.no_data_found') }}</th>
                                 @endif
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td style="text-align: left; padding-left:5px; width: 5%;"></td>
-                                <td style="text-align: left; padding-left:5px; width: 15%; font-weight: bold;">Total Emission</td>
+                                <td style="text-align: left; padding-left:5px; width: 15%; font-weight: bold;">{{ __('carbon.total_emission') }}</td>
                                 <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e</td>
 
                                 @if(!empty($overallYears))
@@ -660,22 +659,22 @@
                         <thead>
                             <tr style="color: white !important;">
                                 <th style="text-align: left; padding-left:5px; width: 5%; background-color: #1f497d;"></th>
-                                <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">Total Emission</th>
-                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">Units</th>
+                                <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">{{ __('carbon.total_emission') }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.units') }}</th>
 
                                 @if(!empty($years))
                                 @foreach($years as $year)
-                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">FY {{ $year }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('carbon.fy') }} {{ $year }}</th>
                                 @endforeach
                                 @else
-                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">No Data Found</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #1f497d;">{{ __('common.no_data_found') }}</th>
                                 @endif
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td style="text-align: left; padding-left:5px; width: 5%; font-weight: bold;"></td>
-                                <td style="text-align: left; padding-left:5px; width: 15%; font-weight: bold;">Total Emission</td>
+                                <td style="text-align: left; padding-left:5px; width: 15%; font-weight: bold;">{{ __('carbon.total_emission') }}</td>
                                 <td style="text-align: left; padding-left:5px; font-weight: bold;">tCO<sub>2</sub>e</td>
 
                                 @if(!empty($years))
@@ -699,7 +698,7 @@
             <div class="card-header">
                 <div class="d-lg-flex align-items-center gap-3">
                     <div class="position-relative">
-                        <h5 class="card-title mb-0">Production</h5>
+                        <h5 class="card-title mb-0">{{ __('carbon.production') }}</h5>
                     </div>
                 </div>
             </div>
@@ -741,12 +740,12 @@
                                     {{ strtoupper($location) }}
                                 </th>
                                 <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorProduction }};">
-                                    Units
+                                    {{ __('carbon.units') }}
                                 </th>
 
                                 @foreach($production_years as $year)
                                 <th style="text-align: left; padding-left:5px; background-color:{{ $headerColorProduction }};">
-                                    FY {{ $year }}
+                                    {{ __('carbon.fy') }} {{ $year }}
                                 </th>
                                 @endforeach
                             </tr>
@@ -756,7 +755,7 @@
                             <tr>
                                 <td style="text-align: left; padding-left:5px; width: 5%;"></td>
                                 <td style="text-align: left; padding-left:5px; width: 15%; font-weight: bold;">
-                                    Total Production
+                                    {{ __('carbon.total_production') }}
                                 </td>
                                 <td style="text-align: left; padding-left:5px;">MT</td>
 
@@ -778,7 +777,7 @@
                         <tbody>
                             <tr>
                                 <td colspan="{{ count($production_years) + 3 }}" style="text-align:center; font-weight:bold;">
-                                    No Production Data Found
+                                    {{ __('common.no_data_found') }}
                                 </td>
                             </tr>
                         </tbody>
@@ -791,15 +790,15 @@
                             <tr style="color: white !important;">
                                 <th style="text-align: left; padding-left:5px; width: 5%; background-color: #1f497d;"></th>
                                 <th style="text-align: left; padding-left:5px; width: 15%; background-color: #1f497d;">
-                                    Overall Total Production
+                                    {{ __('carbon.overall_total_production') }}
                                 </th>
                                 <th style="text-align: left; padding-left:5px; background-color: #1f497d;">
-                                    Units
+                                    {{ __('carbon.units') }}
                                 </th>
 
                                 @foreach($production_years as $year)
                                 <th style="text-align: left; padding-left:5px; background-color: #1f497d;">
-                                    FY {{ $year }}
+                                    {{ __('carbon.fy') }} {{ $year }}
                                 </th>
                                 @endforeach
                             </tr>
@@ -809,7 +808,7 @@
                             <tr>
                                 <td style="text-align: left; padding-left:5px; width: 5%; font-weight: bold;"></td>
                                 <td style="text-align: left; padding-left:5px; width: 15%; font-weight: bold;">
-                                    Overall Total Production
+                                    {{ __('carbon.overall_total_production') }}
                                 </td>
                                 <td style="text-align: left; padding-left:5px; font-weight: bold;">MT</td>
 
@@ -826,8 +825,6 @@
                         </tbody>
                     </table>
 
-
-
                 </div>
             </div>
         </div>
@@ -835,7 +832,7 @@
             <div class="card-header">
                 <div class="d-lg-flex align-items-center gap-3">
                     <div class="position-relative">
-                        <h5 class="card-title mb-0">Emission Intensity</h5>
+                        <h5 class="card-title mb-0">{{ __('carbon.emission_intensity') }}</h5>
                     </div>
                 </div>
             </div>
@@ -847,25 +844,25 @@
                     <table class="table table-bordered report-table" style="font-size: 13px !important; font-weight: bold !important;">
                         <thead>
                             <tr>
-                                <th style="text-align: left; padding-left:5px; background-color: #e8f5e9;">Emission Intensity Ratio</th>
-                                <th style="text-align: left; padding-left:5px; background-color: #e8f5e9;">Units</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #e8f5e9;">{{ __('carbon.emission_intensity_ratio') }}</th>
+                                <th style="text-align: left; padding-left:5px; background-color: #e8f5e9;">{{ __('carbon.units') }}</th>
 
                                 @if(!empty($overallYears))
                                 @foreach($overallYears as $year)
                                 <th style="text-align: left; padding-left:5px; background-color: #e8f5e9;">
-                                    FY {{ $year }}
+                                    {{ __('carbon.fy') }} {{ $year }}
                                 </th>
                                 @endforeach
                                 @else
                                 <th style="text-align: left; padding-left:5px; background-color: #e8f5e9;">
-                                    No Data Found
+                                    {{ __('common.no_data_found') }}
                                 </th>
                                 @endif
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td style="text-align: left; padding-left:5px;">Scope 1 + Scope 2</td>
+                                <td style="text-align: left; padding-left:5px;">{{ __('carbon.scope1_plus_scope2') }}</td>
                                 <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e / MT</td>
 
                                 @foreach($overallYears as $year)
@@ -876,7 +873,7 @@
                             </tr>
 
                             <tr>
-                                <td style="text-align: left; padding-left:5px;">Scope 3</td>
+                                <td style="text-align: left; padding-left:5px;">{{ __('carbon.scope3') }}</td>
                                 <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e / MT</td>
 
                                 @foreach($overallYears as $year)
@@ -887,7 +884,7 @@
                             </tr>
 
                             <tr>
-                                <td style="text-align: left; padding-left:5px;">Scope 1 + Scope 2 + Scope 3</td>
+                                <td style="text-align: left; padding-left:5px;">{{ __('carbon.scope1_plus_scope2_plus_scope3') }}</td>
                                 <td style="text-align: left; padding-left:5px;">tCO<sub>2</sub>e / MT</td>
 
                                 @foreach($overallYears as $year)
@@ -900,14 +897,13 @@
                     </table>
                     @endif
 
-
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-12 d-none" id="note">
                 <div style="text-align: center;">
-                    <b>Note <span class="text-danger">*</span> : Annual Report</b>
+                    <b>{{ __('common.note') }} <span class="text-danger">*</span> : {{ __('carbon.annual_report') }}</b>
                 </div>
             </div>
         </div>

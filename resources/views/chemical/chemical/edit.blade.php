@@ -281,6 +281,7 @@
                     validateFileInput(this);
                 });
             });
+
             function validateFileInput(input) {
                 const file = input.files[0];
                 const container = $(input).closest('.form-group');
@@ -449,6 +450,7 @@
                 getsubdata(catId);
             }
         });
+
         function getsubdata(catId) {
             $.ajax({
                 type: 'GET',

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Usage Details')
+@section('title', __('carbon.view_usage_details'))
 @section('pageurl', admin_url('carbon/usage/list'))
 
 @push('style')
@@ -34,11 +34,11 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Carbon Emission</li>
+                        <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
                         <li class="breadcrumb-item">
-                            <a href="{{ admin_url('carbon/usage/list') }}">Usage List</a>
+                            <a href="{{ admin_url('carbon/usage/list') }}">{{ __('carbon.usage_list') }}</a>
                         </li>
-                        <li class="breadcrumb-item active">View Usage</li>
+                        <li class="breadcrumb-item active">{{ __('carbon.view_usage') }}</li>
                     </ol>
                     </nav>
                 </div>
@@ -50,7 +50,7 @@
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-flex justify-content-between align-items-center">
-                                        <h5 class="card-title mb-0">View Usage Details</h5>
+                                        <h5 class="card-title mb-0">{{ __('carbon.view_usage_details') }}</h5>
                                         <x-button-back href="{{ admin_url('carbon/usage/list') }}"></x-button-back>
                                     </div>
                                 </div>
@@ -61,26 +61,26 @@
                                         <div class="col-12">
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <b>Basic Details</b>
+                                                    <b>{{ __('carbon.basic_details') }}</b>
                                                 </div>
                                                 <div class="table-responsive">
                                                     <table class="table">
                                                         <tbody>
                                                             <tr>
-                                                                <td width="20%"><b>Reported By</b></td>
+                                                                <td width="20%"><b>{{ __('carbon.reported_by') }}</b></td>
                                                                 <td width="5%">:</td>
                                                                 <td width="25%">
                                                                     {{ getUsername($carbonusagedatas->reported) }}
                                                                 </td>
 
-                                                                <td width="20%"><b>Reported Date & Time</b></td>
+                                                                <td width="20%"><b>{{ __('carbon.reported_date_time') }}</b></td>
                                                                 <td width="5%">:</td>
                                                                 <td width="25%">
                                                                     {{ Displaydatetimeformat($carbonusagedatas->date) ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Month</b></td>
+                                                                <td><b>{{ __('carbon.month') }}</b></td>
                                                                 <td>:</td>
                                                                 <td colspan="4">
                                                                     {{ $carbonusagedatas->month ?: '-' }}
@@ -93,50 +93,50 @@
                                             <!-- USAGE DETAILS -->
                                             <div class="card p-3">
                                                 <div class="container-bg p-9">
-                                                    <b>Usage Details</b>
+                                                    <b>{{ __('carbon.usage_details') }}</b>
                                                 </div>
                                                 <div class="table-responsive">
                                                     <table class="table">
                                                         <tbody>
                                                             <tr>
-                                                                <td><b>Category</b></td>
+                                                                <td><b>{{ __('carbon.category') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->category }}</td>
 
-                                                                <td><b>Sub Category</b></td>
+                                                                <td><b>{{ __('carbon.subcategory') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->subcategory ?: '-' }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Sub Category Data</b></td>
+                                                                <td><b>{{ __('carbon.subcategory_data') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->subcategorydata ?: '-' }}</td>
 
-                                                                <td><b>Country</b></td>
+                                                                <td><b>{{ __('carbon.country') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->country ?: '-' }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Location Name</b></td>
+                                                                <td><b>{{ __('carbon.location_name') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->location ?: '-' }}</td>
 
-                                                                <td><b>Particular</b></td>
+                                                                <td><b>{{ __('carbon.particular_name') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->particular ?: '-' }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>UOM</b></td>
+                                                                <td><b>{{ __('carbon.uom') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->uom_name ?: '-' }}</td>
 
-                                                                <td><b>Emission Factor (CO2)</b></td>
+                                                                <td><b>{{ __('carbon.emission_factor_co2') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->ef_value ?: '-' }}</td>
                                                             </tr>
                                                             @if($carbonusagedatas->uom_name == 'INR')
                                                                 <tr>
-                                                                    <td><b>USD Conversion</b></td>
+                                                                    <td><b>{{ __('carbon.usd_conversion') }}</b></td>
                                                                     <td>:</td>
                                                                     <td colspan="4">
                                                                         {{ $carbonusagedatas->usd_value ?: '-' }}
@@ -145,57 +145,57 @@
                                                             @endif
                                                             @if($carbonusagedatas->uom_name == 'KL')
                                                                 <tr>
-                                                                    <td><b>MT Conversion</b></td>
+                                                                    <td><b>{{ __('carbon.mt_conversion') }}</b></td>
                                                                     <td>:</td>
                                                                     <td>{{ $carbonusagedatas->mt_value ?: '-' }}</td>
 
-                                                                    <td><b>GJ Conversion</b></td>
+                                                                    <td><b>{{ __('carbon.gj_conversion') }}</b></td>
                                                                     <td>:</td>
                                                                     <td>{{ $carbonusagedatas->gj_value ?: '-' }}</td>
                                                                 </tr>
                                                             @endif
                                                             @if($carbonusagedatas->uom_name == 'KL')
                                                                 <tr>
-                                                                    <td><b>Emission Factor (CH4)</b></td>
+                                                                    <td><b>{{ __('carbon.emission_factor_ch4') }}</b></td>
                                                                     <td>:</td>
                                                                     <td>{{ $carbonusagedatas->ch_ef_value ?: '-' }}</td>
 
-                                                                    <td><b>Emission Factor (N2O)</b></td>
+                                                                    <td><b>{{ __('carbon.emission_factor_n2o') }}</b></td>
                                                                     <td>:</td>
                                                                     <td>{{ $carbonusagedatas->n_ef_value ?: '-' }}</td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td><b>CH₄</b></td>
+                                                                    <td><b>{{ __('carbon.ch4') }}</b></td>
                                                                     <td>:</td>
                                                                     <td>{{ $carbonusagedatas->ch4_result ?: '-' }}</td>
-                                                                    <td><b>N₂O</b></td>
+                                                                    <td><b>{{ __('carbon.n2o') }}</b></td>
                                                                     <td>:</td>
                                                                     <td>{{ $carbonusagedatas->n2o_result ?: '-' }}</td>
                                                                 </tr>
                                                             @endif
                                                             <tr>
-                                                                <td><b>Database Details</b></td>
+                                                                <td><b>{{ __('carbon.database_details') }}</b></td>
                                                                 <td>:</td>
                                                                 <td colspan="4" class="long-text">
                                                                     {{ $carbonusagedatas->db_value ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Activity Details</b></td>
+                                                                <td><b>{{ __('carbon.activity_details') }}</b></td>
                                                                 <td>:</td>
                                                                 <td colspan="4" class="long-text">
                                                                     {{ $carbonusagedatas->activity_value ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Note</b></td>
+                                                                <td><b>{{ __('common.note') }}</b></td>
                                                                 <td>:</td>
                                                                 <td colspan="4" class="long-text">
                                                                     {{ $carbonusagedatas->description ?: '-' }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Usage Quantity</b></td>
+                                                                <td><b>{{ __('carbon.usage_quantity') }}</b></td>
                                                                 <td>:</td>
                                                                 <td>{{ $carbonusagedatas->usage_number ?: '-' }}</td>
                                                                 @php
@@ -214,7 +214,7 @@
                                                                 <td>{{ $carbonusagedatas->co2_result ?: '-' }}</td>
                                                             </tr>
                                                             <tr>
-                                                                <td><b>Total Emission</b></td>
+                                                                <td><b>{{ __('carbon.total_emission') }}</b></td>
                                                                 <td>:</td>
                                                                 <td colspan="4">
                                                                     {{ $carbonusagedatas->overall_result ?: '-' }}

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Equipment')
+@section('title', __('safety_ppe.add_equipment'))
 @section('pageurl', admin_url('safety/ppe/equipment'))
 @section('content')
     <style>
@@ -37,10 +37,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Safety /PPE Equipments</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/equipment') }}">Equipment List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Equipment</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('safety_ppe.safety_ppe_root') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('safety/ppe/equipment') }}">{{ __('safety_ppe.equipment_list_breadcrumb') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_ppe.add_equipment') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -56,7 +56,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Equipment</h5>
+                                            <h5 class="card-title">{{ __('safety_ppe.add_equipment') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('safety/ppe/equipment') }}"></x-button-back>
@@ -70,10 +70,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Category</label>
+                                                <label class="form-label require">{{ __('safety_ppe.category') }}</label>
                                                 <select name="cat_id" id="cat_id" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Category</option>
+                                                    <option value="">{{ __('safety_ppe.select_category_opt') }}</option>
                                                     @foreach ($category as $cat)
                                                         <option value="{{ encryptId($cat->id) }}">
                                                             {{ $cat->category }}</option>
@@ -83,10 +83,10 @@
                                         </div>
                                         <div class="col-md-4 m-1">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Sub Category</label>
+                                                <label class="form-label require">{{ __('safety_ppe.sub_category') }}</label>
                                                 <select name="subcat_id" id="subcat_id" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select SubCategory</option>
+                                                    <option value="">{{ __('safety_ppe.select_subcategory_opt') }}</option>
                                                     {{-- @foreach ($category as $cat)
                                                             <option value="{{ encryptId($cat->id) }}">
                                                                 {{ $cat->category }}</option>
@@ -98,16 +98,16 @@
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
 
-                                                <h5>Equipments</h5>
+                                                <h5>{{ __('safety_ppe.equipments_title') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
-                                                    <i class="fa fa-plus-square"></i> Add More
+                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
                                                 </span>
                                             </div>
                                             <div class="col-md-12 mt-3 equip_box">
                                                 <div class="d-flex position-relative gap-2">
                                                     <div class="flex-grow-1">
                                                         <input type="text" name="equipment[0]"
-                                                            class="form-control subcat-field" placeholder="Enter Equipment">
+                                                            class="form-control subcat-field" placeholder="{{ __('safety_ppe.enter_equipment') }}">
                                                     </div>
                                                     <button type="button" class="btn btn-danger delete-equipment"
                                                         style="height: 100%;">
@@ -115,7 +115,7 @@
                                                     </button>
                                                 </div>
                                                 <div class="col-md-4 mt-2">
-                                                    <label class="mb-2"> Equipment Image</label>
+                                                    <label class="mb-2"> {{ __('safety_ppe.equipment_image_label') }}</label>
                                                     <div class="form-group form-input">
                                                         <div class="fileinput fileinput-new" data-provides="fileinput">
                                                             <div class="fileinput-preview img-thumbnail"
@@ -126,10 +126,9 @@
                                                             <div style="margin-right: 5px;">
                                                                 <span class="btn-file" style="display: inline-block;">
                                                                     <span
-                                                                        class="btn btn-sm btn-primary fileinput-new">Upload
-                                                                        attachment</span>
+                                                                        class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
                                                                     <span
-                                                                        class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                                                        class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                                                     <input type="file" name="useeafterfix[0]"
                                                                         class="form-control useeafterfix"
                                                                         accept="image/*"><br>
@@ -185,7 +184,7 @@
 
             return !isDuplicate;
 
-        }, "Duplicate equipment in the form");
+        }, "{{ __('safety_ppe.duplicate_equipment_in_form') }}");
 
         $(document).ready(function() {
             $(document).on('submit', '#equipment_data', function(e) {
@@ -230,17 +229,17 @@
                 },
                 messages: {
                     cat_id: {
-                        required: "Category is required",
+                        required: "{{ __('safety_ppe.category_required') }}",
                     },
                     subcat_id: {
-                        required: "SubCategory is required",
+                        required: "{{ __('safety_ppe.subcategory_required') }}",
                     },
                     'equipment[0]': {
-                        required: "Equipment is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        uniqueEquipmentInForm: "Duplicate equipment in the form",
-                        remote: "Equipment already exists for this subcategory"
+                        required: "{{ __('safety_ppe.equipment_required') }}",
+                        minlength: "{{ __('safety_ppe.min_3_chars_short') }}",
+                        maxlength: "{{ __('safety_ppe.max_20_chars') }}",
+                        uniqueEquipmentInForm: "{{ __('safety_ppe.duplicate_equipment_in_form') }}",
+                        remote: "{{ __('safety_ppe.equipment_already_exists_for_subcategory') }}"
                     }
                 },
                 errorElement: 'span',
@@ -283,7 +282,7 @@
                 <div class="col-md-12 mt-3 equip_box">
                     <div class="d-flex position-relative gap-2">
                         <div class="flex-grow-1">
-                            <input type="text" name="equipment[${id}]" class="form-control subcat-field" placeholder="Enter Equipment">
+                            <input type="text" name="equipment[${id}]" class="form-control subcat-field" placeholder="{{ __('safety_ppe.enter_equipment') }}">
                         </div>
                         <button type="button" class="btn btn-danger delete-equipment" style="height: 100%;">
                             <i class="fa fa-trash"></i>
@@ -291,7 +290,7 @@
                     </div>
 
                     <div class="col-md-4 mt-2">
-                        <label class="mb-2">Equipment Image</label>
+                        <label class="mb-2">{{ __('safety_ppe.equipment_image_label') }}</label>
                         <div class="form-group form-input">
                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                 <div class="fileinput-preview img-thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;">
@@ -299,8 +298,8 @@
                                 </div>
                                 <div style="margin-right: 5px;">
                                     <span class="btn-file" style="display: inline-block;">
-                                        <span class="btn btn-sm btn-primary fileinput-new">Upload attachment</span>
-                                        <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                        <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                        <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change_img') }}</span>
                                         <input type="file" name="useeafterfix[${id}]" class="form-control useeafterfix" accept="image/*"><br>
                                         <span class="text-danger useeafterfix_error" style="font-size: 12px;"></span>
                                     </span>
@@ -341,11 +340,11 @@
                         }
                     },
                     messages: {
-                        required: "Equipment is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        uniqueEquipmentInForm: "Duplicate equipment in the form",
-                        remote: "Equipment already exists for this subcategory"
+                        required: "{{ __('safety_ppe.equipment_required') }}",
+                        minlength: "{{ __('safety_ppe.min_3_chars_short') }}",
+                        maxlength: "{{ __('safety_ppe.max_20_chars') }}",
+                        uniqueEquipmentInForm: "{{ __('safety_ppe.duplicate_equipment_in_form') }}",
+                        remote: "{{ __('safety_ppe.equipment_already_exists_for_subcategory') }}"
                     }
                 });
 
@@ -363,7 +362,7 @@
 
                 if (file) {
                     if (!allowedTypes.includes(file.type)) {
-                        errorSpan.text('Only image files (JPG, PNG, JPEG) are allowed.').css({
+                        errorSpan.text('{{ __('safety_ppe.image_file_type_error') }}').css({
                             'display': 'block',
                             'margin-top': '5px',
                             'color': '#dc3545',
@@ -384,8 +383,8 @@
                 if ($('.equip_box').length <= 1) {
                     Swal.fire({
                         icon: 'warning',
-                        title: 'At least one equipment is required',
-                        confirmButtonText: 'OK'
+                        title: '{{ __('safety_ppe.at_least_one_equipment_required') }}',
+                        confirmButtonText: '{{ __('common.ok') }}'
                     });
                 } else {
                     $(this).closest('.equip_box').remove();
@@ -406,7 +405,7 @@
                     success: function(data) {
                         $('#subcat_id').empty();
                         $('#subcat_id').append(
-                            '<option value="">Select Subcategory</option>');
+                            '<option value="">{{ __('safety_ppe.select_subcategory_opt') }}</option>');
                         $.each(data, function(index, item) {
                             $('#subcat_id').append($('<option>', {
                                 value: item.id,

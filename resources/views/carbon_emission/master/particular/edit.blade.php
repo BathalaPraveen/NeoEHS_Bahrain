@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Particulars')
+@section('title', __('carbon.particulars_edit'))
 @section('pageurl', admin_url('carbon/particulars/list'))
 @section('content')
 <style>
@@ -17,9 +17,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item">Carbon Emission</li>
-                        <li class="breadcrumb-item">Master</li>
-                        <li class="breadcrumb-item active" aria-current="page">Edit Particulars</li>
+                        <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item">{{ __('carbon.master') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.particulars_edit') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -35,7 +35,7 @@
                                 <div class="d-lg-flex align-items-center gap-3">
 
                                     <div class="position-relative">
-                                        <h5 class="card-title">Edit Particulars</h5>
+                                        <h5 class="card-title">{{ __('carbon.particulars_edit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back
@@ -51,10 +51,10 @@
                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Category</label>
+                                            <label class="form-label require">{{ __('carbon.category') }}</label>
                                             <select name="category" id="category"
                                                 class="form-control select2" style="width: 100%">
-                                                <option value="">Select Category</option>
+                                                <option value="">{{ __('carbon.select_category') }}</option>
                                                 @foreach ($categoryList as $category)
                                                 <option value="{{ $category->id }}"
                                                     {{ $category->id == $particulardatas->category_id ? 'selected' : '' }}>
@@ -68,10 +68,10 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Sub Category</label>
+                                            <label class="form-label require">{{ __('carbon.sub_category') }}</label>
                                             <select name="subcategory" id="subcategory"
                                                 class="form-control select2" style="width: 100%">
-                                                <option value="">Select Sub Category</option>
+                                                <option value="">{{ __('carbon.select_sub_category') }}</option>
                                             </select>
                                             <span class="text-danger subcategory_error" style="font-size: 12px;"></span>
                                         </div>
@@ -79,10 +79,10 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Sub Category Data</label>
+                                            <label class="form-label require">{{ __('carbon.sub_category_data') }}</label>
                                             <select name="subcategorydata" id="subcategorydata"
                                                 class="form-control select2" style="width: 100%">
-                                                <option value="">Select Sub Category Data</option>
+                                                <option value="">{{ __('carbon.select_sub_category_data') }}</option>
                                             </select>
                                             <span class="text-danger subcategorydata_error" style="font-size: 12px;"></span>
                                         </div>
@@ -90,10 +90,10 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Country</label>
+                                            <label class="form-label require">{{ __('carbon.country') }}</label>
                                             <select name="country" id="country"
                                                 class="form-control select2" style="width: 100%">
-                                                <option value="">Select Country</option>
+                                                <option value="">{{ __('carbon.select_country') }}</option>
                                                 @foreach ($countryList as $country)
                                                 <option value="{{ $country->id }}"
                                                     {{ $country->id == $particulardatas->country_id ? 'selected' : '' }}>
@@ -107,10 +107,10 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Location</label>
+                                            <label class="form-label require">{{ __('carbon.location_name') }}</label>
                                             <select name="location" id="location"
                                                 class="form-control select2" style="width: 100%">
-                                                <option value="">Select Location</option>
+                                                <option value="">{{ __('carbon.select_location') }}</option>
                                             </select>
                                             <span class="text-danger location_error" style="font-size: 12px;"></span>
                                         </div>
@@ -118,9 +118,9 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Particular Name</label>
+                                            <label class="form-label require">{{ __('carbon.particular_name') }}</label>
                                             <input type="text" name="particular" id="particular"
-                                                class="form-control" placeholder="Enter Particular"
+                                                class="form-control" placeholder="{{ __('carbon.enter_particular') }}"
                                                 value="{{ $particulardatas->particular }}">
                                             <span class="invalid-feedback" id="particular_error"></span>
                                         </div>
@@ -128,10 +128,10 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">UOM</label>
+                                            <label class="form-label require">{{ __('carbon.uom') }}</label>
                                             <select name="uom" id="uom"
                                                 class="form-control select2" style="width: 100%">
-                                                <option value="">Select UOM</option>
+                                                <option value="">{{ __('carbon.select_uom') }}</option>
                                                 @foreach ($uomList as $uom)
                                                 <option value="{{ $uom->id }}"
                                                     {{ $uom->id == $particulardatas->uom ? 'selected' : '' }}>
@@ -145,7 +145,7 @@
 
                                     <div class="col-md-4 mb-3 mt-gj-field" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">MT Conversion Factor</label>
+                                            <label class="form-label require">{{ __('carbon.mt_conversion_factor') }}</label>
                                             <input type="Number" name="mt_value" id="mt_value"
                                                 class="form-control" placeholder="" value="{{ $particulardatas->mt_value }}">
                                             <span class="invalid-feedback" id="mt_value_error"></span>
@@ -153,7 +153,7 @@
                                     </div>
                                     <div class="col-md-4 mb-3 mt-gj-field" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">GJ Conversion Factor</label>
+                                            <label class="form-label require">{{ __('carbon.gj_conversion_factor') }}</label>
                                             <input type="Number" name="gj_value" id="gj_value"
                                                 class="form-control" placeholder="" value="{{ $particulardatas->gj_value }}">
                                             <span class="invalid-feedback" id="gj_value_error"></span>
@@ -161,7 +161,7 @@
                                     </div>
                                     <div class="col-md-4 mb-3 usd-field" style="display:none;">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">USD Conversion Factor</label>
+                                            <label class="form-label require">{{ __('carbon.usd_conversion_factor') }}</label>
                                             <input type="Number" name="usd_value" id="usd_value"
                                                 class="form-control" placeholder="" value="{{ $particulardatas->usd_value }}">
                                             <span class="invalid-feedback" id="usd_value_error"></span>
@@ -170,9 +170,9 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Emission Factor (CO<sub>2</sub>)</label>
+                                            <label class="form-label require">{{ __('carbon.emission_factor_co2') }}</label>
                                             <input type="number" name="ef_value" id="ef_value"
-                                                class="form-control" placeholder="Enter Emission Factor (CO2)"
+                                                class="form-control" placeholder="{{ __('carbon.enter_emission_factor_co2') }}"
                                                 value="{{ $particulardatas->ef_value }}" step="0.01">
                                             <span class="invalid-feedback" id="ef_value_error"></span>
                                         </div>
@@ -180,9 +180,9 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Emission Factor (CH<sub>4</sub>)</label>
+                                            <label class="form-label require">{{ __('carbon.emission_factor_ch4') }}</label>
                                             <input type="number" name="ch_ef_value" id="ch_ef_value"
-                                                class="form-control" placeholder="Enter Emission Factor (CH4)"
+                                                class="form-control" placeholder="{{ __('carbon.enter_emission_factor_ch4') }}"
                                                 value="{{ $particulardatas->ch_ef_value }}" step="0.01">
                                             <span class="invalid-feedback" id="ch_ef_value_error"></span>
                                         </div>
@@ -190,9 +190,9 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Emission Factor (N<sub>2</sub>O)</label>
+                                            <label class="form-label require">{{ __('carbon.emission_factor_n2o') }}</label>
                                             <input type="number" name="n_ef_value" id="n_ef_value"
-                                                class="form-control" placeholder="Enter Emission Factor (N2O)"
+                                                class="form-control" placeholder="{{ __('carbon.enter_emission_factor_n2o') }}"
                                                 value="{{ $particulardatas->n_ef_value }}" step="0.01">
                                             <span class="invalid-feedback" id="n_ef_value_error"></span>
                                         </div>
@@ -200,9 +200,9 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Database Details</label>
+                                            <label class="form-label require">{{ __('carbon.database_details') }}</label>
                                             <input type="text" name="db_value" id="db_value"
-                                                class="form-control" placeholder="Enter Database Details"
+                                                class="form-control" placeholder="{{ __('carbon.enter_database_details') }}"
                                                 value="{{ $particulardatas->db_value }}">
                                             <span class="invalid-feedback" id="db_value_error"></span>
                                         </div>
@@ -210,9 +210,9 @@
 
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Activity Details</label>
+                                            <label class="form-label require">{{ __('carbon.activity_details') }}</label>
                                             <input type="text" name="activity_value" id="activity_value"
-                                                class="form-control" placeholder="Enter Activity Details"
+                                                class="form-control" placeholder="{{ __('carbon.enter_activity_details') }}"
                                                 value="{{ $particulardatas->activity_value }}">
                                             <span class="invalid-feedback" id="activity_value_error"></span>
                                         </div>
@@ -220,9 +220,9 @@
 
                                     <div class="col-md-12 mb-3">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Note</label>
+                                            <label class="form-label require">{{ __('carbon.note') }}</label>
                                             <textarea name="description" cols="40" rows="3" id="description"
-                                                placeholder="Description" class="form-control" minlength="3">{{ $particulardatas->description }}</textarea>
+                                                placeholder="{{ __('carbon.enter_note') }}" class="form-control" minlength="3">{{ $particulardatas->description }}</textarea>
                                             <span class="invalid-feedback" id="description_error"></span>
                                         </div>
                                     </div>
@@ -251,11 +251,11 @@
 <script type="text/javascript" nonce="projectcab">
     jQuery.validator.addMethod("firstcharletter", function(value, element) {
         return this.optional(element) || /^[A-Za-z]/.test(value);
-    }, "First character must be a letter");
+    }, "{{ __('carbon.first_char_letter') }}");
 
     jQuery.validator.addMethod("noInitialSpaces", function(value, element) {
         return this.optional(element) || !/^\s{1,3}/.test(value);
-    }, "First 3 characters should not be spaces");
+    }, "{{ __('carbon.no_initial_spaces') }}");
 
     var selectedCategoryId, selectedSubcategoryId, selectedSubcategoryDataId, selectedCountryId, selectedLocationId;
 
@@ -268,39 +268,12 @@
             $('.mt-gj-field').hide();
             $('.usd-field').hide();
 
-            // $('#mt_value').rules('remove', 'required');
-            // $('#gj_value').rules('remove', 'required');
-            // $('#usd_value').rules('remove', 'required');
-
             if (uomValue == '9') {
                 $('.mt-gj-field').show();
                 $('.usd-field').hide();
-
-                // $('#mt_value').rules('add', {
-                // 	required: true,
-                // 	messages: {
-                // 		required: 'MT Conversion Factor is required',
-                // 	},
-                // });
-
-                // $('#gj_value').rules('add', {
-                // 	required: true,
-                // 	messages: {
-                // 		required: 'GJ Conversion Factor is required',
-                // 	},
-                // });
-
             } else if (uomValue == '5') {
                 $('.usd-field').show();
                 $('.mt-gj-field').hide();
-
-                // $('#usd_value').rules('add', {
-                // 	required: true,
-                // 	messages: {
-                // 		required: 'USD Conversion Factor is required',
-                // 	},
-                // });
-
             } else {
                 $('.mt-gj-field').hide();
                 $('.usd-field').hide();
@@ -362,7 +335,7 @@
                         type: "post",
                         data: {
                             subcategorydata: function() {
-                                return $('#subcategorydata').val(); // FIXED: Use specific selector instead of $(this)
+                                return $('#subcategorydata').val();
                             },
                             category: function() {
                                 return $('#category').val();
@@ -376,8 +349,6 @@
                             id: function() {
                                 return $('#id').val();
                             },
-
-
                             _token: "{{ csrf_token() }}"
                         }
                     }
@@ -418,55 +389,55 @@
             },
             messages: {
                 category: {
-                    required: "Category is required"
+                    required: "{{ __('carbon.category_required') }}"
                 },
                 subcategory: {
-                    required: "Sub Category is required"
+                    required: "{{ __('carbon.sub_category_required') }}"
                 },
                 subcategorydata: {
-                    required: "Sub Category Data is required"
+                    required: "{{ __('carbon.sub_category_data_required') }}"
                 },
                 country: {
-                    required: "Country is required"
+                    required: "{{ __('carbon.country_required') }}"
                 },
                 location: {
-                    required: "Location is required"
+                    required: "{{ __('carbon.location_required') }}"
                 },
                 particular: {
-                    required: "Particular name is required",
-                    minlength: "Minimum 3 characters required",
-                    remote: "Particular already exists"
+                    required: "{{ __('carbon.particular_required') }}",
+                    minlength: "{{ __('common.validate_min_length') }}",
+                    remote: "{{ __('carbon.particular_already_exists') }}"
 
                 },
                 uom: {
-                    required: "UOM is required"
+                    required: "{{ __('carbon.uom_required') }}"
                 },
                 ef_value: {
-                    required: "Emission Factor (CO2) is required",
-                    number: "Please enter a valid number",
-                    min: "Value cannot be negative"
+                    required: "{{ __('carbon.emission_factor_co2_required') }}",
+                    number: "{{ __('carbon.enter_valid_number') }}",
+                    min: "{{ __('carbon.value_cannot_negative') }}"
                 },
                 ch_ef_value: {
-                    required: "Emission Factor (CH4) is required",
-                    number: "Please enter a valid number",
-                    min: "Value cannot be negative"
+                    required: "{{ __('carbon.emission_factor_ch4_required') }}",
+                    number: "{{ __('carbon.enter_valid_number') }}",
+                    min: "{{ __('carbon.value_cannot_negative') }}"
                 },
                 n_ef_value: {
-                    required: "Emission Factor (N2O) is required",
-                    number: "Please enter a valid number",
-                    min: "Value cannot be negative"
+                    required: "{{ __('carbon.emission_factor_n2o_required') }}",
+                    number: "{{ __('carbon.enter_valid_number') }}",
+                    min: "{{ __('carbon.value_cannot_negative') }}"
                 },
                 db_value: {
-                    required: "Database details is required",
-                    minlength: "Minimum 2 characters required"
+                    required: "{{ __('carbon.database_details_required') }}",
+                    minlength: "{{ __('common.validate_min_length') }}"
                 },
                 activity_value: {
-                    required: "Activity details is required",
-                    minlength: "Minimum 2 characters required"
+                    required: "{{ __('carbon.activity_details_required') }}",
+                    minlength: "{{ __('common.validate_min_length') }}"
                 },
                 description: {
-                    required: "Note is required",
-                    minlength: "Minimum 3 characters required"
+                    required: "{{ __('carbon.note_required') }}",
+                    minlength: "{{ __('common.validate_min_length') }}"
                 }
             },
             errorElement: 'span',
@@ -514,7 +485,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#subcategory').empty().append(
-                        '<option value="">Select Sub Category</option>');
+                        '<option value="">{{ __('carbon.select_sub_category') }}</option>');
 
                     if (data.subcategoryList && data.subcategoryList.length > 0) {
                         $.each(data.subcategoryList, function(key, value) {
@@ -532,7 +503,7 @@
                 },
                 error: function(xhr) {
                     console.log('Error:', xhr);
-                    alert('Error fetching subcategories. Please try again.');
+                    alert('{{ __('carbon.fetch_error_subcategories') }}');
                 }
             });
         }
@@ -546,11 +517,10 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#subcategorydata').empty().append(
-                        '<option value="">Select Sub Category Data</option>');
+                        '<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
 
                     if (data.subcategorydataList && data.subcategorydataList.length > 0) {
                         $.each(data.subcategorydataList, function(key, value) {
-                            // Use global selectedSubcategoryDataId for comparison
                             var selected = (selectedSubcategoryDataId && value.id == selectedSubcategoryDataId) ? 'selected' : '';
                             $('#subcategorydata').append('<option value="' + value.id + '" ' + selected + '>' +
                                 value.subcategorydata + '</option>');
@@ -561,11 +531,11 @@
                 },
                 error: function(xhr) {
                     console.log('Error:', xhr);
-                    alert('Error fetching subcategory data. Please try again.');
+                    alert('{{ __('carbon.fetch_error_subcategories') }}');
                 }
             });
         } else {
-            $('#subcategorydata').empty().append('<option value="">Select Sub Category Data</option>');
+            $('#subcategorydata').empty().append('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
         }
     }
 
@@ -577,7 +547,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#location').empty().append(
-                        '<option value="">Select Location</option>');
+                        '<option value="">{{ __('carbon.select_location') }}</option>');
 
                     if (data.countryList && data.countryList.length > 0) {
                         $.each(data.countryList, function(key, value) {
@@ -591,18 +561,18 @@
                 },
                 error: function(xhr) {
                     console.log('Error:', xhr);
-                    alert('Error fetching locations. Please try again.');
+                    alert('{{ __('carbon.fetch_error_location') }}');
                 }
             });
         } else {
-            $('#location').empty().append('<option value="">Select Location</option>');
+            $('#location').empty().append('<option value="">{{ __('carbon.select_location') }}</option>');
         }
     }
 
     $(document).on('change', '#category', function() {
         var categoryId = $(this).val();
-        $('#subcategory').empty().append('<option value="">Select Sub Category</option>');
-        $('#subcategorydata').empty().append('<option value="">Select Sub Category Data</option>');
+        $('#subcategory').empty().append('<option value="">{{ __('carbon.select_sub_category') }}</option>');
+        $('#subcategorydata').empty().append('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
         if (categoryId) {
             loadSubCategories(categoryId);
         }
@@ -613,7 +583,7 @@
         if (subcategoryId) {
             loadSubCategoryData(subcategoryId);
         } else {
-            $('#subcategorydata').empty().append('<option value="">Select Sub Category Data</option>');
+            $('#subcategorydata').empty().append('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
         }
     });
 
@@ -622,7 +592,7 @@
         if (countryId) {
             loadLocations(countryId);
         } else {
-            $('#location').empty().append('<option value="">Select Location</option>');
+            $('#location').empty().append('<option value="">{{ __('carbon.select_location') }}</option>');
         }
     });
 </script>

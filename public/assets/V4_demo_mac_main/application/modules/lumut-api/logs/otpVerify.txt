@@ -1,5 +1,0 @@
-{
-    "eotp": "907025",
-    "mail": "arunardhas@gmail.com",
-    "userid": "76"
-}

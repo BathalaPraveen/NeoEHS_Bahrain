@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Chemicals;
+
 use Illuminate\Support\Facades\Session;
 use DateTime;
 use Response;
@@ -23,6 +25,7 @@ use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
+
 class Chem_Issue_Controller extends Controller
 {
     private $stock;
@@ -52,7 +55,7 @@ class Chem_Issue_Controller extends Controller
         $this->issue_details = new Chem_Issue_Model();
         $this->employee = new Employee();
     }
-  public function issue_list(Request $request)
+    public function issue_list(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -81,7 +84,7 @@ class Chem_Issue_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -94,7 +97,7 @@ class Chem_Issue_Controller extends Controller
                 'locationList' => $locationList,
                 'unitList' => $unitList,
                 'month' => $request->get('month'),
-                'employeeList'=>$employeeList,
+                'employeeList' => $employeeList,
                 'categories' => $category,
                 'company' => $request->get('company'),
                 'location' => $request->get('location'),
@@ -150,15 +153,15 @@ class Chem_Issue_Controller extends Controller
         $id = $request->subcatId;
         $chemical = $this->equip_details
             ->select(
-                CHE_DETAILS.'.*',
+                CHE_DETAILS . '.*',
                 'ch.chemical',
                 'ch.chemical_filepath',
                 's.company_name'
             )
-            ->leftJoin(CHE_SUP .' as s', CHE_DETAILS.'.fk_supplier_id', '=', 's.id')
-            ->leftJoin(CHE_CHEM .' as ch', CHE_DETAILS.'.fk_chem_id', '=', 'ch.id')
-            ->where(CHE_DETAILS.'.chemical_status', '1')
-            ->where(CHE_DETAILS.'.fk_subcat_id', $id)
+            ->leftJoin(CHE_SUP . ' as s', CHE_DETAILS . '.fk_supplier_id', '=', 's.id')
+            ->leftJoin(CHE_CHEM . ' as ch', CHE_DETAILS . '.fk_chem_id', '=', 'ch.id')
+            ->where(CHE_DETAILS . '.chemical_status', '1')
+            ->where(CHE_DETAILS . '.fk_subcat_id', $id)
             ->get();
         return response()->json($chemical);
     }
@@ -171,9 +174,9 @@ class Chem_Issue_Controller extends Controller
                 'subcategory.*' => 'required',
             ];
             $messages = [
-                'chemical.*.required' => 'Chemical is required.',
-                'category.*.required' => 'Category is required.',
-                'subcategory.*.required' => 'Subcategory is required.',
+                'chemical.*.required' => __('chemical.chem_req'),
+                'category.*.required' =>__('chemical.cat_req'),
+                'subcategory.*.required' => __('chemical.subcatreq'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -181,16 +184,16 @@ class Chem_Issue_Controller extends Controller
             }
             try {
                 $storeIssuedata = $this->issue_details->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('chemical/issue/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/issue/list'));
         }
     }
@@ -199,19 +202,19 @@ class Chem_Issue_Controller extends Controller
         try {
             $allData = $this->issue_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __("common.emp_name"),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Chemical Name",
-                "Created Date",
+                __('chemical.cat'),
+                __('chemical.subcat'),
+                __('chemical.chemical'),
+                __('common.created_date'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -229,7 +232,7 @@ class Chem_Issue_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Chemical Issue Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.issue_pdf') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -243,24 +246,24 @@ class Chem_Issue_Controller extends Controller
         try {
             $allData = $this->issue_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error',  __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __("common.emp_name"),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Chemical Name",
-                "Created Date",
+                __('chemical.cat'),
+                __('chemical.subcat'),
+                __('chemical.chemical'),
+                __('common.created_date'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Chemical Issue Details",
+                'pagetitle' => __('chemical.cehmi_issue_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -271,7 +274,7 @@ class Chem_Issue_Controller extends Controller
             $view = view('chemical.issue.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Chemical_Issue_Details.pdf";
+            $filename = __('chemical.issue_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -295,8 +298,8 @@ class Chem_Issue_Controller extends Controller
             $listissuedata = $this->issue_details->getissuedata($emp_id);
             $catIds = $listissuedata->pluck('cat_id')->unique()->toArray();
             $subcatIds = $listissuedata->pluck('subcat_id')->unique()->toArray();
-            $catname=$this->category->getcatdata($catIds);
-            $subcatname=$this->subcategory->getsubcatdata($subcatIds);
+            $catname = $this->category->getcatdata($catIds);
+            $subcatname = $this->subcategory->getsubcatdata($subcatIds);
             $viewechemdata = $this->issue_details->getChemicals($emp_id);
             $data = array(
                 'listissuedata' => $listissuedata,
@@ -310,22 +313,22 @@ class Chem_Issue_Controller extends Controller
             report($error->getMessage());
         }
     }
-public function Pdf(Request $request)
+    public function Pdf(Request $request)
     {
         try {
             $emp_id = decryptId($request->emp_id);
             $listissuedata = $this->issue_details->getissuedata($emp_id);
             $catIds = $listissuedata->pluck('cat_id')->unique()->toArray();
             $subcatIds = $listissuedata->pluck('subcat_id')->unique()->toArray();
-            $catname=$this->category->getcatdata($catIds);
-            $subcatname=$this->subcategory->getsubcatdata($subcatIds);
+            $catname = $this->category->getcatdata($catIds);
+            $subcatname = $this->subcategory->getsubcatdata($subcatIds);
             $viewechemdata = $this->issue_details->getChemicals($emp_id);
             $data = array(
-               'listissuedata' => $listissuedata,
+                'listissuedata' => $listissuedata,
                 'viewechemdata' => $viewechemdata,
                 'catname' => $catname ?? null,
                 'subcatname' => $subcatname ?? null,
-                'pagetitle' => 'Issued Chemical Details',
+                'pagetitle' => __('chemical.cehmi_issue_details'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -334,7 +337,7 @@ public function Pdf(Request $request)
             $view = view('chemical.issue.action_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Issued_Chemical_Details.pdf";
+            $filename = __('chemical.issue_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

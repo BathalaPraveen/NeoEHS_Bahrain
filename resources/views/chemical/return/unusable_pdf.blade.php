@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Chemical Return PDF')
+@section('title', __('chemical.unusable_pdf'))
 <style>
     @page {
         margin-bottom: 80px;
@@ -84,14 +84,14 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    UNUSABLE CHEMICAL DETAILS
+                    {{ __('chemical.unusable_chem_details') }}
                 </td>
             </tr>
         </table>
         <table class="info-table">
             <tr>
                 <td colspan="4" class="section-header">
-                    Basic Details
+                    {{ __('common.basic_detail') }}
                 </td>
             </tr>
             <tr>
@@ -107,16 +107,16 @@
                 <td class="value-cell"> {{ getDepartment($listunusabledata[0]->fk_department_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Employee Name</td>
+                <td class="label-cell">{{ __('common.emp_name') }}</td>
                 <td class="full-value-cell" colspan="4"> {{ getUsername($listunusabledata[0]->emp_id) }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Category</td>
+                <td class="label-cell">{{ __('chemical.cat') }}</td>
                 <td class="full-value-cell" colspan="4">
                     {{ !empty($category_name->category) ? $category_name->category : '-' }}</td>
             </tr>
             <tr>
-                <td class="label-cell">Subcategory</td>
+                <td class="label-cell">{{ __('chemical.subcat') }}</td>
                 <td class="full-value-cell" colspan="4">
                     {{ !empty($subcategory_name->subcategory) ? $subcategory_name->subcategory : '-' }} </td>
             </tr>
@@ -124,15 +124,15 @@
         <table class="info-table">
             <tr>
                 <td colspan="5" class="section-header">
-                    Issued Chemical Details
+                    {{ __('chemical.chem_details') }}
                 </td>
             </tr>
             <thead style="background-color: #f2f2f2; text-align: center;">
                 <tr>
-                    <th>Chemical Name</th>
-                    <th>Chemical Image</th>
-                    <th>Returned Quantity(Liters)</th>
-                    <th>Returned Date</th>
+                    <th>{{ __('chemical.chemical') }}</th>
+                    <th>{{ __('chemical.chem_img') }}</th>
+                    <th>{{ __('chemical.return_quantity') }}</th>
+                    <th>{{ __('chemical.return_date') }}</th>
                 </tr>
             </thead>
             @if (!empty($viewchemdata) && count($viewchemdata))
@@ -159,7 +159,8 @@
                 @endforeach
             @else
                 <tr>
-                    <td colspan="4" style="text-align: center; padding: 10px; border: 1px solid #ddd;">No data found</td>
+                    <td colspan="4" style="text-align: center; padding: 10px; border: 1px solid #ddd;">
+                        {{ __('common.nodata') }}</td>
                 </tr>
             @endif
         </table>

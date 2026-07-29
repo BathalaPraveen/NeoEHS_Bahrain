@@ -1,5 +1,0 @@
-{
-    "atar_id": "",
-    "user_id": "70",
-    "user_type_id": "11"
-}

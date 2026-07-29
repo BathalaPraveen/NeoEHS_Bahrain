@@ -61,15 +61,15 @@ class Safety_Ppe_Main_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('safety/ppe/stock/edit/' . encryptId($row->stock_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/ppe/stock/edit/' . encryptId($row->stock_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('safety/ppe/stock/view/' . encryptId($row->stock_id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('safety/ppe/stock/view/' . encryptId($row->stock_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->stock_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->stock_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -81,7 +81,7 @@ class Safety_Ppe_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -179,17 +179,17 @@ class Safety_Ppe_Main_Controller extends Controller
                 'expiry_date.*' => 'required|date'
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
-                'supplier' => 'Supplier is required',
-                'equipment.*.required' => 'Equipment is required.',
-                'category.*.required' => 'Category is required.',
-                'subcategory.*.required' => 'Subcategory is required.',
-                'quantity.*.required' => 'Quantity is required.',
-                'purchase_date.*.required' => 'Purchase date is required.',
-                'expiry_date.*.required' => 'Expiry date is required.',
+                'cont_company.required' => __('safety_ppe.company_name_required'),
+                'cont_location.required' => __('safety_ppe.location_name_required'),
+                'cont_unit.required' => __('safety_ppe.unit_name_required'),
+                'cont_dept.required' => __('safety_ppe.department_name_required'),
+                'supplier' => __('safety_ppe.supplier_required'),
+                'equipment.*.required' => __('safety_ppe.equipment_required'),
+                'category.*.required' => __('safety_ppe.category_required'),
+                'subcategory.*.required' => __('safety_ppe.subcategory_required'),
+                'quantity.*.required' => __('safety_ppe.quantity_required'),
+                'purchase_date.*.required' => __('safety_ppe.purchase_date_required'),
+                'expiry_date.*.required' => __('safety_ppe.expiry_date_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -199,16 +199,16 @@ class Safety_Ppe_Main_Controller extends Controller
                 $storedata = $this->stock->store();
                 $stock_id = $storedata->id;
                 $eq_storedata = $this->equip_details->store($stock_id);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('safety/ppe/stock'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/stock'));
         }
     }
@@ -299,12 +299,12 @@ class Safety_Ppe_Main_Controller extends Controller
                     $supplier_id
                 );
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('safety/ppe/stock'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('safety_ppe.something_went_wrong_try_again'));
             return redirect(admin_url('safety/ppe/stock'));
         }
     }
@@ -313,9 +313,9 @@ class Safety_Ppe_Main_Controller extends Controller
         try {
             $id = $request->id;
             $this->equip_details->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Equipment deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.equipment_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function view_stock(Request $request)
@@ -364,9 +364,9 @@ class Safety_Ppe_Main_Controller extends Controller
             $id = decryptId($request->id);
             $this->stock->deleterecord($id);
             $this->equip_details->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Safety Equipment deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.safety_equipment_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
   public function stock_exportPdf(Request $request)
@@ -374,24 +374,24 @@ class Safety_Ppe_Main_Controller extends Controller
         try {
             $allData = $this->supplier->stock_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier ID',
+                __('common.sno'),
+                __('safety_ppe.supplier_id'),
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Supplier Name',
-                'Email ID',
-                'Phone Number',
-                'Created Date',
+                __('safety_ppe.supplier_name'),
+                __('safety_ppe.email_id'),
+                __('common.ph_num'),
+                __('common.created_date'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Safety/PPE Equipment Report",
+                'pagetitle' => __('safety_ppe.equipment_report_pdf_title'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -402,7 +402,7 @@ class Safety_Ppe_Main_Controller extends Controller
             $view = view('safety.stock.stock_export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Safety/PPE Equipment.pdf";
+            $filename = __('safety_ppe.equipment_report_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -414,19 +414,19 @@ class Safety_Ppe_Main_Controller extends Controller
         try {
             $allData = $this->supplier->stock_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier ID',
+                __('common.sno'),
+                __('safety_ppe.supplier_id'),
                 __('common.company_name'),
                 __("common.loc_name"),
                 __("common.unit_name"),
                 __("common.dept_name"),
-                'Supplier Name',
-                'Email ID',
-                'Phone Number',
-                'Created Date',
+                __('safety_ppe.supplier_name'),
+                __('safety_ppe.email_id'),
+                __('common.ph_num'),
+                __('common.created_date'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -444,7 +444,7 @@ class Safety_Ppe_Main_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Safety Equipment.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.stock_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -471,15 +471,15 @@ class Safety_Ppe_Main_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('safety/ppe/stock/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/ppe/stock/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= ' <a href="' . admin_url('safety/ppe/stock/view/' . encryptId($row->id)) . '" class="" title="View">
+                                $btn .= ' <a href="' . admin_url('safety/ppe/stock/view/' . encryptId($row->id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete3" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete3" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -491,7 +491,7 @@ class Safety_Ppe_Main_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -527,17 +527,17 @@ class Safety_Ppe_Main_Controller extends Controller
         try {
             $allData = $this->equip_details->equip_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier Name',
-                'Category Nmae',
-                'SubCategory Name',
-                'Equipment Name',
-                'Total Quantity',
-                'Purchase Date',
-                'Expiry Date',
+                __('common.sno'),
+                __('safety_ppe.supplier_name'),
+                __('safety_ppe.category'),
+                __('safety_ppe.subcategory_name'),
+                __('safety_ppe.equipment_name'),
+                __('safety_ppe.total_quantity'),
+                __('safety_ppe.purchase_date'),
+                __('safety_ppe.expiry_date'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -553,7 +553,7 @@ class Safety_Ppe_Main_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Safety Equipment.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.stock_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -567,22 +567,22 @@ class Safety_Ppe_Main_Controller extends Controller
         try {
             $allData = $this->equip_details->equip_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
-                'S.No',
-                'Supplier Name',
-                'Category Nmae',
-                'SubCategory Name',
-                'Equipment Name',
-                'Total Quantity',
-                'Purchase Date',
-                'Expiry Date',
+                __('common.sno'),
+                __('safety_ppe.supplier_name'),
+                __('safety_ppe.category'),
+                __('safety_ppe.subcategory_name'),
+                __('safety_ppe.equipment_name'),
+                __('safety_ppe.total_quantity'),
+                __('safety_ppe.purchase_date'),
+                __('safety_ppe.expiry_date'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Safety/PPE Equipment Report",
+                'pagetitle' => __('safety_ppe.equipment_report_pdf_title'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -593,7 +593,7 @@ class Safety_Ppe_Main_Controller extends Controller
             $view = view('safety.stock.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Safety/PPE Equipment.pdf";
+            $filename = __('safety_ppe.equipment_report_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
