@@ -1,15 +1,11 @@
 @if(!empty($reportData))
-
 @php
     $totalEmission = $reportData['net_emission'] ?? 0;
     $totalProduction = $reportData['total_production'] ?? 0;
     $intensity = $reportData['intensity'] ?? 0;
-
     $year = request('start_date');
 @endphp
-
 <div class="row g-3">
-
     <!-- Net Emission -->
     <div class="col-md-4">
         <div class="card report-card shadow-sm">
@@ -25,7 +21,6 @@
             </div>
         </div>
     </div>
-
     <!-- Production -->
     <div class="col-md-4">
         <div class="card report-card shadow-sm">
@@ -41,7 +36,6 @@
             </div>
         </div>
     </div>
-
     <!-- Intensity -->
     <div class="col-md-4">
         <div class="card report-card shadow-sm">
@@ -57,20 +51,16 @@
             </div>
         </div>
     </div>
-
 </div>
-
 <!-- Classic Table (Below Cards) -->
 <div class="table-responsive mt-4">
     <table class="table table-bordered modern-table">
-
         <thead>
             <tr>
                 <th>{{ __('common.data') }}</th>
                 <th>{{ __('carbon.fy') }} {{ $year }} - {{ $year + 1 }}</th>
             </tr>
         </thead>
-
         <tbody>
             <tr>
                 <td>{{ __('carbon.net_emission') }}</td>
@@ -85,14 +75,11 @@
                 <td>{{ number_format($intensity, 2) }}</td>
             </tr>
         </tbody>
-
     </table>
 </div>
-
 @else
     <div class="text-center text-danger">{{ __('common.no_data_found') }}</div>
 @endif
-
 <style>
 .report-card {
     border-radius: 15px;
@@ -101,13 +88,11 @@
     background: #ffffff;
     color: #212529 !important;
 }
-
 /* Fix only text */
 .report-card h6,
 .report-card small {
     color: #212529 !important;
 }
-
 /* Optional better gray */
 .report-card small {
     color: #6c757d !important;
@@ -115,7 +100,6 @@
 .report-card:hover {
     transform: translateY(-5px);
 }
-
 .icon-box {
     width: 50px;
     height: 50px;
@@ -127,22 +111,18 @@
     justify-content: center;
     font-size: 20px;
 }
-
 .bg-primary { background: #4e73df; }
 .bg-success { background: #1cc88a; }
 .bg-danger  { background: #e74a3b; }
-
 .modern-table {
     border-radius: 10px;
     overflow: hidden;
 }
-
 .modern-table th {
     background: #4e73df;
     color: #fff;
     text-align: center;
 }
-
 .modern-table td {
     text-align: center;
     font-weight: 500;

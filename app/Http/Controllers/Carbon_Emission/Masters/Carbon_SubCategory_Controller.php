@@ -28,7 +28,7 @@ class Carbon_SubCategory_Controller extends Controller
                 try {
                     $data = $this->Carbon_Subcat->list();
                     $datatables = Datatables::of($data['data'])
-                       ->addIndexColumn()
+                        ->addIndexColumn()
                         ->addColumn('created_date', function ($row) {
                             return Displaydateformat($row->created_at);
                         })

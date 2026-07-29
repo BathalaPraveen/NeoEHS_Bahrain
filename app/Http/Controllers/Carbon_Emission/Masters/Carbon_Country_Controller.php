@@ -20,7 +20,7 @@ class Carbon_Country_Controller extends Controller
     {
         $this->carbon_country = new Carbon_Country_Model;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -197,7 +197,7 @@ class Carbon_Country_Controller extends Controller
             report($ex);
         }
     }
-      public function Uniquecheck(Request $request)
+    public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $country = $request->country;

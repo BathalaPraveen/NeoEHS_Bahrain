@@ -2,161 +2,156 @@
 @section('title', __('carbon.usage_list'))
 @section('pageurl', admin_url('carbon/usage/list'))
 @section('content')
-
-<div class="main-content app-content">
-    <div class="container-fluid">
-
-        {{-- Breadcrumb --}}
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.usage') }}</li>
-                </ol>
-            </nav>
-        </div>
-
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
-
-                    {{-- Header --}}
-                    <div class="card-header">
-                        <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">{{ __('carbon.usage_list') }}</h5>
-                            <div class="ms-auto">
-                                <x-button-filter dataId="" class="search" href=""
-                                            style="margin-right: 2px;"></x-button-filter>
-                                <x-button-add href="{{ admin_url('carbon/usage/add') }}" dataId=""
-                                    class=""></x-button-add>
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            {{-- Breadcrumb --}}
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.usage') }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
+                        {{-- Header --}}
+                        <div class="card-header">
+                            <div class="d-lg-flex align-items-center gap-3">
+                                <h5 class="card-title">{{ __('carbon.usage_list') }}</h5>
+                                <div class="ms-auto">
+                                    <x-button-filter dataId="" class="search" href=""
+                                        style="margin-right: 2px;"></x-button-filter>
+                                    <x-button-add href="{{ admin_url('carbon/usage/add') }}" dataId=""
+                                        class=""></x-button-add>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                     <input type="hidden" class="" name="dashboard_year" id="dashboard_year"
-                                value="{{ $dashboardyear }}">
-                    <input type="hidden" class="" name="dashboard_category" id="dashboard_category"
-                                value="{{ $dashboardcategory }}">
-                    <input type="hidden" class="" name="dashboard_location" id="dashboard_location"
-                                value="{{ $dashboardlocation }}">
-                    <div class="card">
-                        <div id="search" class="collapse">
-                            <form action="" id="formsearch" class="filter_form">
-                                <div class="card-body">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-4 mb-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label ">{{ __('carbon.category') }}</label>
-                                                    <select name="category" id="category" class="form-control select2"
-                                                        style="width: 100%">
-                                                        <option value="">{{ __('carbon.select_category') }}
-                                                        </option>
-                                                        @foreach ($categoryList as $category)
-                                                            <option value="{{ $category->id }}">
-                                                                {{ $category->category }}
+                        <input type="hidden" class="" name="dashboard_year" id="dashboard_year"
+                            value="{{ $dashboardyear }}">
+                        <input type="hidden" class="" name="dashboard_category" id="dashboard_category"
+                            value="{{ $dashboardcategory }}">
+                        <input type="hidden" class="" name="dashboard_location" id="dashboard_location"
+                            value="{{ $dashboardlocation }}">
+                        <div class="card">
+                            <div id="search" class="collapse">
+                                <form action="" id="formsearch" class="filter_form">
+                                    <div class="card-body">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-4 mb-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label ">{{ __('carbon.category') }}</label>
+                                                        <select name="category" id="category" class="form-control select2"
+                                                            style="width: 100%">
+                                                            <option value="">{{ __('carbon.select_category') }}
                                                             </option>
-                                                        @endforeach
-                                                    </select>
-                                                    <span class="text-danger category_error"
-                                                        style="font-size: 12px;"></span>
+                                                            @foreach ($categoryList as $category)
+                                                                <option value="{{ $category->id }}">
+                                                                    {{ $category->category }}
+                                                                </option>
+                                                            @endforeach
+                                                        </select>
+                                                        <span class="text-danger category_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-4 mb-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label ">{{ __('carbon.subcategory') }}</label>
-                                                    <select name="subcategory" id="subcategory"
-                                                        class="form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('carbon.select_sub_category') }}
-                                                        </option>
-
-                                                    </select>
-                                                    <span class="text-danger subcategory_error"
-                                                        style="font-size: 12px;"></span>
+                                                <div class="col-md-4 mb-3">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label ">{{ __('carbon.subcategory') }}</label>
+                                                        <select name="subcategory" id="subcategory"
+                                                            class="form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('carbon.select_sub_category') }}
+                                                            </option>
+                                                        </select>
+                                                        <span class="text-danger subcategory_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-4 mb-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label ">{{ __('carbon.subcategory_data') }}</label>
-                                                    <select name="subcategorydata" id="subcategorydata"
-                                                        class="form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('carbon.select_sub_category_data') }}
-                                                        </option>
-
-                                                    </select>
-                                                    <span class="text-danger subcategorydata_error"
-                                                        style="font-size: 12px;"></span>
-
+                                                <div class="col-md-4 mb-3">
+                                                    <div class="form-group form-input">
+                                                        <label
+                                                            class="form-label ">{{ __('carbon.subcategory_data') }}</label>
+                                                        <select name="subcategorydata" id="subcategorydata"
+                                                            class="form-control select2" style="width: 100%">
+                                                            <option value="">
+                                                                {{ __('carbon.select_sub_category_data') }}
+                                                            </option>
+                                                        </select>
+                                                        <span class="text-danger subcategorydata_error"
+                                                            style="font-size: 12px;"></span>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-4 mb-2">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label ">{{ __('carbon.country') }}</label>
-                                                    <select name="country" id="country" class="form-control select2"
-                                                        style="width: 100%">
-                                                        <option value="">{{ __('carbon.select_country') }}</option>
-                                                        @foreach ($country as $cou)
-                                                            <option value="{{ encryptId($cou->id) }}">
-                                                                {{ $cou->country }}</option>
-                                                        @endforeach
-                                                    </select>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label ">{{ __('carbon.country') }}</label>
+                                                        <select name="country" id="country" class="form-control select2"
+                                                            style="width: 100%">
+                                                            <option value="">{{ __('carbon.select_country') }}
+                                                            </option>
+                                                            @foreach ($country as $cou)
+                                                                <option value="{{ encryptId($cou->id) }}">
+                                                                    {{ $cou->country }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-4 mb-2">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">{{ __('carbon.location_name') }}</label>
-                                                    <select name="carbon_location" id="carbon_location"
-                                                        class="form-control select2" style="width: 100%">
-                                                        <option value="">{{ __('carbon.select_location') }}</option>
-                                                    </select>
+                                                <div class="col-md-4 mb-2">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('carbon.location_name') }}</label>
+                                                        <select name="carbon_location" id="carbon_location"
+                                                            class="form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('carbon.select_location') }}
+                                                            </option>
+                                                        </select>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-3 mt-3">
-                                                <x-button-search></x-button-search>
-                                                <x-button-reset></x-button-reset>
+                                                <div class="col-md-3 mt-3">
+                                                    <x-button-search></x-button-search>
+                                                    <x-button-reset></x-button-reset>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </form>
-                            <hr>
-                        </div>
-                        <div class="card-body">
-                            {{-- Table --}}
-                            <div class="table-responsive">
-                                <table id="datatable-list"
-                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                    <thead class="thead-primary">
-                                        <tr>
-                                            <th>{{ __('common.sno') }}</th>
-                                            <th>{{ __('carbon.category') }}</th>
-                                            <th>{{ __('carbon.subcategory') }}</th>
-                                            <th>{{ __('carbon.subcategory_data') }}</th>
-                                            <th>{{ __('carbon.country') }}</th>
-                                            <th>{{ __('carbon.location') }}</th>
-                                            <th>{{ __('carbon.particular_name') }}</th>
-                                            <th>{{ __('carbon.usage_quantity') }}</th>
-                                            <th>{{ __('carbon.emission_factor') }}</th>
-                                            <th>{{ __('carbon.overall_result') }}</th>
-                                            <th>{{ __('carbon.year') }}</th>
-                                            <th>{{ __('carbon.reported_by') }}</th>
-                                            <th>{{ __('common.created_date') }}</th>
-                                            <th>{{ __('common.action') }}</th>
-                                        </tr>
-                                    </thead>
-                                </table>
+                                </form>
+                                <hr>
                             </div>
-
+                            <div class="card-body">
+                                {{-- Table --}}
+                                <div class="table-responsive">
+                                    <table id="datatable-list"
+                                        class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                        <thead class="thead-primary">
+                                            <tr>
+                                                <th>{{ __('common.sno') }}</th>
+                                                <th>{{ __('carbon.category') }}</th>
+                                                <th>{{ __('carbon.subcategory') }}</th>
+                                                <th>{{ __('carbon.subcategory_data') }}</th>
+                                                <th>{{ __('carbon.country') }}</th>
+                                                <th>{{ __('carbon.location') }}</th>
+                                                <th>{{ __('carbon.particular_name') }}</th>
+                                                <th>{{ __('carbon.usage_quantity') }}</th>
+                                                <th>{{ __('carbon.emission_factor') }}</th>
+                                                <th>{{ __('carbon.overall_result') }}</th>
+                                                <th>{{ __('carbon.year') }}</th>
+                                                <th>{{ __('carbon.reported_by') }}</th>
+                                                <th>{{ __('common.created_date') }}</th>
+                                                <th>{{ __('common.action') }}</th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
-</div>
 @stop
 @push('script')
     <script type="text/javascript">
@@ -185,11 +180,11 @@
                     }
                 });
             } else {
-                $('#subcategory').empty().append('<option value="">{{ __('carbon.select_sub_category') }}</option>');
+                $('#subcategory').empty().append(
+                    '<option value="">{{ __('carbon.select_sub_category') }}</option>');
                 $('#subcategory').trigger('change');
             }
         });
-
         $(document).on('change', '#subcategory', function() {
             var subcategoryId = $(this).val();
             if (subcategoryId) {
@@ -199,7 +194,8 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#subcategorydata').empty().append(
-                            '<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
+                            '<option value="">{{ __('carbon.select_sub_category_data') }}</option>'
+                            );
                         $.each(data.subcategorydataList, function(key, value) {
                             $('#subcategorydata').append('<option value="' + value.id + '">' +
                                 value
@@ -212,7 +208,8 @@
                     }
                 });
             } else {
-                $('#subcategorydata').empty().append('<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
+                $('#subcategorydata').empty().append(
+                    '<option value="">{{ __('carbon.select_sub_category_data') }}</option>');
                 $('#subcategorydata').trigger('change');
             }
         });
@@ -238,7 +235,8 @@
                     }
                 });
             } else {
-                $('#carbon_location').empty().append('<option value="">{{ __('carbon.select_location') }}</option>');
+                $('#carbon_location').empty().append(
+                    '<option value="">{{ __('carbon.select_location') }}</option>');
                 $('#carbon_location').trigger('change.');
             }
         });
@@ -314,7 +312,6 @@
                         data: 'particular',
                         name: 'particular',
                     },
-
                     {
                         data: 'usage_number',
                         name: 'usage_number',
@@ -327,11 +324,11 @@
                         data: 'overall_result',
                         name: 'overall_result',
                     },
-                     {
+                    {
                         data: 'month',
                         name: 'month',
                     },
-                     {
+                    {
                         data: 'reported_by',
                         name: 'reported_by',
                     },
@@ -344,7 +341,6 @@
                         name: 'action',
                         orderable: false,
                     },
-
                 ],
                 language: {
                     paginate: {
@@ -377,21 +373,24 @@
                                     var dashboard_year = $('#dashboard_year').val();
                                     var dashboard_category = $('#dashboard_category').val();
                                     var dashboard_location = $('#dashboard_location').val();
-
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('carbon/usage/export/pdf') }}" +
                                         '?search=' + encodeURIComponent(searchValue) +
                                         '&country=' + encodeURIComponent(country) +
-                                        '&carbon_location=' + encodeURIComponent(carbon_location) +
+                                        '&carbon_location=' + encodeURIComponent(
+                                            carbon_location) +
                                         '&category=' + encodeURIComponent(category) +
                                         '&subcategory=' + encodeURIComponent(subcategory) +
-                                        '&dashboard_year=' + encodeURIComponent(dashboard_year) +
-                                        '&dashboard_category=' + encodeURIComponent(dashboard_category) +
-                                        '&dashboard_location=' + encodeURIComponent(dashboard_location) +
-                                        '&subcategorydata=' + encodeURIComponent(subcategorydata);
+                                        '&dashboard_year=' + encodeURIComponent(
+                                        dashboard_year) +
+                                        '&dashboard_category=' + encodeURIComponent(
+                                            dashboard_category) +
+                                        '&dashboard_location=' + encodeURIComponent(
+                                            dashboard_location) +
+                                        '&subcategorydata=' + encodeURIComponent(
+                                            subcategorydata);
                                 }
                             },
                             {
@@ -412,14 +411,18 @@
                                         "{{ admin_url('carbon/usage/export/excel') }}" +
                                         '?search=' + encodeURIComponent(searchValue) +
                                         '&country=' + encodeURIComponent(country) +
-                                        '&carbon_location=' + encodeURIComponent(carbon_location) +
+                                        '&carbon_location=' + encodeURIComponent(
+                                            carbon_location) +
                                         '&category=' + encodeURIComponent(category) +
                                         '&subcategory=' + encodeURIComponent(subcategory) +
-                                        '&dashboard_year=' + encodeURIComponent(dashboard_year) +
-                                        '&dashboard_category=' + encodeURIComponent(dashboard_category) +
-                                        '&dashboard_location=' + encodeURIComponent(dashboard_location) +
-                                        '&subcategorydata=' + encodeURIComponent(subcategorydata);
-
+                                        '&dashboard_year=' + encodeURIComponent(
+                                        dashboard_year) +
+                                        '&dashboard_category=' + encodeURIComponent(
+                                            dashboard_category) +
+                                        '&dashboard_location=' + encodeURIComponent(
+                                            dashboard_location) +
+                                        '&subcategorydata=' + encodeURIComponent(
+                                            subcategorydata);
                                 }
                             },
                         ]
@@ -430,7 +433,6 @@
                     }
                 ],
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -439,7 +441,7 @@
                 $('.datatable-list').DataTable().draw();
             });
             $(document).on('click', '#resetform', function() {
-                 $('#formsearch .select2').val('');
+                $('#formsearch .select2').val('');
                 $('#start_date').val('');
                 $('#end_date').val('');
                 $('#formsearch .select2').trigger('change');

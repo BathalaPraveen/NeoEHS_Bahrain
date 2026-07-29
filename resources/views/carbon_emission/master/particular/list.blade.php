@@ -13,41 +13,34 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
     </style>
     <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -61,11 +54,9 @@
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
@@ -102,10 +93,8 @@
                 </div>
             </div>
         </div>
-
     </div>
 </div>
-
 @stop
 @push('script')
     <script type="text/javascript">
@@ -113,7 +102,6 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -244,9 +232,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

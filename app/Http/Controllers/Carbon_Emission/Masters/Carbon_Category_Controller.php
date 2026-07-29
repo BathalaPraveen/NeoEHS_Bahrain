@@ -20,7 +20,7 @@ class Carbon_Category_Controller extends Controller
     {
         $this->carbon_cat = new Carbon_Category_Master;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -197,7 +197,7 @@ class Carbon_Category_Controller extends Controller
             report($ex);
         }
     }
-      public function Uniquecheck(Request $request)
+    public function Uniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $category = $request->category;

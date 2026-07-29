@@ -2,10 +2,8 @@
 @section('title', __('carbon.production_list'))
 @section('pageurl', admin_url('carbon/production/list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -18,11 +16,9 @@
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
@@ -100,13 +96,11 @@
                                     </thead>
                                 </table>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 @stop
@@ -141,23 +135,18 @@
             }
         });
         var selectedyear = "{{ $production->year ?? '' }}";
-
         const startYear = 2017;
         const currentYear = new Date().getFullYear();
         const dropdown = document.getElementById('year');
-
         // Clear existing options except first
         dropdown.innerHTML = '<option value="" selected>{{ __('carbon.select_year') }}</option>';
-
         for (let year = startYear; year <= currentYear; year++) {
             const option = document.createElement('option');
             option.value = year;
             option.textContent = '{{ __('carbon.fy') }} ' + year + ' - ' + (year + 1);
-
             if (selectedyear && selectedyear == year) {
                 option.selected = true;
             }
-
             dropdown.appendChild(option);
         }
         $(function() {
@@ -256,7 +245,6 @@
                                     var carbon_location = $('#carbon_location').val();
                                     var year = $('#year').val();
                                     var dashboard_year = $('#dashboard_year').val();
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -285,7 +273,6 @@
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
                                         '&dashboard_year=' + encodeURIComponent(dashboard_year) +
                                         '&year=' + encodeURIComponent(year);
-
                                 }
                             },
                         ]
@@ -296,7 +283,6 @@
                     }
                 ],
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

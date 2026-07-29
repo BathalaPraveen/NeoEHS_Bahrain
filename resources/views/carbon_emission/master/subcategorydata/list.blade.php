@@ -13,95 +13,84 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
     </style>
     <div class="main-content app-content">
-    <div class="container-fluid">
-
-        {{-- Breadcrumb --}}
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
-                    <li class="breadcrumb-item">{{ __('carbon.master') }}</li>
-                    <li class="breadcrumb-item active">{{ __('carbon.subcategory_data_list') }}</li>
-                </ol>
-            </nav>
-        </div>
-
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
-
-                    {{-- Header --}}
-                    <div class="card-header">
-                        <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">{{ __('carbon.subcategory_data_list') }}</h5>
-                            <div class="ms-auto">
-                                <x-button-add href="{{ admin_url('carbon/subcatdata/add') }}" dataId=""
-                                    class=""></x-button-add>
+        <div class="container-fluid">
+            {{-- Breadcrumb --}}
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item">{{ __('carbon.master') }}</li>
+                        <li class="breadcrumb-item active">{{ __('carbon.subcategory_data_list') }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
+                        {{-- Header --}}
+                        <div class="card-header">
+                            <div class="d-lg-flex align-items-center gap-3">
+                                <h5 class="card-title">{{ __('carbon.subcategory_data_list') }}</h5>
+                                <div class="ms-auto">
+                                    <x-button-add href="{{ admin_url('carbon/subcatdata/add') }}" dataId=""
+                                        class=""></x-button-add>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card-body">
-                        {{-- Table --}}
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>{{ __('common.sno') }}</th>
-                                        <th>{{ __('carbon.category') }}</th>
-                                        <th>{{ __('carbon.subcategory') }}</th>
-                                        <th>{{ __('carbon.subcategory_data_name') }}</th>
-                                        <th>{{ __('common.created_date') }}</th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
+                        <div class="card-body">
+                            {{-- Table --}}
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('carbon.category') }}</th>
+                                            <th>{{ __('carbon.subcategory') }}</th>
+                                            <th>{{ __('carbon.subcategory_data_name') }}</th>
+                                            <th>{{ __('common.created_date') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
-</div>
-
 @stop
 @push('script')
     <script type="text/javascript">
@@ -109,7 +98,6 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -224,9 +212,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

@@ -2,62 +2,56 @@
 @section('title', __('carbon.location_list'))
 @section('pageurl', admin_url('carbon/location/list'))
 @section('content')
-
-<div class="main-content app-content">
-    <div class="container-fluid">
-
-        {{-- Breadcrumb --}}
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
-                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.location') }}</li>
-                </ol>
-            </nav>
-        </div>
-
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
-
-                    {{-- Header --}}
-                    <div class="card-header">
-                        <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">{{ __('carbon.location_list') }}</h5>
-                            <div class="ms-auto">
-                                <x-button-add href="{{ admin_url('carbon/location/add') }}" dataId=""
-                                    class=""></x-button-add>
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            {{-- Breadcrumb --}}
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.location') }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
+                        {{-- Header --}}
+                        <div class="card-header">
+                            <div class="d-lg-flex align-items-center gap-3">
+                                <h5 class="card-title">{{ __('carbon.location_list') }}</h5>
+                                <div class="ms-auto">
+                                    <x-button-add href="{{ admin_url('carbon/location/add') }}" dataId=""
+                                        class=""></x-button-add>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card-body">
-                        {{-- Table --}}
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>{{ __('common.sno') }}</th>
-                                        <th>{{ __('carbon.country') }}</th>
-                                        <th>{{ __('carbon.location') }}</th>
-                                        <th>{{ __('common.created_date') }}</th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                            </table>
+                        <div class="card-body">
+                            {{-- Table --}}
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('carbon.country') }}</th>
+                                            <th>{{ __('carbon.location') }}</th>
+                                            <th>{{ __('common.created_date') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
-</div>
 @stop
 @push('script')
     <script type="text/javascript">
@@ -172,9 +166,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

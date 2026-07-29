@@ -23,17 +23,14 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
                     <div class="card border-top border-0 border-4 border-primary">
-
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('carbon.particulars_add') }}</h5>
                                     </div>
@@ -71,7 +68,6 @@
                                             <select name="subcategory" id="subcategory"
                                                 class="form-control select2" style="width: 100%">
                                                 <option value="">{{ __('carbon.select_sub_category') }}</option>
-
                                             </select>
                                             <span class="text-danger subcategory_error"
                                                 style="font-size: 12px;"></span>
@@ -83,13 +79,10 @@
                                             <select name="subcategorydata" id="subcategorydata"
                                                 class="form-control select2" style="width: 100%">
                                                 <option value="">{{ __('carbon.select_sub_category_data') }}</option>
-
                                             </select>
                                             <span class="text-danger subcategorydata_error" style="font-size: 12px;"></span>
-
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.country') }}</label>
@@ -106,17 +99,14 @@
                                                 style="font-size: 12px;"></span>
                                         </div>
                                     </div>
-
                                     <div class="col-md-4 mb-3">
                                         <div class="form-group form-input">
                                             <label class="form-label require">{{ __('carbon.location_name') }}</label>
                                             <select name="location" id="location"
                                                 class="form-control select2" style="width: 100%">
                                                 <option value="">{{ __('carbon.select_location') }}</option>
-
                                             </select>
                                             <span class="text-danger location_error" style="font-size: 12px;"></span>
-
                                         </div>
                                     </div>
                                     <div class="col-md-4 mb-3">
@@ -140,7 +130,6 @@
                                                 @endforeach
                                             </select>
                                             <span class="text-danger uom_error" style="font-size: 12px;"></span>
-
                                         </div>
                                     </div>
                                     <div class="col-md-4 mb-3 mt-gj-field" style="display:none;">
@@ -214,8 +203,6 @@
                                             <span class="invalid-feedback" id="activity_value_error"></span>
                                         </div>
                                     </div>
-
-
                                 </div>
                                 <div class="row card-bottom d-flex">
                                     <div class="col-12 mt-2 mb-3 text-center">
@@ -244,13 +231,10 @@
             e.preventDefault();
             location.reload();
         });
-
         function toggleFields() {
             var uomValue = $('#uom').val();
-
             $('.mt-gj-field').hide();
             $('.usd-field').hide();
-
             if (uomValue == '6') {
                 $('.mt-gj-field').show();
                 $('.usd-field').hide();
@@ -262,9 +246,7 @@
                 $('.usd-field').hide();
             }
         }
-
         toggleFields();
-
         $('#uom').change(function() {
             toggleFields();
         });
@@ -358,8 +340,6 @@
                     required: "{{ __('carbon.particular_required') }}",
                     minlength: "{{ __('common.validate_min_length') }}",
                     remote: "{{ __('carbon.particular_already_exists') }}"
-
-
                 },
                 uom: {
                     required: "{{ __('carbon.uom_required') }}"
@@ -409,9 +389,7 @@
                 return false;
             }
         });
-
     });
-
     $(document).on('change', '#category', function() {
         var categoryId = $(this).val();
         if (categoryId) {
@@ -437,7 +415,6 @@
             $('#subcategory').trigger('change');
         }
     });
-
     $(document).on('change', '#subcategory', function() {
         var subcategoryId = $(this).val();
         if (subcategoryId) {

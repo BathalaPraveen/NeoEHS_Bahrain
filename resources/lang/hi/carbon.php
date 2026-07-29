@@ -1,5 +1,4 @@
 <?php
-
 return [
     'category' => 'श्रेणी',
     'category_list' => 'श्रेणी सूची',
@@ -13,23 +12,17 @@ return [
     'category_add_success' => 'श्रेणी सफलतापूर्वक जोड़ी गई',
     'category_update_success' => 'श्रेणी सफलतापूर्वक अपडेट की गई',
     'category_delete_success' => 'श्रेणी सफलतापूर्वक हटाई गई',
-
     'carbon_emission' => 'कार्बन उत्सर्जन',
     'master' => 'मास्टर',
-
     'export_pdf' => 'PDF निर्यात करें',
     'export_excel' => 'Excel निर्यात करें',
-
     'category_min_length' => 'न्यूनतम 3 वर्ण आवश्यक हैं',
     'category_max_length' => 'अधिकतम 100 वर्णों की अनुमति है',
     'category_pattern' => 'पहले तीन वर्ण अल्फ़ान्यूमेरिक होने चाहिए।',
-
     'showing_records' => '_TOTAL_ में से _START_ से _END_ रिकॉर्ड दिखाए जा रहे हैं',
     'showing_zero_records' => '0 में से 0 से 0 रिकॉर्ड दिखाए जा रहे हैं',
     'filtered_records' => '(_MAX_ कुल रिकॉर्ड में से फ़िल्टर किया गया)',
     'show_records' => ':count रिकॉर्ड दिखाएं',
-
-
     'country' => 'देश',
     'country_list' => 'देश सूची',
     'country_pdf' => 'देश PDF',
@@ -48,7 +41,6 @@ return [
     'enter_location' => 'स्थान दर्ज करें',
     'location_already_exists' => 'चयनित देश के लिए स्थान पहले से मौजूद है',
     'select_country' => 'देश चुनें',
-
     'particulars' => 'विवरण',
     'particulars_list' => 'विवरण सूची',
     'particulars_pdf' => 'विवरण PDF',
@@ -96,7 +88,6 @@ return [
     'fetch_error_location' => 'स्थान लाने में त्रुटि। कृपया पुनः प्रयास करें।',
     'emission' => 'उत्सर्जन',
     'db_details' => 'DB विवरण',
-
     'production' => 'उत्पादन',
     'production_list' => 'उत्पादन सूची',
     'production_pdf' => 'उत्पादन PDF',
@@ -111,7 +102,6 @@ return [
     'fetch_error_locations' => 'स्थान लाने में त्रुटि। कृपया पुनः प्रयास करें।',
     'location_required' => 'स्थान आवश्यक है',
     'fy' => 'वित्तीय वर्ष',
-
     'subcategory' => 'उप-श्रेणी',
     'subcategory_list' => 'उप-श्रेणी सूची',
     'subcategory_pdf' => 'उप-श्रेणी PDF',
@@ -130,7 +120,6 @@ return [
     'minimum_3_characters' => 'न्यूनतम 3 वर्ण',
     'maximum_20_characters' => 'अधिकतम 20 वर्ण',
     'add_more' => 'और जोड़ें',
-
     'subcategory_data' => 'उप-श्रेणी डेटा',
     'subcategory_data_list' => 'उप-श्रेणी डेटा सूची',
     'subcategory_data_pdf' => 'उप-श्रेणी डेटा PDF',
@@ -142,7 +131,6 @@ return [
     'subcategory_data_already_exists' => 'इस श्रेणी और उप-श्रेणी के लिए उप-श्रेणी डेटा पहले से मौजूद है',
     'at_least_one_subcategory_data' => 'कम से कम एक रिकॉर्ड मौजूद होना चाहिए',
     'delete_subcategory_data_confirm' => 'क्या आप इस उप-श्रेणी डेटा को हटाना चाहते हैं',
-
     'uom' => 'UOM',
     'uom_list' => 'UOM सूची',
     'uom_pdf' => 'UOM PDF',
@@ -154,8 +142,6 @@ return [
     'uom_already_exists' => 'UOM पहले से मौजूद है',
     'uom_pattern' => 'पहले दो वर्ण अल्फ़ान्यूमेरिक होने चाहिए।',
     'minimum_1_characters' => 'न्यूनतम 1 वर्ण आवश्यक है',
-
-
     'scope1_monthly_report' => 'स्कोप 1 मासिक रिपोर्ट',
     'particulars_tco2e' => 'विवरण (t CO₂e)',
     'apr' => 'अप्रैल',
@@ -203,11 +189,9 @@ return [
     'usage_quantity' => 'उपयोग मात्रा',
     'usage_quantity_required' => 'उपयोग मात्रा आवश्यक है',
     'negative_values_not_allowed' => 'नकारात्मक मान की अनुमति नहीं है',
-
     'mt_conversion' => 'MT रूपांतरण',
     'gj_conversion' => 'GJ रूपांतरण',
     'usd_conversion' => 'USD रूपांतरण',
-
     'select_particular' => 'विवरण चुनें',
     'error_fetching_subcategories' => 'उप-श्रेणियाँ लाने में त्रुटि। कृपया पुनः प्रयास करें।',
     'error_fetching_locations' => 'स्थान लाने में त्रुटि। कृपया पुनः प्रयास करें।',
@@ -280,7 +264,6 @@ return [
     'data' => 'डेटा',
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2_emission_intensity_report' => 'स्कोप 1 और स्कोप 2 उत्सर्जन तीव्रता रिपोर्ट',
-
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'स्कोप 1, स्कोप 2 और स्कोप 3 उत्सर्जन तीव्रता रिपोर्ट',
@@ -314,7 +297,6 @@ return [
     'value' => 'मान',
     'failed_load_data' => 'डेटा लोड करने में विफल',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
-
     'overall_location' => 'समग्र स्थान',
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
     'assign_policy' => 'नीति असाइन करें',
@@ -325,9 +307,7 @@ return [
     'uom_deleted_success_msg' => 'UOM सफलतापूर्वक हटाया गया',
     'lca_uom_details' => 'LCA UOM विवरण',
     'lca_uom_excel' => 'LCA UOM',
-
     // ===== LCA REPORT STRINGS (Add these to carbon.php) =====0........................................................................................................................................................................................................................................................................................
-
     'lca_report_deleted_success' => 'LCA रिपोर्ट सफलतापूर्वक हटाई गई',
     'lca_report_details' => 'LCA रिपोर्ट विवरण',
     'lca_report_excel' => 'LCA रिपोर्ट',
@@ -340,51 +320,43 @@ return [
     'category_details' => 'श्रेणी विवरण',
     'category_excel' => 'श्रेणी',
     'category_deleted_success' => 'श्रेणी सफलतापूर्वक हटाई गई',
-
     // ===== COUNTRY STRINGS (Add these to carbon.php) =====
     'country_details' => 'देश विवरण',
     'country_excel' => 'देश',
     'country_deleted_success' => 'देश सफलतापूर्वक हटाया गया',
-
     // ===== LOCATION STRINGS =====
-'location_details' => 'कार्बन स्थान विवरण',
-'location_excel' => 'कार्बन स्थान',
-'location_deleted_success' => 'स्थान सफलतापूर्वक हटाया गया',
-'location_pdf' => 'कार्बन स्थान PDF',
-
-// ===== PARTICULARS STRINGS =====
-'particular_details' => 'विवरण जानकारी',
-'particular_excel' => 'विवरण',
-'particular_pdf' => 'विवरण PDF',
-'particular_deleted_success' => 'विवरण सफलतापूर्वक हटाया गया',
-'max_50_characters' => 'अधिकतम 50 वर्णों की अनुमति है',
-// ===== PRODUCTION STRINGS =====
-'production_details' => 'कार्बन उत्पादन विवरण',
-'production_excel' => 'कार्बन उत्पादन',
-'production_deleted_success' => 'उत्पादन सफलतापूर्वक हटाया गया',
-
-// ===== SUBCATEGORY STRINGS =====
-'subcategory_details' => 'उप-श्रेणी विवरण',
-'subcategory_excel' => 'उप-श्रेणी',
-'subcategory_deleted_success' => 'उप-श्रेणी सफलतापूर्वक हटाई गई',
-
-
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-'subcategory_data_deleted_success' => 'उप-श्रेणी डेटा सफलतापूर्वक हटाया गया',
-'subcategory_data_details' => 'उप-श्रेणी डेटा विवरण',
-'subcategory_data_excel' => 'उप-श्रेणी डेटा',
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-// ===== UOM STRINGS (Add these to carbon.php) =====
-'uom_details' => 'UOM विवरण',
-'uom_excel' => 'UOM',
-'uom_deleted_success' => 'UOM सफलतापूर्वक हटाया गया',
-
-// ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
-'monthly_report' => 'मासिक रिपोर्ट',
-// ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
-'usage_excel' => 'कार्बन उपयोग',
-'usage_deleted_success' => 'उपयोग सफलतापूर्वक हटाया गया',
-'usage_quantity_must_be_number' => 'उपयोग मात्रा एक संख्या होनी चाहिए',
-'usage_quantity_cannot_negative' => 'उपयोग मात्रा नकारात्मक नहीं हो सकती',
-
+    'location_details' => 'कार्बन स्थान विवरण',
+    'location_excel' => 'कार्बन स्थान',
+    'location_deleted_success' => 'स्थान सफलतापूर्वक हटाया गया',
+    'location_pdf' => 'कार्बन स्थान PDF',
+    // ===== PARTICULARS STRINGS =====
+    'particular_details' => 'विवरण जानकारी',
+    'particular_excel' => 'विवरण',
+    'particular_pdf' => 'विवरण PDF',
+    'particular_deleted_success' => 'विवरण सफलतापूर्वक हटाया गया',
+    'max_50_characters' => 'अधिकतम 50 वर्णों की अनुमति है',
+    // ===== PRODUCTION STRINGS =====
+    'production_details' => 'कार्बन उत्पादन विवरण',
+    'production_excel' => 'कार्बन उत्पादन',
+    'production_deleted_success' => 'उत्पादन सफलतापूर्वक हटाया गया',
+    // ===== SUBCATEGORY STRINGS =====
+    'subcategory_details' => 'उप-श्रेणी विवरण',
+    'subcategory_excel' => 'उप-श्रेणी',
+    'subcategory_deleted_success' => 'उप-श्रेणी सफलतापूर्वक हटाई गई',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    'subcategory_data_deleted_success' => 'उप-श्रेणी डेटा सफलतापूर्वक हटाया गया',
+    'subcategory_data_details' => 'उप-श्रेणी डेटा विवरण',
+    'subcategory_data_excel' => 'उप-श्रेणी डेटा',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    // ===== UOM STRINGS (Add these to carbon.php) =====
+    'uom_details' => 'UOM विवरण',
+    'uom_excel' => 'UOM',
+    'uom_deleted_success' => 'UOM सफलतापूर्वक हटाया गया',
+    // ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
+    'monthly_report' => 'मासिक रिपोर्ट',
+    // ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
+    'usage_excel' => 'कार्बन उपयोग',
+    'usage_deleted_success' => 'उपयोग सफलतापूर्वक हटाया गया',
+    'usage_quantity_must_be_number' => 'उपयोग मात्रा एक संख्या होनी चाहिए',
+    'usage_quantity_cannot_negative' => 'उपयोग मात्रा नकारात्मक नहीं हो सकती',
 ];

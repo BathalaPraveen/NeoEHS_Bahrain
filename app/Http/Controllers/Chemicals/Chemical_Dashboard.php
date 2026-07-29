@@ -73,7 +73,12 @@ class Chemical_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $StockStatus = $this->stock->getStockcount(
-                $company_id, $location_id,$unit_id, $department_id, $start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'StockStatus' => $StockStatus,
@@ -93,7 +98,12 @@ class Chemical_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $IssueStatus = $this->issue_details->getIssuecount(
-                $company_id, $location_id, $unit_id, $department_id, $start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'IssueStatus' => $IssueStatus,
@@ -112,7 +122,7 @@ class Chemical_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $ReturnStatus = $this->return_details->getReturncount( $company_id, $location_id, $unit_id,$department_id,$start_date, $end_date);
+            $ReturnStatus = $this->return_details->getReturncount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             return response()->json([
                 'ReturnStatus' => $ReturnStatus,
             ]);
@@ -131,7 +141,12 @@ class Chemical_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $UnusableStatus = $this->return_details->getUnusablecount(
-                $company_id,$location_id, $unit_id, $department_id, $start_date, $end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'UnusableStatus' => $UnusableStatus,

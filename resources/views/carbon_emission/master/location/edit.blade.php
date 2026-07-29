@@ -6,22 +6,18 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -44,13 +40,11 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
@@ -119,8 +113,6 @@
             });
         });
         $(document).ready(function() {
-
-
             $('#locationdata').validate({
                 rules: {
                     country: {
@@ -192,7 +184,6 @@
                     }
                 }
             });
-
         });
     </script>
 @endpush

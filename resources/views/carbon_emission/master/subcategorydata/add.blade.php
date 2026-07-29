@@ -24,17 +24,14 @@
                     </ol>
                 </nav>
             </div>
-
         </div>
         <div class="row">
             <div class="col">
                 <div class="card mainCard">
                     <div class="card border-top border-0 border-4 border-primary">
-
                         <div class="card-body">
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
-
                                     <div class="position-relative">
                                         <h5 class="card-title">{{ __('carbon.subcategory_data_add') }}</h5>
                                     </div>
@@ -72,7 +69,6 @@
                                             <select name="subcategory" id="subcategory"
                                                 class="form-control select2" style="width: 100%">
                                                 <option value="">{{ __('carbon.select_sub_category') }}</option>
-
                                             </select>
                                             <span class="text-danger subcategory_error"
                                                 style="font-size: 12px;"></span>
@@ -80,7 +76,6 @@
                                     </div>
                                     <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                         id="card-header-box">
-
                                         <h5>
                                             {{ __('carbon.subcategory_data_name') }}</h5>
                                         <span class="btn btn-xs btn-success float-end addMorcerti" id="">
@@ -196,7 +191,6 @@
             return false;
         }
     });
-
     var id = 1;
     $('.addMorcerti').click(function() {
         id++;
@@ -214,7 +208,6 @@
             </div>
             `;
         $('#subcat-section').append(inputGroup);
-
         $(`input[name="subcategorydata[${id}]"]`).rules("add", {
             required: true,
             firstcharletter: true,
@@ -241,7 +234,6 @@
             }
         });
     });
-
     // Delete subcategory
     $(document).on('click', '.delete-subcat', function() {
         if ($('.subcat-box').length > 1) {
@@ -255,7 +247,6 @@
         }
     });
 });
-
     $(document).on('change', '#category', function() {
         var categoryId = $(this).val();
         if (categoryId) {
@@ -281,8 +272,6 @@
             $('#subcategory').trigger('change');
         }
     });
-
-
     $(document).on('click', '.remove-btn', function(e) {
         e.preventDefault();
         $(this).closest('.subcategorydata_row').remove();

@@ -6,22 +6,18 @@
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -44,17 +40,14 @@
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
-
                                         <div class="position-relative">
                                             <h5 class="card-title">{{ __('carbon.subcategory_edit') }}</h5>
                                         </div>
@@ -86,7 +79,6 @@
                                         <div class="row g-3 border rounded m-2 p-2 pb-4" id="subcat-section">
                                             <div class="container-bg p-9 d-flex justify-content-between align-items-center p-2 mb-2"
                                                 id="card-header-box">
-
                                                 <h5>
                                                     {{ __('carbon.subcategory_name') }}</h5>
                                                 <span class="btn btn-xs btn-success float-end addMorcerti" id="">
@@ -111,7 +103,6 @@
                                                             </button>
                                                         </div>
                                                     </div>
-
                                                     @php $count++; @endphp
                                                 @endforeach
                                         </div>
@@ -135,7 +126,6 @@
 @stop
 @push('script')
 <script type="text/javascript">
-
 $(document).ready(function () {
     $(document).ready(function() {
         $('#resetform').on('click', function(e) {
@@ -146,7 +136,6 @@ $(document).ready(function () {
     /* ================================
        FORM VALIDATION INIT
     ================================== */
-
     let validator = $('#subcatdata').validate({
         rules: {
             cat_id: {
@@ -173,33 +162,22 @@ $(document).ready(function () {
             form.submit();
         }
     });
-
-
     /* ================================
        APPLY VALIDATION TO EXISTING ROWS
     ================================== */
-
     $('input[name^="sub_cat["]').each(function () {
-
         let input = $(this);
         let index = input.attr('name').match(/\d+/)[0];
         let hiddenId = $(`input[name="sub_cat_id[${index}]"]`).val();
-
         addSubcatValidation(input, hiddenId);
     });
-
     /* ================================
        ADD MORE SUBCATEGORY
     ================================== */
-
     let id = $('.subcat-box').length;
-
     $('.addMorcerti').click(function () {
-
         id++;
-
         let inputName = `sub_cat[${id}]`;
-
         let html = `
             <div class="col-md-12 mt-3 subcat-box">
                 <div class="d-flex gap-2">
@@ -208,7 +186,6 @@ $(document).ready(function () {
                                name="${inputName}"
                                class="form-control subcat-field"
                                placeholder="{{ __('carbon.enter_subcategory') }}">
-
                         <input type="hidden" name="sub_cat_id[${id}]">
                     </div>
                     <button type="button" class="btn btn-danger delete-subcat">
@@ -217,22 +194,15 @@ $(document).ready(function () {
                 </div>
             </div>
         `;
-
         $('#subcat-section').append(html);
-
         let newInput = $(`input[name="${inputName}"]`);
-
         addSubcatValidation(newInput, '');
     });
-
     /* ================================
        DELETE SUBCATEGORY
     ================================== */
-
     $(document).on('click', '.delete-subcat', function () {
-
         let total = $('.subcat-box').length;
-
         if (total <= 1) {
             Swal.fire({
                 icon: 'warning',
@@ -240,10 +210,8 @@ $(document).ready(function () {
             });
             return;
         }
-
         let box = $(this).closest('.subcat-box');
         let subcatId = box.data('id');
-
         Swal.fire({
             title: '{{ __('common.are_you_sure') }}',
             text: "{{ __('carbon.delete_subcategory_confirm') }}",
@@ -251,9 +219,7 @@ $(document).ready(function () {
             showCancelButton: true,
             confirmButtonText: '{{ __('common.yes') }}'
         }).then((result) => {
-
             if (!result.isConfirmed) return;
-
             if (subcatId) {
                 $.ajax({
                     url: "{{ admin_url('carbon/subcat/delete') }}",
@@ -263,7 +229,6 @@ $(document).ready(function () {
                     },
                     data: { id: subcatId },
                     success: function (response) {
-
                         if (response.status === 'success') {
                             Swal.fire({icon: "success",title: "{{ __('common.deleted_success_msg') }}",confirmButtonColor: "#007bff",text: response.msg});
                             box.remove();
@@ -278,34 +243,23 @@ $(document).ready(function () {
             } else {
                 box.remove();
             }
-
         });
-
     });
     $.validator.addMethod("uniqueSubcatInForm", function (value, element) {
-
             let currentVal = value.trim().toLowerCase();
             let isDuplicate = false;
-
             $('input[name^="sub_cat"]').not(element).each(function () {
-
                 if ($(this).val().trim().toLowerCase() === currentVal) {
                     isDuplicate = true;
                     return false;
                 }
-
             });
-
             return !isDuplicate;
-
     }, "{{ __('carbon.duplicate_subcategory') }}");
-
     /* ================================
        FUNCTION: ADD VALIDATION RULE
     ================================== */
-
     function addSubcatValidation(input, hiddenId) {
-
         input.rules("add", {
             required: true,
             minlength: 3,
@@ -337,9 +291,7 @@ $(document).ready(function () {
                 remote: "{{ __('carbon.subcategory_already_exists') }}"
             }
         });
-
     }
-
 });
 </script>
 @endpush

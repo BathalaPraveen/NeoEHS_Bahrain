@@ -124,7 +124,6 @@
                     },
                     data: function(d) {
                         d.uom_id = $('#uom_id').val();
-
                     }
                 },
                 columns: [{
@@ -132,7 +131,6 @@
                         orderable: false,
                         searchable: false
                     },
-
                     {
                         data: 'uom',
                         name: 'uom'
@@ -220,7 +218,6 @@
                     table.draw();
                 }, 150);
             });
-
         });
     </script>
 @endpush

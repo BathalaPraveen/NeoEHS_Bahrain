@@ -1,5 +1,4 @@
 <?php
-
 return [
     'category' => 'Category',
     'category_list' => 'Category List',
@@ -13,23 +12,17 @@ return [
     'category_add_success' => 'Category added successfully',
     'category_update_success' => 'Category updated successfully',
     'category_delete_success' => 'Category deleted successfully',
-
     'carbon_emission' => 'Carbon Emission',
     'master' => 'Master',
-
     'export_pdf' => 'Export PDF',
     'export_excel' => 'Export Excel',
-
     'category_min_length' => 'Minimum 3 characters required',
     'category_max_length' => 'Maximum 100 characters allowed',
     'category_pattern' => 'The first three characters must be alphanumeric.',
-
     'showing_records' => 'Showing _START_ to _END_ of _TOTAL_ records',
     'showing_zero_records' => 'Showing 0 to 0 of 0 record',
     'filtered_records' => '(filtered from _MAX_ total records)',
     'show_records' => 'Show :count records',
-
-
     'country' => 'Country',
     'country_list' => 'Country List',
     'country_pdf' => 'Country PDF',
@@ -48,7 +41,6 @@ return [
     'enter_location' => 'Enter Location',
     'location_already_exists' => 'Location already exists for Selected Country',
     'select_country' => 'Select Country',
-
     'particulars' => 'Particulars',
     'particulars_list' => 'Particulars List',
     'particulars_pdf' => 'Particulars PDF',
@@ -96,7 +88,6 @@ return [
     'fetch_error_location' => 'Error fetching Location. Please try again.',
     'emission' => 'Emission',
     'db_details' => 'DB Details',
-
     'production' => 'Production',
     'production_list' => 'Production List',
     'production_pdf' => 'Production PDF',
@@ -111,7 +102,6 @@ return [
     'fetch_error_locations' => 'Error fetching locations. Please try again.',
     'location_required' => 'Location is required',
     'fy' => 'FY',
-
     'subcategory' => 'Sub Category',
     'subcategory_list' => 'Sub Category List',
     'subcategory_pdf' => 'Sub Category PDF',
@@ -130,7 +120,6 @@ return [
     'minimum_3_characters' => 'Minimum 3 characters',
     'maximum_20_characters' => 'Maximum 20 characters',
     'add_more' => 'Add More',
-
     'subcategory_data' => 'Sub Category Data',
     'subcategory_data_list' => 'Sub Category Data List',
     'subcategory_data_pdf' => 'Sub Category Data PDF',
@@ -142,7 +131,6 @@ return [
     'subcategory_data_already_exists' => 'SubCategory data already exists for this Category and SubCategory',
     'at_least_one_subcategory_data' => 'At least one record must be present',
     'delete_subcategory_data_confirm' => 'You want to delete this subcategory Data',
-
     'uom' => 'UOM',
     'uom_list' => 'UOM List',
     'uom_pdf' => 'UOM PDF',
@@ -154,8 +142,6 @@ return [
     'uom_already_exists' => 'UOM already exists',
     'uom_pattern' => 'The first two characters must be alphanumeric.',
     'minimum_1_characters' => 'Minimum 1 characters required',
-
-
     'scope1_monthly_report' => 'Scope 1 Monthly Report',
     'particulars_tco2e' => 'PARTICULARS (t CO₂e)',
     'apr' => 'APR',
@@ -203,11 +189,9 @@ return [
     'usage_quantity' => 'Usage Quantity',
     'usage_quantity_required' => 'Usage Quantity is required',
     'negative_values_not_allowed' => 'Negative values not allowed',
-
     'mt_conversion' => 'MT Conversion',
     'gj_conversion' => 'GJ Conversion',
     'usd_conversion' => 'USD Conversion',
-
     'select_particular' => 'Select Particular',
     'error_fetching_subcategories' => 'Error fetching subcategories. Please try again.',
     'error_fetching_locations' => 'Error fetching locations. Please try again.',
@@ -280,7 +264,6 @@ return [
     'data' => 'Data',
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2_emission_intensity_report' => 'Scope 1 and Scope 2 Emission Intensity Report',
-
     // ===== SCOPE 1 AND 2 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'Scope 1 and Scope 2 and Scope 3 Emission Intensity Report',
@@ -314,7 +297,6 @@ return [
     'value' => 'Value',
     'failed_load_data' => 'Failed to load data',
     // ===== EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
-
     'overall_location' => 'Overall Location',
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
     'assign_policy' => 'Assign Policy',
@@ -325,9 +307,7 @@ return [
     'uom_deleted_success_msg' => 'UOM deleted successfully',
     'lca_uom_details' => 'LCA UOM Details',
     'lca_uom_excel' => 'LCA UOM',
-
     // ===== LCA REPORT STRINGS (Add these to carbon.php) =====0........................................................................................................................................................................................................................................................................................
-
     'lca_report_deleted_success' => 'LCA Report deleted successfully',
     'lca_report_details' => 'LCA Report Details',
     'lca_report_excel' => 'LCA Report',
@@ -340,51 +320,43 @@ return [
     'category_details' => 'Category Details',
     'category_excel' => 'Category',
     'category_deleted_success' => 'Category deleted successfully',
-
     // ===== COUNTRY STRINGS (Add these to carbon.php) =====
     'country_details' => 'Country Details',
     'country_excel' => 'Country',
     'country_deleted_success' => 'Country deleted successfully',
-
     // ===== LOCATION STRINGS =====
-'location_details' => 'Carbon Location Details',
-'location_excel' => 'Carbon Location',
-'location_deleted_success' => 'Location deleted successfully',
-'location_pdf' => 'Carbon Location PDF',
-
-// ===== PARTICULARS STRINGS =====
-'particular_details' => 'Particulars Details',
-'particular_excel' => 'Particulars',
-'particular_pdf' => 'Particulars PDF',
-'particular_deleted_success' => 'Particulars deleted successfully',
-'max_50_characters' => 'Maximum 50 characters allowed',
-// ===== PRODUCTION STRINGS =====
-'production_details' => 'Carbon Production Details',
-'production_excel' => 'Carbon Production',
-'production_deleted_success' => 'Production deleted successfully',
-
-// ===== SUBCATEGORY STRINGS =====
-'subcategory_details' => 'Sub Category Details',
-'subcategory_excel' => 'Sub Category',
-'subcategory_deleted_success' => 'SubCategory deleted successfully',
-
-
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-'subcategory_data_deleted_success' => 'Sub Category Data deleted successfully',
-'subcategory_data_details' => 'Sub Category Data Details',
-'subcategory_data_excel' => 'SubCategory Data',
-// ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
-// ===== UOM STRINGS (Add these to carbon.php) =====
-'uom_details' => 'UOM Details',
-'uom_excel' => 'UOM',
-'uom_deleted_success' => 'UOM deleted successfully',
-
-// ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
-'monthly_report' => 'Monthly Report',
-// ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
-'usage_excel' => 'Carbon Usage',
-'usage_deleted_success' => 'Usage deleted successfully',
-'usage_quantity_must_be_number' => 'Usage Quantity must be a number',
-'usage_quantity_cannot_negative' => 'Usage Quantity cannot be negative',
-
+    'location_details' => 'Carbon Location Details',
+    'location_excel' => 'Carbon Location',
+    'location_deleted_success' => 'Location deleted successfully',
+    'location_pdf' => 'Carbon Location PDF',
+    // ===== PARTICULARS STRINGS =====
+    'particular_details' => 'Particulars Details',
+    'particular_excel' => 'Particulars',
+    'particular_pdf' => 'Particulars PDF',
+    'particular_deleted_success' => 'Particulars deleted successfully',
+    'max_50_characters' => 'Maximum 50 characters allowed',
+    // ===== PRODUCTION STRINGS =====
+    'production_details' => 'Carbon Production Details',
+    'production_excel' => 'Carbon Production',
+    'production_deleted_success' => 'Production deleted successfully',
+    // ===== SUBCATEGORY STRINGS =====
+    'subcategory_details' => 'Sub Category Details',
+    'subcategory_excel' => 'Sub Category',
+    'subcategory_deleted_success' => 'SubCategory deleted successfully',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    'subcategory_data_deleted_success' => 'Sub Category Data deleted successfully',
+    'subcategory_data_details' => 'Sub Category Data Details',
+    'subcategory_data_excel' => 'SubCategory Data',
+    // ===== SUB CATEGORY DATA STRINGS (Add these to carbon.php) =====
+    // ===== UOM STRINGS (Add these to carbon.php) =====
+    'uom_details' => 'UOM Details',
+    'uom_excel' => 'UOM',
+    'uom_deleted_success' => 'UOM deleted successfully',
+    // ===== MONTHLY REPORT STRINGS (Add these to carbon.php) =====
+    'monthly_report' => 'Monthly Report',
+    // ===== YEARLY REPORT STRINGS (Add these to carbon.php) =====
+    'usage_excel' => 'Carbon Usage',
+    'usage_deleted_success' => 'Usage deleted successfully',
+    'usage_quantity_must_be_number' => 'Usage Quantity must be a number',
+    'usage_quantity_cannot_negative' => 'Usage Quantity cannot be negative',
 ];

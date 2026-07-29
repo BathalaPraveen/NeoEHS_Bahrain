@@ -244,7 +244,6 @@
                     table.draw();
                 }, 150);
             });
-
         });
         $(document).ready(function() {
             function validateForms(formId) {
@@ -284,7 +283,6 @@
                                     _token: '{{ csrf_token() }}'
                                 }
                             }
-
                         },
                     },
                     messages: {
