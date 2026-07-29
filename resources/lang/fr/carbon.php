@@ -359,4 +359,15 @@ return [
     'usage_deleted_success' => 'Utilisation supprimée avec succès',
     'usage_quantity_must_be_number' => 'La quantité utilisée doit être un nombre',
     'usage_quantity_cannot_negative' => 'La quantité utilisée ne peut pas être négative',
+
+    'scope' => 'Portée',
+    'bar_co2_emission_label' => 'Émissions de CO₂ en barres',
+    'line_co2_emission_label' => 'Émissions de CO₂ en ligne',
+    'tco2e_per_ton_csv_label' => 'tCO₂e/Tonne',
+    'tco2e_per_ton_label' => 'tCO₂e / Tonne',
+    'total_production_yearwise_filename' => 'Production_Totale_Par_Annee',
+    'total_emission_yearwise_filename' => 'Emission_Totale_Par_Annee',
+    'emission_vs_production_filename' => 'Emission_Vs_Production',
+    'co2_emission_projection_filename' => 'Projection_Des_Emissions_CO2',
+    'location_wise_emissions_breakdown_filename' => 'Repartition_Des_Emissions_Par_Emplacement',
 ];

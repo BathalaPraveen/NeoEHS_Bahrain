@@ -359,4 +359,15 @@ return [
     'usage_deleted_success' => 'تم حذف الاستخدام بنجاح',
     'usage_quantity_must_be_number' => 'يجب أن تكون كمية الاستخدام رقمًا',
     'usage_quantity_cannot_negative' => 'لا يمكن أن تكون كمية الاستخدام سالبة',
+
+    'scope' => 'النطاق',
+    'bar_co2_emission_label' => 'انبعاثات CO₂ بالأعمدة',
+    'line_co2_emission_label' => 'انبعاثات CO₂ بالخط',
+    'tco2e_per_ton_csv_label' => 'tCO₂e/طن',
+    'tco2e_per_ton_label' => 'tCO₂e / طن',
+    'total_production_yearwise_filename' => 'إجمالي_الإنتاج_حسب_السنة',
+    'total_emission_yearwise_filename' => 'إجمالي_الانبعاثات_حسب_السنة',
+    'emission_vs_production_filename' => 'الانبعاثات_مقابل_الإنتاج',
+    'co2_emission_projection_filename' => 'توقعات_انبعاثات_CO2',
+    'location_wise_emissions_breakdown_filename' => 'تفصيل_الانبعاثات_حسب_الموقع',
 ];
