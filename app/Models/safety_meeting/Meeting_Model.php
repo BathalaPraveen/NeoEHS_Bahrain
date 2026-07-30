@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models\safety_meeting;
+
 use App\Models\Employee\Employee;
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
@@ -51,7 +52,7 @@ class Meeting_Model extends Model
         'status' => '1',
         'trash' => 'NO',
     ];
-   public function list()
+    public function list()
     {
         $request = request();
         $user = Auth::user();
@@ -79,13 +80,13 @@ class Meeting_Model extends Model
         if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
             $query->where('s.status', '1');
         } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
-            $query->where( 's.status', '1');
+            $query->where('s.status', '1');
             $query->where('s.company_id', $user_clid);
         } elseif (in_array($user_type, $MeetingPermission['approve'])) {
             $query->where('s.status', '1');
         } else {
             $query->where('s.status', '1')
-                ->where(function($q) use ($userid) {
+                ->where(function ($q) use ($userid) {
                     $q->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid])
                         ->orWhere('s.created_by', $userid);
                 });
@@ -123,13 +124,13 @@ class Meeting_Model extends Model
                 ->whereNull('attendance_status');
         }
         if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse( $request->start_date)
+            $startDate = Carbon::parse($request->start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
             $query->where('s.created_at', '>=', $startDate);
         }
         if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse( $request->end_date)
+            $endDate = Carbon::parse($request->end_date)
                 ->endOfDay()
                 ->format('Y-m-d H:i:s');
 
@@ -218,7 +219,7 @@ class Meeting_Model extends Model
         return $datas;
     }
 
-     public function store()
+    public function store()
     {
         $request = request();
         $start_date = $request->start_date;
@@ -267,7 +268,6 @@ class Meeting_Model extends Model
             'meetingdata' => $meeting,
             'empdata'  => $employeeRows
         ];
-
     }
 
 
@@ -367,7 +367,7 @@ class Meeting_Model extends Model
         );
         return $this->where('id', $id)->update($update_data);
     }
-   public function exportdata()
+    public function exportdata()
     {
         try {
             $request = request();
@@ -392,15 +392,15 @@ class Meeting_Model extends Model
                 DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name")
             );
             if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
-                    $query->where('s.status', '1');
+                $query->where('s.status', '1');
             } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
-                $query->where( 's.status', '1');
+                $query->where('s.status', '1');
                 $query->where('s.company_id', $user_clid);
             } elseif (in_array($user_type, $MeetingPermission['approve'])) {
                 $query->where('s.status', '1');
             } else {
                 $query->where('s.status', '1')
-                    ->where(function($q) use ($userid) {
+                    ->where(function ($q) use ($userid) {
                         $q->whereRaw("FIND_IN_SET(?, s.emplist)", [$userid])
                             ->orWhere('s.created_by', $userid);
                     });
@@ -509,7 +509,7 @@ class Meeting_Model extends Model
         }
     }
 
-    public static function getMeetingcount($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null)
+    public static function getMeetingcount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query();
         if (!empty($company_id)) {
@@ -618,7 +618,7 @@ class Meeting_Model extends Model
         })->values();
     }
 
-    public function Meetingmonthwise( $company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function Meetingmonthwise($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
 
         $query = self::query()
@@ -653,47 +653,47 @@ class Meeting_Model extends Model
             $query->where(SAFETY_MEET . '.created_at', '<=', $endDate);
         }
         return $query->select(
-        DB::raw('MONTH(' . SAFETY_MEET . '.created_at) as month'),
-        DB::raw('COUNT(*) as count')
+            DB::raw('MONTH(' . SAFETY_MEET . '.created_at) as month'),
+            DB::raw('COUNT(*) as count')
         )
-        ->groupBy(DB::raw('MONTH(' . SAFETY_MEET . '.created_at)'))
-        ->orderBy(DB::raw('MONTH(' . SAFETY_MEET . '.created_at)'))
-        ->get();
+            ->groupBy(DB::raw('MONTH(' . SAFETY_MEET . '.created_at)'))
+            ->orderBy(DB::raw('MONTH(' . SAFETY_MEET . '.created_at)'))
+            ->get();
     }
 
-    public function taskStatusCount($company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function taskStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->where(SAFETY_MEET . '.status', 1);
-            // Filters
-            if (!empty($company_id)) {
-                $query->where(SAFETY_MEET . '.company_id', decryptId($company_id));
-            }
+        // Filters
+        if (!empty($company_id)) {
+            $query->where(SAFETY_MEET . '.company_id', decryptId($company_id));
+        }
 
-            if (!empty($location_id)) {
-                $query->where(SAFETY_MEET . '.location_id', decryptId($location_id));
-            }
-            if (!empty($unit_id)) {
-                $query->where(SAFETY_MEET . '.plant_id', decryptId($unit_id));
-            }
-            if (!empty($department_id)) {
-                $query->where(SAFETY_MEET . '.department', decryptId($department_id));
-            }
-            if (!empty($start_date)) {
-                $startDate = Carbon::parse($start_date)
-                    ->startOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($location_id)) {
+            $query->where(SAFETY_MEET . '.location_id', decryptId($location_id));
+        }
+        if (!empty($unit_id)) {
+            $query->where(SAFETY_MEET . '.plant_id', decryptId($unit_id));
+        }
+        if (!empty($department_id)) {
+            $query->where(SAFETY_MEET . '.department', decryptId($department_id));
+        }
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(SAFETY_MEET . '.created_at', '>=', $startDate);
-            }
+            $query->where(SAFETY_MEET . '.created_at', '>=', $startDate);
+        }
 
-            if (!empty($end_date)) {
-                $endDate = Carbon::parse($end_date)
-                    ->endOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(SAFETY_MEET . '.created_at', '<=', $endDate);
-            }
+            $query->where(SAFETY_MEET . '.created_at', '<=', $endDate);
+        }
 
         date_default_timezone_set('Asia/Kolkata');
         $currentDateTime = date("Y-m-d H:i:s");
@@ -721,23 +721,23 @@ class Meeting_Model extends Model
             ->count();
 
         return [
-                [
-                    'status' => __('safety_meeting.status_scheduled'),
-                    'count'  => $scheduled,
-                ],
-                [
-                    'status' => __('safety_meeting.status_in_progress'),
-                    'count'  => $inProgress,
-                ],
-                [
-                    'status' => __('safety_meeting.status_overdue'),
-                    'count'  => $overDue,
-                ],
-                [
-                    'status' => __('safety_meeting.status_completed'),
-                    'count'  => $completed,
-                ],
-            ];
+            [
+                'status' => __('safety_meeting.status_scheduled'),
+                'count'  => $scheduled,
+            ],
+            [
+                'status' => __('safety_meeting.status_in_progress'),
+                'count'  => $inProgress,
+            ],
+            [
+                'status' => __('safety_meeting.status_overdue'),
+                'count'  => $overDue,
+            ],
+            [
+                'status' => __('safety_meeting.status_completed'),
+                'count'  => $completed,
+            ],
+        ];
     }
 
     protected static function booted()

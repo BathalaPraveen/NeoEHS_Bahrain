@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\safety_meeting;
+
 use Illuminate\Support\Facades\Session;
 use DataTables;
 use App\Models\Admin\Master\Unit;
@@ -33,6 +35,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Log;
 use App\Mail\Safety_Meeting\CronTaskEmail;
+
 class Meeting_Controller extends Controller
 {
     private $meeting;
@@ -93,7 +96,7 @@ class Meeting_Controller extends Controller
                             $empId = $user->id;
                             $user_type = $user->role;
                             if (
-                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)&&
+                                CheckUserPermission('edit') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
                                 $btn .= '<a href="' . admin_url('meeting/edit/' . encryptId($row->meeting_id)) . '?action=edit" title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
@@ -112,20 +115,20 @@ class Meeting_Controller extends Controller
                                 </a>';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
+                            $btn .= '<a href="' . admin_url('meeting/pdf/' . encryptId($row->meeting_id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
-                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->meeting_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             if (
-                               ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
+                                ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 $attendanceStatus != "1" &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
                                 $btn .= ' <a href="' . admin_url('meeting/addAttendance/' . encryptId($row->meeting_id)) . '" title="' . __('safety_meeting.mark_attendance') . '"><i class="fas fa-id-card"></i></a>';
                             }
                             if (
-                               ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
+                                ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDateandTime && $theoryEnd < $currentDateandTime) && $attendanceStatus === null)
                             ) {
                                 $btn .= ' <a href="' . admin_url('meeting/assigntask/' . encryptId($row->meeting_id)) . '" title="' . __('safety_meeting.assign_task') . '"><i class="fas fa-tasks"></i></a>';
@@ -209,7 +212,7 @@ class Meeting_Controller extends Controller
             dd($ex);
         }
     }
- public function getMultEmp(Request $request)
+    public function getMultEmp(Request $request)
     {
         $encryptedIds = $request->empIds;
         $result = getEmployees($encryptedIds);
@@ -249,27 +252,27 @@ class Meeting_Controller extends Controller
                 $meeitng_data = $this->meeting->store();
                 $employeeRows = $this->meet_employee->insert($meeitng_data['empdata']);
                 $details = [
-                        'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
-                        'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
-                        'reporter_id' => $meeitng_data['meetingdata']['reporter_id'],
-                        'designation' => $meeitng_data['meetingdata']['designation'],
-                        'created_date_time' => $meeitng_data['meetingdata']['created_date_time'],
-                        'company_id' => $meeitng_data['meetingdata']['company_id'],
-                        'plant_id' => $meeitng_data['meetingdata']['plant_id'],
-                        'location_id' => $meeitng_data['meetingdata']['location_id'],
-                        'department' => $meeitng_data['meetingdata']['department'],
-                        'meeting_title' => $meeitng_data['meetingdata']['meeting_title'],
-                        'sdate' => $meeitng_data['meetingdata']['sdate'],
-                        'edate' => $meeitng_data['meetingdata']['edate'],
-                        'meetingstarttime' => $meeitng_data['meetingdata']['meetingstarttime'],
-                        'meetingendtime' => $meeitng_data['meetingdata']['meetingendtime'],
-                        'department_group' => $meeitng_data['meetingdata']['department_group'],
-                        'emplist' => $meeitng_data['meetingdata']['emplist'],
-                        'UpdateorCreate' => 1,
-                    ];
+                    'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
+                    'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
+                    'reporter_id' => $meeitng_data['meetingdata']['reporter_id'],
+                    'designation' => $meeitng_data['meetingdata']['designation'],
+                    'created_date_time' => $meeitng_data['meetingdata']['created_date_time'],
+                    'company_id' => $meeitng_data['meetingdata']['company_id'],
+                    'plant_id' => $meeitng_data['meetingdata']['plant_id'],
+                    'location_id' => $meeitng_data['meetingdata']['location_id'],
+                    'department' => $meeitng_data['meetingdata']['department'],
+                    'meeting_title' => $meeitng_data['meetingdata']['meeting_title'],
+                    'sdate' => $meeitng_data['meetingdata']['sdate'],
+                    'edate' => $meeitng_data['meetingdata']['edate'],
+                    'meetingstarttime' => $meeitng_data['meetingdata']['meetingstarttime'],
+                    'meetingendtime' => $meeitng_data['meetingdata']['meetingendtime'],
+                    'department_group' => $meeitng_data['meetingdata']['department_group'],
+                    'emplist' => $meeitng_data['meetingdata']['emplist'],
+                    'UpdateorCreate' => 1,
+                ];
                 $emplist  = is_array($meeitng_data['meetingdata']['emplist'])
-                            ? $meeitng_data['meetingdata']['emplist']
-                            : explode(',', $meeitng_data['meetingdata']['emplist']);
+                    ? $meeitng_data['meetingdata']['emplist']
+                    : explode(',', $meeitng_data['meetingdata']['emplist']);
                 $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
@@ -347,7 +350,7 @@ class Meeting_Controller extends Controller
             report($error->getMessage());
         }
     }
-     public function update(Request $request)
+    public function update(Request $request)
     {
         try {
             $rules = [
@@ -383,27 +386,27 @@ class Meeting_Controller extends Controller
                 $message = __('safety_meeting.meet_notf_update_message');
                 $img = asset('assets/images/notifcation.png');
                 $details = [
-                        'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
-                        'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
-                        'reporter_id' => $meeitng_data['meetingdata']['reporter_id'],
-                        'designation' => $meeitng_data['meetingdata']['designation'],
-                        'created_date_time' => $meeitng_data['meetingdata']['created_date_time'],
-                        'company_id' => $meeitng_data['meetingdata']['company_id'],
-                        'plant_id' => $meeitng_data['meetingdata']['plant_id'],
-                        'location_id' => $meeitng_data['meetingdata']['location_id'],
-                        'department' => $meeitng_data['meetingdata']['department'],
-                        'meeting_title' => $meeitng_data['meetingdata']['meeting_title'],
-                        'sdate' => $meeitng_data['meetingdata']['sdate'],
-                        'edate' => $meeitng_data['meetingdata']['edate'],
-                        'meetingstarttime' => $meeitng_data['meetingdata']['meetingstarttime'],
-                        'meetingendtime' => $meeitng_data['meetingdata']['meetingendtime'],
-                        'department_group' => $meeitng_data['meetingdata']['department_group'],
-                        'emplist' => $meeitng_data['meetingdata']['emplist'],
-                        'UpdateorCreate' => 2,
-                    ];
+                    'meeting_id' => $meeitng_data['meetingdata']['meeting_id'],
+                    'meeting_unique_id' => $meeitng_data['meetingdata']['meeting_unique_id'],
+                    'reporter_id' => $meeitng_data['meetingdata']['reporter_id'],
+                    'designation' => $meeitng_data['meetingdata']['designation'],
+                    'created_date_time' => $meeitng_data['meetingdata']['created_date_time'],
+                    'company_id' => $meeitng_data['meetingdata']['company_id'],
+                    'plant_id' => $meeitng_data['meetingdata']['plant_id'],
+                    'location_id' => $meeitng_data['meetingdata']['location_id'],
+                    'department' => $meeitng_data['meetingdata']['department'],
+                    'meeting_title' => $meeitng_data['meetingdata']['meeting_title'],
+                    'sdate' => $meeitng_data['meetingdata']['sdate'],
+                    'edate' => $meeitng_data['meetingdata']['edate'],
+                    'meetingstarttime' => $meeitng_data['meetingdata']['meetingstarttime'],
+                    'meetingendtime' => $meeitng_data['meetingdata']['meetingendtime'],
+                    'department_group' => $meeitng_data['meetingdata']['department_group'],
+                    'emplist' => $meeitng_data['meetingdata']['emplist'],
+                    'UpdateorCreate' => 2,
+                ];
                 $emplist  = is_array($meeitng_data['meetingdata']['emplist'])
-                            ? $meeitng_data['meetingdata']['emplist']
-                            : explode(',', $meeitng_data['meetingdata']['emplist']); // convert string to array if CSV
+                    ? $meeitng_data['meetingdata']['emplist']
+                    : explode(',', $meeitng_data['meetingdata']['emplist']); // convert string to array if CSV
                 $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 Mail::to($officer_email)->queue(new SafetyMeetingStoreAndUpdateEmail($details));
@@ -459,13 +462,13 @@ class Meeting_Controller extends Controller
         $attendanceData = $this->meet_employee->getAcknowldge_details($id);
         $selectedEmployee = explode(',', $MeetingData->emplist);
         $ATTENDANCE_OPTIONS = [
-                'P' => __('safety_meeting.select_attendance'),
-                'Y' => __('safety_meeting.attendance_present'),
-                'N' => __('safety_meeting.attendance_absent'),
+            'P' => __('safety_meeting.select_attendance'),
+            'Y' => __('safety_meeting.attendance_present'),
+            'N' => __('safety_meeting.attendance_absent'),
         ];
         $employeelist = $this->employee->select('user_id', 'emp_name')->where('status', 2)->whereIn('id', $selectedEmployee)->get();
-           $data = [
-            'employeelist'=>$employeelist,
+        $data = [
+            'employeelist' => $employeelist,
             'MeetingData' => $MeetingData,
             'attendanceData' => $attendanceData,
             'ATTENDANCE_OPTIONS' => $ATTENDANCE_OPTIONS,
@@ -492,9 +495,9 @@ class Meeting_Controller extends Controller
             $MeetingData = $this->meeting->find($id);
             $attendanceData = $this->meet_employee->getAcknowldge_details($id);
             $data = [
-            'MeetingData' => $MeetingData,
-            'attendanceData' => $attendanceData,
-            'pagetitle' => __('safety_meeting.meet_page_title')
+                'MeetingData' => $MeetingData,
+                'attendanceData' => $attendanceData,
+                'pagetitle' => __('safety_meeting.meet_page_title')
             ];
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -608,7 +611,7 @@ class Meeting_Controller extends Controller
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->meeting_unique_id;
-                $export[] =  $data->company_name?: '-';
+                $export[] =  $data->company_name ?: '-';
                 $export[] =  $data->location_name ?: '-';
                 $export[] =  $data->unit_name ?: '-';
                 $export[] =  $data->department_name ?: '-';
@@ -674,25 +677,25 @@ class Meeting_Controller extends Controller
         try {
             $task_data = $this->task_meeting->store();
             foreach ($task_data as $task) {
-                    $task_find   = $this->task_meeting->find($task['task_id']);
-                    $details = [
-                        'task_id' => $task['task_id'],
-                        'task_unique_id' => $task_find->task_unique_id,
-                        'task_reporter_id' => $task['task_reporter_id'],
-                        'task_reporter_desg_id' => $task['task_reporter_desg_id'],
-                        'task_reporter_datetime' => $task['task_reporter_datetime'],
-                        'company_id' => $task['task_comp_id'],
-                        'plant_id' => $task['task_loc_id'],
-                        'location_id' => $task['task_spec_loc_id'],
-                        'department' => $task['task_dept_id'],
-                        'task_title' => $task['task_title'],
-                        'task_description' => $task['task_description'],
-                        'target_date' => $task['target_date'],
-                        'assigned_to' => $task['assigned_to'],
-                    ];
+                $task_find   = $this->task_meeting->find($task['task_id']);
+                $details = [
+                    'task_id' => $task['task_id'],
+                    'task_unique_id' => $task_find->task_unique_id,
+                    'task_reporter_id' => $task['task_reporter_id'],
+                    'task_reporter_desg_id' => $task['task_reporter_desg_id'],
+                    'task_reporter_datetime' => $task['task_reporter_datetime'],
+                    'company_id' => $task['task_comp_id'],
+                    'plant_id' => $task['task_loc_id'],
+                    'location_id' => $task['task_spec_loc_id'],
+                    'department' => $task['task_dept_id'],
+                    'task_title' => $task['task_title'],
+                    'task_description' => $task['task_description'],
+                    'target_date' => $task['target_date'],
+                    'assigned_to' => $task['assigned_to'],
+                ];
                 $emplist  = is_array($task['assigned_to'])
-                            ? $task['assigned_to']
-                            : explode(',', $task['assigned_to']);
+                    ? $task['assigned_to']
+                    : explode(',', $task['assigned_to']);
                 $assignedUsers = array_unique(array_merge($emplist));
                 $officer_email = getUseremail($assignedUsers);
                 if (!is_array($officer_email)) {
@@ -755,7 +758,7 @@ class Meeting_Controller extends Controller
                             $btn = '';
                             $empListArray = explode(',', $row->emplist);
                             $user_id = Auth::id();
-                             if (CheckUserPermission('view')) {
+                            if (CheckUserPermission('view')) {
                                 if ($row->task_status != 8) {
                                     $btn .= ' <a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class="" title="' . __('common.view') . '">
                                     <i class="fa-solid fa-eye"></i>
@@ -765,15 +768,15 @@ class Meeting_Controller extends Controller
                             if ($row->task_status == 3) {
                                 $btn .= '<a href="' . admin_url('meeting/task_pdf/' . encryptId($row->task_id)) . '" class=" " title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             }
-                             if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && ($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->task_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             if (CheckUserPermission('view')) {
-                                    if ($row->task_status == 8) {
-                                        if (($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN) || in_array($user_id, $empListArray)) {
-                                            $btn .= '<a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class=" " title="' . __('safety_meeting.reassign_task') . '"><i class="fa fa-exchange-alt"></i>';
-                                        }
+                                if ($row->task_status == 8) {
+                                    if (($user_id == ROLE_SUPERADMIN || $user_id == ROLE_ADMIN) || in_array($user_id, $empListArray)) {
+                                        $btn .= '<a href="' . admin_url('meeting/task_view/' . encryptId($row->task_id)) . '" class=" " title="' . __('safety_meeting.reassign_task') . '"><i class="fa fa-exchange-alt"></i>';
                                     }
+                                }
                             }
                             return $btn;
                         })
@@ -810,7 +813,7 @@ class Meeting_Controller extends Controller
         }
         return view('meeting_task.list', $data);
     }
-   public function task_view(Request $request)
+    public function task_view(Request $request)
     {
         $id = decryptId($request->task_id);
         $atarPermission = PERMIS;
@@ -877,21 +880,21 @@ class Meeting_Controller extends Controller
             }
             $taskCaData = $this->task_meeting->find($id);
             $details = [
-                        'task_id' => $taskCaData['task_id'],
-                        'task_unique_id' => $taskCaData['task_unique_id'],
-                        'task_reporter_id' => $taskCaData['task_reporter_id'],
-                        'task_reporter_desg_id' => $taskCaData['task_reporter_desg_id'],
-                        'task_reporter_datetime' => $taskCaData['task_reporter_datetime'],
-                        'company_id' => $taskCaData['task_comp_id'],
-                        'plant_id' => $taskCaData['task_loc_id'],
-                        'location_id' => $taskCaData['task_spec_loc_id'],
-                        'department' => $taskCaData['task_dept_id'],
-                        'task_title' => $taskCaData['task_title'],
-                        'task_description' => $taskCaData['task_description'],
-                        'target_date' => $taskCaData['target_date'],
-                        'assigned_to' => $taskCaData['assigned_to'],
+                'task_id' => $taskCaData['task_id'],
+                'task_unique_id' => $taskCaData['task_unique_id'],
+                'task_reporter_id' => $taskCaData['task_reporter_id'],
+                'task_reporter_desg_id' => $taskCaData['task_reporter_desg_id'],
+                'task_reporter_datetime' => $taskCaData['task_reporter_datetime'],
+                'company_id' => $taskCaData['task_comp_id'],
+                'plant_id' => $taskCaData['task_loc_id'],
+                'location_id' => $taskCaData['task_spec_loc_id'],
+                'department' => $taskCaData['task_dept_id'],
+                'task_title' => $taskCaData['task_title'],
+                'task_description' => $taskCaData['task_description'],
+                'target_date' => $taskCaData['target_date'],
+                'assigned_to' => $taskCaData['assigned_to'],
             ];
-            $approver_role=ROLE_APPROVAL;
+            $approver_role = ROLE_APPROVAL;
             $approver = getApprovers($approver_role);
             $ids = array_map(function ($item) {
                 return $item->user_id;
@@ -937,7 +940,7 @@ class Meeting_Controller extends Controller
         }
         return redirect(admin_url('meeting/task_list'));
     }
-  public function saveApproveDetails(Request $request)
+    public function saveApproveDetails(Request $request)
     {
         $id = $request->task_id;
         try {
@@ -957,7 +960,8 @@ class Meeting_Controller extends Controller
                 $notificationMessage .= __('safety_meeting.ca_closed_notification_suffix');
                 $assigned_user = $taskDatas['assigned_to'];
                 $assigned_user_email = [
-                    $taskDatas['assigned_to']];
+                    $taskDatas['assigned_to']
+                ];
             } else {
                 $notificationMessage .= __('safety_meeting.ca_rejected_notification_suffix');
                 $assigned_user = $taskDatas['assigned_to'];
@@ -966,21 +970,21 @@ class Meeting_Controller extends Controller
                 ];
             }
             $details = [
-                        'task_id' => $taskDatas['task_id'],
-                        'task_unique_id' => $taskDatas['task_unique_id'],
-                        'task_reporter_id' => $taskDatas['task_reporter_id'],
-                        'task_reporter_desg_id' => $taskDatas['task_reporter_desg_id'],
-                        'task_reporter_datetime' => $taskDatas['task_reporter_datetime'],
-                        'company_id' => $taskDatas['task_comp_id'],
-                        'plant_id' => $taskDatas['task_loc_id'],
-                        'location_id' => $taskDatas['task_spec_loc_id'],
-                        'department' => $taskDatas['task_dept_id'],
-                        'task_title' => $taskDatas['task_title'],
-                        'task_description' => $taskDatas['task_description'],
-                        'target_date' => $taskDatas['target_date'],
-                        'assigned_to' => $taskDatas['assigned_to'],
-                        'status' => $taskDatas['task_status'],
-                        ];
+                'task_id' => $taskDatas['task_id'],
+                'task_unique_id' => $taskDatas['task_unique_id'],
+                'task_reporter_id' => $taskDatas['task_reporter_id'],
+                'task_reporter_desg_id' => $taskDatas['task_reporter_desg_id'],
+                'task_reporter_datetime' => $taskDatas['task_reporter_datetime'],
+                'company_id' => $taskDatas['task_comp_id'],
+                'plant_id' => $taskDatas['task_loc_id'],
+                'location_id' => $taskDatas['task_spec_loc_id'],
+                'department' => $taskDatas['task_dept_id'],
+                'task_title' => $taskDatas['task_title'],
+                'task_description' => $taskDatas['task_description'],
+                'target_date' => $taskDatas['target_date'],
+                'assigned_to' => $taskDatas['assigned_to'],
+                'status' => $taskDatas['task_status'],
+            ];
             $assignedUsers = array_unique($assigned_user_email);
             $officer_email = getUseremail($assignedUsers);
             if (!is_array($officer_email)) {
@@ -1014,7 +1018,7 @@ class Meeting_Controller extends Controller
         }
         return redirect(admin_url('meeting/task_list'));
     }
-   public function saveReassignDetails(Request $request)
+    public function saveReassignDetails(Request $request)
     {
         try {
             $task_data = $this->task_meeting->Reassignupdate();
@@ -1054,14 +1058,14 @@ class Meeting_Controller extends Controller
     public function task_pdf(Request $request)
     {
         try {
-        $id = decryptId($request->task_id);
-        $taskData = $this->task_meeting->find($id);
-        $fk_meeting_id = $taskData->fk_meeting_id;
-        $MeetingData = $this->meeting->find($fk_meeting_id);
-        $attendanceData = $this->meet_employee->getAcknowldge_details($fk_meeting_id);
-        $actiontaken_log_data = $this->task_ca_log->CaActionget($id);
-        $image = $this->task_image->imageget($id);
-        $approval_log_data = $this->log_details->AppLogget($id);
+            $id = decryptId($request->task_id);
+            $taskData = $this->task_meeting->find($id);
+            $fk_meeting_id = $taskData->fk_meeting_id;
+            $MeetingData = $this->meeting->find($fk_meeting_id);
+            $attendanceData = $this->meet_employee->getAcknowldge_details($fk_meeting_id);
+            $actiontaken_log_data = $this->task_ca_log->CaActionget($id);
+            $image = $this->task_image->imageget($id);
+            $approval_log_data = $this->log_details->AppLogget($id);
             $data = [
                 'taskData' => $taskData,
                 'actiontaken_log_data' => $actiontaken_log_data,
@@ -1095,7 +1099,7 @@ class Meeting_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-       public function task_exportPdf(Request $request)
+    public function task_exportPdf(Request $request)
     {
         try {
             $allData = $this->task_meeting->exportdata();
@@ -1205,70 +1209,70 @@ class Meeting_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-public function task_overdue_status_update()
-{
-    try {
-        $currentDate = todayDbdate();
-        $task_data = $this->task_meeting
-            ->where('target_date', '<',  $currentDate)
-            ->whereIn('task_status', [4, 7])
-            ->where(function ($query) use ($currentDate) {
-                $query->whereNull('cron_sent_data')
-                      ->orWhere('cron_sent_data', '!=', $currentDate);
-            })
-            ->get();
-        if (!$task_data->isEmpty()) {
-            foreach ($task_data as $task) {
-                $taskDetails = [
-                    'task_id' => $task->task_id,
-                    'task_unique_id' => $task->task_unique_id,
-                    'fk_meeting_id' => $task->fk_meeting_id,
-                    'task_comp_id' => $task->task_comp_id,
-                    'task_spec_loc_id' => $task->task_spec_loc_id,
-                    'task_loc_id' => $task->task_loc_id,
-                    'task_dept_id' => $task->task_dept_id,
-                    'task_reporter_id' => $task->task_reporter_id,
-                    'target_date' => $task->target_date,
-                    'assigned_to' => $task->assigned_to,
-                ];
-                $officer_email = getsingleUseremail($taskDetails['task_reporter_id']);
-                // Send email
-                Mail::to($officer_email)->queue(new CronTaskEmail($taskDetails));
-                // Send notification
-                $message = __('safety_meeting.overdue_task_message');
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = [
-                    'notification_type' => 1,
-                    'module_type' => 9,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode([
-                        'title' => $message,
-                        'message' => __('safety_meeting.overdue_notification_message', [
-                            'reporter' => getUsername($task['task_reporter_id']),
-                            'assignee' => getUsername($task['assigned_to']),
-                            'date' => Displaydatetimeformat($task['target_date']),
+    public function task_overdue_status_update()
+    {
+        try {
+            $currentDate = todayDbdate();
+            $task_data = $this->task_meeting
+                ->where('target_date', '<',  $currentDate)
+                ->whereIn('task_status', [4, 7])
+                ->where(function ($query) use ($currentDate) {
+                    $query->whereNull('cron_sent_data')
+                        ->orWhere('cron_sent_data', '!=', $currentDate);
+                })
+                ->get();
+            if (!$task_data->isEmpty()) {
+                foreach ($task_data as $task) {
+                    $taskDetails = [
+                        'task_id' => $task->task_id,
+                        'task_unique_id' => $task->task_unique_id,
+                        'fk_meeting_id' => $task->fk_meeting_id,
+                        'task_comp_id' => $task->task_comp_id,
+                        'task_spec_loc_id' => $task->task_spec_loc_id,
+                        'task_loc_id' => $task->task_loc_id,
+                        'task_dept_id' => $task->task_dept_id,
+                        'task_reporter_id' => $task->task_reporter_id,
+                        'target_date' => $task->target_date,
+                        'assigned_to' => $task->assigned_to,
+                    ];
+                    $officer_email = getsingleUseremail($taskDetails['task_reporter_id']);
+                    // Send email
+                    Mail::to($officer_email)->queue(new CronTaskEmail($taskDetails));
+                    // Send notification
+                    $message = __('safety_meeting.overdue_task_message');
+                    $img = asset('assets/images/notifcation.png');
+                    $notificationData = [
+                        'notification_type' => 1,
+                        'module_type' => 9,
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
+                            'title' => $message,
+                            'message' => __('safety_meeting.overdue_notification_message', [
+                                'reporter' => getUsername($task['task_reporter_id']),
+                                'assignee' => getUsername($task['assigned_to']),
+                                'date' => Displaydatetimeformat($task['target_date']),
+                            ]),
+                            'icon' => $img,
+                            'module' => 1,
+                            'style' => 'font-size: 1rem;'
                         ]),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    ]),
-                    'web_link' => admin_url('meeting/task_view/' . encryptId($task->task_id)),
-                    'assigned_user' => $task['task_reporter_id'],
-                    'updated_by' => Auth::id(),
-                ];
-                notificationSave($notificationData);
-                $this->log_details->cronstore(
-                    $taskDetails,
-                    $officer_email,
-                );
-                $taskdataupdate = $this->task_meeting->cronststus($taskDetails);
+                        'web_link' => admin_url('meeting/task_view/' . encryptId($task->task_id)),
+                        'assigned_user' => $task['task_reporter_id'],
+                        'updated_by' => Auth::id(),
+                    ];
+                    notificationSave($notificationData);
+                    $this->log_details->cronstore(
+                        $taskDetails,
+                        $officer_email,
+                    );
+                    $taskdataupdate = $this->task_meeting->cronststus($taskDetails);
+                }
             }
+            Session::flash('success', __('safety_meeting.overdue_processed_success'));
+        } catch (Exception $ex) {
+            report($ex);
+            Session::flash('error', __('safety_meeting.overdue_processing_error'));
         }
-        Session::flash('success', __('safety_meeting.overdue_processed_success'));
-    } catch (Exception $ex) {
-        report($ex);
-        Session::flash('error', __('safety_meeting.overdue_processing_error'));
+        return redirect(admin_url('meeting/list'));
     }
-    return redirect(admin_url('meeting/list'));
-}
 }
