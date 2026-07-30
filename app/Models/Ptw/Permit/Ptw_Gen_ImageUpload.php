@@ -146,8 +146,7 @@ class Ptw_Gen_ImageUpload extends Model
                             'updated_at'        => now(),
                         ]);
                     }
-                }
-                else {
+                } else {
                     $this->create([
                         'fk_ptw_id'            => $ptw_id,
                         'fk_img_precaution_id' => $precautionId,

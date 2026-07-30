@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Masters;
+
 use App\Http\Controllers\Controller;
 use App\Models\Ptw\Masters\Ptw_Category_Model;
 use App\Models\Ptw\Masters\Ptw_Check_Points_Model;
@@ -11,6 +13,7 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
+
 class Ptw_Check_Points extends Controller
 {
     private $ptw_Category;

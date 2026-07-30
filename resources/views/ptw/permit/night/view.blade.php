@@ -71,7 +71,9 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/night_work_permit_list') }}">{{ __('ptw.night_permit_list') }}</a></li>
+                            <li class="breadcrumb-item active"><a
+                                    href="{{ admin_url('ptw/night_work_permit_list') }}">{{ __('ptw.night_permit_list') }}</a>
+                            </li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('ptw.view_night_permit') }}</li>
                         </ol>
                     </nav>
@@ -106,13 +108,15 @@
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('ptw.label_ptw_id') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('ptw.label_ptw_id') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $ptw_night_main->ptw_unique_id }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.reporter_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -120,13 +124,15 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('ptw.label_reporter_designation') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('ptw.label_reporter_designation') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($ptw_night_main->ptw_reporter_id) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('ptw.label_reported_date_time') }}</b></td>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('ptw.label_reported_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($ptw_night_main->ptw_report_datetime) }}
@@ -230,7 +236,8 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('ptw.label_night_activity_reason') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('ptw.label_night_activity_reason') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;">
@@ -244,14 +251,14 @@
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername( $ptw_night_main->ptw_safety_sup_id) }}
+                                                                    {{ getUsername($ptw_night_main->ptw_safety_sup_id) }}
                                                                 </td>
                                                                 <td style="width: 20%; text-align: left;">
                                                                     <b>{{ __('ptw.label_electrician') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername( $ptw_night_main->ptw_electrician_id) }}
+                                                                    {{ getUsername($ptw_night_main->ptw_electrician_id) }}
                                                                 </td>
                                                             </tr>
                                                             <tr>
@@ -261,7 +268,7 @@
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername( $ptw_night_main->project_eng_id) }}
+                                                                    {{ getUsername($ptw_night_main->project_eng_id) }}
                                                                 </td>
                                                                 <td style="width: 20%; text-align: left;">
                                                                     <b>{{ __('ptw.label_sufficient_lighting') }}</b>
@@ -318,16 +325,17 @@
                                                         <th style="width:35%">{{ __('ptw.col_work_activity') }}</th>
                                                         <th style="width:15%">{{ __('ptw.label_skilled_workers') }}</th>
                                                         <th style="width:15%">{{ __('ptw.label_unskilled_workers') }}</th>
-                                                        <th style="width:30%">{{ __('ptw.label_foreman_contractor') }}</th>
+                                                        <th style="width:30%">{{ __('ptw.label_foreman_contractor') }}
+                                                        </th>
                                                     </tr>
                                                 </thead>
 
                                                 <tbody style="border:1px solid lightgray;">
 
-                                                    @if($items->count())
+                                                    @if ($items->count())
                                                         @php $slno = 1; @endphp
 
-                                                        @foreach($items as $item)
+                                                        @foreach ($items as $item)
                                                             <tr style="border:1px solid lightgray;">
 
                                                                 {{-- S.NO --}}
@@ -357,7 +365,6 @@
 
                                                             </tr>
                                                         @endforeach
-
                                                     @else
                                                         <tr>
                                                             <td colspan="5" class="text-center">
@@ -607,7 +614,8 @@
                                                                     {{-- STATUS + DATE --}}
                                                                     <tr>
                                                                         <td style="width:20%; text-align: left;">
-                                                                            <b>{{ __('ptw.label_status') }}</b></td>
+                                                                            <b>{{ __('ptw.label_status') }}</b>
+                                                                        </td>
                                                                         <td style="width:5%" class="text-center">:</td>
                                                                         <td style="width:25%; text-align: left;">
                                                                             @if ($approval->approval_type_id == 1)
@@ -622,7 +630,8 @@
                                                                             @endif
                                                                         </td>
 
-                                                                        <td style="width:20%; text-align: left;"><b>{{ __('common.date_time') }}</b></td>
+                                                                        <td style="width:20%; text-align: left;">
+                                                                            <b>{{ __('common.date_time') }}</b></td>
                                                                         <td style="width:5%" class="text-center">:</td>
                                                                         <td style="width:25%; text-align: left;">
                                                                             {{ $approval->approver_report_dt ? Displaydatetimeformat($approval->approver_report_dt) : '-' }}
@@ -631,7 +640,8 @@
 
                                                                     {{-- ACTION BY --}}
                                                                     <tr>
-                                                                        <td style="width:20%; text-align: left;"><b>{{ __('common.action_by') }}</b></td>
+                                                                        <td style="width:20%; text-align: left;">
+                                                                            <b>{{ __('common.action_by') }}</b></td>
                                                                         <td class="text-center">:</td>
                                                                         <td style="width:5%; text-align: left;">
                                                                             {{ getUsername($approval->approver_login_id) ?? '-' }}
@@ -664,7 +674,8 @@
                                                                     @if ($images->count())
                                                                         <tr>
                                                                             <td style="width:5%; text-align: left;">
-                                                                                <b>{{ __('ptw.label_uploaded_images') }}</b></td>
+                                                                                <b>{{ __('ptw.label_uploaded_images') }}</b>
+                                                                            </td>
                                                                             <td class="text-center">:</td>
                                                                             <td colspan="4">
                                                                                 <div class="row">
@@ -722,7 +733,8 @@
                                                                     {{-- STATUS + DATE --}}
                                                                     <tr>
                                                                         <td style="width:20%; text-align: left;">
-                                                                            <b>{{ __('ptw.label_status') }}</b></td>
+                                                                            <b>{{ __('ptw.label_status') }}</b>
+                                                                        </td>
                                                                         <td style="width:5%" class="text-center">:</td>
                                                                         <td style="width:25%; text-align: left;">
                                                                             @if ($approval->approval_type_id == 3)
@@ -737,7 +749,8 @@
                                                                             @endif
                                                                         </td>
 
-                                                                        <td style="width:20%; text-align: left;"><b>{{ __('common.date_time') }}</b></td>
+                                                                        <td style="width:20%; text-align: left;">
+                                                                            <b>{{ __('common.date_time') }}</b></td>
                                                                         <td style="width:5%" class="text-center">:</td>
                                                                         <td style="width:25%; text-align: left;">
                                                                             {{ $approval->approver_report_dt ? Displaydatetimeformat($approval->approver_report_dt) : '-' }}
@@ -746,7 +759,8 @@
 
                                                                     {{-- ACTION BY --}}
                                                                     <tr>
-                                                                        <td style="width:20%; text-align: left;"><b>{{ __('common.action_by') }}</b></td>
+                                                                        <td style="width:20%; text-align: left;">
+                                                                            <b>{{ __('common.action_by') }}</b></td>
                                                                         <td class="text-center">:</td>
                                                                         <td style="width:5%; text-align: left;">
                                                                             {{ getUsername($approval->approver_login_id) ?? '-' }}
@@ -779,7 +793,8 @@
                                                                     @if ($images->count())
                                                                         <tr>
                                                                             <td style="width:5%; text-align: left;">
-                                                                                <b>{{ __('ptw.label_uploaded_images') }}</b></td>
+                                                                                <b>{{ __('ptw.label_uploaded_images') }}</b>
+                                                                            </td>
                                                                             <td class="text-center">:</td>
                                                                             <td colspan="4">
                                                                                 <div class="row">
@@ -837,7 +852,8 @@
                                                                     {{-- STATUS + DATE --}}
                                                                     <tr>
                                                                         <td style="width:20%; text-align: left;">
-                                                                            <b>{{ __('ptw.label_status') }}</b></td>
+                                                                            <b>{{ __('ptw.label_status') }}</b>
+                                                                        </td>
                                                                         <td style="width:5%" class="text-center">:</td>
                                                                         <td style="width:25%; text-align: left;">
                                                                             @if ($approval->approval_type_id == 5)
@@ -852,7 +868,8 @@
                                                                             @endif
                                                                         </td>
 
-                                                                        <td style="width:20%; text-align: left;"><b>{{ __('common.date_time') }}</b></td>
+                                                                        <td style="width:20%; text-align: left;">
+                                                                            <b>{{ __('common.date_time') }}</b></td>
                                                                         <td style="width:5%" class="text-center">:</td>
                                                                         <td style="width:25%; text-align: left;">
                                                                             {{ $approval->approver_report_dt ? Displaydatetimeformat($approval->approver_report_dt) : '-' }}
@@ -861,7 +878,8 @@
 
                                                                     {{-- ACTION BY --}}
                                                                     <tr>
-                                                                        <td style="width:20%; text-align: left;"><b>{{ __('common.action_by') }}</b></td>
+                                                                        <td style="width:20%; text-align: left;">
+                                                                            <b>{{ __('common.action_by') }}</b></td>
                                                                         <td class="text-center">:</td>
                                                                         <td style="width:5%; text-align: left;">
                                                                             {{ getUsername($approval->approver_login_id) ?? '-' }}
@@ -879,7 +897,7 @@
                                                                         </td>
                                                                         <td class="text-center">:</td>
                                                                         <td style="width:5%; text-align: left;">
-                                                                            {{ $approval->fk_approver_app_desc  }}
+                                                                            {{ $approval->fk_approver_app_desc }}
                                                                         </td>
                                                                     </tr>
 
@@ -894,7 +912,8 @@
                                                                     @if ($images->count())
                                                                         <tr>
                                                                             <td style="width:5%; text-align: left;">
-                                                                                <b>{{ __('ptw.label_uploaded_images') }}</b></td>
+                                                                                <b>{{ __('ptw.label_uploaded_images') }}</b>
+                                                                            </td>
                                                                             <td class="text-center">:</td>
                                                                             <td colspan="4">
                                                                                 <div class="row">
@@ -962,18 +981,18 @@
                                                 // dd($approvedBy);
                                                 $userRoleId = getUserRoleId($user_id);
                                             @endphp
-                                              @if (
-                                                    (array_intersect($userRoleId, $Permit_Permission['reviewer']) ||
-                                                    array_intersect($userRoleId, $Permit_Permission['view_supadmin']))
-                                                    && $ptw_night_main->ptw_app_status == 1
-                                                )
+                                            @if (
+                                                (array_intersect($userRoleId, $Permit_Permission['reviewer']) ||
+                                                    array_intersect($userRoleId, $Permit_Permission['view_supadmin'])) &&
+                                                    $ptw_night_main->ptw_app_status == 1)
                                                 <div class="row g-3 border rounded m-2 p-2 pb-4">
                                                     <div class="container-bg p-9">
                                                         <h5>{{ __('ptw.permit_reviewer_approval') }}</h5>
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
+                                                            <label
+                                                                class="form-label">{{ __('common.reporter_name') }}</label>
                                                             <input type="text" readonly name="reporter_id"
                                                                 id='reporter_id' class="form-control"
                                                                 value="{{ $username }}">
@@ -994,7 +1013,8 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">{{ __('common.created_date_time') }}</label>
+                                                            <label
+                                                                class="form-label">{{ __('common.created_date_time') }}</label>
                                                             <input type="text" readonly name="reported_date"
                                                                 id='reported_date' class="form-control"
                                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -1002,9 +1022,10 @@
                                                     </div>
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('common.reason') }}</label>
-                                                            <textarea id="reviewer_reason" class="form-control" placeholder="{{ __('ptw.placeholder_reason') }}" name='reviewer_reason'
-                                                                rows="4" cols="4"></textarea>
+                                                            <label
+                                                                class="form-label require">{{ __('common.reason') }}</label>
+                                                            <textarea id="reviewer_reason" class="form-control" placeholder="{{ __('ptw.placeholder_reason') }}"
+                                                                name='reviewer_reason' rows="4" cols="4"></textarea>
                                                             <span class="text-danger assigner_desc_error"
                                                                 style="font-size: 12px;"></span>
                                                         </div>
@@ -1053,7 +1074,8 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
+                                                            <label
+                                                                class="form-label">{{ __('common.reporter_name') }}</label>
                                                             <input type="text" readonly name="reporter_id"
                                                                 id='reporter_id' class="form-control"
                                                                 value="{{ $username }}">
@@ -1074,7 +1096,8 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">{{ __('common.created_date_time') }}</label>
+                                                            <label
+                                                                class="form-label">{{ __('common.created_date_time') }}</label>
                                                             <input type="text" readonly name="reported_date"
                                                                 id='reported_date' class="form-control"
                                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -1082,9 +1105,10 @@
                                                     </div>
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('common.reason') }}</label>
-                                                            <textarea id="approver_reason" class="form-control" placeholder="{{ __('ptw.placeholder_reason') }}" name='approver_reason'
-                                                                rows="4" cols="4"></textarea>
+                                                            <label
+                                                                class="form-label require">{{ __('common.reason') }}</label>
+                                                            <textarea id="approver_reason" class="form-control" placeholder="{{ __('ptw.placeholder_reason') }}"
+                                                                name='approver_reason' rows="4" cols="4"></textarea>
                                                             <span class="text-danger assigner_desc_error"
                                                                 style="font-size: 12px;"></span>
                                                         </div>
@@ -1135,7 +1159,8 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">{{ __('common.reporter_name') }}</label>
+                                                            <label
+                                                                class="form-label">{{ __('common.reporter_name') }}</label>
                                                             <input type="text" readonly name="reporter_id"
                                                                 id='reporter_id' class="form-control"
                                                                 value="{{ $username }}">
@@ -1156,7 +1181,8 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">{{ __('common.created_date_time') }}</label>
+                                                            <label
+                                                                class="form-label">{{ __('common.created_date_time') }}</label>
                                                             <input type="text" readonly name="reported_date"
                                                                 id='reported_date' class="form-control"
                                                                 value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -1164,9 +1190,10 @@
                                                     </div>
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('common.reason') }}</label>
-                                                            <textarea id="closer_reason" class="form-control" placeholder="{{ __('ptw.placeholder_reason') }}" name='approver_reason' rows="4"
-                                                                cols="4"></textarea>
+                                                            <label
+                                                                class="form-label require">{{ __('common.reason') }}</label>
+                                                            <textarea id="closer_reason" class="form-control" placeholder="{{ __('ptw.placeholder_reason') }}"
+                                                                name='approver_reason' rows="4" cols="4"></textarea>
                                                             <span class="text-danger assigner_desc_error"
                                                                 style="font-size: 12px;"></span>
                                                         </div>
@@ -1220,77 +1247,76 @@
 
 @push('script')
     <script>
-$(document).ready(function () {
+        $(document).ready(function() {
 
-    $("#actiom_form").validate({
-        ignore: ":hidden:not(:file)", // IMPORTANT: validate only visible fields
+            $("#actiom_form").validate({
+                ignore: ":hidden:not(:file)", // IMPORTANT: validate only visible fields
 
-        rules: {
-            reviewer_reason: {
-                required: true,
-                minlength: 3,
-                maxlength: 255,
-                normalizer: function(value) {
-                    return $.trim(value);
+                rules: {
+                    reviewer_reason: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    approver_reason: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    closer_reason: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                },
+
+                messages: {
+                    reviewer_reason: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}"
+                    },
+                    approver_reason: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}"
+                    },
+                    closer_reason: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('common.maxchar') }}"
+                    }
+                },
+
+                errorElement: "span",
+                errorClass: "text-danger",
+
+                errorPlacement: function(error, element) {
+                    if (element.attr("type") === "file") {
+                        error.insertAfter(element.closest(".form-input"));
+                    } else {
+                        error.insertAfter(element);
+                    }
+                },
+
+                highlight: function(element) {
+                    $(element).addClass("is-invalid");
+                },
+
+                unhighlight: function(element) {
+                    $(element).removeClass("is-invalid");
                 }
-            },
-            approver_reason: {
-                required: true,
-                minlength: 3,
-                maxlength: 255,
-                normalizer: function(value) {
-                    return $.trim(value);
-                }
-            },
-            closer_reason: {
-                required: true,
-                minlength: 3,
-                maxlength: 255,
-                normalizer: function(value) {
-                    return $.trim(value);
-                }
-            },
-        },
+            });
 
-        messages: {
-            reviewer_reason: {
-                required: "{{ __('common.res_req') }}",
-                minlength: "{{ __('common.minchar') }}",
-                maxlength: "{{ __('common.maxchar') }}"
-            },
-            approver_reason: {
-                required: "{{ __('common.res_req') }}",
-                minlength: "{{ __('common.minchar') }}",
-                maxlength: "{{ __('common.maxchar') }}"
-            },
-            closer_reason: {
-                required: "{{ __('common.res_req') }}",
-                minlength: "{{ __('common.minchar') }}",
-                maxlength: "{{ __('common.maxchar') }}"
-            }
-        },
-
-        errorElement: "span",
-        errorClass: "text-danger",
-
-        errorPlacement: function (error, element) {
-            if (element.attr("type") === "file") {
-                error.insertAfter(element.closest(".form-input"));
-            } else {
-                error.insertAfter(element);
-            }
-        },
-
-        highlight: function (element) {
-            $(element).addClass("is-invalid");
-        },
-
-        unhighlight: function (element) {
-            $(element).removeClass("is-invalid");
-        }
-    });
-
-});
-</script>
-
+        });
+    </script>
 @endpush

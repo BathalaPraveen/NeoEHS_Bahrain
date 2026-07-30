@@ -3,154 +3,163 @@
 @section('pageurl', admin_url('ptw/general_work_permit_list/'))
 @section('content')
 
-<div class="main-content app-content">
-    <div class="container-fluid">
+    <div class="main-content app-content">
+        <div class="container-fluid">
 
-        {{-- Breadcrumb --}}
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
-                    <li class="breadcrumb-item active">{{ __('ptw.general_permit_list') }}</li>
-                </ol>
-            </nav>
-        </div>
+            {{-- Breadcrumb --}}
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
+                        <li class="breadcrumb-item active">{{ __('ptw.general_permit_list') }}</li>
+                    </ol>
+                </nav>
+            </div>
 
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
 
-                    {{-- Header --}}
-                    <div class="card-header">
-                        <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">{{ __('ptw.general_permit_list') }}</h5>
-                            <div class="ms-auto">
-                                <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
-                                <x-button-add href="{{ admin_url('ptw/general/add') }}" dataId=""
-                                    class=""></x-button-add>
-
-                            </div>
-                        </div>
-                    </div>
-                    <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
-                    <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
-                    <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
-                    <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept" value="{{ $department }}">
-                    <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
-                    <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date" value="{{ $end_date }}">
-                    <input type="hidden" class="" name="dashboard_month" id="dashboard_month" value="{{ $month }}">
-                    <input type="hidden" class="" name="dashboard_app_status" id="dashboard_app_status" value="{{ $app_status }}">
-
-                    <div class="card-body">
-
-                        {{-- Search Filter --}}
-                        <div id="search" class="collapse">
-                            <form id="formsearch">
-                                <div class="row">
-
-                                    <div class="col-md-3 form-input">
-                                        <label class="form-label">{{ __('common.company_name') }}</label>
-                                        <select id="cont_company" class="form-control select2">
-                                            <option value="">{{ __('common.select_comp') }}</option>
-                                            @foreach ($companyList as $company)
-                                                <option value="{{ encryptId($company->id) }}">
-                                                    {{ $company->company_name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-
-                                    <div class="col-md-3 form-input">
-                                        <label class="form-label">{{ __('common.loc_name') }}</label>
-                                        <select id="cont_location" class="form-control select2">
-                                            <option value="">{{ __('common.select_loc') }}</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-md-3 form-input">
-                                        <label class="form-label">{{ __('common.unit_name') }}</label>
-                                        <select id="cont_unit" class="form-control select2">
-                                            <option value="">{{ __('common.select_unit') }}</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="col-md-3 form-input">
-                                        <label class="form-label">{{ __('common.dept_name') }}</label>
-                                        <select id="cont_dept" class="form-control select2">
-                                            <option value="">{{ __('common.select_dept') }}</option>
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">{{ __('ptw.label_project') }}</label>
-                                        <select name="project_id" id="project_id" class=" form-control select2"
-                                            style="width: 100%">
-                                            <option value="">{{ __('ptw.select_project') }}</option>
-                                            @foreach ($projectList as $project)
-                                                <option value="{{ encryptId($project->id) }}">
-                                                    {{ $project->project_name }}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">{{ __('common.start_date') }}</label>
-                                        <input type="text" id="start_date" class="form-control start_date">
-                                    </div>
-                                    <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">{{ __('common.end_date') }}</label>
-                                        <input type="text" id="end_date" class="form-control end_date">
-                                    </div>
-                                    <div class="col-md-3 mt-2 form-input">
-                                        <label class="form-label">{{ __('ptw.label_status') }}</label>
-                                       <select name="ptw_status" id="ptw_status" class="form-control select2"  style="width: 100%">
-                                            @foreach ($ptw_status as $key => $label)
-                                                <option value="{{ $key }}">
-                                                    {{ strip_tags($label) }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                    <div class="col-md-4 mt-3 d-flex gap-2">
-                                        <x-button-search />
-                                        <x-button-reset />
-                                    </div>
+                        {{-- Header --}}
+                        <div class="card-header">
+                            <div class="d-lg-flex align-items-center gap-3">
+                                <h5 class="card-title">{{ __('ptw.general_permit_list') }}</h5>
+                                <div class="ms-auto">
+                                    <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
+                                    <x-button-add href="{{ admin_url('ptw/general/add') }}" dataId=""
+                                        class=""></x-button-add>
 
                                 </div>
-                            </form>
-                            <hr>
+                            </div>
                         </div>
+                        <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit"
+                            value="{{ $unit }}">
+                        <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc"
+                            value="{{ $location }}">
+                        <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp"
+                            value="{{ $company }}">
+                        <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept"
+                            value="{{ $department }}">
+                        <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
+                            value="{{ $start_date }}">
+                        <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
+                            value="{{ $end_date }}">
+                        <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
+                            value="{{ $month }}">
+                        <input type="hidden" class="" name="dashboard_app_status" id="dashboard_app_status"
+                            value="{{ $app_status }}">
 
-                        {{-- Table --}}
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>{{ __('common.sno') }}</th>
-                                        <th>{{ __('ptw.col_permit_id') }}</th>
-                                        <th>{{ __('ptw.label_project') }}</th>
-                                        <th>{{ __('ptw.col_applied_by') }}</th>
-                                        <th>{{ __('ptw.col_applied_date_time') }}</th>
-                                        <th>{{ __('ptw.col_reviewed_by') }}</th>
-                                        <th>{{ __('ptw.col_reviewed_date_time') }}</th>
-                                        <th>{{ __('ptw.label_approved_by') }}</th>
-                                        <th>{{ __('ptw.col_approved_date_time') }}</th>
-                                        <th>{{ __('common.status') }}</th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                            </table>
+                        <div class="card-body">
+
+                            {{-- Search Filter --}}
+                            <div id="search" class="collapse">
+                                <form id="formsearch">
+                                    <div class="row">
+
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">{{ __('common.company_name') }}</label>
+                                            <select id="cont_company" class="form-control select2">
+                                                <option value="">{{ __('common.select_comp') }}</option>
+                                                @foreach ($companyList as $company)
+                                                    <option value="{{ encryptId($company->id) }}">
+                                                        {{ $company->company_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">{{ __('common.loc_name') }}</label>
+                                            <select id="cont_location" class="form-control select2">
+                                                <option value="">{{ __('common.select_loc') }}</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">{{ __('common.unit_name') }}</label>
+                                            <select id="cont_unit" class="form-control select2">
+                                                <option value="">{{ __('common.select_unit') }}</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-3 form-input">
+                                            <label class="form-label">{{ __('common.dept_name') }}</label>
+                                            <select id="cont_dept" class="form-control select2">
+                                                <option value="">{{ __('common.select_dept') }}</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mt-2 form-input">
+                                            <label class="form-label">{{ __('ptw.label_project') }}</label>
+                                            <select name="project_id" id="project_id" class=" form-control select2"
+                                                style="width: 100%">
+                                                <option value="">{{ __('ptw.select_project') }}</option>
+                                                @foreach ($projectList as $project)
+                                                    <option value="{{ encryptId($project->id) }}">
+                                                        {{ $project->project_name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 mt-2 form-input">
+                                            <label class="form-label">{{ __('common.start_date') }}</label>
+                                            <input type="text" id="start_date" class="form-control start_date">
+                                        </div>
+                                        <div class="col-md-3 mt-2 form-input">
+                                            <label class="form-label">{{ __('common.end_date') }}</label>
+                                            <input type="text" id="end_date" class="form-control end_date">
+                                        </div>
+                                        <div class="col-md-3 mt-2 form-input">
+                                            <label class="form-label">{{ __('ptw.label_status') }}</label>
+                                            <select name="ptw_status" id="ptw_status" class="form-control select2"
+                                                style="width: 100%">
+                                                @foreach ($ptw_status as $key => $label)
+                                                    <option value="{{ $key }}">
+                                                        {{ strip_tags($label) }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="col-md-4 mt-3 d-flex gap-2">
+                                            <x-button-search />
+                                            <x-button-reset />
+                                        </div>
+
+                                    </div>
+                                </form>
+                                <hr>
+                            </div>
+
+                            {{-- Table --}}
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('ptw.col_permit_id') }}</th>
+                                            <th>{{ __('ptw.label_project') }}</th>
+                                            <th>{{ __('ptw.col_applied_by') }}</th>
+                                            <th>{{ __('ptw.col_applied_date_time') }}</th>
+                                            <th>{{ __('ptw.col_reviewed_by') }}</th>
+                                            <th>{{ __('ptw.col_reviewed_date_time') }}</th>
+                                            <th>{{ __('ptw.label_approved_by') }}</th>
+                                            <th>{{ __('ptw.col_approved_date_time') }}</th>
+                                            <th>{{ __('common.status') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+
                         </div>
-
                     </div>
                 </div>
             </div>
-        </div>
 
+        </div>
     </div>
-</div>
 @stop
 
 @push('script')
@@ -178,7 +187,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('ptw.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -187,7 +197,7 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('{{ __("ptw.swal_error_fetch_location") }}');
+                        alert('{{ __('ptw.swal_error_fetch_location') }}');
                     }
                 });
             } else {
@@ -203,7 +213,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('ptw.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -211,7 +222,7 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('{{ __("ptw.swal_error_fetch_unit") }}');
+                        alert('{{ __('ptw.swal_error_fetch_unit') }}');
                     }
                 });
             } else {
@@ -237,7 +248,7 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('{{ __("ptw.swal_error_fetch_dept") }}');
+                        alert('{{ __('ptw.swal_error_fetch_dept') }}');
                     }
                 });
             } else {
@@ -396,14 +407,21 @@
                                         '&start_date=' + encodeURIComponent(start_date) +
                                         '&end_date=' + encodeURIComponent(end_date) +
                                         '&project_id=' + encodeURIComponent(project_id) +
-                                        '&dashboard_comp=' + encodeURIComponent(dashboard_comp) +
-                                        '&dashboard_unit=' + encodeURIComponent(dashboard_unit) +
-                                        '&dashboard_dept=' + encodeURIComponent(dashboard_dept) +
+                                        '&dashboard_comp=' + encodeURIComponent(
+                                        dashboard_comp) +
+                                        '&dashboard_unit=' + encodeURIComponent(
+                                        dashboard_unit) +
+                                        '&dashboard_dept=' + encodeURIComponent(
+                                        dashboard_dept) +
                                         '&dashboard_loc=' + encodeURIComponent(dashboard_loc) +
-                                        '&dashboard_app_status=' + encodeURIComponent(dashboard_app_status) +
-                                        '&dashboard_month=' + encodeURIComponent(dashboard_month) +
-                                        '&dashboard_start_date=' + encodeURIComponent(dashboard_end_date) +
-                                        '&dashboard_end_date=' + encodeURIComponent(dashboard_end_date) +
+                                        '&dashboard_app_status=' + encodeURIComponent(
+                                            dashboard_app_status) +
+                                        '&dashboard_month=' + encodeURIComponent(
+                                            dashboard_month) +
+                                        '&dashboard_start_date=' + encodeURIComponent(
+                                            dashboard_end_date) +
+                                        '&dashboard_end_date=' + encodeURIComponent(
+                                            dashboard_end_date) +
                                         '&ptw_status=' + encodeURIComponent(ptw_status);
                                 }
                             },
@@ -441,14 +459,21 @@
                                         '&start_date=' + encodeURIComponent(start_date) +
                                         '&end_date=' + encodeURIComponent(end_date) +
                                         '&project_id=' + encodeURIComponent(project_id) +
-                                        '&dashboard_comp=' + encodeURIComponent(dashboard_comp) +
-                                        '&dashboard_unit=' + encodeURIComponent(dashboard_unit) +
-                                        '&dashboard_dept=' + encodeURIComponent(dashboard_dept) +
+                                        '&dashboard_comp=' + encodeURIComponent(
+                                        dashboard_comp) +
+                                        '&dashboard_unit=' + encodeURIComponent(
+                                        dashboard_unit) +
+                                        '&dashboard_dept=' + encodeURIComponent(
+                                        dashboard_dept) +
                                         '&dashboard_loc=' + encodeURIComponent(dashboard_loc) +
-                                        '&dashboard_app_status=' + encodeURIComponent(dashboard_app_status) +
-                                        '&dashboard_month=' + encodeURIComponent(dashboard_month) +
-                                        '&dashboard_start_date=' + encodeURIComponent(dashboard_end_date) +
-                                        '&dashboard_end_date=' + encodeURIComponent(dashboard_end_date) +
+                                        '&dashboard_app_status=' + encodeURIComponent(
+                                            dashboard_app_status) +
+                                        '&dashboard_month=' + encodeURIComponent(
+                                            dashboard_month) +
+                                        '&dashboard_start_date=' + encodeURIComponent(
+                                            dashboard_end_date) +
+                                        '&dashboard_end_date=' + encodeURIComponent(
+                                            dashboard_end_date) +
                                         '&ptw_status=' + encodeURIComponent(ptw_status);
 
                                 }
@@ -481,4 +506,3 @@
         });
     </script>
 @endpush
-

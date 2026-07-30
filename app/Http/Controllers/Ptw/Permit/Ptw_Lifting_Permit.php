@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -28,6 +30,7 @@ use App\Mail\PTW\Lifting\LiftingStoreAndUpdateEmail;
 use App\Mail\PTW\Lifting\LiftingReviewerApp;
 use App\Mail\PTW\Lifting\LiftingApproverApp;
 use App\Mail\PTW\Lifting\LiftingFinalApp;
+
 class Ptw_Lifting_Permit extends Controller
 {
     private $ptw_lifting_permit;

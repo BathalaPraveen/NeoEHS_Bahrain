@@ -81,7 +81,7 @@
     }
 
     .pdf-table th {
-        background-color: #000000; 
+        background-color: #000000;
         color: #ffffff;
         font-weight: bold;
         text-align: center;
@@ -366,10 +366,10 @@
 
             <tbody>
 
-                @if($items->count())
+                @if ($items->count())
                     @php $slno = 1; @endphp
 
-                    @foreach($items as $item)
+                    @foreach ($items as $item)
                         <tr>
 
                             {{-- S.NO --}}
@@ -399,7 +399,6 @@
 
                         </tr>
                     @endforeach
-
                 @else
                     <tr>
                         <td colspan="5" class="center">
@@ -479,7 +478,8 @@
                             @php
                                 $docPath = $ptw_night_img_work->ptw_pre_file_path ?? '';
                                 $docName =
-                                    $ptw_night_img_work->ptw_pre_filename ?? ($ptw_night_img_work->ptw_pre_file_name ?? '');
+                                    $ptw_night_img_work->ptw_pre_filename ??
+                                    ($ptw_night_img_work->ptw_pre_file_name ?? '');
                                 $docExt = strtolower(pathinfo($docName, PATHINFO_EXTENSION));
                                 $fullPath = $docPath ? public_path($docPath) : '';
                             @endphp

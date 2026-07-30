@@ -38,8 +38,8 @@
                         <div class="ms-auto">
 
                             <!-- <button class="btn custom-add-btn" data-bs-toggle="modal" data-bs-target="#add">
-                                    Add
-                                </button> -->
+                                        Add
+                                    </button> -->
 
                             <x-button-add dataId="" class="btn custom-add-btn" href="{{ admin_url('ptw/gwt_add') }}"
                                 style="margin-left: 2px;">{{ __('common.add') }}

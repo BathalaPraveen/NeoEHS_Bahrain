@@ -103,7 +103,7 @@ class Ptw_Night_Item_Modal extends Model
                 'pre_ptw_loc_id'    => decryptId($request->cont_location),
                 'pre_ptw_unit_id'   => decryptId($request->cont_unit),
                 'pre_ptw_dept_id'   => decryptId($request->cont_dept),
-                'ptw_pre_project_id'=> decryptId($request->project_id),
+                'ptw_pre_project_id' => decryptId($request->project_id),
 
                 'ptw_pre_report_datetime' => date('Y-m-d H:i:s'),
                 'ptw_pre_date'            => DBdateformat($request->ptw_date),
@@ -111,7 +111,7 @@ class Ptw_Night_Item_Modal extends Model
                 // ✅ FIX HERE
                 'ptw_work_activity'    => $work['work_activity'],
                 'ptw_skilled_workers'  => $work['skilled_workers'],
-                'ptw_unskilled_workers'=> $work['unskilled_workers'],
+                'ptw_unskilled_workers' => $work['unskilled_workers'],
                 'ptw_foreman_name'     => $work['foreman_name'],
 
                 'ptw_pre_app_status' => $request->action_type,
@@ -143,7 +143,7 @@ class Ptw_Night_Item_Modal extends Model
                 'pre_ptw_loc_id'    => decryptId($request->cont_location),
                 'pre_ptw_unit_id'   => decryptId($request->cont_unit),
                 'pre_ptw_dept_id'   => decryptId($request->cont_dept),
-                'ptw_pre_project_id'=> decryptId($request->project_id),
+                'ptw_pre_project_id' => decryptId($request->project_id),
 
                 'ptw_pre_report_datetime' => date('Y-m-d H:i:s'),
                 'ptw_pre_date'            => DBdateformat($request->ptw_date),

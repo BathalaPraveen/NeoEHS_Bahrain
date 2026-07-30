@@ -151,7 +151,7 @@ class Ptw_Lifting_Image_Oth extends Model
         $file = $request->file('work_loc_doc')[0];
         if (!$file->isValid()) return;
 
-        $fileName = Str::uuid().'.'.$file->getClientOriginalExtension();
+        $fileName = Str::uuid() . '.' . $file->getClientOriginalExtension();
         $path = storage_path('app/public/ptw/lifting/work_location');
 
         File::ensureDirectoryExists($path);
@@ -162,7 +162,7 @@ class Ptw_Lifting_Image_Oth extends Model
             'ptw_pre_file_type' => 2
         ])->update([
             'ptw_pre_filename' => $fileName,
-            'ptw_pre_file_path' => 'storage/ptw/lifting/work_location/'.$fileName,
+            'ptw_pre_file_path' => 'storage/ptw/lifting/work_location/' . $fileName,
             'updated_by' => Auth::id(),
         ]);
     }
@@ -220,8 +220,7 @@ class Ptw_Lifting_Image_Oth extends Model
 
             /* =====================================
             CASE 2️⃣ INSERT NEW DOCUMENT
-            ===================================== */
-            else {
+            ===================================== */ else {
                 $doc = $this->create([
                     'fk_ptw_id'         => $ptw_id,
                     'ptw_pre_file_type' => 1, // Other docs

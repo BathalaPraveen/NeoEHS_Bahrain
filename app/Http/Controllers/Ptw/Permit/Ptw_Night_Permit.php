@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -27,6 +29,7 @@ use App\Mail\PTW\Night\NightStoreAndUpdateEmail;
 use App\Mail\PTW\Night\NightReviewerApp;
 use App\Mail\PTW\Night\NightApproverApp;
 use App\Mail\PTW\Night\NightFinalApp;
+
 class Ptw_Night_Permit extends Controller
 {
     private $ptw_night_permit;
