@@ -359,4 +359,15 @@ return [
     'usage_deleted_success' => 'Usage deleted successfully',
     'usage_quantity_must_be_number' => 'Usage Quantity must be a number',
     'usage_quantity_cannot_negative' => 'Usage Quantity cannot be negative',
+
+    'scope' => 'Scope',
+    'bar_co2_emission_label' => 'Bar CO2 Emission',
+    'line_co2_emission_label' => 'Line CO2 Emission',
+    'tco2e_per_ton_csv_label' => 'tCO2e/Ton',
+    'tco2e_per_ton_label' => 'tCO₂e / Ton',
+    'total_production_yearwise_filename' => 'Total_Production_Yearwise',
+    'total_emission_yearwise_filename' => 'Total_Emission_Yearwise',
+    'emission_vs_production_filename' => 'Emission_Vs_Production',
+    'co2_emission_projection_filename' => 'CO2_Emission_Projection',
+    'location_wise_emissions_breakdown_filename' => 'Location_Wise_Emissions_Breakdown',
 ];

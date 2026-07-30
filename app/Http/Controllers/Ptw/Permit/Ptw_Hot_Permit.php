@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Ptw\Permit;
-
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -24,16 +22,12 @@ use App\Models\Ptw\Permit\Ptw_Hot_App_Log;
 use App\Models\Ptw\Permit\Ptw_Hot_Img_App;
 use App\Models\Ptw\Permit\Ptw_Hot_Image_Oth;
 use App\Models\Ptw\Permit\Ptw_Hot_Permit_Modal;
-
 use App\Models\Ptw\Permit\Ptw_Hot_ImageUpload;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Mail\PTW\hot\HotStoreAndUpdateEmail;
 use App\Mail\PTW\hot\HotReviewerApp;
 use App\Mail\PTW\hot\HotApproverApp;
 use App\Mail\PTW\hot\HotFinalApp;
-
-
-
 class Ptw_Hot_Permit extends Controller
 {
     private $ptw_hot_permit;
@@ -50,8 +44,6 @@ class Ptw_Hot_Permit extends Controller
     private $employee;
     private $Project;
     private $ptw_hira;
-
-
     public function __construct()
     {
         $this->unit = new Unit();
@@ -99,15 +91,12 @@ class Ptw_Hot_Permit extends Controller
                             ) {
                                 $btn .= '<a href="' . admin_url('ptw/hot/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('ptw/hot/view/' . encryptId($row->id)) . '" class="" title="' . __('ptw.btn_view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             $btn .= '<a href="' . admin_url('ptw/hot/pdf/' . encryptId($row->id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
-
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
@@ -145,11 +134,9 @@ class Ptw_Hot_Permit extends Controller
                 'app_status' => $request->get('app_status'),
                 'delete_url' => admin_url('ptw/hot/hot_delete'),
             );
-
             return view('ptw.permit.hot.list', $data);
         }
     }
-
     public function Add_Hot()
     {
         try {
@@ -187,7 +174,6 @@ class Ptw_Hot_Permit extends Controller
             dd($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -274,7 +260,6 @@ class Ptw_Hot_Permit extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new HotStoreAndUpdateEmail($details)
                     );
@@ -315,7 +300,6 @@ class Ptw_Hot_Permit extends Controller
             return redirect(admin_url('ptw/hot_work_permit_list'));
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -397,7 +381,6 @@ class Ptw_Hot_Permit extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new HotStoreAndUpdateEmail($details)
                     );
@@ -438,7 +421,6 @@ class Ptw_Hot_Permit extends Controller
             return redirect(admin_url('ptw/hot_work_permit_list'));
         }
     }
-
     public function Edit_Hot(Request $request)
     {
         try {
@@ -456,7 +438,6 @@ class Ptw_Hot_Permit extends Controller
             $user_type = $user->designation_id;
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
-
             $ptw_hot_main = $this->ptw_hot_permit->find($id);
             $items = $this->ptw_hot_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
             $ptw_hot_evidences = $this->ptw_hot_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
@@ -476,14 +457,12 @@ class Ptw_Hot_Permit extends Controller
                 'precaution_status_drop' => $precaution_status_drop,
                 'ptw_hwp_mas' => $ptw_hwp_mas,
                 'ptw_hira' => $ptw_hira,
-
                 'ptw_hot_main' => $ptw_hot_main,
                 'itemsByPrecaution'     => $items,
                 'imagesByPrecaution'    => $ptw_hot_evidences,
                 'ptw_hot_img_work' => $ptw_hot_img_work,
                 'ptw_hot_img_oth' => $ptw_hot_img_oth,
                 'selectedEmployee' => $selectedEmployee,
-
             );
             return view('ptw.permit.hot.edit', $data);
         } catch (Exception $ex) {
@@ -491,7 +470,6 @@ class Ptw_Hot_Permit extends Controller
             dd($ex);
         }
     }
-
     public function deleteEvidence(Request $request)
     {
         try {
@@ -515,7 +493,6 @@ class Ptw_Hot_Permit extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function deleteOtherImage(Request $request)
     {
         try {
@@ -539,7 +516,6 @@ class Ptw_Hot_Permit extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function hot_delete(Request $request)
     {
         try {
@@ -550,7 +526,6 @@ class Ptw_Hot_Permit extends Controller
             return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
-
     public function View_Hot(Request $request)
     {
         try {
@@ -572,7 +547,6 @@ class Ptw_Hot_Permit extends Controller
             $ptw_hot_img_oth = $this->ptw_hot_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_hot_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_hot_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
-
             $reviewer_log = $this->ptw_hot_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_hot_img_app->where('ptw_pre_file_type', 1)->get();
             $approver_log = $this->ptw_hot_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
@@ -586,7 +560,6 @@ class Ptw_Hot_Permit extends Controller
                 'Designation' => $Designation,
                 'user_id' => $user_id,
                 'precaution_status_drop' => $precaution_status_drop,
-
                 'ptw_hot_main' => $ptw_hot_main,
                 'itemsByPrecaution'     => $items,
                 'imagesByPrecaution'    => $ptw_hot_evidences,
@@ -603,7 +576,6 @@ class Ptw_Hot_Permit extends Controller
                 'getapproverImage' => $getapproverImage,
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
-
             );
             return view('ptw.permit.hot.view', $data);
         } catch (Exception $ex) {
@@ -611,7 +583,6 @@ class Ptw_Hot_Permit extends Controller
             dd($ex);
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -680,7 +651,6 @@ class Ptw_Hot_Permit extends Controller
             dd($ex);
         }
     }
-
     public function permit_review_approval(Request $request)
     {
         try {
@@ -709,7 +679,6 @@ class Ptw_Hot_Permit extends Controller
                     'ptw_valid_from' => $ptw_hot_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_hot_permit->ptw_app_status,
                 ];
-
                 if ($approve === "Approve") {
                     $useeApprove = [
                         'ptw_app_status'              => 4,
@@ -846,7 +815,6 @@ class Ptw_Hot_Permit extends Controller
             return redirect(admin_url('ptw/hot_work_permit_list'));
         }
     }
-
     public function permit_approver_approval(Request $request)
     {
         try {
@@ -1012,7 +980,6 @@ class Ptw_Hot_Permit extends Controller
             return redirect(admin_url('ptw/hot_work_permit_list'));
         }
     }
-
     public function permit_final_approval(Request $request)
     {
         try {
@@ -1183,7 +1150,6 @@ class Ptw_Hot_Permit extends Controller
             return redirect(admin_url('ptw/hot_work_permit_list'));
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -1236,7 +1202,6 @@ class Ptw_Hot_Permit extends Controller
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {

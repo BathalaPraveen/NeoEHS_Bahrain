@@ -359,4 +359,15 @@ return [
     'usage_deleted_success' => 'Penggunaan berjaya dipadam',
     'usage_quantity_must_be_number' => 'Kuantiti Penggunaan mestilah nombor',
     'usage_quantity_cannot_negative' => 'Kuantiti Penggunaan tidak boleh negatif',
+
+    'scope' => 'Skop',
+    'bar_co2_emission_label' => 'Pelepasan CO₂ Bar',
+    'line_co2_emission_label' => 'Pelepasan CO₂ Garis',
+    'tco2e_per_ton_csv_label' => 'tCO₂e/Tan',
+    'tco2e_per_ton_label' => 'tCO₂e / Tan',
+    'total_production_yearwise_filename' => 'Jumlah_Pengeluaran_Mengikut_Tahun',
+    'total_emission_yearwise_filename' => 'Jumlah_Pelepasan_Mengikut_Tahun',
+    'emission_vs_production_filename' => 'Pelepasan_Lawan_Pengeluaran',
+    'co2_emission_projection_filename' => 'Unjuran_Pelepasan_CO2',
+    'location_wise_emissions_breakdown_filename' => 'Pecahan_Pelepasan_Mengikut_Lokasi',
 ];

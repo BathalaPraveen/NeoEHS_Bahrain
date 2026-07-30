@@ -359,4 +359,15 @@ return [
     'usage_deleted_success' => 'उपयोग सफलतापूर्वक हटाया गया',
     'usage_quantity_must_be_number' => 'उपयोग मात्रा एक संख्या होनी चाहिए',
     'usage_quantity_cannot_negative' => 'उपयोग मात्रा नकारात्मक नहीं हो सकती',
+
+    'scope' => 'दायरा',
+    'bar_co2_emission_label' => 'बार CO₂ उत्सर्जन',
+    'line_co2_emission_label' => 'लाइन CO₂ उत्सर्जन',
+    'tco2e_per_ton_csv_label' => 'tCO₂e/टन',
+    'tco2e_per_ton_label' => 'tCO₂e / टन',
+    'total_production_yearwise_filename' => 'कुल_उत्पादन_वर्षवार',
+    'total_emission_yearwise_filename' => 'कुल_उत्सर्जन_वर्षवार',
+    'emission_vs_production_filename' => 'उत्सर्जन_बनाम_उत्पादन',
+    'co2_emission_projection_filename' => 'CO2_उत्सर्जन_पूर्वानुमान',
+    'location_wise_emissions_breakdown_filename' => 'स्थानवार_उत्सर्जन_विवरण',
 ];

@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Machinery_Management;
-
 use App\Http\Controllers\Controller;
 use App\Mail\Audit\CronAtarEmail;
 use App\Mail\Machinary_Management\ScheApprovalEmail;
@@ -34,7 +32,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Response;
 use Spatie\SimpleExcel\SimpleExcelWriter;
-
 class Machinery_Schedule_Controller extends Controller
 {
     private $maintenance_type;

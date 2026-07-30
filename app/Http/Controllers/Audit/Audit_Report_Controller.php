@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -32,7 +30,6 @@ use App\Mail\Audit\AuditAtarEmail;
 use App\Mail\Audit\AuditHodApproval;
 use App\Mail\Audit\AuditPlantHeadApproval;
 use App\Models\Admin\Master\Company;
-
 class Audit_Report_Controller extends Controller
 {
     private $audit_plan;

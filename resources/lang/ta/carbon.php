@@ -359,4 +359,15 @@ return [
     'usage_deleted_success' => 'பயன்பாடு வெற்றிகரமாக நீக்கப்பட்டது',
     'usage_quantity_must_be_number' => 'பயன்பாட்டு அளவு ஒரு எண்ணாக இருக்க வேண்டும்',
     'usage_quantity_cannot_negative' => 'பயன்பாட்டு அளவு எதிர்மறையாக இருக்க முடியாது',
+
+    'scope' => 'வரம்பு',
+    'bar_co2_emission_label' => 'பார் CO₂ உமிழ்வு',
+    'line_co2_emission_label' => 'கோடு CO₂ உமிழ்வு',
+    'tco2e_per_ton_csv_label' => 'tCO₂e/டன்',
+    'tco2e_per_ton_label' => 'tCO₂e / டன்',
+    'total_production_yearwise_filename' => 'மொத்த_உற்பத்தி_ஆண்டுவாரியாக',
+    'total_emission_yearwise_filename' => 'மொத்த_உமிழ்வு_ஆண்டுவாரியாக',
+    'emission_vs_production_filename' => 'உமிழ்வு_எதிராக_உற்பத்தி',
+    'co2_emission_projection_filename' => 'CO2_உமிழ்வு_முன்கணிப்பு',
+    'location_wise_emissions_breakdown_filename' => 'இடவாரியான_உமிழ்வு_பகுப்பாய்வு',
 ];

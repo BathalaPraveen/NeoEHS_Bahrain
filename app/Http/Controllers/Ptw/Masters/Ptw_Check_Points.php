@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Ptw\Masters;
-
 use App\Http\Controllers\Controller;
 use App\Models\Ptw\Masters\Ptw_Category_Model;
 use App\Models\Ptw\Masters\Ptw_Check_Points_Model;
@@ -13,12 +11,10 @@ use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
 use Response;
-
 class Ptw_Check_Points extends Controller
 {
     private $ptw_Category;
     private $ptw_check_points_model;
-
     public function __construct()
     {
         $this->ptw_Category = new Ptw_Category_Model();
@@ -55,7 +51,6 @@ class Ptw_Check_Points extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-
                     return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
                 }
             }
@@ -67,7 +62,6 @@ class Ptw_Check_Points extends Controller
         );
         return view('ptw.master.check_points.list', $data);
     }
-
     public function Add()
     {
         try {
@@ -86,7 +80,6 @@ class Ptw_Check_Points extends Controller
             report($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -117,7 +110,6 @@ class Ptw_Check_Points extends Controller
             return redirect(admin_url('ptw/exc_checkpoints_list'));
         }
     }
-
     public function Delete_check_point_data(Request $request)
     {
         try {
@@ -142,7 +134,6 @@ class Ptw_Check_Points extends Controller
             return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
-
     public function Edit(Request $request)
     {
         try {
@@ -150,17 +141,14 @@ class Ptw_Check_Points extends Controller
                 '1' => __('ptw.option_yes'),
                 '2' => __('ptw.option_no'),
             ];
-
             // This ID comes from list → fk_cat_id
             $category_id = decryptId($request->id);
-
             // Fetch all checkpoints under this category
             $subcategorydatas = $this->ptw_check_points_model
                 ->where('fk_cat_id', $category_id)
                 ->where('subcategorydata_status', '1')
                 ->orderBy('id', 'ASC')
                 ->get();
-
             // Category list
             $categoryList = $this->ptw_Category
                 ->select('id', 'category')
@@ -178,7 +166,6 @@ class Ptw_Check_Points extends Controller
             report($error->getMessage());
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -209,8 +196,7 @@ class Ptw_Check_Points extends Controller
             return redirect(admin_url('ptw/exc_checkpoints_list'));
         }
     }
-
-     public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->ptw_check_points_model->exportdata();
@@ -245,7 +231,6 @@ class Ptw_Check_Points extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -288,17 +273,13 @@ class Ptw_Check_Points extends Controller
     public function uniqueCheckpoint(Request $request)
     {
         if ($request->ajax()) {
-
             $checkpoint = trim($request->checkpoint);
             $categoryId = decryptId($request->category);
             $id = $request->id ? decryptId($request->id) : null;
-
             $query = $this->ptw_check_points_model->where('subcategorydata', $checkpoint)->where('fk_cat_id', $categoryId);
-
             if ($id) {
                 $query->where('id', '!=', $id);
             }
-
             return response()->json(!$query->exists());
         }
     }

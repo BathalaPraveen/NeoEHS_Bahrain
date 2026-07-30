@@ -389,12 +389,14 @@
                     }
 
                     let maxValue = Math.max(...formattedData.series[0].data);
+                    let chartData = prepareMonthChartData(formattedData);
 
                     ProductionYearChart = new ApexCharts(
                         document.querySelector("#totalproductionbar"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -402,15 +404,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "TotalProduction_Yearwise",
-                                            headerCategory: "Year",
-                                            headerValue: "Production"
+                                            filename: "{{ __('carbon.total_production_yearwise_filename') }}",
+                                            headerCategory: "{{ __('carbon.year') }}",
+                                            headerValue: "{{ __('carbon.production') }}"
                                         },
                                         svg: {
-                                            filename: "TotalProduction_Yearwise"
+                                            filename: "{{ __('carbon.total_production_yearwise_filename') }}"
                                         },
                                         png: {
-                                            filename: "TotalProduction_Yearwise"
+                                            filename: "{{ __('carbon.total_production_yearwise_filename') }}"
                                         }
                                     }
                                 },
@@ -439,10 +441,10 @@
                                 }
                             },
 
-                            series: formattedData.series,
+                            series: chartData.series,
 
                             xaxis: {
-                                categories: formattedData.categories, // 2017-2018 etc
+                                categories: chartData.categories, // 2017-2018 etc
                                 title: {
                                     text: "{{ __('carbon.financial_year') }}"
                                 },
@@ -454,6 +456,7 @@
                             yaxis: {
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
+                                opposite: window.isRtl,
                                 title: {
                                     text: "{{ __('carbon.total_production') }}"
                                 }
@@ -538,6 +541,7 @@
                     }
 
                     let maxValue = Math.max(...formattedData.series[0].data);
+                    let chartData = prepareMonthChartData(formattedData);
 
                     EmissionYearChart = new ApexCharts(
                         document.querySelector("#totalemissionbar"), {
@@ -545,6 +549,7 @@
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -552,12 +557,12 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "TotalEmission_Yearwise",
-                                            headerCategory: "Year",
-                                            headerValue: "Emission"
+                                            filename: "{{ __('carbon.total_emission_yearwise_filename') }}",
+                                            headerCategory: "{{ __('carbon.year') }}",
+                                            headerValue: "{{ __('carbon.emission') }}"
                                         },
-                                        svg: { filename: "TotalEmission_Yearwise" },
-                                        png: { filename: "TotalEmission_Yearwise" }
+                                        svg: { filename: "{{ __('carbon.total_emission_yearwise_filename') }}" },
+                                        png: { filename: "{{ __('carbon.total_emission_yearwise_filename') }}" }
                                     }
                                 },
 
@@ -584,16 +589,17 @@
                                 }
                             },
 
-                            series: formattedData.series,
+                            series: chartData.series,
 
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 title: { text: "{{ __('carbon.financial_year') }}" }
                             },
 
                             yaxis: {
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
+                                opposite: window.isRtl,
                                 title: { text: "{{ __('carbon.total_emission') }} (tCO₂e)" },
 
                                 labels: {
@@ -685,6 +691,7 @@
                             chart: {
                                 type: 'donut',
                                 height: 320,
+                                ...getApexLocaleConfig(),
 
                                 toolbar: {
                                     show: true
@@ -732,7 +739,8 @@
                             },
 
                             legend: {
-                                position: 'bottom'
+                                position: 'bottom',
+                                rtl: window.isRtl
                             }
                         }
                     );
@@ -787,12 +795,15 @@
                     return;
                 }
 
+                let chartData = prepareMonthChartData(data);
+
                 EmissionVsProductionChart = new ApexCharts(
                     document.querySelector("#emissionVsProductionChart"), {
 
                         chart: {
                             type: 'bar',
                             height: 350,
+                            ...getApexLocaleConfig(),
 
                             // ✅ KEEP DOWNLOAD OPTIONS
                             toolbar: {
@@ -802,15 +813,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Emission_vs_Production",
-                                        headerCategory: "Year",
-                                        headerValue: "Value"
+                                        filename: "{{ __('carbon.emission_vs_production_filename') }}",
+                                        headerCategory: "{{ __('carbon.year') }}",
+                                        headerValue: "{{ __('carbon.value') }}"
                                     },
                                     svg: {
-                                        filename: "Emission_vs_Production"
+                                        filename: "{{ __('carbon.emission_vs_production_filename') }}"
                                     },
                                     png: {
-                                        filename: "Emission_vs_Production"
+                                        filename: "{{ __('carbon.emission_vs_production_filename') }}"
                                     }
                                 }
                             },
@@ -837,15 +848,16 @@
                             }
                         },
 
-                        series: data.series,
+                        series: chartData.series,
 
                         xaxis: {
-                            categories: data.categories,
+                            categories: chartData.categories,
                             title: { text: "{{ __('carbon.financial_year') }}" }
                         },
 
                         yaxis: {
-                            title: { text: "{{ __('common.value') }}" },
+                            opposite: window.isRtl,
+                            title: { text: "{{ __('carbon.value') }}" },
                             labels: {
                                 formatter: val => Math.round(val)
                             }
@@ -925,12 +937,15 @@
                     return;
                 }
 
+                let chartData = prepareMonthChartData(data);
+
                 EmissionIntensityChart = new ApexCharts(
                     document.querySelector("#emissionIntensityChart"), {
 
                         chart: {
                             height: 350,
                             type: 'line',
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -944,15 +959,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "CO2_Emission_Projection",
-                                        headerCategory: "Financial Year",
-                                        headerValue: "tCO2e/Ton"
+                                        filename: "{{ __('carbon.co2_emission_projection_filename') }}",
+                                        headerCategory: "{{ __('carbon.financial_year') }}",
+                                        headerValue: "{{ __('carbon.tco2e_per_ton_csv_label') }}"
                                     },
                                     svg: {
-                                        filename: "CO2_Emission_Projection"
+                                        filename: "{{ __('carbon.co2_emission_projection_filename') }}"
                                     },
                                     png: {
-                                        filename: "CO2_Emission_Projection"
+                                        filename: "{{ __('carbon.co2_emission_projection_filename') }}"
                                     }
                                 }
                             }
@@ -960,24 +975,25 @@
 
                         series: [
                             {
-                                name: "Bar CO2 Emission",
+                                name: "{{ __('carbon.bar_co2_emission_label') }}",
                                 type: 'column',
-                                data: data.series[0].data
+                                data: chartData.series[0].data
                             },
                             {
-                                name: "Line CO2 Emission",
+                                name: "{{ __('carbon.line_co2_emission_label') }}",
                                 type: 'line',
-                                data: data.series[0].data
+                                data: chartData.series[0].data
                             }
                         ],
 
                         xaxis: {
-                            categories: data.categories,
+                            categories: chartData.categories,
                             title: { text: "{{ __('carbon.financial_year') }}" }
                         },
 
                         yaxis: {
-                            title: { text: "tCO₂e / Ton" },
+                            opposite: window.isRtl,
+                            title: { text: "{{ __('carbon.tco2e_per_ton_label') }}" },
                             labels: {
                                 formatter: val => val.toFixed(2)
                             }
@@ -1047,7 +1063,7 @@
 
                 let html = `
                 <div class="table-responsive">
-                <table class="table heatmap-table text-center align-middle">
+                <table class="table heatmap-table text-center align-middle" ${window.isRtl ? 'dir="rtl"' : ''}>
                     <thead>
                         <tr>
                             <th class="text-start">{{ __('carbon.category') }}</th>`;
@@ -1134,6 +1150,9 @@
                     return;
                 }
 
+                let chartData = prepareMonthChartData(data);
+                let stateIds = window.isRtl ? [...data.state_ids].reverse() : data.state_ids;
+
                 LocationCategoryChart = new ApexCharts(
                     document.querySelector("#locationCategoryChart"), {
 
@@ -1141,6 +1160,7 @@
                             type: 'bar',
                             height: 350,
                             stacked: true,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1148,12 +1168,12 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Location Wise Emissions Breakdown",
-                                        headerCategory: "Year",
-                                        headerValue: "Emission"
+                                        filename: "{{ __('carbon.location_wise_emissions_breakdown_filename') }}",
+                                        headerCategory: "{{ __('carbon.year') }}",
+                                        headerValue: "{{ __('carbon.emission') }}"
                                     },
-                                    svg: { filename: "Location Wise Emissions Breakdown" },
-                                    png: { filename: "Location Wise Emissions Breakdown" }
+                                    svg: { filename: "{{ __('carbon.location_wise_emissions_breakdown_filename') }}" },
+                                    png: { filename: "{{ __('carbon.location_wise_emissions_breakdown_filename') }}" }
                                 }
                             },
                         events: {
@@ -1165,7 +1185,7 @@
                                     if (index < 0) return;
 
                                     // ✅ GET STATE ID FROM BACKEND DATA
-                                    let state_id = data.state_ids[index];
+                                    let state_id = stateIds[index];
 
                                     // 👉 Get category (Scope 1/2/3)
                                     let categoryName = chartContext.w.globals.seriesNames[seriesIndex];
@@ -1191,14 +1211,15 @@
                             }
                         },
 
-                        series: data.series,
+                        series: chartData.series,
 
                         xaxis: {
-                            categories: data.categories,
+                            categories: chartData.categories,
                             title: { text: "{{ __('carbon.location') }}" }
                         },
 
                         yaxis: {
+                            opposite: window.isRtl,
                             title: { text: "{{ __('carbon.emission') }} (tCO₂e)" },
                             labels: {
                                 formatter: val => Math.round(val)
@@ -1267,7 +1288,7 @@
 
                 let html = `
                 <div class="table-responsive">
-                <table class="table scope-table align-middle">
+                <table class="table scope-table align-middle" ${window.isRtl ? 'dir="rtl"' : ''}>
                     <thead>
                         <tr>
                             <th>{{ __('carbon.scope') }}</th>
@@ -1363,7 +1384,7 @@
 
                 let html = `
                 <div class="table-responsive">
-                <table class="premium-table">
+                <table class="premium-table" ${window.isRtl ? 'dir="rtl"' : ''}>
                     <thead>
                         <tr>
                             <th class="text-start">{{ __('carbon.location') }}</th>
