@@ -83,7 +83,7 @@ class Project_Model extends Model
             $query->where('s.status', '1');
         } else {
             $query->where('s.status', '1')
-                ->where(function($q) use ($userid) {
+                ->where(function ($q) use ($userid) {
                     $q->whereRaw("FIND_IN_SET(?, s.team_members)", [$userid])
                         ->orWhere('s.created_by', $userid);
                 });
@@ -131,11 +131,11 @@ class Project_Model extends Model
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('s.project_unique_id', 'like', "%{$search}%")
-                ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
-                ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
-                ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
-                ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
-                ->orWhere(PRO . '.project_name', 'like', "%{$search}%");
+                    ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
+                    ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
+                    ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
+                    ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
+                    ->orWhere(PRO . '.project_name', 'like', "%{$search}%");
             });
         }
         //dashboard filters
@@ -394,7 +394,7 @@ class Project_Model extends Model
                 $query->where('s.status', '1');
             } else {
                 $query->where('s.status', '1')
-                    ->where(function($q) use ($userid) {
+                    ->where(function ($q) use ($userid) {
                         $q->whereRaw("FIND_IN_SET(?, s.team_members)", [$userid])
                             ->orWhere('s.created_by', $userid);
                     });

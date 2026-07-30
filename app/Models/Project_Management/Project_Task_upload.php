@@ -32,7 +32,7 @@ class Project_Task_upload extends Model
         'trash' => 'NO',
     ];
 
-    public function store_image($id,$data,$fileName, $fileExt, $fileSize, $filePath,$fileType)
+    public function store_image($id, $data, $fileName, $fileExt, $fileSize, $filePath, $fileType)
     {
         $insertCertidet = [
             'fk_task_id' => $id,
@@ -42,7 +42,7 @@ class Project_Task_upload extends Model
             'task_file_path' => $filePath,
             'task_file_ext' => $fileExt,
             'task_file_size' => $fileSize,
-            'task_filetype' =>$fileType,
+            'task_filetype' => $fileType,
             'created_by' => Auth::id()
         ];
         return $this->create($insertCertidet);
@@ -51,10 +51,9 @@ class Project_Task_upload extends Model
     public function imageget($id)
     {
         $data = $this->where([
-                ['fk_task_id', '=', $id],
-            ])
+            ['fk_task_id', '=', $id],
+        ])
             ->get();
         return $data;
     }
-
 }
