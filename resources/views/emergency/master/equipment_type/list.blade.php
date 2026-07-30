@@ -295,16 +295,16 @@
                     },
                     messages: {
                         equipment_type: {
-                            required:"{{ __('emergency.equ_typ_req') }}",
-                            minlength:"{{ __('common.minchar')}}",
-                            maxlength:"{{ __('common.maxchar')}}",
-                            remote:"{{ __('emergency.equ_typ_exist') }}"
+                            required: "{{ __('emergency.equ_typ_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            remote: "{{ __('emergency.equ_typ_exist') }}"
                         },
                         edit_equipment_type: {
-                            required:"{{ __('emergency.equ_typ_req') }}",
-                            minlength:"{{ __('common.minchar')}}",
+                            required: "{{ __('emergency.equ_typ_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
                             maxlength: "{{ __('common.minchar') }}",
-                            remote:"{{ __('emergency.equ_typ_exist') }}"
+                            remote: "{{ __('emergency.equ_typ_exist') }}"
                         },
                     },
                     errorElement: 'span',

@@ -422,7 +422,7 @@ class Emergency_Alert_Controller extends Controller
         return view('emergency.alert.view', $data);
     }
 
-     public function pdf($emgcy_alert_id)
+    public function pdf($emgcy_alert_id)
     {
         try {
             $id = decryptId($emgcy_alert_id);
@@ -483,7 +483,7 @@ class Emergency_Alert_Controller extends Controller
         ]);
     }
 
-   public function emergency_exportPdf(Request $request)
+    public function emergency_exportPdf(Request $request)
     {
         try {
             $allData = $this->emergency_alert->exportdata();

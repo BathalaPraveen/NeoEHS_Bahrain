@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Models\Emergency\Masters;
+
 use App\Scopes\TrashScope;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -44,10 +46,10 @@ class Emer_Pro_Equ_Master extends Model
                 EMG_EQU_TYP,
                 DB::raw(
                     'FIND_IN_SET(' .
-                    EMG_EQU_TYP .
-                    '.id,' .
-                    EMG_PRO_EQU .
-                    '.equipment_type_id)'
+                        EMG_EQU_TYP .
+                        '.id,' .
+                        EMG_PRO_EQU .
+                        '.equipment_type_id)'
                 ),
                 '>',
                 DB::raw('0')
@@ -65,14 +67,14 @@ class Emer_Pro_Equ_Master extends Model
 
                 DB::raw(
                     'GROUP_CONCAT(DISTINCT ' .
-                    EMG_EQU_TYP .
-                    '.equipment_type SEPARATOR ", ") as equipment_type'
+                        EMG_EQU_TYP .
+                        '.equipment_type SEPARATOR ", ") as equipment_type'
                 ),
 
                 DB::raw(
                     'MAX(' .
-                    EMG_PRO_EQU .
-                    '.created_at) as created_at'
+                        EMG_PRO_EQU .
+                        '.created_at) as created_at'
                 )
             )
 
@@ -155,10 +157,10 @@ class Emer_Pro_Equ_Master extends Model
                     EMG_EQU_TYP,
                     DB::raw(
                         'FIND_IN_SET(' .
-                        EMG_EQU_TYP .
-                        '.id,' .
-                        EMG_PRO_EQU .
-                        '.equipment_type_id)'
+                            EMG_EQU_TYP .
+                            '.id,' .
+                            EMG_PRO_EQU .
+                            '.equipment_type_id)'
                     ),
                     '>',
                     DB::raw('0')
@@ -176,14 +178,14 @@ class Emer_Pro_Equ_Master extends Model
 
                     DB::raw(
                         'GROUP_CONCAT(DISTINCT ' .
-                        EMG_EQU_TYP .
-                        '.equipment_type SEPARATOR ", ") as equipment_type'
+                            EMG_EQU_TYP .
+                            '.equipment_type SEPARATOR ", ") as equipment_type'
                     ),
 
                     DB::raw(
                         'MAX(' .
-                        EMG_PRO_EQU .
-                        '.created_at) as created_at'
+                            EMG_PRO_EQU .
+                            '.created_at) as created_at'
                     )
                 )
 
@@ -214,12 +216,11 @@ class Emer_Pro_Equ_Master extends Model
             );
 
             return $query->get();
-
         } catch (Exception $e) {
 
             Log::error(
                 'Error in exportdata method: ' .
-                $e->getMessage()
+                    $e->getMessage()
             );
 
             return collect([]);
@@ -233,7 +234,7 @@ class Emer_Pro_Equ_Master extends Model
             ->get();
     }
 
-    public function ExistuniqueCheck($typ_disaster_id,$equipment_type_id,$id)
+    public function ExistuniqueCheck($typ_disaster_id, $equipment_type_id, $id)
     {
         return $this->where('typeof_disasters_id', $typ_disaster_id)
             ->where('equipment_type_id', $equipment_type_id)

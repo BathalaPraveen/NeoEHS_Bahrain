@@ -1,16 +1,17 @@
 @extends('admin.layouts.layout')
-@section('title',  __('emergency.disater_typ') )
+@section('title', __('emergency.disater_typ'))
 @section('pageurl', admin_url('emergency/typeof_disasters'))
 @section('content')
     <style>
         .custom-add-btn {
-        background-color: #4b65fb;
-        color: #ffffff;
-    }
-    .custom-add-btn:hover {
-        background-color: #9ea3ea !important;
-        color: #ffffff;
-    }
+            background-color: #4b65fb;
+            color: #ffffff;
+        }
+
+        .custom-add-btn:hover {
+            background-color: #9ea3ea !important;
+            color: #ffffff;
+        }
     </style>
     <div class="main-content app-content">
         <div class="container-fluid">
@@ -42,7 +43,7 @@
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
-                                                  data-bs-target="#add">{{ __('common.add') }}</button>
+                                                data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
                                 </div>
@@ -77,7 +78,8 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('emergency/typeof_disasters/add/submit') }}" method="POST" id="typeof_disastersform">
+                    <form action="{{ admin_url('emergency/typeof_disasters/add/submit') }}" method="POST"
+                        id="typeof_disastersform">
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
@@ -99,16 +101,18 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">{{ __('emergency.edit_dis_typ')}}</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('emergency.edit_dis_typ') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ admin_url('emergency/typeof_disasters/update') }}" method="POST" id="edit_typeof_disastersform">
+                    <form action="{{ admin_url('emergency/typeof_disasters/update') }}" method="POST"
+                        id="edit_typeof_disastersform">
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
                             <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
-                            <input type="text" name="edit_typeof_disasters" id="edit_typeof_disasters" class="form-control">
+                            <input type="text" name="edit_typeof_disasters" id="edit_typeof_disasters"
+                                class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
                             <x-button-submit class="submit"></x-button-submit>
@@ -257,7 +261,7 @@
                                 return $.trim(value);
                             },
                             remote: {
-                                url: "{{ admin_url('emergency/typeof_disasters/unique')}}",
+                                url: "{{ admin_url('emergency/typeof_disasters/unique') }}",
                                 type: 'post',
                                 data: {
                                     typeof_disasters: function() {
@@ -275,7 +279,7 @@
                                 return $.trim(value);
                             },
                             remote: {
-                                url: "{{ admin_url('emergency/typeof_disasters/unique')}}",
+                                url: "{{ admin_url('emergency/typeof_disasters/unique') }}",
                                 type: 'post',
                                 data: {
                                     typeof_disasters: function() {

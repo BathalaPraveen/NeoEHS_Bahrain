@@ -138,7 +138,7 @@ class Emgcy_Disaster_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-   public function exportPdf(Request $request)
+    public function exportPdf(Request $request)
     {
         try {
             $allData = $this->typ_disaster->exportdata();
