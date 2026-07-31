@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'Production List')
+@section('title', __('carbon.production_list'))
 @section('pageurl', admin_url('carbon/production/list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -13,20 +11,18 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                    <li class="breadcrumb-item active" aria-current="page">Production</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.production') }}</li>
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Production List</h5>
+                            <h5 class="card-title">{{ __('carbon.production_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-filter dataId="" class="search" href=""
                                             style="margin-right: 2px;"></x-button-filter>
@@ -45,10 +41,10 @@
                                         <div class="row">
                                             <div class="col-md-4 mb-3 form-input">
                                                 <label for="country"
-                                                    class="form-label ">Country</label>
+                                                    class="form-label ">{{ __('carbon.country') }}</label>
                                                 <select name="country" id="country"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Country</option>
+                                                    class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('carbon.select_country') }}</option>
                                                     @foreach ($countries as $country)
                                                         <option value="{{ encryptId($country->id) }}">
                                                             {{ $country->country }}</option>
@@ -57,17 +53,17 @@
                                             </div>
                                             <div class="col-md-4 mb-3 form-input">
                                                 <label for="carbon_location"
-                                                    class="form-label ">{{ __('common.loc_name') }}</label>
+                                                    class="form-label ">{{ __('carbon.location_name') }}</label>
                                                 <select name="carbon_location" id="carbon_location"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">Select Location</option>
+                                                    class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('carbon.select_location') }}</option>
                                                 </select>
                                             </div>
                                             <div class="col-md-4 mb-2">
                                                 <div class="form-group form-input">
-                                                <label class="form-label">Select Year</label>
+                                                <label class="form-label">{{ __('carbon.select_year') }}</label>
                                                     <select class="form-control select2" id="year" name="year">
-                                                        <option value="" selected>Select Year</option>
+                                                        <option value="" selected>{{ __('carbon.select_year') }}</option>
                                                     </select>
                                                     <span id="year_error" class="error-message"></span>
                                                 </div>
@@ -90,23 +86,21 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Country</th>
-                                            <th>Location</th>
-                                            <th>Year</th>
-                                            <th>Total Production</th>
+                                            <th>{{ __('carbon.country') }}</th>
+                                            <th>{{ __('carbon.location') }}</th>
+                                            <th>{{ __('carbon.year') }}</th>
+                                            <th>{{ __('carbon.total_production') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
                                     </thead>
                                 </table>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 @stop
@@ -124,41 +118,35 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#carbon_location').empty().append('<option value="">Select Location</option>');
+                        $('#carbon_location').empty().append('<option value="">{{ __('carbon.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#carbon_location').append('<option value="' + value.id + '">' +
-                                value
-                                .name + '</option>');
+                                value.name + '</option>');
                         });
                         $('#carbon_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('carbon.fetch_error_locations') }}');
                     }
                 });
             } else {
-                $('#carbon_location').empty().append('<option value="">Select Location</option>');
+                $('#carbon_location').empty().append('<option value="">{{ __('carbon.select_location') }}</option>');
                 $('#carbon_location').trigger('change.');
             }
         });
         var selectedyear = "{{ $production->year ?? '' }}";
-
         const startYear = 2017;
         const currentYear = new Date().getFullYear();
         const dropdown = document.getElementById('year');
-
         // Clear existing options except first
-        dropdown.innerHTML = '<option value="" selected>Select Year</option>';
-
+        dropdown.innerHTML = '<option value="" selected>{{ __('carbon.select_year') }}</option>';
         for (let year = startYear; year <= currentYear; year++) {
             const option = document.createElement('option');
             option.value = year;
-            option.textContent = `FY ${year} - ${year + 1}`;
-
+            option.textContent = '{{ __('carbon.fy') }} ' + year + ' - ' + (year + 1);
             if (selectedyear && selectedyear == year) {
                 option.selected = true;
             }
-
             dropdown.appendChild(option);
         }
         $(function() {
@@ -257,7 +245,6 @@
                                     var carbon_location = $('#carbon_location').val();
                                     var year = $('#year').val();
                                     var dashboard_year = $('#dashboard_year').val();
-
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -286,7 +273,6 @@
                                         '&carbon_location=' + encodeURIComponent(carbon_location) +
                                         '&dashboard_year=' + encodeURIComponent(dashboard_year) +
                                         '&year=' + encodeURIComponent(year);
-
                                 }
                             },
                         ]
@@ -297,7 +283,6 @@
                     }
                 ],
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

@@ -7,22 +7,27 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
+
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
+
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
+
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
+
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
+
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -34,6 +39,7 @@
             border-radius: 10px;
             font-size: 40px;
         }
+
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -205,6 +211,7 @@
             EmergencyDisplayStatusCount();
             EmergencyTypeMonthReport();
         });
+
         function EmergencyDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('emergency/dashboard/EmergencyDisplayCardDashboard') }}";
@@ -355,6 +362,7 @@
                 }
             });
         }
+
         function EmergencyDisplayStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('emergency/dashboard/EmergencyStatusCount') }}";
@@ -449,6 +457,7 @@
                 }
             });
         }
+
         function EmergencyTypeMonthReport(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
             "", end_date = "") {
             var url = "{{ admin_url('emergency/dashboard/EmergencyTypeMonthReport') }}";
@@ -686,6 +695,7 @@
             searchApplied = false;
         });
         let searchApplied = false;
+
         function cardRedirectUrl(url) {
             let form = $('<form>', {
                 method: 'POST',

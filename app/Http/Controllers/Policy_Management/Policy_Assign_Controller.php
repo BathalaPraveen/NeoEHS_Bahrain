@@ -406,6 +406,9 @@ class Policy_Assign_Controller extends Controller
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;

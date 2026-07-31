@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'SubCategory')
+@section('title', __('chemical.subcat'))
 @section('pageurl', admin_url('chemical/subcat'))
 @section('content')
     <style>
@@ -13,34 +13,28 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
@@ -55,8 +49,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Sub Category</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.subcat') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -69,12 +64,12 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Sub Category List</h5>
+                                        <h5 class="card-title">{{ __('chemical.subcatlist') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <x-button-add dataId="" class="add btn btn-primary"
-                                                href="{{ admin_url('chemical/subcat/add') }}">Add
+                                                href="{{ admin_url('chemical/subcat/add') }}">
                                             </x-button-add>
                                         @endif
                                     </div>
@@ -87,8 +82,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Category</th>
-                                            <th> Sub Category</th>
+                                            <th>{{ __('chemical.cat') }}</th>
+                                            <th>{{ __('chemical.subcat') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -153,7 +148,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'category',
                         name: 'category',
@@ -222,9 +216,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

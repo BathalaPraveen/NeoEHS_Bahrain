@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Particulars')
+@section('title', __('carbon.particulars_list'))
 @section('pageurl', admin_url('carbon/particulars/list'))
 @section('content')
     <style>
@@ -13,41 +13,34 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
     </style>
     <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -55,21 +48,19 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item">Carbon Emission</li>
-                    <li class="breadcrumb-item">Master</li>
-                    <li class="breadcrumb-item active">Particulars List</li>
+                    <li class="breadcrumb-item">{{ __('carbon.carbon_emission') }}</li>
+                    <li class="breadcrumb-item">{{ __('carbon.master') }}</li>
+                    <li class="breadcrumb-item active">{{ __('carbon.particulars_list') }}</li>
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Particulars List</h5>
+                            <h5 class="card-title">{{ __('carbon.particulars_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('carbon/particulars/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -84,14 +75,14 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>Sub Category</th>
-                                        <th>Sub Category Data</th>
-                                        <th>Particular</th>
-                                        <th>Country</th>
-                                        <th>Location</th>
-                                        <th>Emission </th>
-                                        <th>DB Details </th>
+                                        <th>{{ __('carbon.category') }}</th>
+                                        <th>{{ __('carbon.sub_category') }}</th>
+                                        <th>{{ __('carbon.sub_category_data') }}</th>
+                                        <th>{{ __('carbon.particular_name') }}</th>
+                                        <th>{{ __('carbon.country') }}</th>
+                                        <th>{{ __('carbon.location') }}</th>
+                                        <th>{{ __('carbon.emission') }}</th>
+                                        <th>{{ __('carbon.db_details') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
@@ -102,12 +93,8 @@
                 </div>
             </div>
         </div>
-
     </div>
 </div>
-
-
-
 @stop
 @push('script')
     <script type="text/javascript">
@@ -115,7 +102,6 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -191,8 +177,7 @@
                         data: 'db_value',
                         name: 'db_value',
                     },
-                   
-                      {
+                    {
                         data: 'action',
                         name: 'action',
                         orderable: false,
@@ -247,9 +232,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

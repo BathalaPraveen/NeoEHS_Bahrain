@@ -66,8 +66,8 @@ class Waste_Management_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             // if (CheckUserPermission('view')) {
-                                $btn .= '<button type="button" class="btn btn-danger btn-sm dispose-btn" title="View"  data-id="' . encryptId($row->disposal_auto_id) . '">
-                                    Dispose </button>';
+                                $btn .= '<button type="button" class="btn btn-danger btn-sm dispose-btn" title="' . __('common.view') . '"  data-id="' . encryptId($row->disposal_auto_id) . '">
+                                    ' . __('waste_management.dispose_btn') . ' </button>';
                             // }
                             return $btn;
                         })
@@ -80,7 +80,7 @@ class Waste_Management_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -170,7 +170,7 @@ class Waste_Management_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -242,11 +242,11 @@ class Waste_Management_Controller extends Controller
                 'UOM' => 'required',
             ];
             $messages = [
-                'main_category_id.required' => 'Please enter Category Name',
-                'sub_category_id.required' => 'Please enter Sub Category Name',
-                'was_type_id.required' => 'Please enter Waste Type',
-                'quantity' => 'Please enter Quantity',
-                'UOM' => 'Please enter UOM',
+                'main_category_id.required' => __('waste_management.please_enter_category_name'),
+                'sub_category_id.required' => __('waste_management.please_enter_waste_subcategory_name'),
+                'was_type_id.required' => __('waste_management.please_enter_waste_type'),
+                'quantity' => __('waste_management.please_enter_quantity'),
+                'UOM' => __('waste_management.please_enter_uom'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -254,16 +254,16 @@ class Waste_Management_Controller extends Controller
             }
             try {
                 $this->waste_management->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('waste_management/disposal'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_management/disposal'));
         }
     }
@@ -272,16 +272,16 @@ class Waste_Management_Controller extends Controller
         try {
             try {
                 $this->waste_management_report->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.message_error'));
             }
             return redirect(admin_url('waste_management/report'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.message_error'));
             return redirect(admin_url('waste_management/report'));
         }
     }
@@ -378,7 +378,7 @@ class Waste_Management_Controller extends Controller
             ];
             // Notification
             // $notfid = $id;
-            // $message = 'Waste Management has been updated';
+            // $message = __('waste_management.waste_management_updated_notification');
             // $img = url('public/assets/images/logo-img.png');
             // $notificationData = array(
             //     'notification_type' => 1,
@@ -386,9 +386,11 @@ class Waste_Management_Controller extends Controller
             //     'notification_message' => $message,
             //     'mobile_notification' => json_encode(value: array(
             //         'title' => $message,
-            //         'message' => getUsername($details['disposal_reporter_id']) . ' has updated Waste Management on ' . displaydateformat($details['updated_at']) . ' and
-            //         Reported Date & Time' .
-            //             Displaydatetimeformat($details['disposal_report_datetime']),
+            //         'message' => __('waste_management.waste_management_updated_by', [
+            //             'user' => getUsername($details['disposal_reporter_id']),
+            //             'date' => displaydateformat($details['updated_at']),
+            //             'datetime' => Displaydatetimeformat($details['disposal_report_datetime']),
+            //         ]),
             //         'icon' => $img,
             //         'module' => 1,
             //         'style' => 'font-size: 1rem;'
@@ -398,12 +400,12 @@ class Waste_Management_Controller extends Controller
             //     'updated_by' => Auth::id(),
             // );
             // notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('waste_management/disposal'));
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
-            Session::flash('error', 'Something went wrong. Please try again later.');
+            Session::flash('error', __('waste_management.update_error_try_later'));
             return redirect(admin_url('waste_management/disposal'));
         }
     }
@@ -412,17 +414,17 @@ class Waste_Management_Controller extends Controller
         try {
             $allData = $this->waste_management->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Disposal Entry Id',
-                'Category Name',
-                "Sub Category Name",
-                "Waste Type Name",
-                "Quantity",
-                "Disposed Date",
-                "Created Date"
+                __('waste_management.disposal_entry_id_col'),
+                __('waste_management.category_name_col'),
+                __('waste_management.sub_category_name_col'),
+                __('waste_management.waste_type_name_col'),
+                __('waste_management.quantity'),
+                __('waste_management.disposed_date_col'),
+                __('common.created_date')
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -438,7 +440,7 @@ class Waste_Management_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste Management.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('waste_management.waste_management_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -452,38 +454,33 @@ class Waste_Management_Controller extends Controller
         try {
             $allData = $this->waste_management->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Disposal Entry Id',
-                'Category Name',
-                "Sub Category Name",
-                "Waste Type Name",
-                "Quantity",
-                "Disposed Date",
-                "Created Date"
+                __('waste_management.disposal_entry_id_col'),
+                __('waste_management.category_name_col'),
+                __('waste_management.sub_category_name_col'),
+                __('waste_management.waste_type_name_col'),
+                __('waste_management.quantity'),
+                __('waste_management.disposed_date_col'),
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Waste Management Report",
+                'pagetitle' => __('waste_management.waste_management_report'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('waste_management.waste_management.exportpdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Waste_Management.pdf";
+            $filename = __('waste_management.waste_management_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -496,18 +493,18 @@ class Waste_Management_Controller extends Controller
             $allData = $this->waste_management_report->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Disposal Entry Id',
-                'Category Name',
-                "Sub Category Name",
-                "Waste Type Name",
-                "Quantity",
-                "Vendor Nmae",
-                "Disposed Date",
-                "Created Date"
+                __('waste_management.disposal_entry_id_col'),
+                __('waste_management.category_name_col'),
+                __('waste_management.sub_category_name_col'),
+                __('waste_management.waste_type_name_col'),
+                __('waste_management.quantity'),
+                __('waste_management.vendor_name_col'),
+                __('waste_management.disposed_date_col'),
+                __('common.created_date')
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -524,7 +521,7 @@ class Waste_Management_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Waste Management Report.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('waste_management.waste_management_report_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -538,39 +535,34 @@ class Waste_Management_Controller extends Controller
         try {
             $allData = $this->waste_management_report->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Disposal Entry Id',
-                'Category Name',
-                "Sub Category Name",
-                "Waste Type Name",
-                "Quantity",
-                "Vendor Nmae",
-                "Disposed Date",
-                "Created Date"
+                __('waste_management.disposal_entry_id_col'),
+                __('waste_management.category_name_col'),
+                __('waste_management.sub_category_name_col'),
+                __('waste_management.waste_type_name_col'),
+                __('waste_management.quantity'),
+                __('waste_management.vendor_name_col'),
+                __('waste_management.disposed_date_col'),
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Waste Management Report",
+                'pagetitle' => __('waste_management.waste_management_report'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('waste_management.waste_management.report_exportpdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Waste_Management_report.pdf";
+            $filename = __('waste_management.waste_management_report_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

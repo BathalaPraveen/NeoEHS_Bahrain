@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -24,8 +22,6 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Audit\AuditPlanStoreEmail;
 use App\Mail\Audit\AuditPlanUpdateEmail;
-
-
 class Audit_Plan_Controller extends Controller
 {
     private $audit_plan;
@@ -38,7 +34,6 @@ class Audit_Plan_Controller extends Controller
     private $unit;
     private $EmployeeType;
     private $employee;
-
     public function __construct()
     {
         $this->audit_plan = new Audit_Plan_Model();
@@ -130,7 +125,6 @@ class Audit_Plan_Controller extends Controller
         );
         return view('audit_management.audit.list', $data);
     }
-
     public function Add()
     {
         try {
@@ -202,14 +196,9 @@ class Audit_Plan_Controller extends Controller
                 'AuditOpertionalData' => $AuditOpertionalData,
                 'pagetitle' => __('audit.audit_plan_report_pagetitle'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('audit_management.audit.audit_plan_pdf', $data);
             $html = $view->render();
@@ -231,13 +220,11 @@ class Audit_Plan_Controller extends Controller
                 'cont_unit' => 'required|string|max:255',
                 'cont_location' => 'required|string|max:255',
             ];
-
             $messages = [
                 'cont_company.required' => __('audit.select_company_required'),
                 'cont_unit.required' => __('audit.select_unit_required'),
                 'cont_location.required' => __('audit.select_location_required'),
             ];
-
             if ($request->input('action_type') != 0) {
                 $rules = array_merge($rules, [
                     'audit_type' => 'required|string|max:255',
@@ -254,7 +241,6 @@ class Audit_Plan_Controller extends Controller
                     'auditplans.0.auditee' => 'required|array|min:1',
                     'auditplans.0.lead_auditee' => 'required|string|max:255',
                 ]);
-
                 $messages = array_merge($messages, [
                     'audit_type.required' => __('audit.select_audit_type_required'),
                     'standards.required' => __('audit.enter_standards_required'),
@@ -272,18 +258,14 @@ class Audit_Plan_Controller extends Controller
                     'auditplans.0.lead_auditee.required' => __('audit.select_lead_auditee_required'),
                 ]);
             }
-
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-
             $data = $this->audit_plan->store();
-
             $audit_report =  $this->audit_report->store($data);
             // Notification
             if ($audit_report->audit_plan_app_status != 0) {
-
                 $auditreportdata = $this->audit_report->auditopedata($data);
                 // dd($data);
                 $details = [];
@@ -305,26 +287,18 @@ class Audit_Plan_Controller extends Controller
                 }
                 $dept_head_role = ROLE_DEPT_HEAD;
                 $dept_heads = [];
-
                 foreach ($details as $item) {
-
                     $dept_id = $item['audit_dept_id']; // just one department per item
                     $heads = getDeptHead($dept_id, $dept_head_role); // returns array of objects or IDs
-
                     $head_ids = array_map(function ($head) {
                         return is_object($head) ? $head->user_id : $head;
                     }, $heads);
-
                     $officer_email = getUseremail($head_ids);
-
                     Mail::to($officer_email)->queue(new AuditPlanStoreEmail($item));
-
                     // Merge into main array
                     $dept_heads = array_merge($dept_heads, $head_ids);
-
                     $message = __('audit.audit_plan_waiting_approval_notif');
                     $img = asset('assets/images/notifcation.png');
-
                     $notificationData = [
                         'notification_type' => 1,
                         'module_type' => 5,
@@ -345,7 +319,6 @@ class Audit_Plan_Controller extends Controller
                     notificationSave($notificationData);
                 }
             }
-
             Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('audit/audit_plan/list'));
         } catch (Exception $ex) {
@@ -370,10 +343,8 @@ class Audit_Plan_Controller extends Controller
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user->designation_id);
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('d-m-Y H:i:s');
-
             $audit_plan_data = $this->audit_plan->find($id);
             $audit_report_data = $this->audit_report->get_audit_report($id);
-
             $data = array(
                 'companyList' => $companyList,
                 'locationList' => $locationList,
@@ -390,14 +361,12 @@ class Audit_Plan_Controller extends Controller
                 'audit_plan_data' => $audit_plan_data,
                 'audit_report_data' => $audit_report_data,
             );
-
             return view('audit_management.audit.edit', $data);
         } catch (Exception $error) {
             dd($error);
             report($error->getMessage());
         }
     }
-
     public function edit_reject(Request $request)
     {
         try {
@@ -433,7 +402,6 @@ class Audit_Plan_Controller extends Controller
                 'audit_plan_data' => $audit_plan_data,
                 'audit_report_data' => $audit_report_data,
             );
-
             return view('audit_management.audit.edit_reject', $data);
         } catch (Exception $error) {
             dd($error);
@@ -471,7 +439,6 @@ class Audit_Plan_Controller extends Controller
             // Notification
             if ($request->action_type != 0) {
                 $auditreportdata = $this->audit_report->auditopedata($id);
-
                 $details = [];
                 foreach ($auditreportdata as $report) {
                     $details[] = [
@@ -489,13 +456,10 @@ class Audit_Plan_Controller extends Controller
                 foreach ($details as $item) {
                     $dept_id = $item['audit_dept_id'];
                     $heads = getDeptHead($dept_id, $dept_head_role);
-
                     $head_ids = array_map(function ($head) {
                         return is_object($head) ? $head->user_id : $head;
                     }, $heads);
-
                     $officer_email = getUseremail($head_ids);
-
                     Mail::to($officer_email)->queue(new AuditPlanUpdateEmail($item));
                     // Merge into main array
                     $dept_heads = array_merge($dept_heads, $head_ids);
@@ -544,7 +508,6 @@ class Audit_Plan_Controller extends Controller
             return response()->json(['status' => 'error', 'msg' => __('audit.error_occurred_retry')], 500);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -592,7 +555,6 @@ class Audit_Plan_Controller extends Controller
             return redirect()->back()->with('error', __('audit.report_generation_error'));
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -615,14 +577,9 @@ class Audit_Plan_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __('audit.audit_plan_pdf_details_pagetitle'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;

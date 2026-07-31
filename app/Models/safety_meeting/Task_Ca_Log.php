@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models\safety_meeting;
+
 use Illuminate\Database\Eloquent\Model;
 use Carbon\Carbon;
 use App\Scopes\TrashScope;
@@ -32,13 +33,13 @@ class Task_Ca_Log extends Model
         'ca_log_status' => '1',
         'trash' => 'NO',
     ];
-   public function CaActionSave()
+    public function CaActionSave()
     {
         $request = request();
         $user = Auth::user();
         $action_log = [
             'fk_task_auto_main_id' => $request->task_id,
-            'fk_task_assigner_login_id' =>$user->id,
+            'fk_task_assigner_login_id' => $user->id,
             'fk_task_assigner_role_id' => $request->task_reporter_id,
             'fk_task_assigner_des_id' => $user->id,
             'fk_task_ca_desc' => $request->assigner_desc,
@@ -52,11 +53,10 @@ class Task_Ca_Log extends Model
     public function CaActionget($id)
     {
         $data = $this->where([
-                ['fk_task_auto_main_id', '=', $id],
-            ])
+            ['fk_task_auto_main_id', '=', $id],
+        ])
             ->get();
 
         return $data;
     }
-
 }

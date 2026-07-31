@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Category')
+@section('title', __('carbon.category'))
 @section('pageurl', admin_url('carbon/category/list'))
 @section('content')
     <style>
@@ -22,9 +22,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Category</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.category') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,11 +37,11 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Category</h5>
+                                        <h5 class="card-title">{{ __('carbon.category') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
-                                            <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
+                                            <button class="add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
                                                   data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Category</th>
+                                            <th>{{ __('carbon.category') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('carbon.category_add') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Category</label>
+                                <label class="form-label require">{{ __('carbon.category_name') }}</label>
                                 <input type="text" name="category" id="category" class="form-control"
-                                    placeholder="Enter The Category">
+                                    placeholder="{{ __('carbon.enter_category') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -99,7 +99,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('carbon.category_edit') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -107,7 +107,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Category</label>
+                            <label class="form-label require">{{ __('carbon.category_name') }}</label>
                             <input type="text" name="edit_category" id="edit_category" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: right;">
@@ -185,9 +185,9 @@
                         next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                         previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                     },
-                    "info": "{{ __('common.dt_info') }}",
-                    "infoEmpty": "{{ __('common.dt_infoEmpty') }}",
-                    "infoFiltered": "{{ __('common.dt_infoFiltered') }}",
+                    "info": "{{ __('carbon.showing_records') }}",
+                    "infoEmpty": "{{ __('carbon.showing_zero_records') }}",
+                    "infoFiltered": "{{ __('carbon.filtered_records') }}",
                 },
                 aLengthMenu: [
                     [10, 25, 50, 100],
@@ -243,7 +243,6 @@
                     table.draw();
                 }, 150);
             });
-
         });
         $(document).ready(function() {
             function validateForms(formId) {
@@ -283,23 +282,22 @@
                                     _token: '{{ csrf_token() }}'
                                 }
                             }
-
                         },
                     },
                     messages: {
                         category: {
-                            required: "Category  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Category already exists"
+                            required: "{{ __('carbon.category_required') }}",
+                            minlength: "{{ __('carbon.category_min_length') }}",
+                            maxlength: "{{ __('carbon.category_max_length') }}",
+                            pattern: "{{ __('carbon.category_pattern') }}",
+                            remote: "{{ __('carbon.category_already_exists') }}"
                         },
                         edit_category: {
-                            required: "Category  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Category already exists"
+                            required: "{{ __('carbon.category_required') }}",
+                            minlength: "{{ __('carbon.category_min_length') }}",
+                            maxlength: "{{ __('carbon.category_max_length') }}",
+                            pattern: "{{ __('carbon.category_pattern') }}",
+                            remote: "{{ __('carbon.category_already_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -334,11 +332,11 @@
                         $("#edit_category").val(response.data.category);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.error_occurred_try_later') }}");
                 }
             });
         });

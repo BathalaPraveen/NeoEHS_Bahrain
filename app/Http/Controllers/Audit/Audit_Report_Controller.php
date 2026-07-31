@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Audit;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -32,7 +30,6 @@ use App\Mail\Audit\AuditAtarEmail;
 use App\Mail\Audit\AuditHodApproval;
 use App\Mail\Audit\AuditPlantHeadApproval;
 use App\Models\Admin\Master\Company;
-
 class Audit_Report_Controller extends Controller
 {
     private $audit_plan;
@@ -248,14 +245,9 @@ class Audit_Report_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __('audit.audit_report_pdf_details_pagetitle'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
@@ -1134,14 +1126,9 @@ class Audit_Report_Controller extends Controller
                 'audit_other_folow_rep' => $audit_other_folow_rep,
                 'pagetitle' => __('audit.audit_report_pdf_pagetitle'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('audit_management.audit_report.action_pdf', $data);
             $html = $view->render();

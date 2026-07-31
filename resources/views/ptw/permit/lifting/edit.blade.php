@@ -41,17 +41,17 @@
 
         /* MODAL HEADER */
         /* .modal-header {
-            background-color: #2C4F82;
-            color: #fff;
-        } */
+                background-color: #2C4F82;
+                color: #fff;
+            } */
 
         /* CLOSE BUTTON */
         /* .btn-close-custom {
-            background: none;
-            border: none;
-            font-size: 20px;
-            color: #fff;
-        } */
+                background: none;
+                border: none;
+                font-size: 20px;
+                color: #fff;
+            } */
 
         .modal-header {
             display: flex;
@@ -60,7 +60,8 @@
             background-color: #2C4F82;
             padding: 12px 16px;
         }
-      .btn-close-custom {
+
+        .btn-close-custom {
             border: 1px solid #ced4da;
             background: #fff;
             color: #333;
@@ -72,8 +73,9 @@
             text-align: center;
             cursor: pointer;
             margin-left: 10px;
-        /* gap from title */
+            /* gap from title */
         }
+
         .btn-close-custom:hover {
             background: #dc3545;
             color: #fff;
@@ -167,7 +169,9 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/lifting_work_permit_list') }}">{{ __('ptw.lifting_permit_list') }}</a></li>
+                            <li class="breadcrumb-item active"><a
+                                    href="{{ admin_url('ptw/lifting_work_permit_list') }}">{{ __('ptw.lifting_permit_list') }}</a>
+                            </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.edit_lifting_permit') }}</li>
                         </ol>
                     </nav>
@@ -201,14 +205,16 @@
                                         <div class="container-bg p-9">
                                             <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
-                                        <input type="hidden" name="ptw_id" id="ptw_id" value="{{$ptw_lifting_main->id}}">
+                                        <input type="hidden" name="ptw_id" id="ptw_id"
+                                            value="{{ $ptw_lifting_main->id }}">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
-                                            <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
 
                                         </div>
                                         <div class="col-md-4">
@@ -299,9 +305,11 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_specific_area') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_specific_area') }}</label>
                                                 <input type="text" name="specific_area" id='specific_area'
-                                                    class="form-control" placeholder="{{ __('ptw.placeholder_specific_area') }}"
+                                                    class="form-control"
+                                                    placeholder="{{ __('ptw.placeholder_specific_area') }}"
                                                     value = "{{ $ptw_lifting_main->ptw_exact_location }}">
                                                 <span class="text-danger specific_area_error"
                                                     style="font-size: 12px;"></span>
@@ -309,7 +317,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_approved_by') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_approved_by') }}</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
                                                 </select>
@@ -324,7 +333,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
                                                 <input type="text" name ="ptw_date" id="ptw_date"
                                                     class="form-control"
                                                     value="{{ $ptw_lifting_main->ptw_date ? Displaydateformat($ptw_lifting_main->ptw_date) : '' }}">
@@ -349,7 +359,8 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('ptw.label_valid_from') }}</label>
                                                 <input type="text" name ="fromtime" id="fromtime"
-                                                    class="form-control" value="{{ substr($ptw_lifting_main->ptw_valid_from, 0, 5) }}">
+                                                    class="form-control"
+                                                    value="{{ substr($ptw_lifting_main->ptw_valid_from, 0, 5) }}">
                                                 <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -396,10 +407,10 @@
 
                                                         <td>
                                                             <span class="d-inline-flex align-items-center">
-                                                            <span>{!! $row->precaution !!}</span>
-                                                            @if ($row->required_status == 1)
-                                                                <span class="text-danger mt-1">*</span>
-                                                            @endif
+                                                                <span>{!! $row->precaution !!}</span>
+                                                                @if ($row->required_status == 1)
+                                                                    <span class="text-danger mt-1">*</span>
+                                                                @endif
                                                             </span>
                                                         </td>
 
@@ -423,7 +434,8 @@
                                                         </td>
 
                                                         <td>
-                                                            <textarea class="form-control" name="item[remarks][{{ $i }}]" placeholder="{{ __('ptw.placeholder_remarks') }}">{{ $remark }}</textarea>
+                                                            <textarea class="form-control" name="item[remarks][{{ $i }}]"
+                                                                placeholder="{{ __('ptw.placeholder_remarks') }}">{{ $remark }}</textarea>
                                                         </td>
                                                     </tr>
 
@@ -434,7 +446,8 @@
                                                             <div class="modal-content">
 
                                                                 <div class="modal-header">
-                                                                    <h5 class="modal-title">{{ __('ptw.upload_evidence') }}</h5>
+                                                                    <h5 class="modal-title">
+                                                                        {{ __('ptw.upload_evidence') }}</h5>
                                                                     <button type="button" class="btn-close-custom"
                                                                         data-bs-dismiss="modal">✕</button>
                                                                 </div>
@@ -444,7 +457,8 @@
                                                                     <button type="button"
                                                                         class="btn btn-outline-primary btn-sm add-more"
                                                                         data-id="{{ $row->id }}">
-                                                                        <i class="fas fa-plus"></i> {{ __('common.add_more') }}
+                                                                        <i class="fas fa-plus"></i>
+                                                                        {{ __('common.add_more') }}
                                                                     </button>
 
                                                                     <div class="row img-container mt-4"
@@ -527,10 +541,12 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_hira_number') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_hira_number') }}</label>
                                                 <select name="ptw_hira[]" id="ptw_hira" class="form-control select2"
                                                     multiple style="width: 100%">
-                                                    <option value="" disabled>{{ __('ptw.select_hira_number') }}</option>
+                                                    <option value="" disabled>{{ __('ptw.select_hira_number') }}
+                                                    </option>
                                                     @php
                                                         $selectedHira = explode(',', $ptw_lifting_main->ptw_hira);
                                                     @endphp
@@ -632,7 +648,8 @@
                                                 <div class="col-md-4 col-sm-6 col-12 doc-card position-relative">
                                                     <div class="fileinput fileinput-exists mb-0"
                                                         data-provides="fileinput">
-                                                        <span class="float-left recordDelete_other" title="{{ __('common.delete') }}"
+                                                        <span class="float-left recordDelete_other"
+                                                            title="{{ __('common.delete') }}"
                                                             data-id="{{ $doc->id }}"><i
                                                                 class="fa-solid fa-trash"></i></span>
                                                         {{-- PREVIEW --}}
@@ -722,12 +739,12 @@
                                         <div class="col-12 mt-2 mb-3 text-center">
                                             <hr>
                                             <button type="button" id="submitBtn" class="btn btn-primary">
-                                              {{ __('common.submit') }}
+                                                {{ __('common.submit') }}
                                             </button>
-                                            @if($ptw_lifting_main->ptw_app_status == 0)
-                                            <button type="button" id="draftBtn" class="btn btn-info">
-                                                {{ __('common.draft') }}
-                                            </button>
+                                            @if ($ptw_lifting_main->ptw_app_status == 0)
+                                                <button type="button" id="draftBtn" class="btn btn-info">
+                                                    {{ __('common.draft') }}
+                                                </button>
                                             @endif
                                             <input type="hidden" name="action_type" id="action_type" value="1">
 
@@ -778,7 +795,7 @@
                 donetext: "{{ __('common.done') }}",
             });
 
-           $('#fromtime').on('change', function () {
+            $('#fromtime').on('change', function() {
 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
@@ -797,7 +814,7 @@
                 }
             });
 
-            $('#totime').on('change', function () {
+            $('#totime').on('change', function() {
 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
@@ -1028,8 +1045,10 @@
                     }
 
                     var cont_company = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('ptw.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
 
                     if (cont_company) {
                         fetchLocations(cont_company, null);
@@ -1042,8 +1061,10 @@
                     }
 
                     var cont_location = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('ptw.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
 
                     if (cont_location) {
                         fetchUnits(cont_location, null);
@@ -1056,7 +1077,8 @@
                     }
 
                     var cont_unit = $(this).val();
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
 
                     if (cont_unit) {
                         fetchDepartments(cont_unit, null);
@@ -1108,7 +1130,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_location').empty().append(
-                                    '<option value="">{{ __('ptw.select_location') }}</option>');
+                                    '<option value="">{{ __('ptw.select_location') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedLocationId) ?
                                         'selected' : '';
@@ -1119,11 +1142,13 @@
                                 $('#cont_location').val(preselectedLocationId);
                                 if (callback) callback();
                                 $('#cont_location').append(
-                                    '<option value="">{{ __('ptw.select_location') }}</option>');
+                                    '<option value="">{{ __('ptw.select_location') }}</option>'
+                                    );
                             }
                         });
                     } else {
-                        $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('ptw.select_location') }}</option>');
                     }
                 }
 
@@ -1136,7 +1161,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_unit').empty().append(
-                                    '<option value="">{{ __('ptw.select_unit') }}</option>');
+                                    '<option value="">{{ __('ptw.select_unit') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedUnitId) ?
                                         'selected' : '';
@@ -1148,7 +1174,8 @@
                             }
                         });
                     } else {
-                        $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('ptw.select_unit') }}</option>');
                     }
                 }
 
@@ -1161,7 +1188,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_dept').empty().append(
-                                    '<option value="">{{ __('ptw.select_department') }}</option>');
+                                    '<option value="">{{ __('ptw.select_department') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id ==
                                         preselectedDepartmentId) ? 'selected' : '';
@@ -1173,7 +1201,8 @@
                             }
                         });
                     } else {
-                        $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                        $('#cont_dept').empty().append(
+                            '<option value="">{{ __('ptw.select_department') }}</option>');
                     }
                 }
             });
@@ -1390,11 +1419,13 @@
                             id: id
                         },
                         success: function(response) {
-                            Swal.fire("{{ __('ptw.swal_deleted') }}", response.msg, "success");
+                            Swal.fire("{{ __('ptw.swal_deleted') }}", response.msg,
+                            "success");
                             card.remove(); // ✅ remove only if more than one exists
                         },
                         error: function() {
-                            Swal.fire("{{ __('ptw.swal_error') }}", "{{ __('ptw.swal_unable_delete_image') }}", "error");
+                            Swal.fire("{{ __('ptw.swal_error') }}",
+                                "{{ __('ptw.swal_unable_delete_image') }}", "error");
                         }
                     });
                 }
@@ -1442,11 +1473,13 @@
                             id: id
                         },
                         success: function(response) {
-                            Swal.fire("{{ __('ptw.swal_deleted') }}", response.msg, "success");
+                            Swal.fire("{{ __('ptw.swal_deleted') }}", response.msg,
+                            "success");
                             card.remove(); // ✅ remove only if more than one exists
                         },
                         error: function() {
-                            Swal.fire("{{ __('ptw.swal_error') }}", "{{ __('ptw.swal_unable_delete_document') }}", "error");
+                            Swal.fire("{{ __('ptw.swal_error') }}",
+                                "{{ __('ptw.swal_unable_delete_document') }}", "error");
                         }
                     });
                 }

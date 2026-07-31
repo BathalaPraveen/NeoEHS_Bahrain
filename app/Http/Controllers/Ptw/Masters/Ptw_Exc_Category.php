@@ -10,7 +10,6 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -46,7 +45,6 @@ class Ptw_Exc_Category extends Controller
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
-
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date'])
@@ -66,7 +64,6 @@ class Ptw_Exc_Category extends Controller
         );
         return view('ptw.master.category.list', $data);
     }
-
     public function Store(Request $request)
     {
         try {
@@ -103,18 +100,15 @@ class Ptw_Exc_Category extends Controller
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
-
     public function checkUnique(Request $request)
     {
         $exists = $this->ptw_Category->checkUnique($request->ptw_cat, decryptId($request->category_id));
-
         if ($exists) {
             return response()->json(false);
         } else {
             return response()->json(true);
         }
     }
-
     public function edit($id)
     {
         $ptw_cat_id = $id;
@@ -126,7 +120,6 @@ class Ptw_Exc_Category extends Controller
             return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
-
     public function update(Request $request)
     {
         try {
@@ -142,7 +135,6 @@ class Ptw_Exc_Category extends Controller
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $data = [];
-
             $data = [
                 'category' => $request->ptw_cat,
                 'updated_by' => Auth::id(),
@@ -156,7 +148,6 @@ class Ptw_Exc_Category extends Controller
             return redirect(admin_url('ptw/exc_category_list'));
         }
     }
-
     public function Delete(Request $request)
     {
         try {
@@ -184,13 +175,9 @@ class Ptw_Exc_Category extends Controller
                 'content' => $allData,
                 'pagetitle' => __('ptw.category_details'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
@@ -205,7 +192,6 @@ class Ptw_Exc_Category extends Controller
             report($ex);
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {

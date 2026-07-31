@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'LCA Report')
+@section('title', __('carbon.lca_report'))
 @section('pageurl', admin_url('carbon/lca/report/list'))
 @section('content')
     <div class="main-content app-content">
@@ -11,9 +11,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">LCA</li>
-                            <li class="breadcrumb-item active" aria-current="page">LCA Report</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.lca') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.lca_report') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -24,7 +24,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">LCA Report List</h5>
+                                    <h5 class="card-title">{{ __('carbon.lca_report_list') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     <x-button-add href="{{ admin_url('carbon/lca/report/add') }}" dataId=""
@@ -39,10 +39,10 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Product</th>
-                                            <th>UOM</th>
-                                            <th>Foot Print</th>
-                                            <th>Year</th>
+                                            <th>{{ __('carbon.product_name') }}</th>
+                                            <th>{{ __('carbon.uom') }}</th>
+                                            <th>{{ __('carbon.footprint') }}</th>
+                                            <th>{{ __('carbon.year') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -96,7 +96,6 @@
                     },
                     data: function(d) {
                         d.uom_id = $('#uom_id').val();
-
                     }
                 },
                 columns: [{
@@ -108,7 +107,6 @@
                         data: 'product',
                         name: 'product'
                     },
-
                     {
                         data: 'uom',
                         name: 'uom'
@@ -121,7 +119,6 @@
                         data: 'year',
                         name: 'year'
                     },
-
                     {
                         data: 'created_at',
                         name: 'created_at'

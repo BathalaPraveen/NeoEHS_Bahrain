@@ -110,7 +110,7 @@ class Atar_Incident extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
                 }
             }
         }
@@ -178,7 +178,7 @@ class Atar_Incident extends Controller
                 'employee' => $employee,
 
             );
-            
+
 
             return view('admin.incident.atar.view', $data);
         } catch (Exception $error) {
@@ -213,23 +213,20 @@ class Atar_Incident extends Controller
                 'employeeList' => $employeeList,
                 'actiontaken_log_data' => $actiontaken_log_data,
                 'image' => $image,
-                'pagetitle' => "Incident [ATAR REPORT]",
+                'pagetitle' => __('incident.inc_atar_report'),
 
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $view = view('admin.incident.atar.inc_atar_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "atar.pdf";
+           $filename = __('incident.atar') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -244,7 +241,7 @@ class Atar_Incident extends Controller
                     'atar_hsse_descr' => 'required|string|max:255',
                 ];
                 $messages = [
-                    'atar_hsse_descr.required' => 'Remarks is required.',
+                    'atar_hsse_descr.required' => __('incident.remarks_required'),
                 ];
                 $validator = Validator::make($request->all(), $rules, $messages);
                 if ($validator->fails()) {
@@ -272,7 +269,7 @@ class Atar_Incident extends Controller
                 // dd([$details['atar_reporter_id']]);
                 $officer_email = getUseremail([$details['atar_reporter_id'],  $assign_unit_id]);
                 Mail::to($officer_email)->queue(new ATARAssignEmail($details));
-                $message = 'Incident ATAR - Department Head has been assigned To Complete CA';
+                $message = __('incident.atar_dept_head_assigned');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
@@ -280,7 +277,7 @@ class Atar_Incident extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
-                        'message' => getUsername($details['atar_reporter_id']) . ' has assigned Dept Head to ' . getUsername($assign_unit_id) . ' and Target Date: ' . Displaydatetimeformat($details['atar_final_tar_date_time']),
+                        'message' => __('incident.atar_dept_head_assigned_notification', ['reporter' => getUsername($details['atar_reporter_id']), 'assignee' => getUsername($assign_unit_id), 'date' => Displaydatetimeformat($details['atar_final_tar_date_time'])]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;',
@@ -290,11 +287,11 @@ class Atar_Incident extends Controller
                     'created_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-            Session::flash('success', 'Your data has been Updated successfully!');
+            Session::flash('success', __('incident.updated_success'));
             return redirect(admin_url('incident/atar/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('incident.something_wrong'));
         return redirect(admin_url('incident/atar/list'));
 
         }
@@ -302,12 +299,13 @@ class Atar_Incident extends Controller
     public function saveCADetails(Request $request)
     {
         $id = $request->atar_auto_id;
+        $Permission = PERMIS;
         try {
             $rules = [
                 'assigner_desc' => 'required',
             ];
             $messages = [
-                'assigner_desc.required' => 'Discription is required.',
+                'assigner_desc.required' => __('incident.description_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -338,12 +336,7 @@ class Atar_Incident extends Controller
                 }
             }
               $atar_data=$this->atar_incident->find($id);
-              $plant_id= $atar_data->atar_loc_id;
-              $plant_head_role=ROLE_PLANTHEAD;
-              $plantheads = getPlantHead($plant_id, $plant_head_role);
-              $ids = array_map(function ($item) {
-                  return $item->user_id;
-              }, $plantheads);
+              $employee_Ids = getMulEmpIds($Permission['approve']);
             $details = [
                 'atar_id' => $atar_data->atar_id,
                 'atar_com_id' => $atar_data->atar_com_id,
@@ -355,13 +348,12 @@ class Atar_Incident extends Controller
                 'atar_reporter_id' => $atar_data->atar_reporter_id,
                 'atar_reporter_desig_id' => $atar_data->atar_reporter_desig_id,
             ];
-            $officer_email = getUseremail($ids);
-            // dd($officer_email);
+            $officer_email = getMultiUseremail($employee_Ids);
             Mail::to($officer_email)->queue(new ATARCaEmail($details));
-              $message = 'Incident ATAR - Waiting for Plant Head Approval, details are as follows :';
-              $assigned_user = implode(',', $ids);
+              $message = __('incident.atar_waiting_approver_approval');
+              $assigned_user = implode(',', $employee_Ids);
                 $img = asset('assets/images/notifcation.png');
-              $notificationMessage = 'For the Incident ATAR ID ' . $atar_data->atar_id . ', ' . ' Waiting for Plant Head Approval ';
+              $notificationMessage = __('incident.atar_waiting_approver_approval_notification', ['id' => $atar_data->atar_id]);
               $notificationData = [
                   'notification_type' => 1,
                   'module_type' => 8,
@@ -378,11 +370,11 @@ class Atar_Incident extends Controller
                   'created_by' => Auth::id(),
               ];
               notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('incident.updated_success'));
             return redirect(admin_url('incident/atar/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/atar/list'));
         }
     }
@@ -394,7 +386,7 @@ class Atar_Incident extends Controller
                 'atar_approve_res' => 'required|string',
             ];
             $messages = [
-                'atar_approve_res.required' => 'Reason is required.',
+                'atar_approve_res.required' => __('incident.reason_required'),
             ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -414,17 +406,17 @@ class Atar_Incident extends Controller
                 'atar_loc_id' => $atar_data->atar_loc_id,
                 'atar_dept_id' => $atar_data->atar_dept_id,
                 'approval_type_id' => $data->approval_type_id,
-               
+
 
             ];
             if ($request->approve == "Approve") {
-                $message = 'Incident ATAR - CA Closed, details are as follows';
+                $message = __('incident.atar_ca_closed');
                 $assignedUsers = array($atar_data['atar_reporter_id']);
-                $notificationMessage = 'For the ATAR ID ' . $atar_data->atar_id . ', ' . getUsername($request->user_id) . ' closed CA. Details are as follows:';
+                $notificationMessage = __('incident.atar_ca_closed_notification', ['id' => $atar_data->atar_id, 'user' => getUsername($request->user_id)]);
             } else {
-                $message = 'Incident ATAR - CA rejected. Details are as follows:';
+                $message = __('incident.atar_ca_rejected');
                 $assignedUsers = (array) $request->dept_head;
-                $notificationMessage = 'For the ATAR ID ' . $atar_data->atar_id . ' ' . getUsername($request->user_id) . ' Rejected CA. Details are as follows:';
+                $notificationMessage = __('incident.atar_ca_rejected_notification', ['id' => $atar_data->atar_id, 'user' => getUsername($request->user_id)]);
             }
             $img = asset('assets/images/notifcation.png');
             $notificationData = [
@@ -445,15 +437,15 @@ class Atar_Incident extends Controller
             $officer_email = getUseremail( $assignedUsers);
             Mail::to($officer_email)->queue(new ATARApprovalEmail($details));
             notificationSave($notificationData);
-                Session::flash('success', 'Your data has been Updated successfully!');
+                Session::flash('success', __('incident.updated_success'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('incident.something_wrong'));
             }
             return redirect(admin_url('incident/atar/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('incident.something_wrong'));
             return redirect(admin_url('incident/atar/list'));
         }
     }
@@ -463,21 +455,24 @@ class Atar_Incident extends Controller
             $allData = $this->atar_incident->exportdata();
 
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
             $header = [
-                __("common.sno"),
-                'ATAR ID [Incident]',
-                'Incident ID',
-                __('common.company_name'),
-                __("common.loc_name"),
-                __("common.unit_name"),
-                __("common.dept_name"),
-                'Responsible Person Name',
-                'Target Date',
-                'Reported Date & Time',
-                'Status'
-            ];
+            __("common.sno"),
+            __("incident.atar_id_incident"),
+            __("incident.incident_id"),
+            __("common.company_name"),
+            __("common.loc_name"),
+            __("common.unit_name"),
+            __("common.dept_name"),
+            __("incident.responsible_person_name"),
+            __("incident.target_date"),
+            __("incident.reported_date_time"),
+            __("common.status"),
+        ];
+           if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -492,10 +487,13 @@ class Atar_Incident extends Controller
                 $export[] =  Displaydateformat($data->atar_final_tar_date_time);
                 $export[] =  Displaydatetimeformat($data->atar_report_datetime);
                 $export[] =  strip_tags(getAtarIncStatus($data->atar_app_status));
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('ATAR Report.xlsx')
+            $writer = SimpleExcelWriter::streamDownload( __('incident.atar_report') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -510,39 +508,38 @@ class Atar_Incident extends Controller
         try {
             $allData = $this->atar_incident->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
-            $header = [
-                __("common.sno"),
-                'ATAR ID [Incident]',
-                'Incident ID',
-                __('common.company_name'),
-                __("common.loc_name"),
-                __("common.unit_name"),
-                __("common.dept_name"),
-                'Responsible Person Name',
-                'Target Date',
-                'Reported Date & Time',
-                'Status'
-            ];
+             $header = [
+            __("common.sno"),
+            __("incident.atar_id_incident"),
+            __("incident.incident_id"),
+            __("common.company_name"),
+            __("common.loc_name"),
+            __("common.unit_name"),
+            __("common.dept_name"),
+            __("incident.responsible_person_name"),
+            __("incident.target_date"),
+            __("incident.reported_date_time"),
+            __("common.status"),
+        ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "ATAR Details",
+                'pagetitle' => __('incident.atar_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
+            $mpdf->showWatermarkText = true;
             $view = view('admin.incident.atar.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "ATAR.pdf";
+            $filename = __('incident.atar') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -553,10 +550,10 @@ class Atar_Incident extends Controller
         try {
             $id = decryptId($request->id);
             $this->atar_incident->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'ATAR  deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('incident.atar_deleted')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
 
@@ -590,7 +587,7 @@ public function task_overdue_status_update()
                 // Send email
                 Mail::to($officer_email)->queue(new CronIncidentTaskEmail($taskDetails));
                 // Send notification
-                $message = 'The Incident Atar is overdue. Please update the target date.';
+                $message = __('incident.atar_overdue');
                $img = asset('assets/images/notifcation.png');
                 $notificationData = [
                     'notification_type' => 1,
@@ -598,7 +595,7 @@ public function task_overdue_status_update()
                     'notification_message' => $message,
                     'mobile_notification' => json_encode([
                         'title' => $message,
-                        'message' => 'An overdue Incident Atar reported by ' . getUsername($task['atar_reporter_id']) . ' was assigned to ' . getUsername($task['atar_assign_hod_id']) . '. The previous target date was ' . Displaydatetimeformat($task['atar_hsse_date']) . '. Please update the target date and reassign the employee.',
+                        'message' => __('incident.atar_overdue_notification', ['reporter' => getUsername($task['atar_reporter_id']), 'assignee' => getUsername($task['atar_assign_hod_id']), 'date' => Displaydatetimeformat($task['atar_hsse_date'])]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -615,10 +612,10 @@ public function task_overdue_status_update()
                 $taskdataupdate = $this->atar_incident->cronststus($taskDetails);
             }
         }
-        Session::flash('success', 'Overdue Atar processed successfully!');
+        Session::flash('success', __('incident.overdue_atar_processed'));
     } catch (Exception $ex) {
         report($ex);
-        Session::flash('error', 'Something went wrong. Please try again.');
+        Session::flash('error', __('incident.something_wrong_try_again'));
     }
     return redirect(admin_url('incident/atar/list'));
 }

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Document Type')
+@section('title', __('document.document_type'))
 @section('pageurl', admin_url('document_type/list'))
 @section('content')
     <style>
@@ -23,8 +23,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Document Type</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('document.document_type') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Document Type List</h5>
+                                        <h5 class="card-title">{{ __('document.document_type_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -54,8 +54,8 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Document Type Id</th>
-                                            <th>Document Type Name</th>
+                                            <th>{{ __('document.document_type_id') }}</th>
+                                            <th>{{ __('document.document_type_name') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -72,7 +72,7 @@
             <div class="modal-dialog bg-transparent">
                 <div class="modal-content bg-white">
                     <div class="modal-header bg-primary">
-                        <h5 class="modal-title" id="addLabel">Add Document Type</h5>
+                        <h5 class="modal-title" id="addLabel">{{ __('document.add_document_type') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -80,9 +80,9 @@
                             @csrf
                             <div class="mb-3">
                                 <div class="form-group form-input mb-2">
-                                    <label class="form-label require">Document Type</label>
+                                    <label class="form-label require">{{ __('document.document_type') }}</label>
                                     <input type="text" name="doc_document_type" id="doc_document_type"
-                                        class="form-control" placeholder="Enter Document Type">
+                                        class="form-control" placeholder="{{ __('document.enter_document_type') }}">
                                 </div>
                             </div>
                             <div class="submit-button" style="text-align: center;">
@@ -98,7 +98,7 @@
             <div class="modal-dialog">
                 <div class="modal-content bg-white">
                     <div class="modal-header bg-primary">
-                        <h5 class="modal-title" id="addLabel">Edit Document Type</h5>
+                        <h5 class="modal-title" id="addLabel">{{ __('document.edit_document_type') }}</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
@@ -106,7 +106,7 @@
                             @csrf
                             <input type="hidden" name="doc_document_id" id="edit_id">
                             <div class="mb-2">
-                                <label class="form-label require">Document Type</label>
+                                <label class="form-label require">{{ __('document.document_type') }}</label>
                                 <input type="text" name="doc_document_type" id="edit_doc_document_type"
                                     class="form-control">
                             </div>
@@ -279,11 +279,11 @@
                     },
                     messages: {
                         doc_document_type: {
-                            required: "Document Type is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Document Type already exists"
+                            required: "{{ __('document.document_type_is_required') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('common.first_three_char') }}",
+                            remote: "{{ __('document.document_type_already_exists') }}"
                         },
                     },
                     errorElement: 'span',
@@ -317,11 +317,11 @@
                         $("#edit_doc_document_type").val(response.data.doc_document_type);
                         $("#editModal").modal("show");
                     } else {
-                        alert("Data not found!");
+                        alert("{{ __('common.data_not_found') }}");
                     }
                 },
                 error: function() {
-                    alert("Error fetching data.");
+                    alert("{{ __('common.er_fet_data') }}");
                 }
             });
         });

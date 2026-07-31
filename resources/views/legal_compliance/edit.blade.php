@@ -729,7 +729,7 @@
                 initializeValidation(actionType === 0);
                 let isValid = $("#legaledit").valid();
                 if (actionType === 1) {
-                    isValid = isValid && validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
+                    isValid = isValid && validateFieldGroup('.useeafterfix', '{{ __('legal.upload_is_required') }}');
                 } else {
                     $(".useeafterfix").each(function() {
                         let field = $(this);
@@ -744,7 +744,7 @@
             });
             $(document).on('change', '.useeafterfix', function() {
                 if ($("#action_type").val() == 1) {
-                    validateFieldGroup('.useeafterfix', '{{ __(\'legal.upload_is_required\') }}');
+                    validateFieldGroup('.useeafterfix', '{{ __('legal.upload_is_required') }}');
                 }
             });
             $(document).on('click', '.addMorcerti', function(e) {

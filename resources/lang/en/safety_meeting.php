@@ -1,7 +1,5 @@
 <?php
-
 return [
-
     // Page titles / breadcrumbs
     'safety_meeting' => 'Safety Meeting',
     'safety_meeting_list' => 'Safety Meeting List',
@@ -13,13 +11,11 @@ return [
     'meeting_dashboard' => 'Safety Meeting Dashboard',
     'meeting_details_pdf' => 'Safety Meeting Details PDF',
     'meeting_pdf' => 'Safety Meeting PDF',
-
     // Basic details
     'meeting_id' => 'Meeting ID',
     'reporter_name' => 'Reporter Name',
     'reporter_designation' => 'Reporter\'s Designation',
     'created_date_time' => 'Created Date and Time',
-
     // Section headers
     'operating_management_details' => 'Operating Management Details',
     'meeting_details' => 'Meeting Details',
@@ -28,7 +24,6 @@ return [
     'event_details' => 'Event Details',
     'task_details_section' => 'Task Details',
     'mom_section' => 'Minutes Of Meeting (MOM)',
-
     // Meeting form fields
     'meeting_title' => 'Title of the Meeting',
     'meeting_title_placeholder' => 'Enter Title of Meeting',
@@ -38,7 +33,6 @@ return [
     'employee' => 'Employee',
     'employee_list' => 'Employee List',
     'meeting_title_col' => 'Meeting Title',
-
     // Dashboard
     'meeting_calendar' => 'Meeting Calendar',
     'meeting_based_on_months' => 'Meeting - Based on Months',
@@ -52,7 +46,6 @@ return [
     'failed_to_load_data' => 'Failed to load data',
     'no_data_found' => 'No Data Found',
     'select_status' => 'Select Status',
-
     // Attendance
     'attendance_status' => 'Attendance Status',
     'attendance_present' => 'Present',
@@ -61,7 +54,6 @@ return [
     'attendance_present_absent' => 'Attendance (Present / Absent)',
     'attendance_required' => 'Attendance is required',
     'no_records_found' => 'No records found.',
-
     // Event
     'event_title' => 'Event Title',
     'image' => 'Image',
@@ -75,12 +67,10 @@ return [
     'at_least_one_event' => 'At least one Event is required.',
     'confirm_delete_event' => 'Do you really want to delete this Event?',
     'unable_delete_event' => 'Unable to delete Event.',
-
     // MOM
     'create_new_mom' => 'Create New MOM',
     'mom_required' => 'MOM is required',
     'mom_length' => 'Minimum 5 and Maximum 600 characters required',
-
     // Task
     'title' => 'Title',
     'task_details_label' => 'Task Details',
@@ -98,14 +88,12 @@ return [
     'at_least_one_task' => 'At least one Task is required.',
     'confirm_delete_task' => 'Do you really want to delete this Task Details?',
     'unable_delete_task' => 'Unable to delete Task.',
-
     // Meeting status labels (list/pdf)
     'status_in_progress' => 'In Progress',
     'status_scheduled' => 'Scheduled',
     'status_overdue' => 'Over Due',
     'status_completed' => 'Completed',
     'status_unknown' => 'Unknown',
-
     // Validation messages
     'company_required' => 'Company is required',
     'unit_required' => 'Unit is required',
@@ -123,7 +111,6 @@ return [
     'meeting_agenda_max' => 'Maximum 600 characters allowed',
     'greater_end_time' => 'End Date/Time must be greater than Start Date/Time',
     'done' => 'Done',
-
     // Generic ajax error / confirm messages
     'er_fet_loc' => 'Error fetching locations. Please try again.',
     'er_fet_unit' => 'Error fetching unit. Please try again.',
@@ -134,7 +121,6 @@ return [
     'warning' => 'Warning',
     'error' => 'Error',
     'server_error' => 'Server error occurred.',
-
     // Task List / View (meeting_task module)
     'task_list' => 'Task List',
     'view_task' => 'View Task',
@@ -176,11 +162,9 @@ return [
     'description_required' => 'Description is required',
     'reason_required' => 'Reason is required',
     'task_max_255' => 'Maximum 255 characters allowed',
-
     // Controller: action button titles
     'reassign' => 'Re-assign',
     'reassign_task' => 'Reassign',
-
     // Controller: meeting create/update notifications
     'meet_notf_cre_message' => 'New Safety Meeting has been created',
     'meeting_created_by' => ':user has created a New Safety Meeting on :date and Reported Date & Time :datetime',
@@ -191,14 +175,12 @@ return [
     'meet_del_suc' => 'Safety Meeting deleted successfully',
     'attendance_updated_success' => 'Attendance has been updated successfully!',
     'select_attendance' => 'Select Attendance',
-
     // Controller: meeting pdf / excel titles & filenames
     'meet_page_title' => 'Safety Meeting',
     'meet_pdf_tit' => 'Safety Meeting',
     'meet_act_pdf_file' => 'Safety Meeting .pdf',
     'meet_pdf_file' => 'Safety Meeting.pdf',
     'meet_excel_file_name' => 'Safety Meeting',
-
     // Controller: task create/assign notifications
     'task_ass_mess' => 'Activity of the CA has been assigned',
     'task_assigned_to' => ':user has been assigned CA to :assignee and Target Date to complete CA :date',
@@ -207,7 +189,6 @@ return [
     'task_pdf_filename' => 'Task.pdf',
     'task_excel_filename' => 'Task',
     'task_view_pdf_filename' => 'Safety Meeting Task.pdf',
-
     // Controller: CA approval / rejection flow
     'ca_waiting_approval_message' => 'Waiting for Approver Approval, details are as follows :',
     'ca_waiting_approval_notification' => ':user has been assigned CA to :assignee and Target Date to complete CA :date Waiting for Approver Approval',
@@ -216,14 +197,12 @@ return [
     'ca_rejected_message' => 'CA rejected. Details are as follows:',
     'ca_closed_notification_suffix' => 'Closed CA',
     'ca_rejected_notification_suffix' => 'Rejected CA. Details are as follows:',
-
     // Controller: overdue cron task
     'overdue_task_message' => 'The task is overdue. Please update the target date.',
     'overdue_notification_message' => 'An overdue task reported by :reporter was assigned to :assignee. The previous target date was :date. Please update the target date and reassign the employee.',
     'overdue_processed_success' => 'Overdue tasks processed successfully!',
     'overdue_processing_error' => 'Something went wrong. Please try again.',
     'no_images_uploaded' => 'No images uploaded.',
-
     'month' => 'Month',
     'status' => 'Status',
     'meeting_monthwise' => 'Meeting Monthwise',
@@ -233,7 +212,6 @@ return [
     'approved_closed' => 'Approved & Closed',
     'ca_pending' => 'CA Pending',
     'overdue' => 'Overdue',
-
     'overdue_task_email_subject' => 'The task is overdue, details are as follows :',
     'ca_closed_email_subject' => 'Meeting has been approved and the corrective action has been closed. Details are as follows :',
     'ca_rejected_email_subject' => 'Meeting has been rejected. Details are as follows :',

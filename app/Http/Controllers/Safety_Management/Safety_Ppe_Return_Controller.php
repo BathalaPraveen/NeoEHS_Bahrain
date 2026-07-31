@@ -70,10 +70,10 @@ class Safety_Ppe_Return_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('safety/return/view/' . encryptId($row->emp_id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/return/view/' . encryptId($row->emp_id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('safety/return/pdf/' . encryptId($row->emp_id)) . '" class=" " title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/return/pdf/' . encryptId($row->emp_id)) . '" class=" " title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
                             return $btn;
                         })
@@ -85,7 +85,7 @@ class Safety_Ppe_Return_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -214,10 +214,10 @@ class Safety_Ppe_Return_Controller extends Controller
                 'cont_dept' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
+                'cont_company.required' => __('safety_ppe.company_name_required'),
+                'cont_location.required' => __('safety_ppe.location_name_required'),
+                'cont_unit.required' => __('safety_ppe.unit_name_required'),
+                'cont_dept.required' => __('safety_ppe.department_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -244,10 +244,10 @@ class Safety_Ppe_Return_Controller extends Controller
                     }
                 }
             }
-            return redirect(admin_url('safety/return/list'))->with('success', 'Your data has been created successfully!');
+            return redirect(admin_url('safety/return/list'))->with('success', __('common.created_success_msg'));
         } catch (Exception $ex) {
             report($ex);
-            return redirect()->back()->with('error', 'Something went wrong. Please try again.');
+            return redirect()->back()->with('error', __('safety_ppe.return_store_error'));
         }
     }
   public function view(Request $request)
@@ -287,21 +287,16 @@ class Safety_Ppe_Return_Controller extends Controller
                 'viewequipdata' => $viewequipdata,
                 'category_name' => $catname ?? null,
                 'subcategory_name' => $subcatname ?? null,
-                'pagetitle' => 'Returned Equipment Details',
+                'pagetitle' => __('safety_ppe.return_action_pdf_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.return.action_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Returned_Equipment_Details.pdf";
+            $filename = __('safety_ppe.return_action_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -313,19 +308,19 @@ class Safety_Ppe_Return_Controller extends Controller
         try {
             $allData = $this->return_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __('common.emp_name'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Equipment Name",
-                "Created Date",
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
+                __('safety_ppe.equipment_name'),
+                __('common.created_date'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -343,7 +338,7 @@ class Safety_Ppe_Return_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Equipment Return Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.return_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -357,40 +352,35 @@ class Safety_Ppe_Return_Controller extends Controller
         try {
             $allData = $this->return_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __('common.emp_name'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Equipment Name",
-                "Created Date",
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
+                __('safety_ppe.equipment_name'),
+                __('common.created_date'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Equipment Return Details",
+                'pagetitle' => __('safety_ppe.return_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('safety.return.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Equipment_Return_Details.pdf";
+            $filename = __('safety_ppe.return_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -411,10 +401,10 @@ class Safety_Ppe_Return_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('safety/return/usable_view/' . encryptId($row->emp_id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/return/usable_view/' . encryptId($row->emp_id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             // if (CheckUserPermission('pdf')) {
-                                $btn .= '<a href="' . admin_url('safety/return/usable_pdf/' . encryptId($row->emp_id)) . '" class=" " title="PDF"><i class="fas fa-file-pdf text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/return/usable_pdf/' . encryptId($row->emp_id)) . '" class=" " title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
                             // }
                             return $btn;
                         })
@@ -426,7 +416,7 @@ class Safety_Ppe_Return_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -485,21 +475,16 @@ class Safety_Ppe_Return_Controller extends Controller
                 'viewequipdata' => $viewequipdata,
                 'category_name' => $catname ?? null,
                 'subcategory_name' => $subcatname ?? null,
-                'pagetitle' => 'Unusable Equipment Details',
+                'pagetitle' => __('safety_ppe.unusable_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.return.unusable_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Unusable_Equipment_Details.pdf";
+            $filename = __('safety_ppe.unusable_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -511,19 +496,19 @@ class Safety_Ppe_Return_Controller extends Controller
         try {
             $allData = $this->return_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __('common.emp_name'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Equipment Name",
-                "Created Date",
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
+                __('safety_ppe.equipment_name'),
+                __('common.created_date'),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -541,7 +526,7 @@ class Safety_Ppe_Return_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Unusable Equipment Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.unusable_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -556,40 +541,35 @@ class Safety_Ppe_Return_Controller extends Controller
         try {
             $allData = $this->return_details->usable_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __('common.emp_name'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Equipment Name",
-                "Created Date",
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
+                __('safety_ppe.equipment_name'),
+                __('common.created_date'),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Unusable Equipment Details",
+                'pagetitle' => __('safety_ppe.unusable_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('safety.return.usable_export_pdf',$data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Unusable_Equipment_Details.pdf";
+            $filename = __('safety_ppe.unusable_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

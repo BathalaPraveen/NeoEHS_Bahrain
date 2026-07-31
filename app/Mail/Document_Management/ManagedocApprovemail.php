@@ -31,9 +31,8 @@ class ManagedocApprovemail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['document_appr_status'] == 2)
-            ? 'Manage Document has been "Approved" and "Closed" the Document, details are as follows:
-'
-            : 'Manage Document has been "Rejected",details are as follows :';
+            ? __('document.manage_document_approved_subject')
+            : __('document.manage_document_rejected_subject');
 
         return new Envelope(subject: $subject);
     }

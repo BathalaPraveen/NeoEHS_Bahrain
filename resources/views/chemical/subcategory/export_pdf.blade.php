@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Sub Category PDF')
+@section('title', __('chemical.subcat_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
@@ -17,11 +17,10 @@
                     $i = 1;
                 @endphp
                 @foreach ($content as $key => $value)
-                      <tr>
+                    <tr>
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}
                         </td>
-
                         <td style='padding: 7px;border: 0.5px solid'>
                             {{ $value->category }}
                         </td>

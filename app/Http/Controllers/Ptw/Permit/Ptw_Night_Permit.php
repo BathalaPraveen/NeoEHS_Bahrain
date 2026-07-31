@@ -24,14 +24,11 @@ use App\Models\Ptw\Permit\Ptw_Night_App_Log;
 use App\Models\Ptw\Permit\Ptw_Night_Img_App;
 use App\Models\Ptw\Permit\Ptw_Night_Image_Oth;
 use App\Models\Ptw\Permit\Ptw_Night_Permit_Modal;
-
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Mail\PTW\Night\NightStoreAndUpdateEmail;
 use App\Mail\PTW\Night\NightReviewerApp;
 use App\Mail\PTW\Night\NightApproverApp;
 use App\Mail\PTW\Night\NightFinalApp;
-
-
 
 class Ptw_Night_Permit extends Controller
 {
@@ -49,8 +46,6 @@ class Ptw_Night_Permit extends Controller
     private $employee;
     private $Project;
     private $ptw_hira;
-
-
     public function __construct()
     {
         $this->unit = new Unit();
@@ -97,15 +92,12 @@ class Ptw_Night_Permit extends Controller
                             ) {
                                 $btn .= '<a href="' . admin_url('ptw/night/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('ptw/night/view/' . encryptId($row->id)) . '" class="" title="' . __('ptw.btn_view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             $btn .= '<a href="' . admin_url('ptw/night/pdf/' . encryptId($row->id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
-
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
@@ -142,13 +134,10 @@ class Ptw_Night_Permit extends Controller
                 'month' => $request->get('month'),
                 'app_status' => $request->get('app_status'),
                 'delete_url' => admin_url('ptw/night/night_delete')
-
             );
-
             return view('ptw.permit.night.list', $data);
         }
     }
-
     public function Add_night()
     {
         try {
@@ -184,7 +173,6 @@ class Ptw_Night_Permit extends Controller
             dd($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -269,7 +257,6 @@ class Ptw_Night_Permit extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new NightStoreAndUpdateEmail($details)
                     );
@@ -310,7 +297,6 @@ class Ptw_Night_Permit extends Controller
             return redirect(admin_url('ptw/night_work_permit_list'));
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -390,7 +376,6 @@ class Ptw_Night_Permit extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new NightStoreAndUpdateEmail($details)
                     );
@@ -431,7 +416,6 @@ class Ptw_Night_Permit extends Controller
             return redirect(admin_url('ptw/night_work_permit_list'));
         }
     }
-
     public function Edit_Night(Request $request)
     {
         try {
@@ -441,13 +425,11 @@ class Ptw_Night_Permit extends Controller
             $projectList  = $this->Project->select('id', 'project_name')->where('status', '1')->get();
             $ptw_hira  = $this->ptw_hira->select('*')->where('hira_status', '1')->where('permit', '5')->where('approve_status', '1')->get();
             $currentDateTime = Carbon::now()->setTimezone('Asia/Kolkata')->format('Y-m-d H:i:s');
-
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->designation_id;
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
-
             $employeelist = $this->employee->getEmployeesByRole();
             $ptw_night_main = $this->ptw_night_permit->find($id);
             $items = $this->ptw_night_Item->where('fk_ptw_id', $id)->get();
@@ -471,7 +453,6 @@ class Ptw_Night_Permit extends Controller
                 'ptw_night_img_oth' => $ptw_night_img_oth,
                 'items' => $items,
                 'selectedEmployee' => $selectedEmployee,
-
             );
             return view('ptw.permit.night.edit', $data);
         } catch (Exception $ex) {
@@ -479,8 +460,6 @@ class Ptw_Night_Permit extends Controller
             dd($ex);
         }
     }
-
-
     public function deleteOtherImage(Request $request)
     {
         try {
@@ -504,7 +483,6 @@ class Ptw_Night_Permit extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function night_delete(Request $request)
     {
         try {
@@ -515,7 +493,6 @@ class Ptw_Night_Permit extends Controller
             return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
-
     public function View_Night(Request $request)
     {
         try {
@@ -535,7 +512,6 @@ class Ptw_Night_Permit extends Controller
             $ptw_night_img_oth = $this->ptw_night_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_night_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_night_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
-
             $reviewer_log = $this->ptw_night_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_night_img_app->where('ptw_pre_file_type', 1)->get();
             $approver_log = $this->ptw_night_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
@@ -549,7 +525,6 @@ class Ptw_Night_Permit extends Controller
                 'Designation' => $Designation,
                 'user_id' => $user_id,
                 'precaution_status_drop' => $precaution_status_drop,
-
                 'ptw_night_main' => $ptw_night_main,
                 'items'     => $items,
                 'ptw_night_img_work' => $ptw_night_img_work,
@@ -564,7 +539,6 @@ class Ptw_Night_Permit extends Controller
                 'getapproverImage' => $getapproverImage,
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
-
             );
             return view('ptw.permit.night.view', $data);
         } catch (Exception $ex) {
@@ -572,7 +546,6 @@ class Ptw_Night_Permit extends Controller
             dd($ex);
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -621,14 +594,9 @@ class Ptw_Night_Permit extends Controller
                 'getfinalImage' => $getfinalImage,
                 'pagetitle' => __('ptw.ptw_night_pdf')
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('ptw.permit.night.action_pdf', $data);
             $html = $view->render();
@@ -640,7 +608,6 @@ class Ptw_Night_Permit extends Controller
             dd($ex);
         }
     }
-
     public function permit_review_approval(Request $request)
     {
         try {
@@ -669,7 +636,6 @@ class Ptw_Night_Permit extends Controller
                     'ptw_valid_from' => $ptw_night_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_night_permit->ptw_app_status,
                 ];
-
                 if ($approve === "Approve") {
                     $useeApprove = [
                         'ptw_app_status'              => 4,
@@ -806,7 +772,6 @@ class Ptw_Night_Permit extends Controller
             return redirect(admin_url('ptw/night_work_permit_list'));
         }
     }
-
     public function permit_approver_approval(Request $request)
     {
         try {
@@ -972,7 +937,6 @@ class Ptw_Night_Permit extends Controller
             return redirect(admin_url('ptw/night_work_permit_list'));
         }
     }
-
     public function permit_final_approval(Request $request)
     {
         try {
@@ -1143,7 +1107,6 @@ class Ptw_Night_Permit extends Controller
             return redirect(admin_url('ptw/night_work_permit_list'));
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -1196,11 +1159,9 @@ class Ptw_Night_Permit extends Controller
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {
-            // dd($request);
             $allData = $this->ptw_night_permit->exportdata();
             $PTW_STATUS = PTW_STATUS;
             if ($allData->isEmpty()) {
@@ -1224,14 +1185,9 @@ class Ptw_Night_Permit extends Controller
                 'PTW_STATUS' => $PTW_STATUS,
                 'pagetitle' => __('ptw.night_permit_list'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;

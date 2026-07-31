@@ -47,7 +47,7 @@ class Safety_Ppe_Master_Controller extends Controller
                                     </a>';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -61,7 +61,7 @@ class Safety_Ppe_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -77,7 +77,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 'category' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'category' => __('safety_ppe.please_enter_the_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -85,16 +85,16 @@ class Safety_Ppe_Master_Controller extends Controller
             }
             try {
                 $CategoryData = $this->category->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('safety/ppe/cat'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/cat'));
         }
     }
@@ -106,7 +106,7 @@ class Safety_Ppe_Master_Controller extends Controller
             $encrypted_id = encryptId(value: $data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -117,19 +117,19 @@ class Safety_Ppe_Master_Controller extends Controller
                 'edit_category' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'edit_category.required' => __('safety_ppe.please_enter_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->category->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('safety/ppe/cat'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/cat'));
         }
     }
@@ -138,10 +138,10 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->category->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.category_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -149,31 +149,26 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                __('safety_ppe.category'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Category Details",
+                'pagetitle' => __('safety_ppe.category_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.category.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = __('safety_ppe.category_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -184,11 +179,11 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                __('safety_ppe.category'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -200,7 +195,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.category_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -225,10 +220,10 @@ class Safety_Ppe_Master_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('safety/ppe/subcat/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/ppe/subcat/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -240,7 +235,7 @@ class Safety_Ppe_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -254,32 +249,27 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->subcat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Sub Category Details",
+                'pagetitle' => __('safety_ppe.subcategory_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.subcategory.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = " Sub Category.pdf";
+            $filename = __('safety_ppe.subcategory_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -291,12 +281,12 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->subcat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -309,7 +299,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Sub Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.subcategory_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -338,7 +328,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 'cat_id' => 'required',
             ];
             $messages = [
-                'cat_id' => 'Please enter the Category',
+                'cat_id' => __('safety_ppe.please_enter_the_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -346,16 +336,16 @@ class Safety_Ppe_Master_Controller extends Controller
             }
             try {
                 $subcategory = $this->subcat->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('safety/ppe/subcat'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/subcat'));
         }
     }
@@ -364,10 +354,10 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->subcat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'SubCategory deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.subcategory_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function subcat_delete(Request $request)
@@ -375,10 +365,10 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $id = $request->id;
             $this->subcat->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'SubCategory  deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.subcategory_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function sub_edit(Request $request)
@@ -406,18 +396,18 @@ class Safety_Ppe_Master_Controller extends Controller
                 'cat_id' => 'required',
             ];
             $messages = [
-                'cat_id.required' => 'Enter the Category',
+                'cat_id.required' => __('safety_ppe.enter_the_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->subcat->updates();
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('safety/ppe/subcat'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/subcat'));
         }
     }
@@ -436,10 +426,10 @@ class Safety_Ppe_Master_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('safety/ppe/equipment/edit/' . encryptId($row->subcat_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/ppe/equipment/edit/' . encryptId($row->subcat_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->subcat_id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->subcat_id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -451,7 +441,7 @@ class Safety_Ppe_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -465,10 +455,10 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->equipment->deleteeqip($id);
-            return response()->json(['status' => 'success', 'msg' => 'Equipment deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.equipment_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
    public function equipment_exportPdf(Request $request)
@@ -476,33 +466,28 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->equipment->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Equipments',
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
+                __('safety_ppe.equipments'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Equipments Details",
+                'pagetitle' => __('safety_ppe.equipment_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.equipment.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Equipment.pdf";
+            $filename = __('safety_ppe.equipment_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -514,13 +499,13 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->equipment->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Equipments',
+                __('safety_ppe.category'),
+                __('safety_ppe.sub_category'),
+                __('safety_ppe.equipments'),
                 __("common.created_date")
             ];
             $i = 1;
@@ -534,7 +519,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Equipments.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.equipment_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -590,11 +575,11 @@ class Safety_Ppe_Master_Controller extends Controller
                 }
                 $this->equipment->store($cat_id,$subcat_id,$equipName,$fileName,$filePath,$fileType);
             }
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
         }
         return redirect(admin_url('safety/ppe/equipment'));
     }
@@ -636,8 +621,8 @@ class Safety_Ppe_Master_Controller extends Controller
                 'subcat_id' => 'required',
             ];
             $messages = [
-                'cat_id.required' => 'Enter the Category',
-                'subcat_id.required' => 'Enter the SubCategory',
+                'cat_id.required' => __('safety_ppe.enter_the_category'),
+                'subcat_id.required' => __('safety_ppe.enter_the_subcategory'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -661,11 +646,11 @@ class Safety_Ppe_Master_Controller extends Controller
                 }
                 $this->equipment->updates($equipId,$cat_id,$subcat_id,$equipName,$fileName,$filePath,$fileType);
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('safety/ppe/equipment'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('safety_ppe.something_went_wrong_try_again'));
             return redirect(admin_url('safety/ppe/equipment'));
         }
     }
@@ -695,9 +680,9 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $id = $request->id;
             $this->equipment->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Equipment deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.equipment_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     // supplier
@@ -721,13 +706,13 @@ class Safety_Ppe_Master_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('safety/ppe/supplier/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/ppe/supplier/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('view')) {
-                                $btn .= '<a href="' . admin_url('safety/ppe/supplier/view/' . encryptId($row->id)) . '" class=" " title="View"><i class="fa-solid fa-eye text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('safety/ppe/supplier/view/' . encryptId($row->id)) . '" class=" " title="' . __('common.view') . '"><i class="fa-solid fa-eye text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="Delete"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
+                                $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
                             return $btn;
                         })
@@ -739,7 +724,7 @@ class Safety_Ppe_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -763,7 +748,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 'company_name' => 'required', //Supplier
             ];
             $messages = [
-                'company_name' => 'Please enter the Supplier Company Name',
+                'company_name' => __('safety_ppe.please_enter_supplier_company_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -771,16 +756,16 @@ class Safety_Ppe_Master_Controller extends Controller
             }
             try {
                 $this->supplier->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('safety/ppe/supplier'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/supplier'));
         }
     }
@@ -807,18 +792,18 @@ class Safety_Ppe_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name.required' => 'Enter SUpllier Company Name',
+                'company_name.required' => __('safety_ppe.enter_supplier_company_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->supplier->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('safety/ppe/supplier'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('safety/ppe/supplier'));
         }
     }
@@ -827,10 +812,10 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->supplier->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Supplier Details deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('safety_ppe.supplier_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function supplier_exportPdf(Request $request)
@@ -838,34 +823,29 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->supplier->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Supplier ID',
-                'Supplier Company Name',
-                'Contact Person',
-                'Email ID',
-                'Created Date'
+                __('safety_ppe.supplier_id'),
+                __('safety_ppe.supplier_company_name'),
+                __('safety_ppe.contact_person'),
+                __('safety_ppe.email_id'),
+                __('common.created_date')
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Supplier Details",
+                'pagetitle' => __('safety_ppe.supplier_pdf_details_title'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('safety.supplier.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Supplier.pdf";
+            $filename = __('safety_ppe.supplier_pdf_filename');
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -876,15 +856,15 @@ class Safety_Ppe_Master_Controller extends Controller
         try {
             $allData = $this->supplier->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Supplier ID',
-                'Supplier Company Name',
-                'Contact Person',
-                'Email ID',
-                'Created Date'
+                __('safety_ppe.supplier_id'),
+                __('safety_ppe.supplier_company_name'),
+                __('safety_ppe.contact_person'),
+                __('safety_ppe.email_id'),
+                __('common.created_date')
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -898,7 +878,7 @@ class Safety_Ppe_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Supplier.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('safety_ppe.supplier_excel_filename'))
                 ->addHeader($header)
                 ->addRows(
                     $exportData

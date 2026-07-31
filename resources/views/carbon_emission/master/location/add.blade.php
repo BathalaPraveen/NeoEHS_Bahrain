@@ -1,27 +1,23 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Location')
+@section('title', __('carbon.location_add'))
 @section('pageurl', admin_url('carbon/location/list'))
 @section('content')
     <style>
         .invalid-input {
             border: 1px solid red;
         }
-
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
-
         .btn-info {
             border-radius: 7px;
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:hover {
             color: white;
             background-color: rgb(10, 108, 255);
         }
-
         .btn-info:focus {
             color: white;
             background-color: rgb(10, 108, 255);
@@ -37,25 +33,23 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('carbon/location/list') }}">Location List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Add Location</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page"><a href="{{ admin_url('carbon/location/list') }}">{{ __('carbon.location_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.location_add') }}</li>
                         </ol>
                     </nav>
                 </div>
-
             </div>
             <div class="row">
                 <div class="col">
                     <div class="card mainCard">
                         <div class="card border-top border-0 border-4 border-primary">
-
                             <div class="card-body">
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Location</h5>
+                                            <h5 class="card-title">{{ __('carbon.location_add') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('carbon/location/list') }}"></x-button-back>
@@ -70,10 +64,10 @@
                                     <div class="row m-2">
                                         <div class="col-md-4 m-1 mt-0 mb-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Country</label>
+                                                <label class="form-label require">{{ __('carbon.country') }}</label>
                                                 <select name="country" id="country" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">Select Country</option>
+                                                    <option value="">{{ __('carbon.select_country') }}</option>
                                                     @foreach ($country as $cou)
                                                         <option value="{{ encryptId($cou->id) }}">
                                                             {{ $cou->country }}</option>
@@ -83,11 +77,10 @@
                                         </div>
                                         <div class="col-md-4 m-1 mt-0 mb-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Location</label>
+                                                <label class="form-label require">{{ __('carbon.location_name') }}</label>
                                                 <div class="flex-grow-1">
                                                     <input type="text" name="location"
-                                                        class="form-control location-field" placeholder="Enter Location">
-
+                                                        class="form-control location-field" placeholder="{{ __('carbon.enter_location') }}">
                                                 </div>
                                             </div>
                                         </div>
@@ -118,8 +111,6 @@
             });
         });
         $(document).ready(function() {
-
-
             $('#locationdata').validate({
                 rules: {
                     country: {
@@ -149,13 +140,13 @@
                 },
                 messages: {
                     country: {
-                        required: "Country is required",
+                        required: "{{ __('carbon.country_required') }}",
                     },
                     location: {
-                        required: "Location is required",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 20 characters",
-                        remote: "Location already exists for Selected Country"
+                        required: "{{ __('carbon.location_required') }}",
+                        minlength: "{{ __('common.validate_min_length') }}",
+                        maxlength: "{{ __('common.validate_max_length') }}",
+                        remote: "{{ __('carbon.location_already_exists') }}"
                     }
                 },
                 errorElement: 'span',
@@ -188,7 +179,6 @@
                     }
                 }
             });
-
         });
     </script>
 @endpush

@@ -422,7 +422,7 @@ class Emergency_Alert_Controller extends Controller
         return view('emergency.alert.view', $data);
     }
 
-     public function pdf($emgcy_alert_id)
+    public function pdf($emgcy_alert_id)
     {
         try {
             $id = decryptId($emgcy_alert_id);
@@ -439,14 +439,9 @@ class Emergency_Alert_Controller extends Controller
                 'contacts' => $contacts,
                 'pagetitle' => __('emergency.emg_alert')
             ];
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('emergency.alert.pdf', $data);
             $html = $view->render();
@@ -488,7 +483,7 @@ class Emergency_Alert_Controller extends Controller
         ]);
     }
 
-   public function emergency_exportPdf(Request $request)
+    public function emergency_exportPdf(Request $request)
     {
         try {
             $allData = $this->emergency_alert->exportdata();
@@ -510,14 +505,9 @@ class Emergency_Alert_Controller extends Controller
                 'content' => $allData,
                 'pagetitle' => __('emergency.emg_alert'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;

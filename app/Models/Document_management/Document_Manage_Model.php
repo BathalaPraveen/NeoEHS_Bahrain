@@ -541,19 +541,19 @@ class Document_Manage_Model extends Model
             ->toArray();
 
         $statusList = [
-            0 => 'Drafted',
-            1 => 'New Document',
-            2 => 'Document Approved',
-            3 => 'Document Rejected',
+            0 => __('document.status_drafted'),
+            1 => __('document.status_new_document'),
+            2 => __('document.status_document_approved'),
+            3 => __('document.status_document_rejected'),
         ];
-
 
         $data = [];
 
         foreach ($statusList as $key => $label) {
             $data[] = [
-                'status' => $label,
-                'count'  => $results[$key] ?? 0
+                'status'      => $label,
+                'status_code' => $key,
+                'count'       => $results[$key] ?? 0,
             ];
         }
 

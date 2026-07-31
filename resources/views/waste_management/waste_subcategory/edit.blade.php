@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Waste Sub Category')
+@section('title', __('waste_management.edit_waste_subcategory_title'))
 @section('pageurl', admin_url('waste_subcategory/list'))
 @section('content')
 
@@ -15,9 +15,9 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
 
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Sub Catergory</li>
-                            <li class="breadcrumb-item active" aria-current="page">Sub Catergory Add</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.sub_category') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.sub_category_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">Edit Subcategory</h5>
+                                            <h5 class="card-title">{{ __('waste_management.edit_subcategory_modal') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('waste_subcategory/list') }}"></x-button-back>
@@ -53,10 +53,10 @@
                                     <div class="row border rounded m-2 p-3 mb-4">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Select Main Category</label>
+                                                <label class="form-label require">{{ __('waste_management.select_main_category') }}</label>
                                                 <select name="main_category_id" id="main_category_id"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">Select Main Category</option>
+                                                    <option value="">{{ __('waste_management.select_main_category') }}</option>
                                                     @foreach ($mainCategories as $category)
                                                         <option value="{{ encryptId($category->was_main_cat_id) }}"
                                                             {{ $was_cat_id == $category->was_main_cat_id ? 'selected' : '' }}>
@@ -73,10 +73,10 @@
                                             style=" color:white;">
 
 
-                                            <label class="fw-bold p-2 m-0">Sub Category Data</label>
+                                            <label class="fw-bold p-2 m-0">{{ __('waste_management.sub_category_data') }}</label>
                                             <button type="button" class="btn btn-warning btn-sm me-2"
                                                 id="addMoreSubCategory">
-                                                <i class="fas fa-plus"></i> Add Sub Category
+                                                <i class="fas fa-plus"></i> {{ __('waste_management.add_sub_category_btn') }}
                                             </button>
                                         </div>
 
@@ -88,7 +88,7 @@
 
                                                         <input type="text"
                                                             name="sub_categories[{{ $index }}][name]"
-                                                            class="form-control" placeholder="Enter Sub Category"
+                                                            class="form-control" placeholder="{{ __('waste_management.enter_sub_category') }}"
                                                             value="{{ old('sub_categories.' . $index . '.name', $subcategory->was_sub_cat_name) }}">
                                                         <button class="btn btn-danger delete-subcategory" type="button">
                                                             <i class="fas fa-trash"></i>
@@ -142,7 +142,7 @@
 
                 return !isDuplicate;
 
-            }, "Duplicate Sub Category in the form");
+            }, "{{ __('waste_management.duplicate_subcategory_form') }}");
             // Initialize form validation
             $('#waste_subcategory').validate({
                 rules: {
@@ -152,7 +152,7 @@
                 },
                 messages: {
                     main_category_id: {
-                        required: "{{ __('Category is Required') }}"
+                        required: "{{ __('waste_management.category_required') }}"
                     }
                 },
                 errorElement: 'span',
@@ -215,11 +215,11 @@
                     },
 
                     messages: {
-                        required: "{{ __('Sub Category is Required') }}",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 50 characters",
-                        uniqueSubCategoryInForm: "Duplicate Sub Category in the form",
-                        remote: "Sub Category already exists for this category"
+                        required: "{{ __('waste_management.sub_category_required') }}",
+                        minlength: "{{ __('common.validate_min_length') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueSubCategoryInForm: "{{ __('waste_management.duplicate_subcategory_form') }}",
+                        remote: "{{ __('waste_management.subcategory_exists_for_category') }}"
                     }
                 });
             }
@@ -241,7 +241,7 @@
                         <input type="text"
                             name="sub_categories[${rowCount}][name]"
                             class="form-control"
-                            placeholder="Enter Sub Category">
+                            placeholder="{{ __('waste_management.enter_sub_category') }}">
                         <button class="btn btn-danger delete-subcategory" type="button">
                             <i class="fas fa-trash"></i>
                         </button>
@@ -274,13 +274,13 @@
             const isSavedItem = !!subcategoryId;
 
             Swal.fire({
-                title: isSavedItem ? 'Are you sure want to delete?' : 'Remove Subcategory?',
+                title: isSavedItem ? '{{ __('waste_management.confirm_delete_generic') }}' : '{{ __('waste_management.remove_subcategory_confirm') }}',
                 // text: isSavedItem
                 //     ? "This will delete the subcategory permanently."
                 //     : "Deleting this will remove it from all records.",
                 icon: isSavedItem ? 'warning' : 'question',
                 showCancelButton: true,
-                confirmButtonText: isSavedItem ? 'Delete' : 'Remove',
+                confirmButtonText: isSavedItem ? '{{ __('common.delete') }}' : '{{ __('common.remove') }}',
                 confirmButtonColor: '#d33',
                 cancelButtonColor: '#3085d6',
                 reverseButtons: true,
@@ -308,22 +308,22 @@
                                 Swal.hideLoading();
                                 if (response.status === "success") {
                                     $item.remove();
-                                    showSweetAlert('success', 'Deleted!',
-                                        'Subcategory has been deleted.');
+                                    showSweetAlert('success', '{{ __('waste_management.deleted_title') }}',
+                                        '{{ __('waste_management.subcategory_deleted') }}');
                                 } else {
-                                    showSweetAlert('error', 'Error!', response.message ||
-                                        'Failed to delete');
+                                    showSweetAlert('error', '{{ __('waste_management.error_title') }}', response.message ||
+                                        '{{ __('waste_management.failed_to_delete') }}');
                                 }
                             },
                             error: function(xhr) {
                                 Swal.hideLoading();
-                                showSweetAlert('error', 'Error!', xhr.responseJSON?.message ||
-                                    'Error deleting');
+                                showSweetAlert('error', '{{ __('waste_management.error_title') }}', xhr.responseJSON?.message ||
+                                    '{{ __('waste_management.error_deleting') }}');
                             }
                         });
                     } else {
                         $item.remove();
-                        showSweetAlert('success', 'Removed!', 'Subcategory has been removed.');
+                        showSweetAlert('success', '{{ __('waste_management.removed_title') }}', '{{ __('waste_management.subcategory_removed') }}');
                     }
                 }
             });

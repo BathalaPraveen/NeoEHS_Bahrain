@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', 'Waste Sub Category PDF')
+@section('title', __('waste_management.waste_subcategory_pdf_title'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">

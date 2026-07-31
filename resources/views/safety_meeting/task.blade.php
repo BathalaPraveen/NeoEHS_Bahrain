@@ -58,8 +58,11 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.assign_task') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.assign_task') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -93,13 +96,15 @@
                                                 <table class="table" style="width: 100%; margin-bottom: 0;">
                                                     <tbody>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_id') }}</b>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('safety_meeting.meeting_id') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ $MeetingData->meeting_unique_id }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_name') }}</b>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('safety_meeting.reporter_name') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -107,13 +112,15 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.reporter_designation') }}</b>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('safety_meeting.reporter_designation') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ getDesignationname($MeetingData->designation) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.created_date_time') }}</b></td>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('safety_meeting.created_date_time') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydatetimeformat($MeetingData->created_date_time) }}
@@ -173,7 +180,8 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $MeetingData->department_group))) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.employee_list') }}</b>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('safety_meeting.employee_list') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -188,7 +196,8 @@
                                                             <td style="width: 25%; text-align: left;">
                                                                 {{ Displaydateformat($MeetingData->sdate) }}
                                                             </td>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('common.end_date') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -212,7 +221,8 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td style="width: 20%; text-align: left;"><b>{{ __('safety_meeting.meeting_agenda') }}</b>
+                                                            <td style="width: 20%; text-align: left;">
+                                                                <b>{{ __('safety_meeting.meeting_agenda') }}</b>
                                                             </td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td colspan="4" style="width: 25%; text-align: left;">
@@ -236,11 +246,13 @@
                                             value="{{ $MeetingData->created_date_time }}">
                                         <div class="col-12">
                                             <div class="card p-3">
-                                                <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                                <h5 class="mb-0">{{ __('safety_meeting.event_details') }}</h5>
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center">
+                                                    <h5 class="mb-0">{{ __('safety_meeting.event_details') }}</h5>
                                                     <span class="btn btn-xs btn-success float-end addMorcerti"
                                                         id="">
-                                                        <i class="fa fa-plus-square"></i> {{ __('safety_meeting.add_more') }}
+                                                        <i class="fa fa-plus-square"></i>
+                                                        {{ __('safety_meeting.add_more') }}
                                                     </span>
                                                 </div>
                                                 <div class="card-body">
@@ -250,10 +262,12 @@
                                                             <div class="row fw-bold text-dark border-bottom pb-2"
                                                                 style="background-color: #f8f9fa;">
                                                                 <div class="col-md-7">
-                                                                    {{ __('safety_meeting.event_title') }} <span class="text-danger">*</span>
+                                                                    {{ __('safety_meeting.event_title') }} <span
+                                                                        class="text-danger">*</span>
                                                                 </div>
                                                                 <div class="col-md-4">
-                                                                    {{ __('safety_meeting.image') }} <span class="text-danger">*</span>
+                                                                    {{ __('safety_meeting.image') }} <span
+                                                                        class="text-danger">*</span>
                                                                 </div>
                                                                 <div class="col-md-1">
                                                                     {{ __('safety_meeting.action') }}
@@ -359,24 +373,29 @@
                                                 </div>
                                             </div>
                                             <div class="card p-3">
-                                                <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                                <h5 class="mb-0">{{ __('safety_meeting.mom_section') }}</h5>
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center">
+                                                    <h5 class="mb-0">{{ __('safety_meeting.mom_section') }}</h5>
 
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="col-md-12">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('safety_meeting.create_new_mom') }}</label>
+                                                            <label
+                                                                class="form-label require">{{ __('safety_meeting.create_new_mom') }}</label>
                                                             <textarea name="mintue_of_meet" id="mintue_of_meet">{{ old('mintue_of_meet', $mom ?? '') }}</textarea>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="card p-3">
-                                                <div class="container-bg p-9 d-flex justify-content-between align-items-center">
-                                                    <h5 class="mb-0">{{ __('safety_meeting.task_details_section') }}</h5>
+                                                <div
+                                                    class="container-bg p-9 d-flex justify-content-between align-items-center">
+                                                    <h5 class="mb-0">{{ __('safety_meeting.task_details_section') }}
+                                                    </h5>
                                                     <span class="btn btn-xs btn-success float-end addMore" id="">
-                                                        <i class="fa fa-plus-square"></i> {{ __('safety_meeting.add_more') }}
+                                                        <i class="fa fa-plus-square"></i>
+                                                        {{ __('safety_meeting.add_more') }}
                                                     </span>
                                                 </div>
                                                 <div>
@@ -407,7 +426,8 @@
                                                                         </div>
                                                                         <div class="col-md-3 mt">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
+                                                                                <label
+                                                                                    class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
                                                                                 <input type="text"
                                                                                     name="task_details[{{ $index + 1 }}]"
                                                                                     id="task_details" class="form-control"
@@ -417,12 +437,15 @@
                                                                         </div>
                                                                         <div class="col-md-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
+                                                                                <label
+                                                                                    class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
                                                                                 <select
                                                                                     name="assigned_to[{{ $index + 1 }}]"
                                                                                     class="form-control select2 assigned_to"
                                                                                     style="width: 100%">
-                                                                                    <option value="">{{ __('common.select_emp') }}</option>
+                                                                                    <option value="">
+                                                                                        {{ __('common.select_emp') }}
+                                                                                    </option>
                                                                                     @foreach ($allemployee as $key => $value)
                                                                                         <option
                                                                                             value="{{ $value->user_id }}"
@@ -438,7 +461,8 @@
                                                                         </div>
                                                                         <div class="col-md-3">
                                                                             <div class="form-group form-input">
-                                                                                <label class="form-label require">{{ __('safety_meeting.target_date') }}</label>
+                                                                                <label
+                                                                                    class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                                                                                 <input type="date"
                                                                                     name="target_date[{{ $index + 1 }}]"
                                                                                     class="form-control target-date"
@@ -461,7 +485,8 @@
                                                                 <div class="row task-row">
                                                                     <div class="col-md-3">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">{{ __('safety_meeting.title') }}</label>
+                                                                            <label
+                                                                                class="form-label require">{{ __('safety_meeting.title') }}</label>
                                                                             <input type="text" name="title[1]"
                                                                                 id="title" class="form-control"
                                                                                 placeholder="{{ __('safety_meeting.enter_title') }}">
@@ -469,7 +494,8 @@
                                                                     </div>
                                                                     <div class="col-md-3 mt">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
+                                                                            <label
+                                                                                class="form-label require">{{ __('safety_meeting.task_details_label') }}</label>
                                                                             <input type="text" name="task_details[1]"
                                                                                 id="task_details" class="form-control"
                                                                                 placeholder="{{ __('safety_meeting.enter_task_details') }}">
@@ -477,11 +503,13 @@
                                                                     </div>
                                                                     <div class="col-md-3">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
+                                                                            <label
+                                                                                class="form-label require">{{ __('safety_meeting.assigned_to') }}</label>
                                                                             <select name="assigned_to[1]"
                                                                                 class="form-control select2 assigned_to"
                                                                                 style="width: 100%">
-                                                                                <option value="">{{ __('common.select_emp') }}</option>
+                                                                                <option value="">
+                                                                                    {{ __('common.select_emp') }}</option>
                                                                                 @foreach ($allemployee as $key => $value)
                                                                                     <option value="{{ $value->user_id }}">
                                                                                         {{ $value->emp_name }}</option>
@@ -493,7 +521,8 @@
                                                                     </div>
                                                                     <div class="col-md-3">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label require">{{ __('safety_meeting.target_date') }}</label>
+                                                                            <label
+                                                                                class="form-label require">{{ __('safety_meeting.target_date') }}</label>
                                                                             <input type="date" name="target_date[1]"
                                                                                 class="form-control target-date">
                                                                         </div>
@@ -822,7 +851,7 @@
                     maxlength: 255,
                     normalizer: function(value) {
                         return $.trim(value);
-                        },
+                    },
                     messages: {
                         required: "{{ __('safety_meeting.task_title_required') }}",
                         minlength: "{{ __('safety_meeting.meeting_title_min') }}",
@@ -913,7 +942,8 @@
                                     }
                                 },
                                 error: function() {
-                                    Swal.fire('{{ __('safety_meeting.error') }}', '{{ __('safety_meeting.server_error') }}',
+                                    Swal.fire('{{ __('safety_meeting.error') }}',
+                                        '{{ __('safety_meeting.server_error') }}',
                                         'error');
                                 }
                             });
@@ -968,7 +998,8 @@
                                     }
                                 },
                                 error: function() {
-                                    Swal.fire('{{ __('safety_meeting.error') }}', '{{ __('safety_meeting.server_error') }}',
+                                    Swal.fire('{{ __('safety_meeting.error') }}',
+                                        '{{ __('safety_meeting.server_error') }}',
                                         'error');
                                 }
                             });
@@ -999,7 +1030,8 @@
                     success: function(data) {
                         $('#subcat_id').empty();
                         $('#subcat_id').append(
-                            '<option value="">{{ __('safety_meeting.select_subcategory') }}</option>');
+                            '<option value="">{{ __('safety_meeting.select_subcategory') }}</option>'
+                            );
                         $.each(data, function(index, item) {
                             $('#subcat_id').append($('<option>', {
                                 value: item.id,

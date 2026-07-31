@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title',__('emergency.equ_typ'))
+@section('title', __('emergency.equ_typ'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Carbon Emission Dasboard')
+@section('title', __('carbon.carbon_emission_dashboard'))
 @section('pageurl', admin_url('carbon/dashboard'))
 @section('content')
     <style>
@@ -134,8 +134,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Carbon Emission Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Carbon Emission Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('carbon.carbon_emission_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.carbon_emission_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -143,7 +143,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Carbon Emission Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('carbon.carbon_emission_dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -154,16 +154,16 @@
                                 <div class="row location-group-data">
                                    <div class="col-md-4 mb-2">
                                         <div class="form-group form-input">
-                                            <label class="form-label require">Select Year</label>
+                                            <label class="form-label require">{{ __('carbon.select_year') }}</label>
                                             <select class="form-control select2" id="year" name="year">
-                                                <option value="" selected>Select Year</option>
+                                                <option value="" selected>{{ __('carbon.select_year') }}</option>
                                             </select>
                                             <span id="year_error" class="error-message"></span>
                                         </div>
                                     </div>
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -210,7 +210,7 @@
                 <div class="col-md-12 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Total Production - Based on Year</h5>
+                            <h5 class="card-title">{{ __('carbon.total_production_based_on_year') }}</h5>
                         </div>
                         <div class="card-body" id="totalproductionbar"></div>
                     </div>
@@ -220,7 +220,7 @@
                 <div class="col-lg-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Total Emission - Based on Year</h5>
+                            <h5 class="card-title">{{ __('carbon.total_emission_based_on_year') }}</h5>
                         </div>
                         <div class="card-body" id="totalemissionbar">
                         </div>
@@ -229,7 +229,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Total Emission - Based on  Category</h5>
+                            <h5 class="card-title">{{ __('carbon.total_emission_based_on_category') }}</h5>
                         </div>
                         <div class="card-body" id="categorychart"></div>
                     </div>
@@ -238,7 +238,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Absolute CO2 Emissions Compared with Production</h5>
+                        <h5 class="card-title">{{ __('carbon.absolute_co2_emissions_vs_production') }}</h5>
                     </div>
                     <div class="card-body" id="emissionVsProductionChart"></div>
                 </div>
@@ -246,7 +246,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">CO2 Emission Projection  (TON CO2/ TON OF PRODUCTS)</h5>
+                        <h5 class="card-title">{{ __('carbon.co2_emission_projection') }}</h5>
                     </div>
                     <div class="card-body" id="emissionIntensityChart"></div>
                 </div>
@@ -254,7 +254,7 @@
              <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Total GHG Emission (Category vs Location)</h5>
+                        <h5 class="card-title">{{ __('carbon.total_ghg_emission_category_vs_location') }}</h5>
                     </div>
                     <div class="card-body" id="ghgtable"></div>
                 </div>
@@ -263,7 +263,7 @@
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
 
-                        <h5 class="card-title">Location Wise Emissions Breakdown(tCo2e)</h5>
+                        <h5 class="card-title">{{ __('carbon.location_wise_emissions_breakdown') }}</h5>
                     </div>
                     <div class="card-body" id="locationCategoryChart"></div>
                 </div>
@@ -271,7 +271,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Emission Intensities (tCO2e/MT)</h5>
+                        <h5 class="card-title">{{ __('carbon.emission_intensities') }}</h5>
                     </div>
                     <div class="card-body" id="intensityTable"></div>
                 </div>
@@ -279,7 +279,7 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">Breakdown of GHG Emission Results (Scope Wise)</h5>
+                        <h5 class="card-title">{{ __('carbon.breakdown_of_ghg_emission_results') }}</h5>
                     </div>
                     <div class="card-body" id="scopeTable"></div>
                 </div>
@@ -297,12 +297,12 @@
         const dropdown = document.getElementById('year');
 
         // Clear existing options except first
-        dropdown.innerHTML = '<option value="" selected>Select Year</option>';
+        dropdown.innerHTML = '<option value="" selected>{{ __('carbon.select_year') }}</option>';
 
         for (let year = startYear; year <= currentYear; year++) {
             const option = document.createElement('option');
             option.value = year;
-            option.textContent = `FY ${year} - ${year + 1}`;
+            option.textContent = `{{ __('carbon.fy') }} ${year} - ${year + 1}`;
 
             if (selectedyear && selectedyear == year) {
                 option.selected = true;
@@ -382,19 +382,21 @@
                     ) {
                         $('#totalproductionbar').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
 
                     let maxValue = Math.max(...formattedData.series[0].data);
+                    let chartData = prepareMonthChartData(formattedData);
 
                     ProductionYearChart = new ApexCharts(
                         document.querySelector("#totalproductionbar"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -402,15 +404,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "TotalProduction_Yearwise",
-                                            headerCategory: "Year",
-                                            headerValue: "Production"
+                                            filename: "{{ __('carbon.total_production_yearwise_filename') }}",
+                                            headerCategory: "{{ __('carbon.year') }}",
+                                            headerValue: "{{ __('carbon.production') }}"
                                         },
                                         svg: {
-                                            filename: "TotalProduction_Yearwise"
+                                            filename: "{{ __('carbon.total_production_yearwise_filename') }}"
                                         },
                                         png: {
-                                            filename: "TotalProduction_Yearwise"
+                                            filename: "{{ __('carbon.total_production_yearwise_filename') }}"
                                         }
                                     }
                                 },
@@ -439,12 +441,12 @@
                                 }
                             },
 
-                            series: formattedData.series,
+                            series: chartData.series,
 
                             xaxis: {
-                                categories: formattedData.categories, // 2017-2018 etc
+                                categories: chartData.categories, // 2017-2018 etc
                                 title: {
-                                    text: "Financial Year"
+                                    text: "{{ __('carbon.financial_year') }}"
                                 },
                                 labels: {
                                     rotate: -45
@@ -454,8 +456,9 @@
                             yaxis: {
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
+                                opposite: window.isRtl,
                                 title: {
-                                    text: "Total Production"
+                                    text: "{{ __('carbon.total_production') }}"
                                 }
                             },
 
@@ -481,7 +484,7 @@
 
                             tooltip: {
                                 y: {
-                                    formatter: val => val.toLocaleString('en-IN') + " Production"
+                                    formatter: val => val.toLocaleString('en-IN') + " {{ __('carbon.production') }}"
                                 }
                             },
 
@@ -497,7 +500,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#totalproductionbar').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -531,13 +534,14 @@
                     ) {
                         $('#totalemissionbar').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
 
                     let maxValue = Math.max(...formattedData.series[0].data);
+                    let chartData = prepareMonthChartData(formattedData);
 
                     EmissionYearChart = new ApexCharts(
                         document.querySelector("#totalemissionbar"), {
@@ -545,6 +549,7 @@
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -552,12 +557,12 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "TotalEmission_Yearwise",
-                                            headerCategory: "Year",
-                                            headerValue: "Emission"
+                                            filename: "{{ __('carbon.total_emission_yearwise_filename') }}",
+                                            headerCategory: "{{ __('carbon.year') }}",
+                                            headerValue: "{{ __('carbon.emission') }}"
                                         },
-                                        svg: { filename: "TotalEmission_Yearwise" },
-                                        png: { filename: "TotalEmission_Yearwise" }
+                                        svg: { filename: "{{ __('carbon.total_emission_yearwise_filename') }}" },
+                                        png: { filename: "{{ __('carbon.total_emission_yearwise_filename') }}" }
                                     }
                                 },
 
@@ -584,17 +589,18 @@
                                 }
                             },
 
-                            series: formattedData.series,
+                            series: chartData.series,
 
                             xaxis: {
-                                categories: formattedData.categories,
-                                title: { text: "Financial Year" }
+                                categories: chartData.categories,
+                                title: { text: "{{ __('carbon.financial_year') }}" }
                             },
 
                             yaxis: {
                                 min: 0,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
-                                title: { text: "Total Emission (tCO₂e)" },
+                                opposite: window.isRtl,
+                                title: { text: "{{ __('carbon.total_emission') }} (tCO₂e)" },
 
                                 labels: {
                                     formatter: function(val) {
@@ -641,7 +647,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#totalemissionbar').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -673,7 +679,7 @@
                     if (!data || !data.series || data.series.length === 0) {
                         $('#categorychart').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                         return;
@@ -685,6 +691,7 @@
                             chart: {
                                 type: 'donut',
                                 height: 320,
+                                ...getApexLocaleConfig(),
 
                                 toolbar: {
                                     show: true
@@ -732,7 +739,8 @@
                             },
 
                             legend: {
-                                position: 'bottom'
+                                position: 'bottom',
+                                rtl: window.isRtl
                             }
                         }
                     );
@@ -743,7 +751,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#categorychart').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -781,11 +789,13 @@
                 ) {
                     $('#emissionVsProductionChart').html(`
                         <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                            No Data Found
+                            {{ __('common.no_data_found') }}
                         </div>
                     `);
                     return;
                 }
+
+                let chartData = prepareMonthChartData(data);
 
                 EmissionVsProductionChart = new ApexCharts(
                     document.querySelector("#emissionVsProductionChart"), {
@@ -793,6 +803,7 @@
                         chart: {
                             type: 'bar',
                             height: 350,
+                            ...getApexLocaleConfig(),
 
                             // ✅ KEEP DOWNLOAD OPTIONS
                             toolbar: {
@@ -802,15 +813,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Emission_vs_Production",
-                                        headerCategory: "Year",
-                                        headerValue: "Value"
+                                        filename: "{{ __('carbon.emission_vs_production_filename') }}",
+                                        headerCategory: "{{ __('carbon.year') }}",
+                                        headerValue: "{{ __('carbon.value') }}"
                                     },
                                     svg: {
-                                        filename: "Emission_vs_Production"
+                                        filename: "{{ __('carbon.emission_vs_production_filename') }}"
                                     },
                                     png: {
-                                        filename: "Emission_vs_Production"
+                                        filename: "{{ __('carbon.emission_vs_production_filename') }}"
                                     }
                                 }
                             },
@@ -837,15 +848,16 @@
                             }
                         },
 
-                        series: data.series,
+                        series: chartData.series,
 
                         xaxis: {
-                            categories: data.categories,
-                            title: { text: "Financial Year" }
+                            categories: chartData.categories,
+                            title: { text: "{{ __('carbon.financial_year') }}" }
                         },
 
                         yaxis: {
-                            title: { text: "Value" },
+                            opposite: window.isRtl,
+                            title: { text: "{{ __('carbon.value') }}" },
                             labels: {
                                 formatter: val => Math.round(val)
                             }
@@ -884,7 +896,7 @@
             error: function() {
                 $('#emissionVsProductionChart').html(`
                     <div class="text-danger fw-bold text-center">
-                        Failed to load data
+                        {{ __('common.failed_load_data') }}
                     </div>
                 `);
             }
@@ -919,11 +931,13 @@
                 ) {
                     $('#emissionIntensityChart').html(`
                         <div class="text-danger text-center fw-bold">
-                            No Data Found
+                            {{ __('common.no_data_found') }}
                         </div>
                     `);
                     return;
                 }
+
+                let chartData = prepareMonthChartData(data);
 
                 EmissionIntensityChart = new ApexCharts(
                     document.querySelector("#emissionIntensityChart"), {
@@ -931,6 +945,7 @@
                         chart: {
                             height: 350,
                             type: 'line',
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -944,15 +959,15 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "CO2_Emission_Projection",
-                                        headerCategory: "Financial Year",
-                                        headerValue: "tCO2e/Ton"
+                                        filename: "{{ __('carbon.co2_emission_projection_filename') }}",
+                                        headerCategory: "{{ __('carbon.financial_year') }}",
+                                        headerValue: "{{ __('carbon.tco2e_per_ton_csv_label') }}"
                                     },
                                     svg: {
-                                        filename: "CO2_Emission_Projection"
+                                        filename: "{{ __('carbon.co2_emission_projection_filename') }}"
                                     },
                                     png: {
-                                        filename: "CO2_Emission_Projection"
+                                        filename: "{{ __('carbon.co2_emission_projection_filename') }}"
                                     }
                                 }
                             }
@@ -960,24 +975,25 @@
 
                         series: [
                             {
-                                name: "Bar CO2 Emission",
+                                name: "{{ __('carbon.bar_co2_emission_label') }}",
                                 type: 'column',
-                                data: data.series[0].data
+                                data: chartData.series[0].data
                             },
                             {
-                                name: "Line CO2 Emission",
+                                name: "{{ __('carbon.line_co2_emission_label') }}",
                                 type: 'line',
-                                data: data.series[0].data
+                                data: chartData.series[0].data
                             }
                         ],
 
                         xaxis: {
-                            categories: data.categories,
-                            title: { text: "Financial Year" }
+                            categories: chartData.categories,
+                            title: { text: "{{ __('carbon.financial_year') }}" }
                         },
 
                         yaxis: {
-                            title: { text: "tCO₂e / Ton" },
+                            opposite: window.isRtl,
+                            title: { text: "{{ __('carbon.tco2e_per_ton_label') }}" },
                             labels: {
                                 formatter: val => val.toFixed(2)
                             }
@@ -1011,7 +1027,7 @@
             error: function() {
                 $('#emissionIntensityChart').html(`
                     <div class="text-danger text-center fw-bold">
-                        Failed to load data
+                        {{ __('common.failed_load_data') }}
                     </div>
                 `);
             }
@@ -1031,7 +1047,7 @@
             success: function(res) {
 
                 if (!res || res.categories.length === 0) {
-                    $('#ghgtable').html("<div class='text-danger text-center fw-bold'>No Data Found</div>");
+                    $('#ghgtable').html("<div class='text-danger text-center fw-bold'>{{ __('common.no_data_found') }}</div>");
                     return;
                 }
 
@@ -1047,17 +1063,17 @@
 
                 let html = `
                 <div class="table-responsive">
-                <table class="table heatmap-table text-center align-middle">
+                <table class="table heatmap-table text-center align-middle" ${window.isRtl ? 'dir="rtl"' : ''}>
                     <thead>
                         <tr>
-                            <th class="text-start">Category</th>`;
+                            <th class="text-start">{{ __('carbon.category') }}</th>`;
 
                 res.locations.forEach(loc => {
                     locationTotals[loc] = 0;
                     html += `<th>${loc}</th>`;
                 });
 
-                html += `<th>Total</th></tr></thead><tbody>`;
+                html += `<th>{{ __('carbon.total') }}</th></tr></thead><tbody>`;
 
                 res.categories.forEach(cat => {
 
@@ -1090,7 +1106,7 @@
 
                 // 👉 TOTAL ROW
                 html += `<tr class="total-row">
-                    <td class="text-start fw-bold">Total</td>`;
+                    <td class="text-start fw-bold">{{ __('carbon.total') }}</td>`;
 
                 res.locations.forEach(loc => {
                     html += `<td class="fw-bold">
@@ -1130,9 +1146,12 @@
             success: function(data) {
 
                 if (!data || data.series.length === 0) {
-                    $('#locationCategoryChart').html("<div class='text-danger text-center'>No Data</div>");
+                    $('#locationCategoryChart').html("<div class='text-danger text-center'>{{ __('common.no_data_found') }}</div>");
                     return;
                 }
+
+                let chartData = prepareMonthChartData(data);
+                let stateIds = window.isRtl ? [...data.state_ids].reverse() : data.state_ids;
 
                 LocationCategoryChart = new ApexCharts(
                     document.querySelector("#locationCategoryChart"), {
@@ -1141,6 +1160,7 @@
                             type: 'bar',
                             height: 350,
                             stacked: true,
+                            ...getApexLocaleConfig(),
                             toolbar: {
                                 show: true,
                                 tools: {
@@ -1148,12 +1168,12 @@
                                 },
                                 export: {
                                     csv: {
-                                        filename: "Location Wise Emissions Breakdown",
-                                        headerCategory: "Year",
-                                        headerValue: "Emission"
+                                        filename: "{{ __('carbon.location_wise_emissions_breakdown_filename') }}",
+                                        headerCategory: "{{ __('carbon.year') }}",
+                                        headerValue: "{{ __('carbon.emission') }}"
                                     },
-                                    svg: { filename: "Location Wise Emissions Breakdown" },
-                                    png: { filename: "Location Wise Emissions Breakdown" }
+                                    svg: { filename: "{{ __('carbon.location_wise_emissions_breakdown_filename') }}" },
+                                    png: { filename: "{{ __('carbon.location_wise_emissions_breakdown_filename') }}" }
                                 }
                             },
                         events: {
@@ -1165,7 +1185,7 @@
                                     if (index < 0) return;
 
                                     // ✅ GET STATE ID FROM BACKEND DATA
-                                    let state_id = data.state_ids[index];
+                                    let state_id = stateIds[index];
 
                                     // 👉 Get category (Scope 1/2/3)
                                     let categoryName = chartContext.w.globals.seriesNames[seriesIndex];
@@ -1191,15 +1211,16 @@
                             }
                         },
 
-                        series: data.series,
+                        series: chartData.series,
 
                         xaxis: {
-                            categories: data.categories,
-                            title: { text: "Location" }
+                            categories: chartData.categories,
+                            title: { text: "{{ __('carbon.location') }}" }
                         },
 
                         yaxis: {
-                            title: { text: "Emission (tCO₂e)" },
+                            opposite: window.isRtl,
+                            title: { text: "{{ __('carbon.emission') }} (tCO₂e)" },
                             labels: {
                                 formatter: val => Math.round(val)
                             }
@@ -1261,19 +1282,19 @@
             success: function(data) {
 
                 if (!data || data.length === 0) {
-                    $('#scopeTable').html("<div class='text-danger text-center fw-bold'>No Data Found</div>");
+                    $('#scopeTable').html("<div class='text-danger text-center fw-bold'>{{ __('common.no_data_found') }}</div>");
                     return;
                 }
 
                 let html = `
                 <div class="table-responsive">
-                <table class="table scope-table align-middle">
+                <table class="table scope-table align-middle" ${window.isRtl ? 'dir="rtl"' : ''}>
                     <thead>
                         <tr>
-                            <th>Scope</th>
-                            <th>Emission Source</th>
-                            <th>Unit</th>
-                            <th>Total Emission</th>
+                            <th>{{ __('carbon.scope') }}</th>
+                            <th>{{ __('carbon.emission_source') }}</th>
+                            <th>{{ __('carbon.unit') }}</th>
+                            <th>{{ __('carbon.total_emission') }}</th>
                         </tr>
                     </thead>
                     <tbody>`;
@@ -1288,7 +1309,7 @@
                     if (currentScope !== '' && currentScope !== row.scope) {
                         html += `
                         <tr class="scope-total">
-                            <td colspan="3" class="text-end fw-bold">Total (${currentScope})</td>
+                            <td colspan="3" class="text-end fw-bold">{{ __('carbon.total') }} (${currentScope})</td>
                             <td class="fw-bold text-primary">
                                 ${scopeTotal.toLocaleString('en-IN')}
                             </td>
@@ -1316,7 +1337,7 @@
                 // 👉 Last scope total
                 html += `
                 <tr class="scope-total">
-                    <td colspan="3" class="text-end fw-bold">Total (${currentScope})</td>
+                    <td colspan="3" class="text-end fw-bold">{{ __('carbon.total') }} (${currentScope})</td>
                     <td class="fw-bold text-primary">
                         ${scopeTotal.toLocaleString('en-IN')}
                     </td>
@@ -1325,7 +1346,7 @@
                 // 👉 Grand total
                 html += `
                 <tr class="grand-total">
-                    <td colspan="3" class="text-end fw-bold">Grand Total</td>
+                    <td colspan="3" class="text-end fw-bold">{{ __('carbon.grand_total') }}</td>
                     <td class="fw-bold text-success">
                         ${grandTotal.toLocaleString('en-IN')}
                     </td>
@@ -1355,7 +1376,7 @@
             success: function(data) {
 
                 if (!data || data.length === 0) {
-                    $('#intensityTable').html("<div class='text-danger text-center'>No Data</div>");
+                    $('#intensityTable').html("<div class='text-danger text-center'>{{ __('common.no_data_found') }}</div>");
                     return;
                 }
 
@@ -1363,13 +1384,13 @@
 
                 let html = `
                 <div class="table-responsive">
-                <table class="premium-table">
+                <table class="premium-table" ${window.isRtl ? 'dir="rtl"' : ''}>
                     <thead>
                         <tr>
-                            <th class="text-start">Location</th>
-                            <th>Scope 1 & 2</th>
-                            <th>Scope 3</th>
-                            <th>Overall</th>
+                            <th class="text-start">{{ __('carbon.location') }}</th>
+                            <th>{{ __('carbon.scope_1_2') }}</th>
+                            <th>{{ __('carbon.scope_3') }}</th>
+                            <th>{{ __('carbon.overall') }}</th>
                         </tr>
                     </thead>
                     <tbody>`;
@@ -1391,7 +1412,7 @@
 
                 html += `
                 <tr class="total-row">
-                    <td>Total</td>
+                    <td>{{ __('carbon.total') }}</td>
                     <td>${totalScope12.toFixed(2)}</td>
                     <td>${totalScope3.toFixed(2)}</td>
                     <td>${totalOverall.toFixed(2)}</td>

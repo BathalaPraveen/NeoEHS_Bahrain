@@ -25,15 +25,12 @@ use App\Models\Ptw\Permit\Ptw_Excavation_App_Log;
 use App\Models\Ptw\Permit\Ptw_Excavation_Img_App;
 use App\Models\Ptw\Permit\Ptw_Excavation_Image_Oth;
 use App\Models\Ptw\Permit\Ptw_Excavation_Permit_Modal;
-
 use App\Models\Ptw\Permit\Ptw_Excavation_ImageUpload;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Mail\PTW\Excavation\ExcavationStoreAndUpdateEmail;
 use App\Mail\PTW\Excavation\ExcavationReviewerApp;
 use App\Mail\PTW\Excavation\ExcavationApproverApp;
 use App\Mail\PTW\Excavation\ExcavationFinalApp;
-
-
 
 class Ptw_Excavation_Permit extends Controller
 {
@@ -43,14 +40,9 @@ class Ptw_Excavation_Permit extends Controller
     private $ptw_excavation_img_app;
     private $ptw_excavation_img_oth;
     private $ptw_excavation_app;
-
-
     private $ptw_ewp_cat_mas;
-
     private $ptw_ewp_check_mas;
-
     private $ptw_lwt_mas;
-
     private $location;
     private $unit;
     private $department;
@@ -58,8 +50,6 @@ class Ptw_Excavation_Permit extends Controller
     private $employee;
     private $Project;
     private $ptw_hira;
-
-
     public function __construct()
     {
         $this->unit = new Unit();
@@ -74,7 +64,6 @@ class Ptw_Excavation_Permit extends Controller
         $this->Project = new Project();
         $this->ptw_ewp_cat_mas = new Ptw_Category_Model();
         $this->ptw_ewp_check_mas = new Ptw_Check_Points_Model();
-
         $this->ptw_excavation_img_oth = new Ptw_Excavation_Image_Oth();
         $this->ptw_hira = new Ptw_Hira_Modal();
         $this->ptw_excavation_img_app = new Ptw_Excavation_Img_App();
@@ -109,15 +98,12 @@ class Ptw_Excavation_Permit extends Controller
                             ) {
                                 $btn .= '<a href="' . admin_url('ptw/excavation/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('ptw/excavation/view/' . encryptId($row->id)) . '" class="" title="' . __('ptw.btn_view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             $btn .= '<a href="' . admin_url('ptw/excavation/pdf/' . encryptId($row->id)) . '" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
-
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
@@ -154,13 +140,10 @@ class Ptw_Excavation_Permit extends Controller
                 'month' => $request->get('month'),
                 'app_status' => $request->get('app_status'),
                 'delete_url' => admin_url('ptw/excavation/excavation_delete'),
-
             );
-
             return view('ptw.permit.excavation.list', $data);
         }
     }
-
     public function Add_Excavation()
     {
         try {
@@ -200,7 +183,6 @@ class Ptw_Excavation_Permit extends Controller
             dd($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -249,9 +231,7 @@ class Ptw_Excavation_Permit extends Controller
                     ->withInput();
             }
             try {
-
                 $ptw_id = $this->ptw_excavation_permit->store();
-
                 $this->ptw_excavation_Item->store($ptw_id);
                 $evidences = $this->ptw_excavation_img->imag_store($ptw_id);
                 $work_loc = $this->ptw_excavation_img_oth->storeWorkLocationDoc($ptw_id);
@@ -289,7 +269,6 @@ class Ptw_Excavation_Permit extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new ExcavationStoreAndUpdateEmail($details)
                     );
@@ -330,7 +309,6 @@ class Ptw_Excavation_Permit extends Controller
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -412,7 +390,6 @@ class Ptw_Excavation_Permit extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new ExcavationStoreAndUpdateEmail($details)
                     );
@@ -453,7 +430,6 @@ class Ptw_Excavation_Permit extends Controller
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
-
     public function Edit_Excavation(Request $request)
     {
         try {
@@ -472,7 +448,6 @@ class Ptw_Excavation_Permit extends Controller
             $user_type = $user->designation_id;
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
-
             $ptw_excavation_main = $this->ptw_excavation_permit->find($id);
             $selectedEquipment = explode(',', $ptw_excavation_main->equip_ids);
             $selectedHazards   = explode(',', $ptw_excavation_main->probable_hazards);
@@ -503,7 +478,6 @@ class Ptw_Excavation_Permit extends Controller
                 'ptw_excavation_img_work' => $ptw_excavation_img_work,
                 'ptw_excavation_img_oth' => $ptw_excavation_img_oth,
                 'selectedEmployee' => $selectedEmployee,
-
             );
             return view('ptw.permit.excavation.edit', $data);
         } catch (Exception $ex) {
@@ -511,7 +485,6 @@ class Ptw_Excavation_Permit extends Controller
             dd($ex);
         }
     }
-
     public function deleteEvidence(Request $request)
     {
         try {
@@ -535,7 +508,6 @@ class Ptw_Excavation_Permit extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function deleteOtherImage(Request $request)
     {
         try {
@@ -559,7 +531,6 @@ class Ptw_Excavation_Permit extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function excavation_delete(Request $request)
     {
         try {
@@ -570,7 +541,6 @@ class Ptw_Excavation_Permit extends Controller
             return response()->json(['status' => 'error', 'msg' => __('ptw.please_try_later')], 406);
         }
     }
-
     public function View_Excavation(Request $request)
     {
         try {
@@ -609,7 +579,6 @@ class Ptw_Excavation_Permit extends Controller
                 'Designation' => $Designation,
                 'user_id' => $user_id,
                 'precaution_status_drop' => $precaution_status_drop,
-
                 'ptw_excavation_main' => $ptw_excavation_main,
                 'itemsByPrecaution'     => $items,
                 'imagesByPrecaution'    => $ptw_excavation_evidences,
@@ -630,7 +599,6 @@ class Ptw_Excavation_Permit extends Controller
                 'getapproverImage' => $getapproverImage,
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
-
             );
             return view('ptw.permit.excavation.view', $data);
         } catch (Exception $ex) {
@@ -638,7 +606,6 @@ class Ptw_Excavation_Permit extends Controller
             dd($ex);
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -697,14 +664,9 @@ class Ptw_Excavation_Permit extends Controller
                 'getfinalImage' => $getfinalImage,
                 'pagetitle' => __('ptw.ptw_excavation_pdf')
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('ptw.permit.excavation.action_pdf', $data);
             $html = $view->render();
@@ -718,7 +680,6 @@ class Ptw_Excavation_Permit extends Controller
             dd($ex);
         }
     }
-
     public function permit_review_approval(Request $request)
     {
         try {
@@ -747,7 +708,6 @@ class Ptw_Excavation_Permit extends Controller
                     'ptw_valid_from' => $ptw_excavation_permit->ptw_valid_from,
                     'ptw_app_status' => $ptw_excavation_permit->ptw_app_status,
                 ];
-
                 if ($approve === "Approve") {
                     $useeApprove = [
                         'ptw_app_status'              => 4,
@@ -884,7 +844,6 @@ class Ptw_Excavation_Permit extends Controller
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
-
     public function permit_approver_approval(Request $request)
     {
         try {
@@ -1050,7 +1009,6 @@ class Ptw_Excavation_Permit extends Controller
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
-
     public function permit_final_approval(Request $request)
     {
         try {
@@ -1221,7 +1179,6 @@ class Ptw_Excavation_Permit extends Controller
             return redirect(admin_url('ptw/excavation_work_permit_list'));
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -1273,7 +1230,6 @@ class Ptw_Excavation_Permit extends Controller
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {
@@ -1300,14 +1256,9 @@ class Ptw_Excavation_Permit extends Controller
                 'PTW_STATUS' => $PTW_STATUS,
                 'pagetitle' => __('ptw.excavation_permit_list'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;

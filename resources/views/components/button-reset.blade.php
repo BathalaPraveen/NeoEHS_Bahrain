@@ -10,4 +10,4 @@
         }
     </style>
 
-<button type="button" id="resetform" class="btn custom-reset-btn reset_form">Reset</button>
+<button type="button" id="resetform" class="btn custom-reset-btn reset_form">{{ __('common.reset') }}</button>

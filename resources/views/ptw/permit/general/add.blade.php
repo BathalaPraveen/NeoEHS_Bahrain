@@ -41,46 +41,47 @@
 
         /* MODAL HEADER */
         /* .modal-header {
-            background-color: #2C4F82;
-            color: #fff;
-        } */
+                background-color: #2C4F82;
+                color: #fff;
+            } */
         .modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             background-color: #2C4F82;
             padding: 12px 16px;
-       }
+        }
 
         /* CLOSE BUTTON
+            .btn-close-custom {
+                background: none;
+                border: none;
+                font-size: 20px;
+                color: #fff;
+            } */
+
+
+        /* Custom close button */
         .btn-close-custom {
-            background: none;
-            border: none;
-            font-size: 20px;
+            border: 1px solid #ced4da;
+            background: #fff;
+            color: #333;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            font-size: 18px;
+            line-height: 28px;
+            text-align: center;
+            cursor: pointer;
+            margin-left: 10px;
+            /* gap from title */
+        }
+
+        .btn-close-custom:hover {
+            background: #dc3545;
             color: #fff;
-        } */
-
-
-    /* Custom close button */
-    .btn-close-custom {
-        border: 1px solid #ced4da;
-        background: #fff;
-        color: #333;
-        width: 32px;
-        height: 32px;
-        border-radius: 6px;
-        font-size: 18px;
-        line-height: 28px;
-        text-align: center;
-        cursor: pointer;
-        margin-left: 10px; /* gap from title */
-    }
-
-    .btn-close-custom:hover {
-        background: #dc3545;
-        color: #fff;
-        border-color: #dc3545;
-    }
+            border-color: #dc3545;
+        }
 
 
         /* EVIDENCE CARD */
@@ -153,7 +154,9 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/general_work_permit_list/') }}">{{ __('ptw.general_permit_list') }}</a></li>
+                            <li class="breadcrumb-item active"><a
+                                    href="{{ admin_url('ptw/general_work_permit_list/') }}">{{ __('ptw.general_permit_list') }}</a>
+                            </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.add_general_permit') }}</li>
                         </ol>
                     </nav>
@@ -193,7 +196,8 @@
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
-                                            <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
 
                                         </div>
                                         <div class="col-md-4">
@@ -281,16 +285,19 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_specific_area') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_specific_area') }}</label>
                                                 <input type="text" name="specific_area" id='specific_area'
-                                                    class="form-control" placeholder="{{ __('ptw.placeholder_specific_area') }}">
+                                                    class="form-control"
+                                                    placeholder="{{ __('ptw.placeholder_specific_area') }}">
                                                 <span class="text-danger specific_area_error"
                                                     style="font-size: 12px;"></span>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_approved_by') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_approved_by') }}</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
                                                 </select>
@@ -305,7 +312,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
                                                 <input type="text" name ="ptw_date" id="ptw_date"
                                                     class="form-control">
                                                 <span class="text-danger ptw_date_error" style="font-size: 12px;"></span>
@@ -341,7 +349,8 @@
                                         </div>
                                         <div class="col-md-12">
                                             <div class="form-group form-input">
-                                                <label class="form-label">{{ __('ptw.label_permit_work_description') }}</label>
+                                                <label
+                                                    class="form-label">{{ __('ptw.label_permit_work_description') }}</label>
                                                 <textarea name="permit_desc" id="permit_desc"></textarea>
                                             </div>
                                         </div>
@@ -394,7 +403,8 @@
 
 
                                                         <td>
-                                                            <textarea class="form-control" name="item[remarks][{{ $i }}]" placeholder="{{ __('ptw.placeholder_remarks') }}"></textarea>
+                                                            <textarea class="form-control" name="item[remarks][{{ $i }}]"
+                                                                placeholder="{{ __('ptw.placeholder_remarks') }}"></textarea>
                                                         </td>
                                                     </tr>
 
@@ -405,7 +415,8 @@
                                                             <div class="modal-content">
 
                                                                 <div class="modal-header">
-                                                                    <h5 class="modal-title">{{ __('ptw.upload_evidence') }}</h5>
+                                                                    <h5 class="modal-title">
+                                                                        {{ __('ptw.upload_evidence') }}</h5>
                                                                     <button type="button" class="btn-close-custom"
                                                                         data-bs-dismiss="modal">✕</button>
                                                                 </div>
@@ -415,7 +426,8 @@
                                                                     <button type="button"
                                                                         class="btn btn-outline-primary btn-sm add-more"
                                                                         data-id="{{ $row->id }}">
-                                                                        <i class="fas fa-plus"></i> {{ __('common.add_more') }}
+                                                                        <i class="fas fa-plus"></i>
+                                                                        {{ __('common.add_more') }}
                                                                     </button>
 
                                                                     <div class="row img-container mt-4"
@@ -470,10 +482,12 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_hira_number') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_hira_number') }}</label>
                                                 <select name="ptw_hira[]" id="ptw_hira" class="form-control select2"
                                                     multiple style="width: 100%">
-                                                    <option value="" disabled>{{ __('ptw.select_hira_number') }}</option>
+                                                    <option value="" disabled>{{ __('ptw.select_hira_number') }}
+                                                    </option>
                                                     @foreach ($ptw_hira as $hira)
                                                         <option value="{{ encryptId($hira->id) }}">
                                                             {{ $hira->hira }}</option>
@@ -496,8 +510,10 @@
                                                 </div>
                                                 <div style="margin-right: 5px;">
                                                     <span class="btn-file" style="display: inline-block;">
-                                                        <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
-                                                        <span class="btn btn-sm btn-warning fileinput-exists">{{ __('ptw.btn_change_attachment') }}</span>
+                                                        <span
+                                                            class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
+                                                        <span
+                                                            class="btn btn-sm btn-warning fileinput-exists">{{ __('ptw.btn_change_attachment') }}</span>
                                                         <input type="file" name="work_loc_doc[]" id="work_loc_doc"
                                                             class="form-control other_competency_certi required-file"
                                                             accept="image/*,application/pdf"><br><br>
@@ -561,7 +577,7 @@
                                         <div class="col-12 mt-2 mb-3 text-center">
                                             <hr>
                                             <button type="button" id="submitBtn" class="btn btn-primary">
-                                              {{ __('common.submit') }}
+                                                {{ __('common.submit') }}
                                             </button>
                                             <button type="button" id="draftBtn" class="btn btn-info">
                                                 {{ __('common.draft') }}
@@ -612,10 +628,10 @@
             });
             $('#fromtime ,#totime').clockpicker({
                 autoclose: true,
-                donetext: '{{ __("common.done") }}'
+                donetext: '{{ __('common.done') }}'
             });
 
-            $('#fromtime').on('change', function () {
+            $('#fromtime').on('change', function() {
 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
@@ -626,7 +642,7 @@
                     var toTime = convertToMinutes(to);
 
                     if (toTime < fromTime) {
-                        $('.totime_error').text('{{ __("ptw.val_valid_to_greater") }}');
+                        $('.totime_error').text('{{ __('ptw.val_valid_to_greater') }}');
                         $('#totime').val('');
                     } else {
                         $('.totime_error').text('');
@@ -634,7 +650,7 @@
                 }
             });
 
-            $('#totime').on('change', function () {
+            $('#totime').on('change', function() {
 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
@@ -645,7 +661,7 @@
                     var toTime = convertToMinutes(to);
 
                     if (toTime < fromTime) {
-                        $('.totime_error').text('{{ __("ptw.val_valid_to_greater") }}');
+                        $('.totime_error').text('{{ __('ptw.val_valid_to_greater') }}');
                         $('#totime').val('');
                     } else {
                         $('.totime_error').text('');
@@ -731,22 +747,22 @@
                 },
 
                 messages: {
-                    cont_company: '{{ __("ptw.val_company_required") }}',
-                    cont_unit: '{{ __("ptw.val_unit_required") }}',
-                    cont_location: '{{ __("ptw.val_location_required") }}',
-                    cont_dept: '{{ __("ptw.val_department_required") }}',
-                    specific_area: '{{ __("ptw.val_specific_area_required") }}',
-                    project_id: '{{ __("ptw.val_project_required") }}',
-                    ptw_date: '{{ __("ptw.val_date_of_permit_required") }}',
-                    shift: '{{ __("ptw.val_shift_required") }}',
-                    fromtime: '{{ __("ptw.val_valid_from_required") }}',
-                    totime: '{{ __("ptw.val_valid_to_required") }}',
-                    "approved_by[]": '{{ __("ptw.val_approved_by_required") }}',
-                    "ptw_hira[]": '{{ __("ptw.val_hira_required") }}',
+                    cont_company: '{{ __('ptw.val_company_required') }}',
+                    cont_unit: '{{ __('ptw.val_unit_required') }}',
+                    cont_location: '{{ __('ptw.val_location_required') }}',
+                    cont_dept: '{{ __('ptw.val_department_required') }}',
+                    specific_area: '{{ __('ptw.val_specific_area_required') }}',
+                    project_id: '{{ __('ptw.val_project_required') }}',
+                    ptw_date: '{{ __('ptw.val_date_of_permit_required') }}',
+                    shift: '{{ __('ptw.val_shift_required') }}',
+                    fromtime: '{{ __('ptw.val_valid_from_required') }}',
+                    totime: '{{ __('ptw.val_valid_to_required') }}',
+                    "approved_by[]": '{{ __('ptw.val_approved_by_required') }}',
+                    "ptw_hira[]": '{{ __('ptw.val_hira_required') }}',
 
                     "work_loc_doc[]": {
-                        required: '{{ __("ptw.val_work_location_doc_required") }}',
-                        extension: '{{ __("ptw.file_accept_note") }}'
+                        required: '{{ __('ptw.val_work_location_doc_required') }}',
+                        extension: '{{ __('ptw.file_accept_note') }}'
                     }
                 },
 
@@ -805,7 +821,7 @@
 
 
                 // $('#General_Add').valid();
-                 if ($('#General_Add').valid()) {
+                if ($('#General_Add').valid()) {
 
                     $('#General_Add')[0].submit();
                 }
@@ -831,7 +847,7 @@
                 validator.settings.ignore =
                     ':input:not([name="cont_company"]):not([name="cont_location"]):not([name="cont_unit"]):not([name="cont_dept"]):not([name="project_id"]):not([name="approved_by[]"]):not([name="specific_area"])';
 
-                 // Validate only those fields
+                // Validate only those fields
 
 
                 if ($('#General_Add').valid()) {
@@ -851,8 +867,8 @@
                 if ($('.equip_box').length <= 1) {
                     Swal.fire({
                         icon: 'warning',
-                        title: '{{ __("ptw.val_min_one_equipment") }}',
-                        confirmButtonText: '{{ __("common.ok") }}'
+                        title: '{{ __('ptw.val_min_one_equipment') }}',
+                        confirmButtonText: '{{ __('common.ok') }}'
                     });
                 } else {
                     $(this).closest('.equip_box').remove();
@@ -868,7 +884,8 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_location').empty().append(
-                                '<option value="">{{ __('ptw.select_location') }}</option>');
+                                '<option value="">{{ __('ptw.select_location') }}</option>'
+                                );
                             $.each(data, function(key, value) {
                                 $('#cont_location').append('<option value="' + value
                                     .id + '">' + value
@@ -877,11 +894,12 @@
                             $('#cont_location').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('{{ __("ptw.swal_error_fetch_location") }}');
+                            alert('{{ __('ptw.swal_error_fetch_location') }}');
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
+                    $('#cont_location').empty().append(
+                        '<option value="">{{ __('ptw.select_location') }}</option>');
                     $('#cont_location').trigger('change.');
                 }
             });
@@ -903,11 +921,12 @@
                             $('#cont_unit').trigger('change.');
                         },
                         error: function(xhr) {
-                            alert('{{ __("ptw.swal_error_fetch_unit") }}');
+                            alert('{{ __('ptw.swal_error_fetch_unit') }}');
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('ptw.select_unit') }}</option>');
                     $('#cont_unit').trigger('change.');
                 }
             });
@@ -920,7 +939,8 @@
                         dataType: 'json',
                         success: function(data) {
                             $('#cont_dept').empty().append(
-                                '<option value="">{{ __('ptw.select_department') }}</option>');
+                                '<option value="">{{ __('ptw.select_department') }}</option>'
+                                );
                             $.each(data, function(key, value) {
                                 $('#cont_dept').append('<option value="' + value.id +
                                     '">' +
@@ -934,7 +954,8 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
                     $('#cont_dept').trigger('change.');
                 }
             });
@@ -1050,7 +1071,7 @@
         });
 
 
-       $(document).on('click', '.removeCertinew', function() {
+        $(document).on('click', '.removeCertinew', function() {
             $(this).closest('.doc-card').remove();
         });
 
@@ -1086,7 +1107,7 @@
             if (!file) return;
 
             if (!file.type.startsWith('image/')) {
-                alert('{{ __("ptw.valid_image_only") }}');
+                alert('{{ __('ptw.valid_image_only') }}');
                 $(this).val('');
                 return;
             }

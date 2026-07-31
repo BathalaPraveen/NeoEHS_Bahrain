@@ -83,7 +83,7 @@ class Chem_Return_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -108,7 +108,7 @@ class Chem_Return_Controller extends Controller
         );
         return view('chemical.return.list', $data);
     }
-   public function return_Add()
+    public function return_Add()
     {
         try {
             $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
@@ -150,15 +150,15 @@ class Chem_Return_Controller extends Controller
         $id = $request->subcatId;
         $chemical = $this->chem_details
             ->select(
-                CHE_DETAILS .'.*',
+                CHE_DETAILS . '.*',
                 'ch.chemical',
                 'ch.chemical_filepath',
                 's.company_name'
             )
-            ->leftJoin(CHE_SUP .' as s', CHE_DETAILS .'.fk_supplier_id', '=', 's.id')
-            ->leftJoin(CHE_CHEM .' as ch', CHE_DETAILS .'.fk_chem_id', '=', 'ch.id')
-            ->where(CHE_DETAILS .'.chemical_status', '1')
-            ->where(CHE_DETAILS .'.fk_subcat_id', $id)
+            ->leftJoin(CHE_SUP . ' as s', CHE_DETAILS . '.fk_supplier_id', '=', 's.id')
+            ->leftJoin(CHE_CHEM . ' as ch', CHE_DETAILS . '.fk_chem_id', '=', 'ch.id')
+            ->where(CHE_DETAILS . '.chemical_status', '1')
+            ->where(CHE_DETAILS . '.fk_subcat_id', $id)
             ->get();
         return response()->json($chemical);
     }
@@ -166,7 +166,7 @@ class Chem_Return_Controller extends Controller
     {
         $subcat_Id = $request->input('subcatId');
         $employeeId = $request->input('employee_id');
-        $results = DB::table(CHE_ISSUE_DETAILS .' as I')
+        $results = DB::table(CHE_ISSUE_DETAILS . ' as I')
             ->select(
                 'I.*',
                 DB::raw('(I.quantity_issued - I.qty_returned) AS quantity_issued_balance'),
@@ -174,8 +174,8 @@ class Chem_Return_Controller extends Controller
                 'ch.chemical_filepath',
                 's.company_name'
             )
-            ->leftJoin(CHE_CHEM .' as ch', 'ch.id', '=', 'I.chem_id')
-            ->leftJoin(CHE_SUP .' as s', 's.id', '=', 'I.fk_supplier_id')
+            ->leftJoin(CHE_CHEM . ' as ch', 'ch.id', '=', 'I.chem_id')
+            ->leftJoin(CHE_SUP . ' as s', 's.id', '=', 'I.fk_supplier_id')
             ->where([
                 'I.issue_status' => '1',
                 'I.subcat_id' => $subcat_Id,
@@ -184,19 +184,18 @@ class Chem_Return_Controller extends Controller
             ->get();
         return response()->json($results);
     }
-   public function getEmployee(Request $request)
+    public function getEmployee(Request $request)
     {
         $user_id = Auth::id();
         $user_role = Auth::user()->role_id;
         $departmentId = $request->departmentId;
-        if(in_array(ROLE_SUPERADMIN, getUserRoleId($user_id)) ||in_array(ROLE_ADMIN, getUserRoleId($user_id)))
-        {
+        if (in_array(ROLE_SUPERADMIN, getUserRoleId($user_id)) || in_array(ROLE_ADMIN, getUserRoleId($user_id))) {
             $employeeList = $this->employee
                 ->select('user_id', 'emp_name')
                 ->where('department', decryptId($departmentId))
                 ->where('trash', 'NO')
                 ->get();
-        }else{
+        } else {
             $employeeList = $this->employee
                 ->select('user_id', 'emp_name')
                 ->where('department',  decryptId($departmentId))
@@ -206,7 +205,7 @@ class Chem_Return_Controller extends Controller
         }
         return response()->json($employeeList);
     }
-  public function  return_store(Request $request)
+    public function  return_store(Request $request)
     {
         try {
             $rules = [
@@ -219,13 +218,13 @@ class Chem_Return_Controller extends Controller
                 'subcategory.*' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
-                'chemical.*.required' => 'Chemical is required.',
-                'category.*.required' => 'Category is required.',
-                'subcategory.*.required' => 'Subcategory is required.',
+                'cont_company.required' => __('administration.company_required'),
+                'cont_location.required' => __('administration.location_required'),
+                'cont_unit.required' => __('administration.unit_required'),
+                'cont_dept.required' => __('administration.department_required'),
+                'chemical.*.required' => __('chemical.chem_req'),
+                'category.*.required' => __('chemical.cat_req'),
+                'subcategory.*.required' => __('chemical.subcatreq'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -253,16 +252,16 @@ class Chem_Return_Controller extends Controller
                         }
                     }
                 }
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('chemical/return/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/return/list'));
         }
     }
@@ -274,8 +273,8 @@ class Chem_Return_Controller extends Controller
             $viewchemdata = $this->return_details->getChemicals($emp_id);
             $catIds = $listreturndata->pluck('cat_id')->unique()->toArray();
             $subcatIds = $listreturndata->pluck('subcat_id')->unique()->toArray();
-            $catname=$this->category->getcatdata($catIds);
-            $subcatname=$this->subcategory->getsubcatdata($subcatIds);
+            $catname = $this->category->getcatdata($catIds);
+            $subcatname = $this->subcategory->getsubcatdata($subcatIds);
             $data = array(
                 'listreturndata' => $listreturndata,
                 'viewchemdata' => $viewchemdata,
@@ -296,28 +295,23 @@ class Chem_Return_Controller extends Controller
             $viewchemdata = $this->return_details->getChemicals($emp_id);
             $catIds = $listreturndata->pluck('cat_id')->unique()->toArray();
             $subcatIds = $listreturndata->pluck('subcat_id')->unique()->toArray();
-            $catname=$this->category->getcatdata($catIds);
-            $subcatname=$this->subcategory->getsubcatdata($subcatIds);
+            $catname = $this->category->getcatdata($catIds);
+            $subcatname = $this->subcategory->getsubcatdata($subcatIds);
             $data = array(
                 'listreturndata' => $listreturndata,
                 'viewchemdata' => $viewchemdata,
                 'category_name' => $catname ?? null,
                 'subcategory_name' => $subcatname ?? null,
-                'pagetitle' => 'Returned Chemical Details',
+                'pagetitle' => __('chemical.chem_return_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('chemical.return.action_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Returned_Chemical_Details.pdf";
+            $filename = __('chemical.chem_return_details') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -329,19 +323,19 @@ class Chem_Return_Controller extends Controller
         try {
             $allData = $this->return_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __("common.emp_name"),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Chemical Name",
-                "Created Date",
+                __("chemical.cat"),
+                __('chemical.subcat'),
+                __('chemical.chemical'),
+                __("common.created_date"),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -359,7 +353,7 @@ class Chem_Return_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Chemical Return Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.chem_return_details') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -373,40 +367,35 @@ class Chem_Return_Controller extends Controller
         try {
             $allData = $this->return_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __("common.emp_name"),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Chemical Name",
-                "Created Date",
+                __("chemical.cat"),
+                __('chemical.subcat'),
+                __('chemical.chemical'),
+                __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Chemical Return Details",
+                'pagetitle' => __('chemical.chem_return_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('chemical.return.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Chemical_Return_Details.pdf";
+            $filename = __('chemical.chem_return_details') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -441,7 +430,7 @@ class Chem_Return_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
             $employeeList  =  $this->employee->getEmployeesByRole();
@@ -464,9 +453,9 @@ class Chem_Return_Controller extends Controller
                 'dashboardriskrating' => $request->get('dashboardriskrating'),
             );
         }
-        return view('chemical.return.unusable_list',$data);
+        return view('chemical.return.unusable_list', $data);
     }
-       public function usable_view(Request $request)
+    public function usable_view(Request $request)
     {
         try {
             $emp_id = decryptId($request->emp_id);
@@ -474,8 +463,8 @@ class Chem_Return_Controller extends Controller
             $viewchemdata = $this->return_details->usable_getChemicals($emp_id);
             $catIds = $listunusabledata->pluck('cat_id')->unique()->toArray();
             $subcatIds = $listunusabledata->pluck('subcat_id')->unique()->toArray();
-            $catname=$this->category->getcatdata($catIds);
-            $subcatname=$this->subcategory->getsubcatdata($subcatIds);
+            $catname = $this->category->getcatdata($catIds);
+            $subcatname = $this->subcategory->getsubcatdata($subcatIds);
             $data = array(
                 'listunusabledata' => $listunusabledata,
                 'viewchemdata' => $viewchemdata,
@@ -496,28 +485,23 @@ class Chem_Return_Controller extends Controller
             $viewchemdata = $this->return_details->usable_getChemicals($emp_id);
             $catIds = $listunusabledata->pluck('cat_id')->unique()->toArray();
             $subcatIds = $listunusabledata->pluck('subcat_id')->unique()->toArray();
-            $catname=$this->category->getcatdata($catIds);
-            $subcatname=$this->subcategory->getsubcatdata($subcatIds);
+            $catname = $this->category->getcatdata($catIds);
+            $subcatname = $this->subcategory->getsubcatdata($subcatIds);
             $data = array(
                 'listunusabledata' => $listunusabledata,
                 'viewchemdata' => $viewchemdata,
                 'category_name' => $catname ?? null,
                 'subcategory_name' => $subcatname ?? null,
-                'pagetitle' => 'Unusable Chemical Details',
+                'pagetitle' => __('chemical.unsuable_chem_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('chemical.return.unusable_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Unusable_Chemical_Details.pdf";
+            $filename = __('chemical.unsuable_chem_details') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -529,19 +513,19 @@ class Chem_Return_Controller extends Controller
         try {
             $allData = $this->return_details->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __("common.emp_name"),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Chemical Name",
-                "Created Date",
+                __("chemical.cat"),
+                __("chemical.subcat"),
+                __("chemical.chemical"),
+                __("common.created_date"),
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -559,7 +543,7 @@ class Chem_Return_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Unusable Chemical Details.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.unsuable_chem_details') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -573,40 +557,35 @@ class Chem_Return_Controller extends Controller
         try {
             $allData = $this->return_details->usable_exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Employee Name',
+                __("common.emp_name"),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
                 __('common.dept_name'),
-                'Category',
-                "Sub Category",
-                "Chemical Name",
-                "Created Date",
+                __("chemical.cat"),
+                __("chemical.subcat"),
+                __("chemical.chemical"),
+                __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Unusable Chemical Details",
+                'pagetitle' => __('chemical.unsuable_chem_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
-            $view = view('chemical.return.usable_export_pdf',$data);
+            $view = view('chemical.return.usable_export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Unusable_Chemical_Details.pdf";
+            $filename = __('chemical.unsuable_chem_details') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);

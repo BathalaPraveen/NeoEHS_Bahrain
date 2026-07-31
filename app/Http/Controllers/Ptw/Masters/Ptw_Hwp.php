@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Spatie\SimpleExcel\SimpleExcelWriter;
-
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
@@ -16,21 +15,15 @@ use DataTables;
 class Ptw_Hwp extends Controller
 {
     private $ptw;
-
     public function __construct()
     {
         $this->ptw = new PTW_HWP_Model();
     }
-
     public function index(Request $request)
     {
-
         if ($request->ajax()) {
             try {
-
                 $data = $this->ptw->list();
-
-
                 return DataTables::of($data['data'])
                     ->addIndexColumn()
                     ->addColumn('created_at', function ($row) {
@@ -38,9 +31,7 @@ class Ptw_Hwp extends Controller
                     })
                     ->addColumn('action', function ($row) {
                         $btn = '';
-
                         $btn .= '<a href="' . admin_url('ptw/hwp_edit/' . encryptId($row->id)) . '" class=" " title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
-
                         $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('ptw.btn_delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
@@ -59,16 +50,12 @@ class Ptw_Hwp extends Controller
         $data = array(
             'delete_url' => admin_url('ptw/hwp_delete'),
         );
-
         return view('ptw.master.hwp.list', $data);
     }
-
     public function add()
     {
         return view('ptw.master.hwp.add');
     }
-
-
     /* =========================
        STORE
     ========================= */
@@ -78,20 +65,16 @@ class Ptw_Hwp extends Controller
             'precaution'       => 'required',
             'required_status'  => 'required'
         ];
-
         $messages = [
             'precaution.required'      => __('ptw.val_enter_precaution'),
             'required_status.required' => __('ptw.val_select_required_status')
         ];
-
         $validator = Validator::make($request->all(), $rules, $messages);
-
         if ($validator->fails()) {
             return redirect()->back()
                 ->withErrors($validator)
                 ->withInput();
         }
-
         // ✅ Prepare data for insert
         $data = [
             'precaution'      => $request->precaution,
@@ -101,30 +84,20 @@ class Ptw_Hwp extends Controller
             'updated_by'      => Auth::id(),
             'trash'           => 'NO'
         ];
-
         // ✅ Save
         $this->ptw->store($data);
-
         return redirect(admin_url('ptw/hwp_list'))
             ->with('success', __('ptw.hwp_created_success'));
     }
-
-
     public function edit($id)
     {
         $id = decryptId($id);
-
         $data = $this->ptw->where('id', $id)->first();
-
         if (!$data) {
             abort(404);
         }
-
         return view('ptw.master.hwp.edit', compact('data'));
     }
-
-
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -162,7 +135,6 @@ class Ptw_Hwp extends Controller
             report($ex);
         }
     }
-
     public function exportPdf(Request $request)
     {
         try {
@@ -180,14 +152,9 @@ class Ptw_Hwp extends Controller
                 'content' => $allData,
                 'pagetitle' => __('ptw.hwp_risk_control'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
@@ -205,23 +172,19 @@ class Ptw_Hwp extends Controller
     public function update(Request $request)
     {
         $id = decryptId($request->gwt_id);
-
         $request->validate([
             'precaution'      => 'required',
             'required_status' => 'required'
         ]);
-
         $this->ptw->where('id', $id)->update([
             'precaution'      => $request->precaution,
             'required_status' => $request->required_status,
             'updated_by'      => Auth::id(),
             'updated_at'      => now()
         ]);
-
         return redirect(admin_url('ptw/hwp_list'))
             ->with('success', __('ptw.hwp_updated_success'));
     }
-
     /* =========================
        DELETE (trash)
     ========================= */
@@ -230,7 +193,6 @@ class Ptw_Hwp extends Controller
         try {
             $id = decryptId($request->id);
             $this->ptw->deleterecord($id);
-
             return response()->json([
                 'status' => 'success',
                 'msg' => __('ptw.record_deleted')
@@ -241,7 +203,6 @@ class Ptw_Hwp extends Controller
             ], 500);
         }
     }
-
     /* =========================
        UNIQUE CHECK
     ========================= */
@@ -251,7 +212,6 @@ class Ptw_Hwp extends Controller
             $request->precaution,
             decryptId($request->id)
         );
-
         return response()->json(!$exists);
     }
 }

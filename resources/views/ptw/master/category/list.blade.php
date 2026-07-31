@@ -95,7 +95,8 @@
 
                         <div class="mb-3">
                             <label class="form-label require">{{ __('ptw.label_category') }}</label>
-                            <input type="text" name="ptw_cat" id="ptw_cat" class="form-control" placeholder="{{ __('ptw.placeholder_category_name') }}">
+                            <input type="text" name="ptw_cat" id="ptw_cat" class="form-control"
+                                placeholder="{{ __('ptw.placeholder_category_name') }}">
                         </div>
 
                         <div class="text-end">

@@ -181,7 +181,8 @@
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                    $('#cont_location').empty().append(
+                        '<option value="">{{ __('common.select_loc') }}</option>');
                     $('#cont_location').trigger('change.');
                 }
             });
@@ -207,7 +208,8 @@
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
                     $('#cont_unit').trigger('change.');
                 }
             });
@@ -234,7 +236,8 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $('#cont_dept').trigger('change.');
                 }
             });
@@ -363,7 +366,7 @@
                                         var dashboard_dept = $('#dashboard_dept').val();
                                         var dashboard_loc = $('#dashboard_loc').val();
                                         var dashboard_month = $('#dashboard_month')
-                                        .val();
+                                            .val();
                                         var disaster_type = $('#disaster_type').val();
                                         var dashboard_start_date = $(
                                             '#dashboard_start_date').val();
@@ -376,7 +379,7 @@
                                         window.location.href =
                                             "{{ admin_url('emergency/alert/export/pdf') }}" +
                                             '?search=' + encodeURIComponent(
-                                            searchValue) +
+                                                searchValue) +
                                             '&cont_company=' + encodeURIComponent(
                                                 cont_company) +
                                             '&cont_location=' + encodeURIComponent(
@@ -388,9 +391,10 @@
                                             '&start_date=' + encodeURIComponent(
                                                 start_date) +
                                             '&end_date=' + encodeURIComponent(
-                                            end_date) +
-                                            '&disaster=' + encodeURIComponent(disaster)+
-                                        '&dashboard_comp=' + encodeURIComponent(
+                                                end_date) +
+                                            '&disaster=' + encodeURIComponent(
+                                            disaster) +
+                                            '&dashboard_comp=' + encodeURIComponent(
                                                 dashboard_comp) +
                                             '&dashboard_unit=' + encodeURIComponent(
                                                 dashboard_unit) +
@@ -425,7 +429,8 @@
                                         var dashboard_unit = $('#dashboard_unit').val();
                                         var dashboard_dept = $('#dashboard_dept').val();
                                         var dashboard_loc = $('#dashboard_loc').val();
-                                        var dashboard_month = $('#dashboard_month').val();
+                                        var dashboard_month = $('#dashboard_month')
+                                        .val();
                                         var disaster_type = $('#disaster_type').val();
                                         var dashboard_start_date = $(
                                             '#dashboard_start_date').val();
@@ -436,7 +441,7 @@
                                         window.location.href =
                                             "{{ admin_url('emergency/alert/export/excel') }}" +
                                             '?search=' + encodeURIComponent(
-                                            searchValue) +
+                                                searchValue) +
                                             '&cont_company=' + encodeURIComponent(
                                                 cont_company) +
                                             '&cont_location=' + encodeURIComponent(
@@ -448,9 +453,10 @@
                                             '&start_date=' + encodeURIComponent(
                                                 start_date) +
                                             '&end_date=' + encodeURIComponent(
-                                            end_date) +
-                                            '&disaster=' + encodeURIComponent(disaster)+
-                                        '&dashboard_comp=' + encodeURIComponent(
+                                                end_date) +
+                                            '&disaster=' + encodeURIComponent(
+                                            disaster) +
+                                            '&dashboard_comp=' + encodeURIComponent(
                                                 dashboard_comp) +
                                             '&dashboard_unit=' + encodeURIComponent(
                                                 dashboard_unit) +
@@ -458,7 +464,8 @@
                                                 dashboard_dept) +
                                             '&dashboard_loc=' + encodeURIComponent(
                                                 dashboard_loc) +
-                                            '&disaster_type=' + encodeURIComponent(disaster_type) +
+                                            '&disaster_type=' + encodeURIComponent(
+                                                disaster_type) +
                                             '&dashboard_start_date=' +
                                             encodeURIComponent(dashboard_start_date) +
                                             '&dashboard_end_date=' + encodeURIComponent(

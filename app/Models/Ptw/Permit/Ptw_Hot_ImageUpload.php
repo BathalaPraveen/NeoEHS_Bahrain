@@ -148,8 +148,7 @@ class Ptw_Hot_ImageUpload extends Model
                             'updated_at'        => now(),
                         ]);
                     }
-                }
-                else {
+                } else {
 
                     $this->create([
                         'fk_ptw_id'            => $ptw_id,

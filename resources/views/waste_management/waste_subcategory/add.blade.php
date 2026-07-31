@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Waste Sub Category')
+@section('title', __('waste_management.add_waste_subcategory_title'))
 @section('pageurl', admin_url('waste_subcategory/list'))
 @section('content')
     <div class="main-content app-content">
@@ -12,9 +12,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Waste Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Sub Catergory</li>
-                            <li class="breadcrumb-item active" aria-current="page">Sub Catergory Add</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.waste_management_title') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('waste_management.sub_category') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('waste_management.sub_category_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -28,7 +28,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Subcategory</h5>
+                                            <h5 class="card-title">{{ __('waste_management.add_subcategory_modal') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('waste_subcategory/list') }}"></x-button-back>
@@ -42,10 +42,10 @@
                                     <div class="row border rounded m-2 p-3 mb-4">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">Select Main Category</label>
+                                                <label class="form-label require">{{ __('waste_management.select_main_category') }}</label>
                                                 <select name="main_category_id" id="main_category_id"
                                                     class="form-control  select2" style="width: 100%">
-                                                    <option value="">Select Main Category</option>
+                                                    <option value="">{{ __('waste_management.select_main_category') }}</option>
                                                     @foreach ($mainCategories as $category)
                                                         <option value="{{ encryptId($category->was_main_cat_id) }}">
                                                             {{ $category->was_main_cat_name }}
@@ -59,16 +59,16 @@
                                         <div class="d-flex justify-content-between bg-primary align-items-center mb-3"
                                             style=" color:white;">
                                             <label for="" class="fw-bold p-2 " style="font-size:18px;"
-                                                id="card-header-box">Sub Category Data</label>
+                                                id="card-header-box">{{ __('waste_management.sub_category_data') }}</label>
                                             <button type="button" class="btn btn-warning btn-sm me-2"
                                                 id="addMoreSubCategory">
-                                                <i class="fas fa-plus"></i> Add Sub Category
+                                                <i class="fas fa-plus"></i> {{ __('waste_management.add_sub_category_btn') }}
                                             </button>
                                         </div>
                                         <div class="col-md-12 sub-category-row">
                                             <div class="form-group form-input">
                                                 <input type="text" name="sub_categories[0][name]" class="form-control"
-                                                    placeholder="Enter Sub Category">
+                                                    placeholder="{{ __('waste_management.enter_sub_category') }}">
                                                 @error('sub_categories.0.name')
                                                     <span class="text-danger">{{ $message }}</span>
                                                 @enderror
@@ -111,7 +111,7 @@
 
                 return !isDuplicate;
 
-            }, "Duplicate Sub Category in the form");
+            }, "{{ __('waste_management.duplicate_subcategory_form') }}");
             // Initialize form validation
             $('#waste_subcategory').validate({
                 rules: {
@@ -121,7 +121,7 @@
                 },
                 messages: {
                     main_category_id: {
-                        required: "{{ __('Category is Required') }}"
+                        required: "{{ __('waste_management.category_required') }}"
                     }
                 },
                 errorElement: 'span',
@@ -170,11 +170,11 @@
                     },
 
                     messages: {
-                        required: "{{ __('Sub Category is Required') }}",
-                        minlength: "Minimum 3 characters",
-                        maxlength: "Maximum 50 characters",
-                        uniqueSubCategoryInForm: "Duplicate Sub Category in the form",
-                        remote: "Sub Category already exists for this category"
+                        required: "{{ __('waste_management.sub_category_required') }}",
+                        minlength: "{{ __('common.validate_min_length') }}",
+                        maxlength: "{{ __('common.maxchar') }}",
+                        uniqueSubCategoryInForm: "{{ __('waste_management.duplicate_subcategory_form') }}",
+                        remote: "{{ __('waste_management.subcategory_exists_for_category') }}"
                     }
                 });
             }
@@ -190,7 +190,7 @@
             <div class="col-md-12 sub-category-row mt-3">
                 <div class="form-group form-input">
                     <div class="input-group">
-                        <input type="text" name="sub_categories[${rowCount}][name]" class="form-control sub-category-input" placeholder="Enter Sub Category">
+                        <input type="text" name="sub_categories[${rowCount}][name]" class="form-control sub-category-input" placeholder="{{ __('waste_management.enter_sub_category') }}">
                         <button type="button" class="btn btn-danger remove-row">
                             <i class="fas fa-trash"></i>
                         </button>

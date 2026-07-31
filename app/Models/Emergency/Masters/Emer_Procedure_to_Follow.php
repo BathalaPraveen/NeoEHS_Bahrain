@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Models\Emergency\Masters;
+
 use App\Scopes\TrashScope;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -83,7 +85,6 @@ class Emer_Procedure_to_Follow extends Model
                     'updated_by' => Auth::id(),
                 ];
                 $this->where('id', $step_id)->update($data);
-
             } else {
                 $insert_array = [
                     'disaster_type' => $disaster_type,
@@ -143,7 +144,7 @@ class Emer_Procedure_to_Follow extends Model
         $procedures = $this->where('disaster_type', $disasterId)
             ->where('status', '1')
             ->get();
-        
+
         return $procedures;
     }
 

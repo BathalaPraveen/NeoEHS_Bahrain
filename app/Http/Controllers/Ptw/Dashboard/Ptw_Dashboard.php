@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Dashboard;
+
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Location;
@@ -14,6 +16,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+
 class Ptw_Dashboard extends Controller
 {
     private $unit;
@@ -116,7 +119,12 @@ class Ptw_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $GeneralStatus = $this->ptw_general_permit->getGeneralCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'GeneralStatus' => $GeneralStatus,
@@ -136,7 +144,12 @@ class Ptw_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $HotStatus = $this->ptw_hot_permit->getHotCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'HotStatus' => $HotStatus,
@@ -156,7 +169,12 @@ class Ptw_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $HeightStatus = $this->ptw_height_permit->getHeightCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'HeightStatus' => $HeightStatus,
@@ -176,7 +194,12 @@ class Ptw_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $LiftingStatus = $this->ptw_lifting_permit->getHeightCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'LiftingStatus' => $LiftingStatus,
@@ -196,7 +219,12 @@ class Ptw_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $NightStatus = $this->ptw_night_permit->getNightCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'NightStatus' => $NightStatus,
@@ -216,7 +244,12 @@ class Ptw_Dashboard extends Controller
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
             $ExcavationStatus = $this->ptw_excavation_permit->getExcavationStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
             return response()->json([
                 'ExcavationStatus' => $ExcavationStatus,
@@ -235,7 +268,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->ptw_general_permit->Generalmonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->ptw_general_permit->Generalmonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
@@ -269,7 +302,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->ptw_general_permit->generalStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->ptw_general_permit->generalStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
@@ -288,7 +321,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->ptw_hot_permit->HotMonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->ptw_hot_permit->HotMonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
@@ -322,7 +355,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->ptw_hot_permit->HotStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->ptw_hot_permit->HotStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
@@ -341,7 +374,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->ptw_height_permit->HeightMonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->ptw_height_permit->HeightMonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
@@ -375,7 +408,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->ptw_height_permit->HeightStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->ptw_height_permit->HeightStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
@@ -394,7 +427,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->ptw_lifting_permit->LiftingMonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->ptw_lifting_permit->LiftingMonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
@@ -428,7 +461,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->ptw_lifting_permit->LiftingStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->ptw_lifting_permit->LiftingStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
@@ -447,7 +480,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->ptw_night_permit->NightMonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->ptw_night_permit->NightMonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
@@ -481,7 +514,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->ptw_night_permit->NightStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->ptw_night_permit->NightStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
@@ -500,7 +533,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $rows = $this->ptw_excavation_permit->ExcavationMonthwise($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->ptw_excavation_permit->ExcavationMonthwise($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
             $categories = [];
             $data = [];
@@ -534,7 +567,7 @@ class Ptw_Dashboard extends Controller
             $department_id = $request->input('department_id');
             $start_date      = $request->input('start_date');
             $end_date = $request->input('end_date');
-            $statusData = $this->ptw_excavation_permit->ExcavationStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->ptw_excavation_permit->ExcavationStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd(  $request);
             return response()->json([
                 'status_data' => $statusData
@@ -544,7 +577,5 @@ class Ptw_Dashboard extends Controller
             return response()->json(['error' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-    public function filter(Request $request)
-    {
-    }
+    public function filter(Request $request) {}
 }

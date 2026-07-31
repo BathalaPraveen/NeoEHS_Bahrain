@@ -161,8 +161,8 @@ class Investigation extends Controller
                                     $url = admin_url('incident/investigation/investigate_approve/' . encryptId($row->incident_investigation_id));
                                 }
                                 $btn .= '<a href="' . $url . '" title="Take Action">
-                                            <i class="fa fa-search" style="color:blue !important;"></i>
-                                        </a>';
+                                    <i class="fa fa-search" style="color:blue !important; font-size:14px;"></i>
+                                </a>';
                             }
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('incident/investigation/view/' . encryptId($row->incident_investigation_id)) . '" class="" title="View">
@@ -184,7 +184,7 @@ class Investigation extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
                 }
             }
         }
@@ -328,22 +328,19 @@ class Investigation extends Controller
                 'verified_data' => $verified_data,
                 'approved_data' => $approved_data,
                 'checkClassify' => $checkClassify,
-                'pagetitle' => "Incident [Investigation REPORT]",
+                'pagetitle' =>  __("incident.incident_investigation_report"),
 
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('admin.incident.investigation.inc_invest_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Investigation.pdf";
+            $filename = __('incident.investigation') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -356,19 +353,23 @@ class Investigation extends Controller
             $allData = $this->investigation->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('messages.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Incident ID',
+                __("incident.incident_id"),
                 __("common.unit_name"),
                 __("common.loc_name"),
                 __("common.dept_name"),
-                'Incident Type',
-                'Incident Date and Time',
-                'Reported By',
-                'Status',
+                __("incident.inc_type"),
+                __("incident.inc_date_time"),
+                __("incident.reported_by"),
+                __("common.status"),
             ];
+
+               if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -382,10 +383,13 @@ class Investigation extends Controller
                 $export[] =  Displaydatetimeformat($eventDateTime);
                 $export[] =  $data->event_report_name;
                 $export[] = strip_tags($data->inc_form_status_name);
+                if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Investigation.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('incident.investigation') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -400,39 +404,36 @@ class Investigation extends Controller
         try {
             $allData = $this->investigation->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('messages.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Incident ID',
+                __("incident.incident_id"),
                 __("common.unit_name"),
                 __("common.loc_name"),
                 __("common.dept_name"),
-                'Incident Type',
-                'Incident Date and Time',
-                'Reported By',
-                'Status',
+                __("incident.inc_type"),
+                __("incident.inc_date_time"),
+                __("incident.reported_by"),
+                __("common.status"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Investigation Details",
+                'pagetitle' => __('incident.investigation_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
-            $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
+            $mpdf->SetWatermarkText("KBL", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('admin.incident.investigation.pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Investigation.pdf";
+            $filename = __('incident.investigation') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -981,7 +982,7 @@ class Investigation extends Controller
                 $officer_email = getUseremail($allUserIds);
                 Mail::to($officer_email)->queue(new InvestigationStoreEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
-                $message = 'Investigation has been done and waiting for reviewer approval';
+                $message = __('messages.investigation_done_waiting_review');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -989,7 +990,7 @@ class Investigation extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['event_reported_by']) . ' has created a New Investigation ',
+                        'message' => __('messages.new_investigation_created_notification', ['user' => getUsername($details['event_reported_by'])]),
                         'icon' => $img,
                         'module' => 8,
                         'style' => 'font-size: 1rem;'
@@ -1045,12 +1046,12 @@ class Investigation extends Controller
                 //     }
                 // }
             }
-            Session::flash('success', 'Your Investigation Report has been Updated successfully!');
+            Session::flash('success', __('messages.investigation_report_updated_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in Investication: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('messages.something_wrong_later'));
             return redirect(admin_url('incident/investigation/list'));
         }
     }
@@ -1506,7 +1507,7 @@ class Investigation extends Controller
                 // dd($officer_email);
                 Mail::to($officer_email)->queue(new InvestigationUpdateEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
-                $message = 'Investigation has been Updated and waiting for reviewer approval';
+                $message = __('messages.investigation_updated_waiting_review');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -1514,7 +1515,7 @@ class Investigation extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['event_reported_by']) . ' has updated a New Investigation ',
+                        'message' => __('messages.investigation_updated_notification', ['user' => getUsername($details['event_reported_by'])]),
                         'icon' => $img,
                         'module' => 8,
                         'style' => 'font-size: 1rem;'
@@ -1525,12 +1526,12 @@ class Investigation extends Controller
                 );
                 notificationSave($notificationData);
             }
-            Session::flash('success', 'Your Investigation Report has been Updated successfully!');
+            Session::flash('success', __('messages.investigation_report_updated_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in Investication: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('messages.something_wrong_later'));
             return redirect(admin_url('incident/investigation/list'));
         }
     }
@@ -1586,9 +1587,9 @@ class Investigation extends Controller
                     $Investigation_creater_id = $incident_Data->lead_investigator_id;
                     $sending_ids = [$Investigation_creater_id];
                     $details['approval_stage'] = 'reviewer_reject';
-                    $details['approval_content'] = 'Reviewer Rejected';
-                    $message = 'Investigation has been Rejected by Reviewer';
-                    $message_text = 'Investigation Review has been Rejected by ' . getUsername($inv_log->approver_log_id) . ', details are as follows';
+                    $details['approval_content'] = __('messages.reviewer_rejected');
+                    $message = __('messages.investigation_rejected_by_reviewer');
+                    $message_text = __('messages.investigation_review_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 } elseif ($request->input('ReviewAcpRej') === 'A') {
                     $verifier_role = ROLE_VERIFIER;
                     $verifiers_data = getVerifiers($verifier_role);
@@ -1599,9 +1600,9 @@ class Investigation extends Controller
                     $reviewers = array_merge($verifier_ids);
                     $sending_ids = $reviewers;
                     $details['approval_stage'] = 'reviewer_approval';
-                    $details['approval_content'] = 'Reviewer Approval';
-                    $message = 'Investigation has been Approved by Reviewer';
-                    $message_text = 'Investigation Review has been Approved by ' . getUsername($inv_log->approver_log_id) . ', details are as follows';
+                    $details['approval_content'] = __('messages.reviewer_approval');
+                    $message = __('messages.investigation_approved_by_reviewer');
+                    $message_text = __('messages.investigation_review_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 }
             }
             if ($request->has('VerifiedAcpRej')) {
@@ -1614,9 +1615,9 @@ class Investigation extends Controller
                     $reviewers = array_merge($verifier_ids);
                     $sending_ids = $reviewers;
                     $details['approval_stage'] = 'verifier_reject';
-                    $details['approval_content'] = 'Verifier Rejected';
-                    $message = 'Investigation has been Rejected by Verifier';
-                    $message_text = 'Investigation Verification has been Rejected by ' . getUsername($inv_log->approver_log_id) . ', details are as follows';
+                    $details['approval_content'] = __('messages.verifier_rejected');
+                    $message = __('messages.investigation_rejected_by_verifier');
+                    $message_text = __('messages.investigation_verification_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 } elseif ($request->input('VerifiedAcpRej') === 'A') {
                     $approval_role = ROLE_APPROVAL;
                     $approvers_data = getApprovers($approval_role);
@@ -1626,9 +1627,9 @@ class Investigation extends Controller
                     $approvers = array_merge($approvar_ids);
                     $sending_ids = $approvers;
                     $details['approval_stage'] = 'verifier_approval';
-                    $details['approval_content'] = 'Verifier Approval';
-                    $message = 'Investigation has been Approved by Verifier';
-                    $message_text = 'Investigation Verification has been Approved by ' . getUsername($inv_log->approver_log_id) . ', details are as follows';
+                    $details['approval_content'] = __('messages.verifier_approval');
+                    $message = __('messages.investigation_approved_by_verifier');
+                    $message_text = __('messages.investigation_verification_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 }
             }
             if ($request->has('ApprovedAcpRej')) {
@@ -1641,9 +1642,9 @@ class Investigation extends Controller
                     $reviewers = array_merge($verifier_ids);
                     $sending_ids = $reviewers;
                     $details['approval_stage'] = 'approver_reject';
-                    $details['approval_content'] = 'Approver Rejected';
-                    $message = 'Investigation has been Rejected by Approver';
-                    $message_text = 'Investigation Final Approval has been Rejected by ' . getUsername($inv_log->approver_log_id) . ', details are as follows';
+                    $details['approval_content'] = __('messages.approver_rejected');
+                    $message = __('messages.investigation_rejected_by_approver');
+                    $message_text = __('messages.investigation_final_approval_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 } elseif ($request->input('ApprovedAcpRej') === 'A') {
                     $Investigation_creater_id = $investigation_Data->created_by;
                     $Incident_creater_id = $incident_Data->event_reported_by;
@@ -1652,9 +1653,9 @@ class Investigation extends Controller
                         $Incident_creater_id
                     ]);
                     $details['approval_stage'] = 'approver_approval';
-                    $details['approval_content'] = 'Approver Approval';
-                    $message = 'Investigation has been Approved by Approver';
-                    $message_text = 'Investigation Final Approval has been Approved by ' . getUsername($inv_log->approver_log_id) . ', details are as follows';
+                    $details['approval_content'] = __('messages.approver_approval');
+                    $message = __('messages.investigation_approved_by_approver');
+                    $message_text = __('messages.investigation_final_approval_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 }
             }
             $dept_head_role = ROLE_DEPT_HEAD;
@@ -1686,12 +1687,12 @@ class Investigation extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', 'Your Investigation Report has been Updated successfully!');
+            Session::flash('success', __('messages.investigation_report_updated_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in Investication: ' . $ex->getMessage());
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('messages.something_wrong_later'));
             return redirect(admin_url('incident/investigation/list'));
         }
     }
@@ -1701,12 +1702,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_sup->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function inv_deleteone(Request $request)
@@ -1715,12 +1716,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->inv_tem->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function ass_deleteone(Request $request)
@@ -1729,12 +1730,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_ass->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function per_emp_deleteone(Request $request)
@@ -1743,12 +1744,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_int->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function per_con_deleteone(Request $request)
@@ -1757,12 +1758,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_int_co->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function cir_deleteone(Request $request)
@@ -1771,12 +1772,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_cir->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function act_deleteone(Request $request)
@@ -1785,12 +1786,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_act_pla->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
     public function attach_deleteone(Request $request)
@@ -1799,13 +1800,13 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_att->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => 'Contractor deleted successfully'], 200);
+                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => 'Contractor not found'], 404);
+                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'An error occurred. Please try again later.'], 500);
+            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
         }
     }
 
@@ -1816,7 +1817,7 @@ class Investigation extends Controller
             return $addInjury;
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
         }
     }
 
@@ -1827,7 +1828,7 @@ class Investigation extends Controller
             return $getEmpdetails;
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
         }
     }
 }

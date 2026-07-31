@@ -24,15 +24,12 @@ use App\Models\Ptw\Permit\Ptw_Gen_App_Log;
 use App\Models\Ptw\Permit\Ptw_Gen_Img_App;
 use App\Models\Ptw\Permit\Ptw_Gen_Image_Oth;
 use App\Models\Ptw\Permit\Ptw_General_Permit;
-
 use App\Models\Ptw\Permit\Ptw_Gen_ImageUpload;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Mail\PTW\general\GeneralStoreAndUpdateEmail;
 use App\Mail\PTW\general\GeneralReviewerApp;
 use App\Mail\PTW\general\GeneralApproverApp;
 use App\Mail\PTW\general\GeneralFinalApp;
-
-
 
 class Ptw_General extends Controller
 {
@@ -50,8 +47,6 @@ class Ptw_General extends Controller
     private $Project;
     private $ptw_gwp_mas;
     private $ptw_hira;
-
-
     public function __construct()
     {
         $this->unit = new Unit();
@@ -99,15 +94,12 @@ class Ptw_General extends Controller
                             ) {
                                 $btn .= '<a href="' . admin_url('ptw/general/edit/' . encryptId($row->id)) . '?action=edit" title="' . __('ptw.btn_edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a>';
                             }
-
                             if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('ptw/general/view/' . encryptId($row->id)) . '" class="" title="' . __('ptw.btn_view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-
                             $btn .= '<a href="' . admin_url('ptw/general/pdf/' . encryptId($row->id)) . '" title="' . __('ptw.general_permit_pdf') . '"><i class="fas fa-file-pdf text-info"></i> ';
-
                             if (CheckUserPermission('delete') && ($user_type == ROLE_SUPERADMIN || $user_type == ROLE_ADMIN)) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('ptw.btn_delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
@@ -144,13 +136,10 @@ class Ptw_General extends Controller
                 'month' => $request->get('month'),
                 'app_status' => $request->get('app_status'),
                 'delete_url' =>  admin_url('ptw/general/general_delete')
-
             );
-
             return view('ptw.permit.general.list', $data);
         }
     }
-
     public function Add_General()
     {
         try {
@@ -188,7 +177,6 @@ class Ptw_General extends Controller
             dd($ex);
         }
     }
-
     public function Store(Request $request)
     {
         try {
@@ -278,7 +266,6 @@ class Ptw_General extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new GeneralStoreAndUpdateEmail($details)
                     );
@@ -319,7 +306,6 @@ class Ptw_General extends Controller
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
-
     public function Update(Request $request)
     {
         try {
@@ -405,7 +391,6 @@ class Ptw_General extends Controller
                         $officer_email = explode(',', $officer_email);
                     }
                     $officer_email = array_unique(array_map('trim', $officer_email));
-
                     Mail::to($officer_email)->queue(
                         new GeneralStoreAndUpdateEmail($details)
                     );
@@ -446,7 +431,6 @@ class Ptw_General extends Controller
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
-
     public function Edit_General(Request $request)
     {
         try {
@@ -464,7 +448,6 @@ class Ptw_General extends Controller
             $user_type = $user->designation_id;
             $username = getUsername($user_id);
             $Designation = getUserdesignation($user_type);
-
             $ptw_general_main = $this->ptw_general_permit->find($id);
             $items = $this->ptw_Item->where('fk_ptw_id', $id)->get()->keyBy('fk_precaution_id');
             $ptw_gen_evidences = $this->ptw_gen_img->where('fk_ptw_id', $id)->get()->groupBy('fk_img_precaution_id');
@@ -485,14 +468,12 @@ class Ptw_General extends Controller
                 'precaution_status_drop' => $precaution_status_drop,
                 'ptw_gwp_mas' => $ptw_gwp_mas,
                 'ptw_hira' => $ptw_hira,
-
                 'ptw_general_main' => $ptw_general_main,
                 'itemsByPrecaution'     => $items,
                 'imagesByPrecaution'    => $ptw_gen_evidences,
                 'ptw_gen_img_work' => $ptw_gen_img_work,
                 'ptw_gen_img_oth' => $ptw_gen_img_oth,
                 'selectedEmployee' => $selectedEmployee,
-
             );
             return view('ptw.permit.general.edit', $data);
         } catch (Exception $ex) {
@@ -500,7 +481,6 @@ class Ptw_General extends Controller
             dd($ex);
         }
     }
-
     public function deleteEvidence(Request $request)
     {
         try {
@@ -524,7 +504,6 @@ class Ptw_General extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function deleteOtherImage(Request $request)
     {
         try {
@@ -548,7 +527,6 @@ class Ptw_General extends Controller
             return response()->json(['status' => false, 'msg' => __('ptw.something_went_wrong_short')], 500);
         }
     }
-
     public function general_delete(Request $request)
     {
         try {
@@ -580,7 +558,6 @@ class Ptw_General extends Controller
             $ptw_gen_img_oth = $this->ptw_gen_img_oth->where('fk_ptw_id', $id)->where('ptw_pre_file_type', '1')->get();
             $selectedEmployee = explode(',', $ptw_general_main->ptw_approved_by);
             $selectedHiraIds = collect(explode(',', $ptw_general_main->ptw_hira))->filter()->map(fn($id) => (int)$id);
-
             $reviewer_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [1, 2])->get();
             $getreviewImage = $this->ptw_gen_img_app->where('ptw_pre_file_type', 1)->get();
             $approver_log = $this->ptw_gen_app->where('fk_ptw_app_id', $id)->whereIn('approval_type_id', [3, 4])->get();
@@ -595,7 +572,6 @@ class Ptw_General extends Controller
                 'Designation' => $Designation,
                 'user_id' => $user_id,
                 'precaution_status_drop' => $precaution_status_drop,
-
                 'ptw_general_main' => $ptw_general_main,
                 'itemsByPrecaution'     => $items,                // ✅ FIXED
                 'imagesByPrecaution'    => $ptw_gen_evidences,
@@ -612,7 +588,6 @@ class Ptw_General extends Controller
                 'getapproverImage' => $getapproverImage,
                 'final_log' => $final_log,
                 'getfinalImage' => $getfinalImage,
-
             );
             return view('ptw.permit.general.view', $data);
         } catch (Exception $ex) {
@@ -620,7 +595,6 @@ class Ptw_General extends Controller
             dd($ex);
         }
     }
-
     public function Pdf(Request $request)
     {
         try {
@@ -673,14 +647,9 @@ class Ptw_General extends Controller
                 'getfinalImage' => $getfinalImage,
                 'pagetitle' => __('ptw.ptw_general_pdf')
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('ptw.permit.general.action_pdf', $data);
             $html = $view->render();
@@ -694,7 +663,6 @@ class Ptw_General extends Controller
             dd($ex);
         }
     }
-
     public function permit_review_approval(Request $request)
     {
         try {
@@ -723,7 +691,6 @@ class Ptw_General extends Controller
                     'ptw_valid_from' => $ptw_general_main->ptw_valid_from,
                     'ptw_app_status' => $ptw_general_main->ptw_app_status,
                 ];
-
                 if ($approve === "Approve") {
                     $useeApprove = [
                         'ptw_app_status'              => 4,
@@ -860,7 +827,6 @@ class Ptw_General extends Controller
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
-
     public function permit_approver_approval(Request $request)
     {
         try {
@@ -1026,7 +992,6 @@ class Ptw_General extends Controller
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
-
     public function permit_final_approval(Request $request)
     {
         try {
@@ -1197,7 +1162,6 @@ class Ptw_General extends Controller
             return redirect(admin_url('ptw/general_work_permit_list'));
         }
     }
-
     public function ExportExcel(Request $request)
     {
         try {
@@ -1250,7 +1214,6 @@ class Ptw_General extends Controller
             report($ex);
         }
     }
-
     public function ExportPdf(Request $request)
     {
         try {
@@ -1277,14 +1240,9 @@ class Ptw_General extends Controller
                 'PTW_STATUS' => $PTW_STATUS,
                 'pagetitle' => __('ptw.general_permit_list'),
             );
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
-                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;

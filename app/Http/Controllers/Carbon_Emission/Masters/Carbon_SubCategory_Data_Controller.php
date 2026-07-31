@@ -42,10 +42,10 @@ class Carbon_SubCategory_Data_Controller extends Controller
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             if (CheckUserPermission('edit')) {
-                                $btn .= '<a href="' . admin_url('carbon/subcatdata/edit/' . encryptId($row->id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                                $btn .= '<a href="' . admin_url('carbon/subcatdata/edit/' . encryptId($row->id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
-                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="Delete">
+                                $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
                             }
@@ -59,7 +59,7 @@ class Carbon_SubCategory_Data_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
@@ -99,7 +99,7 @@ class Carbon_SubCategory_Data_Controller extends Controller
             report($error);
             return response()->json([
                 'status' => false,
-                'message' => 'Something went wrong while fetching subcategories.'
+                'message' => __('common.something_went_wrong')
             ], 500);
         }
     }
@@ -111,8 +111,8 @@ class Carbon_SubCategory_Data_Controller extends Controller
                 'subcategory' => 'required',
             ];
             $messages = [
-                'category.required' => 'Please Select Category',
-                'subcategory.required' => 'Please Select Sub Category',
+                'category.required' => __('carbon.category_required'),
+                'subcategory.required' => __('carbon.subcategory_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -120,16 +120,16 @@ class Carbon_SubCategory_Data_Controller extends Controller
             }
             try {
                 $subcategorydata = $this->carbon_subcatdata->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/subcatdata/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/subcatdata/list'));
         }
     }
@@ -179,8 +179,8 @@ class Carbon_SubCategory_Data_Controller extends Controller
                 'subcategory' => 'required',
             ];
             $messages = [
-                'category.required' => 'Please Select Category',
-                'subcategory.required' => 'Please Select Sub Category',
+                'category.required' => __('carbon.category_required'),
+                'subcategory.required' => __('carbon.subcategory_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -188,16 +188,16 @@ class Carbon_SubCategory_Data_Controller extends Controller
             }
             try {
                 $subcategorydata = $this->carbon_subcatdata->updates();
-                Session::flash('success', 'Your data has been updated successfully!');
+                Session::flash('success', __('common.updated_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('carbon/subcatdata/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('carbon/subcatdata/list'));
         }
     }
@@ -206,9 +206,9 @@ class Carbon_SubCategory_Data_Controller extends Controller
         try {
             $id = $request->id;
             $this->carbon_subcatdata->deletesinglerecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category Data deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.subcategory_data_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function Delete(Request $request)
@@ -216,9 +216,9 @@ class Carbon_SubCategory_Data_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->carbon_subcatdata->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Sub Category Data deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('carbon.subcategory_data_deleted_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -226,34 +226,29 @@ class Carbon_SubCategory_Data_Controller extends Controller
         try {
             $allData = $this->carbon_subcatdata->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Sub Category Data',
+                __('carbon.category'),
+                __('carbon.subcategory'),
+                __('carbon.subcategory_data'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Sub Category Data Details",
+                'pagetitle' => __('carbon.subcategory_data_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $view = view('carbon_emission.master.subcategorydata.pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Subcategorydata.pdf";
+            $filename = __('carbon.subcategory_data_pdf') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -264,13 +259,13 @@ class Carbon_SubCategory_Data_Controller extends Controller
         try {
             $allData = $this->carbon_subcatdata->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Sub Category Data',
+                __('carbon.category'),
+                __('carbon.subcategory'),
+                __('carbon.subcategory_data'),
                 __("common.created_date"),
             ];
             $i = 1;
@@ -284,7 +279,7 @@ class Carbon_SubCategory_Data_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload(' SubCategory Data.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('carbon.subcategory_data_excel') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

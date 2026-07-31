@@ -6,7 +6,7 @@
         /* Reserve space for footer */
     }
 
-    
+
 
     .sub-header {
         background-color: orange;
@@ -89,20 +89,20 @@
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
             <tr>
                 <td class="section-header">
-                    {{__('project.project')}}
+                    {{ __('project.project') }}
                 </td>
             </tr>
         </table>
         {{-- Basic Details Section --}}
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">{{__('project.project_basic_det')}}</td>
+                <td colspan="4" class="section-header">{{ __('project.project_basic_det') }}</td>
             </tr>
 
             <tr>
-                <td class="label-cell">{{__('project.project_id')}}</td>
+                <td class="label-cell">{{ __('project.project_id') }}</td>
                 <td class="value-cell">{{ $ProjectData->project_unique_id }}</td>
-                <td class="label-cell">{{__('common.reporter_name')}}</td>
+                <td class="label-cell">{{ __('common.reporter_name') }}</td>
                 <td class="value-cell">{{ getUsername($ProjectData->reporter_id) }}</td>
             </tr>
 
@@ -132,7 +132,7 @@
 
         <table class="info-table">
             <tr>
-                <td colspan="4" class="section-header">{{__('project.project_details')}}</td>
+                <td colspan="4" class="section-header">{{ __('project.project_details') }}</td>
             </tr>
 
             <tr>
@@ -156,7 +156,7 @@
             </tr>
 
             <tr>
-                <td class="label-cell">{{__('project.project_description')}}</td>
+                <td class="label-cell">{{ __('project.project_description') }}</td>
                 <td class="value-cell" colspan="3">
                     {!! $ProjectData->project_description !!}
                 </td>

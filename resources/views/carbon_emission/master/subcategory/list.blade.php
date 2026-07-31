@@ -1,11 +1,9 @@
 @extends('admin.layouts.layout')
-@section('title', 'Sub Category List')
+@section('title', __('carbon.subcategory_list'))
 @section('pageurl', admin_url('carbon/subcat/list'))
 @section('content')
-
 <div class="main-content app-content">
     <div class="container-fluid">
-
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -13,21 +11,19 @@
                     <li class="breadcrumb-item">
                         <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                     </li>
-                    <li class="breadcrumb-item" aria-current="page">Carbon Emission</li>
-                    <li class="breadcrumb-item" aria-current="page">Master</li>
-                    <li class="breadcrumb-item active" aria-current="page">Category</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.carbon_emission') }}</li>
+                    <li class="breadcrumb-item" aria-current="page">{{ __('carbon.master') }}</li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ __('carbon.subcategory') }}</li>
                 </ol>
             </nav>
         </div>
-
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
-
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">Sub Category List</h5>
+                            <h5 class="card-title">{{ __('carbon.subcategory_list') }}</h5>
                             <div class="ms-auto">
                                 <x-button-add href="{{ admin_url('carbon/subcat/add') }}" dataId=""
                                     class=""></x-button-add>
@@ -42,20 +38,18 @@
                                 <thead class="thead-primary">
                                     <tr>
                                         <th>{{ __('common.sno') }}</th>
-                                        <th>Category</th>
-                                        <th>Sub Category</th>
+                                        <th>{{ __('carbon.category') }}</th>
+                                        <th>{{ __('carbon.subcategory') }}</th>
                                         <th>{{ __('common.created_date') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
                                 </thead>
                             </table>
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
 </div>
 @stop
@@ -104,7 +98,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'category',
                         name: 'category',
@@ -173,9 +166,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);

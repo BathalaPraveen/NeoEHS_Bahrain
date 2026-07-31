@@ -38,7 +38,7 @@ class Waste_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'waste_management/disposal',
-                        'name' => 'waste management',
+                        'name' => __('waste_management.waste_management_link_name'),
                         'count' => gettotalCount('waste'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -75,7 +75,7 @@ class Waste_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function WasteStokeMonthBarchat(Request $request)
@@ -101,7 +101,7 @@ class Waste_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Waste Stoke',
+                        'name' => __('waste_management.chart_waste_stoke'),
                         'data' => $data
                     ]
                 ],
@@ -110,7 +110,7 @@ class Waste_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
     public function WasteReportMonthCount(Request $request)
@@ -137,7 +137,7 @@ class Waste_Dashboard_Controller extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => 'Waste Report',
+                        'name' => __('waste_management.chart_waste_report'),
                         'data' => $data
                     ]
                 ],
@@ -145,7 +145,7 @@ class Waste_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('common.something_went_wrong_short')], 500);
         }
     }
 }

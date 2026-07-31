@@ -1,17 +1,16 @@
 @extends('admin.layouts.layout')
-@section('title', 'Category')
+@section('title', __('chemical.cat'))
 @section('pageurl', admin_url('chemical/cat'))
 @section('content')
     <style>
         .custom-add-btn {
-        background-color: #4b65fb;
-        color: #ffffff;
-    }
-
-    .custom-add-btn:hover {
-        background-color: #9ea3ea !important;
-        color: #ffffff;
-    }
+            background-color: #4b65fb;
+            color: #ffffff;
+        }
+        .custom-add-btn:hover {
+            background-color: #9ea3ea !important;
+            color: #ffffff;
+        }
     </style>
     <div class="main-content app-content">
         <div class="container-fluid">
@@ -23,8 +22,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Category</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.cat') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,25 +37,24 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Category List</h5>
+                                        <h5 class="card-title">{{ __('chemical.chem_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <button class=" add popupwindow btn btn custom-add-btn" data-bs-toggle="modal"
-                                                  data-bs-target="#add">{{ __('common.add') }}</button>
+                                                data-bs-target="#add">{{ __('common.add') }}</button>
                                         @endif
                                     </div>
                                 </div>
                             </div>
                             <hr />
-
                             <div class="table-responsive">
                                 <table id="datatable-list"
                                     class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Category</th>
+                                            <th>{{ __('chemical.cat') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -74,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('chemical.add_cat') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -82,11 +81,10 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Category</label>
+                                <label class="form-label require">{{ __('chemical.cat') }}</label>
                                 <input type="text" name="category" id="category" class="form-control"
-                                    placeholder="Enter The Category">
+                                    placeholder="{{ __('chemical.please_enter_cat') }}">
                             </div>
-
                         </div>
                         <div class="submit-button" style="text-align: center;">
                             <x-button-submit class="submit"></x-button-submit>
@@ -101,7 +99,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Category</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('chemical.edit_cat') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -109,7 +107,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Category</label>
+                            <label class="form-label require">{{ __('chemical.cat') }}</label>
                             <input type="text" name="edit_category" id="edit_category" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -166,7 +164,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'category',
                         name: 'category',
@@ -231,9 +228,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -249,7 +244,6 @@
                 }, 150);
             });
         });
-
         $(document).ready(function() {
             function validateForms(formId) {
                 $(formId).validate({
@@ -259,7 +253,7 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
-                             remote: {
+                            remote: {
                                 url: "{{ admin_url('chemical/cat/unique') }}",
                                 type: 'post',
                                 data: {
@@ -275,7 +269,7 @@
                             minlength: 3,
                             maxlength: 100,
                             pattern: /^[a-zA-Z0-9]{3}[a-zA-Z0-9\s\-_'"()]*$/,
-                              remote: {
+                            remote: {
                                 url: "{{ admin_url('chemical/cat/unique') }}",
                                 type: 'post',
                                 data: {
@@ -289,25 +283,22 @@
                                 }
                             }
                         },
-
                     },
                     messages: {
                         category: {
-                            required: " Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                             remote: "Category already exists"
+                            required: "{{ __('chemical.cat_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('chemical.first_three_alpha') }}",
+                            remote: "{{ __('chemical.cat_exits') }}"
                         },
                         edit_category: {
-                            required: " Category is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                             remote: "Category already exists"
+                            required: "{{ __('chemical.cat_req') }}",
+                            minlength: "{{ __('common.minchar') }}",
+                            maxlength: "{{ __('common.maxchar') }}",
+                            pattern: "{{ __('chemical.first_three_alpha') }}",
+                            remote: "{{ __('chemical.cat_exits') }}"
                         },
-
-
                     },
                     errorElement: 'span',
                     errorPlacement: function(error, element) {
@@ -328,7 +319,6 @@
             validateForms("#typeof_category");
             validateForms("#edit_typeof_category");
         });
-
         $(document).on("click", ".edit-btn", function() {
             let id = $(this).data("id");
             $.ajax({

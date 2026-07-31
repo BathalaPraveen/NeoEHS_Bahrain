@@ -28,7 +28,7 @@ class Chem_Master_Controller extends Controller
         $this->chemical = new Chem_Chemical_Model;
         $this->supplier = new Chem_Supplier_Model;
     }
-      public function index(Request $request)
+    public function index(Request $request)
     {
         if (Auth::check()) {
             if ($request->ajax()) {
@@ -61,14 +61,14 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $data = array(
             'delete_url' => admin_url('chemical/cat/delete'),
         );
-        return view('chemical.category.list_category',$data);
+        return view('chemical.category.list_category', $data);
     }
     public function Store(Request $request)
     {
@@ -77,7 +77,7 @@ class Chem_Master_Controller extends Controller
                 'category' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'category' => __('chemical.please_enter_cat'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -85,16 +85,16 @@ class Chem_Master_Controller extends Controller
             }
             try {
                 $categorydata = $this->category->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('chemical/cat'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/cat'));
         }
     }
@@ -106,7 +106,7 @@ class Chem_Master_Controller extends Controller
             $encrypted_id = encryptId($data->id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => 'Data not found']);
+            return response()->json(['success' => false, 'message' => __('common.nodata')]);
         }
     }
     public function update(Request $request)
@@ -117,19 +117,19 @@ class Chem_Master_Controller extends Controller
                 'edit_category' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'edit_category.required' => __('chemical.please_enter_cat'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->category->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.created_success_msg'));
             return redirect(admin_url('chemical/cat'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/cat'));
         }
     }
@@ -138,9 +138,9 @@ class Chem_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->category->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.cat_delete_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -148,33 +148,28 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                __("chemical.cat"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Category Details",
+                'pagetitle' => __('chemical.cat_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('chemical.category.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
+            $filename = __('chemical.cat') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -185,11 +180,11 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->category->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                __("chemical.cat"),
                 __("common.created_date")
             ];
             $i = 1;
@@ -201,7 +196,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.cat') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -210,7 +205,7 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
- public function CatUniquecheck(Request $request)
+    public function CatUniquecheck(Request $request)
     {
         if ($request->ajax()) {
             $category = $request->category;
@@ -257,14 +252,14 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $data = array(
             'delete_url' => admin_url('chemical/subcat/delete'),
         );
-        return view('chemical.subcategory.list',$data);
+        return view('chemical.subcategory.list', $data);
     }
     public function Sub_Add()
     {
@@ -304,7 +299,7 @@ class Chem_Master_Controller extends Controller
                 'cat_id' => 'required',
             ];
             $messages = [
-                'cat_id' => 'Please enter the Category',
+                'cat_id' => __('chemical.please_enter_cat'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -312,16 +307,16 @@ class Chem_Master_Controller extends Controller
             }
             try {
                 $this->subcat->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('chemical/subcat'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/subcat'));
         }
     }
@@ -330,9 +325,9 @@ class Chem_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->subcat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'SubCategory deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.subcat_delete_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function subcat_delete(Request $request)
@@ -340,9 +335,9 @@ class Chem_Master_Controller extends Controller
         try {
             $id = $request->id;
             $this->subcat->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'SubCategory deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.subcat_delete_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function sub_edit(Request $request)
@@ -370,18 +365,18 @@ class Chem_Master_Controller extends Controller
                 'cat_id' => 'required',
             ];
             $messages = [
-                'cat_id.required' => 'Enter the Category',
+                'cat_id.required' => __('chemical.please_enter_cat'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->subcat->updates();
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('chemical/subcat'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/subcat'));
         }
     }
@@ -390,34 +385,29 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->subcat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                __("chemical.cat"),
+                __("chemical.subcat"),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Sub Category Details",
+                'pagetitle' => __('chemical.subcat_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('chemical.subcategory.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = " Sub Category.pdf";
+            $filename = __('chemical.subcat') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -428,12 +418,12 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->subcat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
+                __("chemical.cat"),
+                __("chemical.subcat"),
                 __("common.created_date")
             ];
             $i = 1;
@@ -446,7 +436,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Sub Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.subcat') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -485,24 +475,24 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $data = array(
             'delete_url' => admin_url('chemical/chem/delete'),
         );
-        return view('chemical.chemical.list',$data);
+        return view('chemical.chemical.list', $data);
     }
     public function chemical_delete(Request $request)
     {
         try {
             $id = decryptId($request->id);
             $this->chemical->deletechem($id);
-            return response()->json(['status' => 'success', 'msg' => 'Chemical Details deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.chem_delete_msg')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     public function chemical_exportPdf(Request $request)
@@ -510,35 +500,30 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->chemical->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Chemicals',
+                __("chemical.cat"),
+                __('chemical.subcat'),
+                __('chemical.chemical'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Chemical Details",
+                'pagetitle' => __('chemical.chem_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('chemical.chemical.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Chemical.pdf";
+            $filename = __('chemical.chemical') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -549,13 +534,13 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->chemical->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                'Sub Category',
-                'Chemicals',
+                __("chemical.cat"),
+                __("chemical.subcat"),
+                __("chemical.chemical"),
                 __("common.created_date")
             ];
             $i = 1;
@@ -569,7 +554,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Chemicals.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.chemicals') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -631,11 +616,11 @@ class Chem_Master_Controller extends Controller
                     $fileType
                 );
             }
-            Session::flash('success', 'Your data has been created successfully!');
+            Session::flash('success', __('common.created_success_msg'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
         }
         return redirect(admin_url('chemical/chemical'));
     }
@@ -664,7 +649,7 @@ class Chem_Master_Controller extends Controller
             report($error->getMessage());
         }
     }
-     public function chemicalUnique(Request $request)
+    public function chemicalUnique(Request $request)
     {
         if ($request->ajax()) {
             $chemical = trim($request->chemical);
@@ -695,8 +680,8 @@ class Chem_Master_Controller extends Controller
                 'subcat_id' => 'required',
             ];
             $messages = [
-                'cat_id.required' => 'Enter the Category',
-                'subcat_id.required' => 'Enter the SubCategory',
+                'cat_id.required' => __('chemical.please_enter_cat'),
+                'subcat_id.required' => __('chemical.enter_subcat'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -728,11 +713,11 @@ class Chem_Master_Controller extends Controller
                     $fileType
                 );
             }
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('chemical/chemical'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try again later!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/chemical'));
         }
     }
@@ -741,9 +726,9 @@ class Chem_Master_Controller extends Controller
         try {
             $id = $request->id;
             $this->chemical->deletee($id);
-            return response()->json(['status' => 'success', 'msg' => 'Chemical deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.chem_delete_msg')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
     // supplier
@@ -777,7 +762,7 @@ class Chem_Master_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'created_date','contact_person','email_id'])
+                        ->rawColumns(['action', 'created_date', 'contact_person', 'email_id'])
                         ->setFilteredRecords($data['total_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -785,14 +770,14 @@ class Chem_Master_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $data = array(
             'delete_url' => admin_url('chemical/supplier/delete'),
         );
-        return view('chemical.supplier.list',$data);
+        return view('chemical.supplier.list', $data);
     }
     public function supplier_Add()
     {
@@ -809,7 +794,7 @@ class Chem_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name' => 'Please enter the Supplier Company Name',
+                'company_name' => __('chemical.enter_supp_comp_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -817,20 +802,20 @@ class Chem_Master_Controller extends Controller
             }
             try {
                 $supplier = $this->supplier->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('chemical/supplier'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/supplier'));
         }
     }
- public function supplier_edit(Request $request)
+    public function supplier_edit(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -853,18 +838,18 @@ class Chem_Master_Controller extends Controller
                 'company_name' => 'required',
             ];
             $messages = [
-                'company_name.required' => 'Enter Supllier Company Name',
+                'company_name.required' => __('chemical.enter_supp_comp_name'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->supplier->updates();
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('chemical/supplier'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('chemical/supplier'));
         }
     }
@@ -873,13 +858,13 @@ class Chem_Master_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->supplier->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Supplier Details deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('chemical.supplier_delete_msg')], 200);
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
         }
     }
-   public function supplier_view(Request $request)
+    public function supplier_view(Request $request)
     {
         try {
             $id = decryptId($request->id);
@@ -898,36 +883,31 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->supplier->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Supplier ID',
-                'Supplier Company Nmae',
-                'Contact Person',
-                'Email ID',
-                'Created Date'
+                __("chemical.supplier_id"),
+                __("chemical.supplier_comp_name"),
+                __("chemical.cont_person"),
+                __("chemical.email_id"),
+                __("common.created_date")
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => " Supplier Details",
+                'pagetitle' => __('chemical.supplier_details'),
             );
-            $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText("NEOEHS", 0.2, 45);
             $mpdf->showWatermarkText = true;
             $view = view('chemical.supplier.export_pdf', $data);
             $html = $view->render();
             $mpdf->WriteHTML($html);
-            $filename = "Supplier.pdf";
+            $filename = __('chemical.supplier') . ".pdf";
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -938,15 +918,15 @@ class Chem_Master_Controller extends Controller
         try {
             $allData = $this->supplier->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('common.nodata'));
             }
             $header = [
                 __("common.sno"),
-                'Supplier ID',
-                'Supplier Company Nmae',
-                'Contact Person',
-                'Email ID',
-                'Created Date'
+                __("chemical.supplier_id"),
+                __("chemical.supplier_comp_name"),
+                __("chemical.cont_person"),
+                __("chemical.email_id"),
+                __("common.created_date")
             ];
             $i = 1;
             foreach ($allData as $data) {
@@ -960,7 +940,7 @@ class Chem_Master_Controller extends Controller
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Supplier.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('chemical.supplier') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -969,24 +949,22 @@ class Chem_Master_Controller extends Controller
             report($ex);
         }
     }
- public function Uniquecheck(Request $request)
-{
-    if ($request->ajax()) {
-        $company_name = $request->company_name;
-        $id = $request->id;
-        if (empty($id)) {
-            // Add mode
-            $exists = $this->supplier
-                ->where('company_name', $company_name)
-                ->exists();
-        } else {
-            // Edit mode
-            $exists = $this->supplier
-                ->where('company_name', $company_name)
-                ->where('id', '!=', $id) // use correct column
-                ->exists();
+    public function Uniquecheck(Request $request)
+    {
+        if ($request->ajax()) {
+            $company_name = $request->company_name;
+            $id = $request->id;
+            if (empty($id)) {
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->exists();
+            } else {
+                $exists = $this->supplier
+                    ->where('company_name', $company_name)
+                    ->where('id', '!=', $id)
+                    ->exists();
+            }
+            return response()->json(!$exists);
         }
-        return response()->json(!$exists);
     }
-}
 }

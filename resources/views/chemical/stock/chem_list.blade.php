@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Chemical Management')
+@section('title', __('chemical.chem_mang'))
 @section('pageurl', admin_url('chemical/stock'))
 @section('content')
     <style>
@@ -13,51 +13,41 @@
                 text-align: center;
             }
         }
-
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
-
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
-
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
-
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
-
         .modal-header .btn-close {
             filter: invert(1);
         }
-
         .modal {
             z-index: 1060 !important;
             /* Bootstrap modals use 1050 by default */
         }
-
         .modal-backdrop {
             z-index: 1040 !important;
         }
-
         #disposeForm label {
             font-weight: bold;
         }
-
         label.error {
             color: red;
             font-size: 0.875rem;
@@ -65,9 +55,9 @@
             display: block;
         }
     </style>
-  <div class="main-content app-content">
+    <div class="main-content app-content">
         <div class="container-fluid">
-           <!--breadcrumb-->
+            <!--breadcrumb-->
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
                     <nav aria-label="breadcrumb">
@@ -75,26 +65,26 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Chemical Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Chemical Stock</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.chem_stock') }}</li>
                         </ol>
                     </nav>
                 </div>
             </div>
             <!--end breadcrumb-->
-
             <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
             <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
             <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept" value="{{ $department }}">
-            <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
-                value="{{ $month }}">
+            <input type="hidden" class="" name="dashboard_month" id="dashboard_month" value="{{ $month }}">
             <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
-            <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
-            <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date" value="{{ $end_date }}">
-            <input type="hidden" class="" name="dashboard_category" id="dashboard_category" value="{{ $category }}">
-            <input type="hidden" class="" name="dashboard_sub_category" id="dashboard_sub_category" value="{{ $sub_category }}">
-
-
+            <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
+                value="{{ $start_date }}">
+            <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
+                value="{{ $end_date }}">
+            <input type="hidden" class="" name="dashboard_category" id="dashboard_category"
+                value="{{ $category }}">
+            <input type="hidden" class="" name="dashboard_sub_category" id="dashboard_sub_category"
+                value="{{ $sub_category }}">
             <div class="row">
                 <div class="col-12">
                     <div class="card mainCard">
@@ -102,165 +92,165 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">View Chemical Stock</h5>
+                                        <h5 class="card-title">{{ __('chemical.view_chem_stock') }}</h5>
                                     </div>
                                     <div class="ms-auto">
-                                    <x-button-filter dataId="" class="search" href=""></x-button-filter>
-                                <x-button-back dataId="" class="search"
-                                    href="{{ admin_url('chemical/stock') }}"></x-button-back>
+                                        <x-button-filter dataId="" class="search" href=""></x-button-filter>
+                                        <x-button-back dataId="" class="search"
+                                            href="{{ admin_url('chemical/stock') }}"></x-button-back>
                                     </div>
                                 </div>
                             </div>
                             <hr />
-
-
-
-
-
-                <div class="card">
-                    <div id="search" class="collapse">
-                        <form action="" id="formsearch" class="filter_form">
-                            <div class="card-body">
-                                <div class="col-md-12">
-                                    <div class="row">
-                                            <div class="col-md-3 mb-3 form-input">
-                                                <label for="cont_company"
-                                                    class="form-label ">{{ __('common.company_name') }}</label>
-                                                <select name="cont_company" id="cont_company"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">{{ __('common.select_comp') }}</option>
-                                                    @foreach ($companyList as $company)
-                                                        <option value="{{ encryptId($company->id) }}">
-                                                            {{ $company->company_name }}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3 mb-3 form-input">
-                                                <label for="cont_location"
-                                                    class="form-label ">{{ __('common.loc_name') }}</label>
-                                                <select name="cont_location" id="cont_location"
-                                                    class=" form-control select2" style="width: 100%">
-                                                    <option value="">{{ __('common.select_loc') }}</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3 mb-3 form-input">
-                                                <label for="cont_unit"
-                                                    class="form-label ">{{ __('common.unit_name') }}</label>
-                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('common.select_unit') }}</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3 mb-3 form-input">
-                                                <label for="cont_dept"
-                                                    class="form-label ">{{ __('common.dept_name') }}</label>
-                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('common.select_dept') }}</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-3 mb-3 form-input">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Supplier</label>
-                                                    <select name="supplier_data" id="supplier_data"
-                                                        class="form-control select2" style="width: 100%">
-                                                        <option value="">Select Supplier</option>
-                                                        @foreach ($supplier as $sup)
-                                                            <option value="{{ $sup->id }}">
-                                                                {{ $sup->company_name }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
+                            <div class="card">
+                                <div id="search" class="collapse">
+                                    <form action="" id="formsearch" class="filter_form">
+                                        <div class="card-body">
+                                            <div class="col-md-12">
+                                                <div class="row">
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_company"
+                                                            class="form-label ">{{ __('common.company_name') }}</label>
+                                                        <select name="cont_company" id="cont_company"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_comp') }}</option>
+                                                            @foreach ($companyList as $company)
+                                                                <option value="{{ encryptId($company->id) }}">
+                                                                    {{ $company->company_name }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_location"
+                                                            class="form-label ">{{ __('common.loc_name') }}</label>
+                                                        <select name="cont_location" id="cont_location"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_loc') }}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_unit"
+                                                            class="form-label ">{{ __('common.unit_name') }}</label>
+                                                        <select name="cont_unit" id="cont_unit"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_unit') }}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <label for="cont_dept"
+                                                            class="form-label ">{{ __('common.dept_name') }}</label>
+                                                        <select name="cont_dept" id="cont_dept"
+                                                            class=" form-control select2" style="width: 100%">
+                                                            <option value="">{{ __('common.select_dept') }}</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <div class="form-group form-input">
+                                                            <label
+                                                                class="form-label">{{ __('chemical.supplier') }}</label>
+                                                            <select name="supplier_data" id="supplier_data"
+                                                                class="form-control select2" style="width: 100%">
+                                                                <option value="">
+                                                                    {{ __('chemical.select_supplier_com_name') }}</option>
+                                                                @foreach ($supplier as $sup)
+                                                                    <option value="{{ $sup->id }}">
+                                                                        {{ $sup->company_name }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mb-3 form-input">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">{{ __('chemical.cat') }}</label>
+                                                            <select name="category" id="category"
+                                                                class="form-control select2 cat_id" style="width: 100%">
+                                                                <option value="">{{ __('chemical.select_cat') }}
+                                                                </option>
+                                                                @foreach ($categories as $cat)
+                                                                    <option value="{{ $cat->id }}">
+                                                                        {{ $cat->category }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label ">{{ __('chemical.subcat') }}</label>
+                                                            <select name="subcategory" id="subcategory"
+                                                                class="form-control select2 subcat" style="width: 100%">
+                                                                <option value="">{{ __('chemical.select_subcat') }}
+                                                                </option>
+                                                            </select>
+                                                            <span class="text-danger cont_company_error"
+                                                                style="font-size: 12px;"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group form-input">
+                                                            <label
+                                                                class="form-label">{{ __('chemical.chemical') }}</label>
+                                                            <select name="chemical" id="chemical"
+                                                                class="form-control select2 chem" style="width: 100%">
+                                                                <option value="">{{ __('chemical.select_chem') }}
+                                                                </option>
+                                                            </select>
+                                                            <span class="text-danger cont_company_error"
+                                                                style="font-size: 12px;"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">{{ __('chemical.purchase_date') }}
+                                                            </label>
+                                                            <input type="text" name ="start_date" id="start_date"
+                                                                class="form-control start_date dates">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 ">
+                                                        <div class="form-group form-input">
+                                                            <label
+                                                                class="form-label">{{ __('chemical.expiry_date') }}</label>
+                                                            <input type="text" id='end_date' name="end_date"
+                                                                class="form-control end_date dates">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 mt-3">
+                                                        <x-button-search></x-button-search>
+                                                        <x-button-reset></x-button-reset>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-3 mb-3 form-input">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Category</label>
-                                                    <select name="category" id="category"
-                                                        class="form-control select2 cat_id" style="width: 100%">
-                                                        <option value="">Select Category</option>
-                                                        @foreach ($categories as $cat)
-                                                            <option value="{{ $cat->id }}">
-                                                                {{ $cat->category }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label "> SubCategory</label>
-                                                    <select name="subcategory" id="subcategory"
-                                                        class="form-control select2 subcat" style="width: 100%">
-                                                        <option value="">Select SubCategory</option>
-                                                    </select>
-                                                    <span class="text-danger cont_company_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Chemical</label>
-                                                    <select name="chemical" id="chemical"
-                                                        class="form-control select2 chem" style="width: 100%">
-                                                        <option value="">Select Chemical </option>
-
-                                                    </select>
-                                                    <span class="text-danger cont_company_error"
-                                                        style="font-size: 12px;"></span>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Purchase Date
-                                                    </label>
-                                                    <input type="text" name ="start_date" id="start_date"
-                                                        class="form-control start_date dates">
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3 ">
-                                                <div class="form-group form-input">
-                                                    <label class="form-label">Expiry Date</label>
-                                                    <input type="text" id='end_date' name="end_date"
-                                                        class="form-control end_date dates">
-                                                </div>
-                                            </div>
-
-                                            <div class="col-md-3 mt-3">
-                                                <x-button-search></x-button-search>
-                                                <x-button-reset></x-button-reset>
                                             </div>
                                         </div>
+                                        <hr>
+                                    </form>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table id="datatable-list"
+                                            class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                            <thead class="thead-primary">
+                                                <tr>
+                                                    <th>{{ __('common.sno') }}</th>
+                                                    <th>{{ __('chemical.supplier_comp_name') }}</th>
+                                                    <th>{{ __('chemical.cat') }}</th>
+                                                    <th>{{ __('chemical.subcat') }}</th>
+                                                    <th>{{ __('chemical.chemical') }}</th>
+                                                    <th>{{ __('chemical.total_quantity') }}</th>
+                                                    <th>{{ __('chemical.purchase_date') }}</th>
+                                                    <th>{{ __('chemical.expiry_date') }}</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
                                     </div>
                                 </div>
-                                <hr>
-                        </form>
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>S.No</th>
-                                        <th>Supplier Name</th>
-                                        <th>Category Name</th>
-                                        <th> Subcategory Name </th>
-                                        <th> Chemical Name </th>
-                                        <th>Total Quantity</th>
-                                        <th>Purchase Date</th>
-                                        <th>Expiry Date</th>
-                                    </tr>
-                                </thead>
-                            </table>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    </div>
-    </div>
     </div>
 @stop
 @push('script')
@@ -269,38 +259,32 @@
             var firstTh = $('.datatable-list thead th:first');
             firstTh.removeClass('sorting_asc');
         });
-
         $('#start_date').datepicker({
-        autoclose: true,
-        format: 'dd-mm-yyyy',
-        todayHighlight: true
+            autoclose: true,
+            format: 'dd-mm-yyyy',
+            todayHighlight: true
         });
-
         $('#end_date').datepicker({
-        autoclose: true,
-        format: 'dd-mm-yyyy',
-        todayHighlight: true
-        });
-        $(document).ready(function () {
-        $('.start_date').datepicker({
-            format: 'dd-mm-yyyy',
             autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function (e) {
- 
-            $('.end_date').datepicker('setStartDate', e.date);
-        });
- 
-        $('.end_date').datepicker({
             format: 'dd-mm-yyyy',
-            autoclose: true,
             todayHighlight: true
-        }).on('changeDate', function (e) {
- 
-            $('.start_date').datepicker('setEndDate', e.date);
         });
- 
-    });
+        $(document).ready(function() {
+            $('.start_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+                $('.end_date').datepicker('setStartDate', e.date);
+            });
+            $('.end_date').datepicker({
+                format: 'dd-mm-yyyy',
+                autoclose: true,
+                todayHighlight: true
+            }).on('changeDate', function(e) {
+                $('.start_date').datepicker('setEndDate', e.date);
+            });
+        });
         $(document).on('change', '#cont_company', function() {
             var companyId = $(this).val();
             if (companyId) {
@@ -309,7 +293,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -318,11 +303,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert("{{ __('common.er_fet_loc') }}");
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -334,7 +319,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -342,11 +328,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert("{{ __('common.er_fet_unit') }}");
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -359,7 +345,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -368,15 +354,14 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert("{{ __('common.er_fet_dep') }}");
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
-
         function getDepartmentName(locationId) {
             if (locationId) {
                 $.ajax({
@@ -392,7 +377,7 @@
                         }
                     },
                     error: function(xhr) {
-                        alert('Error fetching department name.');
+                        alert("{{ __('common.er_fet_dep') }}");
                     }
                 });
             } else {
@@ -406,15 +391,14 @@
                 var row = $(this).closest('.filter_form');
                 var subcategoryDropdown = row.find('.subcat');
                 var chemicalDropdown = row.find('.chem');
-
-                subcategoryDropdown.empty().append('<option value="">Select Subcategory</option>');
-                chemicalDropdown.empty().append('<option value="">Select Chemical</option>');
-
+                subcategoryDropdown.empty().append(
+                    '<option value="">{{ __('chemical.select_subcat') }}</option>');
+                chemicalDropdown.empty().append(
+                    '<option value="">{{ __('chemical.select_chem') }}</option>');
                 if (catId) {
                     getSubcategoryData(catId, subcategoryDropdown);
                 }
             });
-
             function getSubcategoryData(catId, subcategoryDropdown, callback) {
                 $.ajax({
                     type: 'GET',
@@ -438,19 +422,16 @@
                     }
                 });
             }
-
             $(document).on('change', '.subcat', function() {
                 var subcatId = $(this).val();
                 var row = $(this).closest('.filter_form');
                 var chemicalDropdown = row.find('.chem');
-
-                chemicalDropdown.empty().append('<option value="">Select Chemical</option>');
-
+                chemicalDropdown.empty().append(
+                    '<option value="">{{ __('chemical.select_chem') }}</option>');
                 if (subcatId) {
                     getChemicalData(subcatId, chemicalDropdown);
                 }
             });
-
             function getChemicalData(subcatId, chemicalDropdown, callback) {
                 $.ajax({
                     type: 'GET',
@@ -475,7 +456,6 @@
                 });
             }
         });
-
         $(function() {
             /* Datatable */
             var table = $('.datatable-list').DataTable({
@@ -527,8 +507,7 @@
                         d.dashboard_end_date = $('#dashboard_end_date').val();
                         d.dashboard_month = $('#dashboard_month').val();
                         d.dashboard_category = $('#dashboard_category').val();
-                         d.dashboard_sub_category = $('#dashboard_sub_category').val();
-
+                        d.dashboard_sub_category = $('#dashboard_sub_category').val();
                     }
                 },
                 columns: [{
@@ -536,7 +515,6 @@
                         orderable: false,
                         searchable: true,
                     },
-
                     {
                         data: 'company_name',
                         name: 'company_name',
@@ -564,7 +542,6 @@
                         data: 'expiry_date',
                         name: 'expiry_date',
                     },
-
                 ],
                 language: {
                     paginate: {
@@ -607,9 +584,8 @@
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
                                     var dashboard_category = $('#dashboard_category').val();
-                                    var dashboard_sub_category = $('#dashboard_sub_category').val();
-
-
+                                    var dashboard_sub_category = $('#dashboard_sub_category')
+                                        .val();
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -625,22 +601,22 @@
                                         '&supplier_data=' + supplier_data +
                                         '&start_date=' + start_date +
                                         '&dashboard_comp=' + encodeURIComponent(
-                                        dashboard_comp) +
+                                            dashboard_comp) +
                                         '&dashboard_unit=' + encodeURIComponent(
-                                        dashboard_unit) +
+                                            dashboard_unit) +
                                         '&dashboard_loc=' + encodeURIComponent(dashboard_loc) +
                                         '&dashboard_dept=' + encodeURIComponent(
-                                        dashboard_dept) +
+                                            dashboard_dept) +
                                         '&dashboard_month=' + encodeURIComponent(
                                             dashboard_month) +
                                         '&dashboard_start_date=' + encodeURIComponent(
                                             dashboard_start_date) +
                                         '&dashboard_end_date=' + encodeURIComponent(
                                             dashboard_end_date) +
-                                         '&dashboard_category=' + encodeURIComponent(
+                                        '&dashboard_category=' + encodeURIComponent(
                                             dashboard_category) +
                                         '&dashboard_sub_category=' + encodeURIComponent(
-                                        dashboard_sub_category) +
+                                            dashboard_sub_category) +
                                         '&end_date=' + encodeURIComponent(end_date);
                                 }
                             },
@@ -667,8 +643,8 @@
                                     var dashboard_start_date = $('#dashboard_start_date').val();
                                     var dashboard_end_date = $('#dashboard_end_date').val();
                                     var dashboard_category = $('#dashboard_category').val();
-                                    var dashboard_sub_category = $('#dashboard_sub_category').val();
-
+                                    var dashboard_sub_category = $('#dashboard_sub_category')
+                                        .val();
                                     $('body').click();
                                     window.location.href =
                                         "{{ admin_url('chemical/chem/export/excel') }}" +
@@ -683,24 +659,23 @@
                                         '&supplier_data=' + supplier_data +
                                         '&start_date=' + start_date +
                                         '&dashboard_comp=' + encodeURIComponent(
-                                        dashboard_comp) +
+                                            dashboard_comp) +
                                         '&dashboard_unit=' + encodeURIComponent(
-                                        dashboard_unit) +
+                                            dashboard_unit) +
                                         '&dashboard_loc=' + encodeURIComponent(dashboard_loc) +
                                         '&dashboard_dept=' + encodeURIComponent(
-                                        dashboard_dept) +
+                                            dashboard_dept) +
                                         '&dashboard_month=' + encodeURIComponent(
-                                         dashboard_month) +
+                                            dashboard_month) +
                                         '&dashboard_start_date=' + encodeURIComponent(
-                                        dashboard_start_date) +
+                                            dashboard_start_date) +
                                         '&dashboard_end_date=' + encodeURIComponent(
-                                        dashboard_end_date) +
+                                            dashboard_end_date) +
                                         '&dashboard_category=' + encodeURIComponent(
-                                        dashboard_category) +
+                                            dashboard_category) +
                                         '&dashboard_sub_category=' + encodeURIComponent(
-                                        dashboard_sub_category) +
+                                            dashboard_sub_category) +
                                         '&end_date=' + encodeURIComponent(end_date);
-
                                 }
                             },
                         ]
@@ -710,9 +685,7 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
-
             });
-
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -725,12 +698,10 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
-
                 setTimeout(function() {
                     table.draw();
                 }, 150);
             });
-
         });
     </script>
 @endpush

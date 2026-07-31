@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Models\Emergency\Masters;
+
 use App\Scopes\TrashScope;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -60,20 +62,20 @@ class Emer_Contact_Master extends Model
                     'LIKE',
                     "%{$search}%"
                 )
-                ->orWhere(
-                    EMG_CONT . '.emp_name',
-                    'LIKE',
-                    "%{$search}%"
-                )
-                ->orWhere(
-                    EMG_CONT . '.contact_no',
-                    'LIKE',
-                    "%{$search}%"
-                )
-                ->orWhereDate(
-                    EMG_CONT . '.created_at',
-                    $search
-                );
+                    ->orWhere(
+                        EMG_CONT . '.emp_name',
+                        'LIKE',
+                        "%{$search}%"
+                    )
+                    ->orWhere(
+                        EMG_CONT . '.contact_no',
+                        'LIKE',
+                        "%{$search}%"
+                    )
+                    ->orWhereDate(
+                        EMG_CONT . '.created_at',
+                        $search
+                    );
             });
         }
 
@@ -146,20 +148,20 @@ class Emer_Contact_Master extends Model
                         'LIKE',
                         "%{$search}%"
                     )
-                    ->orWhere(
-                        EMG_CONT . '.emp_name',
-                        'LIKE',
-                        "%{$search}%"
-                    )
-                    ->orWhere(
-                        EMG_CONT . '.contact_no',
-                        'LIKE',
-                        "%{$search}%"
-                    )
-                    ->orWhereDate(
-                        EMG_CONT . '.created_at',
-                        $search
-                    );
+                        ->orWhere(
+                            EMG_CONT . '.emp_name',
+                            'LIKE',
+                            "%{$search}%"
+                        )
+                        ->orWhere(
+                            EMG_CONT . '.contact_no',
+                            'LIKE',
+                            "%{$search}%"
+                        )
+                        ->orWhereDate(
+                            EMG_CONT . '.created_at',
+                            $search
+                        );
                 });
             }
 
@@ -169,12 +171,11 @@ class Emer_Contact_Master extends Model
             );
 
             return $query->get();
-
         } catch (Exception $e) {
 
             Log::error(
                 'Error in exportdata method: ' .
-                $e->getMessage()
+                    $e->getMessage()
             );
 
             return collect([]);
@@ -188,7 +189,7 @@ class Emer_Contact_Master extends Model
             ->get();
     }
 
-    public function ExistuniqueCheck($typ_disaster_id,$equipment_type_id,$id)
+    public function ExistuniqueCheck($typ_disaster_id, $equipment_type_id, $id)
     {
         return $this->where('typeof_disasters_id', $typ_disaster_id)
             ->where('equipment_type_id', $equipment_type_id)
@@ -202,7 +203,7 @@ class Emer_Contact_Master extends Model
         $contacts = $this->where('disaster_type', $disasterId)
             ->where('status', '1')
             ->get();
-        
+
         return $contacts;
     }
 

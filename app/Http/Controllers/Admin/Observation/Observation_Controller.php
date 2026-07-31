@@ -685,14 +685,9 @@ class Observation_Controller extends Controller
                 'content'   => $allData,
                 'pagetitle' => __('observation.bbs_details_title'),
             ];
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
+            $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $mpdf->SetWatermarkText('NEOEHS', 0.2, 45);
             $mpdf->showWatermarkText = true;
@@ -1118,14 +1113,9 @@ class Observation_Controller extends Controller
                 'getObsfinalApproval' => $getObsfinalApproval,
                 'pagetitle'           => __('observation.bbs_report_title'),
             ];
-            $property = [
-                'tempDir' => public_path('pdf/temp/'),
-                'mode' => 'utf-8',
-                'format' => 'A4',
-                'default_font' => 'dejavusans',
+            $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
-            ];
-            $mpdf = new \Mpdf\Mpdf($property);
+            ]);
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('admin.observation.action_pdf', $data);
             $html = $view->render();

@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Issued Chemical')
+@section('title', __('chemical.view_issued_chem'))
 @section('pageurl', admin_url('chemical/issue/list'))
 @push('style')
     <style>
@@ -57,11 +57,11 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Chemical Management</li>
-                            <li class="breadcrumb-item"><a href="{{ admin_url('chemical/issue/list') }}" class="">Issued
-                                    Chemical
-                                    List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Issued Chemical View</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('chemical.chem_mang') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('chemical/issue/list') }}"
+                                    class="">{{ __('chemical.issue_chem_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('chemical.view_issued_chem') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -75,7 +75,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Issued Chemical</h5>
+                                            <h5 class="card-title">{{ __('chemical.view_issued_chem') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('chemical/issue/list') }}"></x-button-back>
@@ -83,15 +83,13 @@
                                     </div>
                                 </div>
                                 <hr />
-
                                 <div class="card">
                                     <div class="card-body ">
                                         <div class="row">
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Basic
-                                                            Details</b>
+                                                        <b> {{ __('common.basic_detail') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         <div class="table-responsive table-bordered">
@@ -131,27 +129,24 @@
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>Employee
-                                                                                Name</b>
+                                                                            <b>{{ __('common.emp_name') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getUsername($listissuedata[0]->emp_id) }}
                                                                         </td>
                                                                         <td style="width: 20%; text-align: left;">
-                                                                            <b>CategoryName</b>
+                                                                            <b>{{ __('chemical.cat') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td colspan="4"
                                                                             style="width: 25%; text-align: left;">
                                                                             {{ $catname->category ?? '-' }}
-
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
                                                                         <td style="width: 20%; text-align: left;"><b>Sub
-                                                                                Category
-                                                                                Name</b></td>
+                                                                                {{ __('chemical.subcat') }}</b></td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td colspan="4"
                                                                             style="width: 25%; text-align: left;">
@@ -164,11 +159,10 @@
                                                     </div>
                                                 </div>
                                             </div>
-
                                             <div class="col-12">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <b>Chemical Details</b>
+                                                        <b> {{ __('chemical.issue_chem_details') }}</b>
                                                     </div>
                                                     <div class="card-body p-0">
                                                         @if (!empty($viewechemdata) && count($viewechemdata) > 0)
@@ -179,22 +173,18 @@
                                                                         <tr>
                                                                             <th
                                                                                 style="width: 25%; text-align: center; border:solid 1px #ccc">
-                                                                                Chemical
-                                                                                Name</th>
+                                                                                {{ __('chemical.chemical') }}</th>
                                                                             <th
                                                                                 style="width: 20%; text-align: center;border:solid 1px #ccc">
-                                                                                Chemical
-                                                                                Image</th>
+                                                                                {{ __('chemical.chem_img') }}</th>
                                                                             <th
                                                                                 style="width: 20%; text-align: center;border:solid 1px #ccc">
-                                                                                Quantity
-                                                                                Issued</th>
+                                                                                {{ __('chemical.quantity_issed') }}</th>
                                                                             <th
                                                                                 style="width: 25%; text-align: center;border:solid 1px #ccc">
-                                                                                Issued Date
+                                                                                {{ __('chemical.issue_date') }}
                                                                             </th>
                                                                         </tr>
-
                                                                     </thead>
                                                                     <tbody>
                                                                         @foreach ($viewechemdata as $data)
@@ -226,7 +216,7 @@
                                                                 </table>
                                                             </div>
                                                         @else
-                                                            <p class="text-center m-2">No data found</p>
+                                                            <p class="text-center m-2">{{ __('common.nodata') }}</p>
                                                         @endif
                                                     </div>
                                                 </div>

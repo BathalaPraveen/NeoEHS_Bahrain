@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title', '  Chemical Stoke PDF')
+@section('title', __('chemical.chem_stock_pdf'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">

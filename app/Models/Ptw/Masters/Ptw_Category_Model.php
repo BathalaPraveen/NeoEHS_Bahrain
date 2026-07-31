@@ -8,6 +8,7 @@ use App\Scopes\TrashScope;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Exception;
+
 class Ptw_Category_Model extends Model
 {
     use HasFactory;

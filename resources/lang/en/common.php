@@ -1,5 +1,4 @@
 <?php
-
 return [
     'add' => 'Add',
     'import' => 'Import',
@@ -66,7 +65,6 @@ return [
     'indian' => 'Indian',
     'personal_details' => 'Personal Details',
     'loc_details' => 'Location Details',
-
     'company_id' => 'Company ID',
     'company_name' => 'Company Name',
     'company_import' => 'Company Import',
@@ -75,7 +73,6 @@ return [
     'company_add' => 'Company Add',
     'company_edit' => 'Company Edit',
     'short_name' => 'Short Name',
-
     'select_comp' => 'Select Company Name',
     'select_emp' => 'Select Employee',
     'select_unit' => 'Select Unit  Name',
@@ -102,16 +99,13 @@ return [
     'loc' => 'Location',
     'pending' => 'Pending',
     'unknown' => 'Unknown',
-
     'des_name' => 'Designation Name',
     'des_id' => 'Designation ID',
-
     'name' => 'Name',
     'contact' => 'Contact',
     'employee_details' => 'Employee Details',
     'employee' => 'Employee',
     'xlfilemax5mb' => 'Only .xlsx files, max 5MB.',
-
     'emp_id' => 'Employee ID',
     'emp_name' => 'Employee Name',
     'enter_emp_name' => 'Enter Employee Name',
@@ -127,7 +121,6 @@ return [
     'unit_file' => 'Unit File',
     'unit_add' => 'Unit Add',
     'unit_edit' => 'Unit Edit',
-
     'dept_list' => 'Department List',
     'dept_name' => 'Department Name',
     'proj_name' => 'Project Name',
@@ -166,7 +159,6 @@ return [
     // project
     'project_name' => 'Project',
     'project_id' => 'Project ID',
-
     // contarctor
     'contract_name' => 'Contractor Name',
     'contract_id' => 'Contractor ID',
@@ -195,7 +187,6 @@ return [
     'change_img' => 'Change Image',
     'change_passw' => 'Change Password',
     'remove' => 'Remove',
-
     'er_fet_unit' => 'Error fetching Unit. Please try again',
     'er_fet_loc' => 'Error fetching Location. Please try again',
     'er_fet_dep' => 'Error fetching Department. Please try again',
@@ -208,12 +199,9 @@ return [
     'closed' => 'Closed',
     'no_data_found' => 'No Data Found',
     'failed_load_data' => 'Failed to load data',
-
-
     'addmore' => 'Add More',
     'res_person' => 'Responsible Person',
     'select_res_person' => 'Responsible Person',
-
     'act_log_det' => 'Action Log Details',
     'act_dec' => 'Action Description',
     'attachments' => 'Attachments',
@@ -259,7 +247,6 @@ return [
     'request_failed' => 'Request failed.',
     'preview' => 'Preview',
     'field_required' => 'This field is required',
-
     'action_details' => 'Action Details',
     'ca_assigned_to' => 'CA Assigned To',
     'designation' => 'Designation',
@@ -272,7 +259,6 @@ return [
     'ca_no' => 'CA No',
     'audit_no' => 'Audit No',
     'type' => 'Type',
-
     'maxchar_70' => 'Maximum Characters should not exceed 70',
     'something_went_wrong_short' => 'Something went wrong',
     'save' => 'Save',
@@ -280,13 +266,11 @@ return [
     'in_progress' => 'In-Progress',
     'completed' => 'Completed',
     'line_no' => 'Line No',
-
     'file_name' => 'File Name',
     'download' => 'Download',
     'went_wrong' => 'Something went wrong!',
     'error_occurred_try_later' => 'An error occurred. Please try again later.',
     'no_data_found_alt' => 'No data found',
-
     'jan' => 'January',
     'feb' => 'February',
     'mar' => 'March',
@@ -299,7 +283,6 @@ return [
     'oct' => 'October',
     'nov' => 'November',
     'dec' => 'December',
-
     'download_svg' => 'Download SVG',
     'download_png' => 'Download PNG',
     'download_csv' => 'Download CSV',
@@ -328,4 +311,11 @@ return [
     'waiting_for_approval' => 'Waiting For Approval',
     'rejected_approver' => 'Rejected - Approver',
 
+    // g
+    'status_req' => 'Status is required.',
+
+    'uploads' => 'Uploads',
+    'des' => 'Designation',
+    // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
+    'scope1and2and3_emission_intensity_report' => 'Scope 1 and Scope 2 and Scope 3 Emission Intensity Report',
 ];
