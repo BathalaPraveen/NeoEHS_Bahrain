@@ -1,11 +1,14 @@
 <?php
+
 namespace App\Models\Emergency\Masters;
+
 use Illuminate\Database\Eloquent\Model;
 use App\Scopes\TrashScope;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Facades\Log;
 use Exception;
+
 class Emer_equipmenttype_Master extends Model
 {
     use  HasFactory;
@@ -28,7 +31,7 @@ class Emer_equipmenttype_Master extends Model
     {
         $request = request();
         $query = $this->select('*')
-        ->where('status', 1);
+            ->where('status', 1);
         $org_total =  $query;
         $org_total_counts = $org_total->count();
         $data_count = $query;
@@ -91,7 +94,7 @@ class Emer_equipmenttype_Master extends Model
             return collect([]);
         }
     }
-     public function UniqueCheck($data)
+    public function UniqueCheck($data)
     {
         return $this->where('equipment_type',  $data)->get();
     }

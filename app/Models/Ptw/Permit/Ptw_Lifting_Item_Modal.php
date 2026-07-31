@@ -111,7 +111,7 @@ class Ptw_Lifting_Item_Modal extends Model
                     'pre_ptw_loc_id'    => decryptId($request->cont_location),
                     'pre_ptw_unit_id'   => decryptId($request->cont_unit),
                     'pre_ptw_dept_id'   => decryptId($request->cont_dept),
-                    'ptw_pre_project_id'=> decryptId($request->project_id),
+                    'ptw_pre_project_id' => decryptId($request->project_id),
 
                     'ptw_pre_report_datetime' => date('Y-m-d H:i:s'),
                     'ptw_pre_date'            => DBdateformat($request->ptw_date),
@@ -122,7 +122,7 @@ class Ptw_Lifting_Item_Modal extends Model
                 ];
                 $insertedItem = $this->create($itemInsertData);
                 $itemIdsByPrecaution[$precautionId] = $insertedItem->id;
-            }else{
+            } else {
                 $itemIdsByPrecaution = [];
             }
         }
@@ -173,7 +173,7 @@ class Ptw_Lifting_Item_Modal extends Model
                     $newItem = $this->create($data);
                     $itemIdsByPrecaution[$precautionId] = $newItem->id;
                 }
-            }else{
+            } else {
                 $itemIdsByPrecaution = [];
             }
         }

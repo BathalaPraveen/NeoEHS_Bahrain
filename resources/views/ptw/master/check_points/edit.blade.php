@@ -20,7 +20,9 @@
                             <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
                             <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
                             <li class="breadcrumb-item">{{ __('ptw.excavation_work_permit') }}</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/exc_checkpoints_list/list') }}">{{ __('ptw.check_points_list') }}</a></li>
+                            <li class="breadcrumb-item active"><a
+                                    href="{{ admin_url('ptw/exc_checkpoints_list/list') }}">{{ __('ptw.check_points_list') }}</a>
+                            </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.edit_check_points') }}</li>
                         </ol>
                     </nav>
@@ -254,15 +256,15 @@
 
                 $('#subcat-section').append(html);
                 $('.select2').select2();
-                $('#category').on('change', function () {
-                    $('input[name$="[text]"]').each(function () {
+                $('#category').on('change', function() {
+                    $('input[name$="[text]"]').each(function() {
                         $(this).valid();
                     });
                 });
 
                 addValidation(index);
 
-                $(`input[name="subcategorydata[${index}][text]"]`).on('keyup blur', function () {
+                $(`input[name="subcategorydata[${index}][text]"]`).on('keyup blur', function() {
                     $(this).valid();
                 });
             });
@@ -350,65 +352,64 @@
             });
         });
 
-        $(document).on('click', '.delete-subcat', function (e) {
-    e.preventDefault();
+        $(document).on('click', '.delete-subcat', function(e) {
+            e.preventDefault();
 
-    let row = $(this).closest('.subcat-box');
-    let hiddenInput = row.find('input[name$="[id]"]');
-    let subcategoryId = hiddenInput.length ? hiddenInput.val() : null;
-    let totalRows = $('.subcat-box').length;
+            let row = $(this).closest('.subcat-box');
+            let hiddenInput = row.find('input[name$="[id]"]');
+            let subcategoryId = hiddenInput.length ? hiddenInput.val() : null;
+            let totalRows = $('.subcat-box').length;
 
-    if (totalRows <= 1) {
-        Swal.fire({
-            title: "{{ __('ptw.swal_warning') }}",
-            text: "{{ __('ptw.swal_at_least_one_record') }}",
-            icon: "warning",
-            confirmButtonText: "{{ __('common.ok') }}"
-        });
-        return;
-    }
+            if (totalRows <= 1) {
+                Swal.fire({
+                    title: "{{ __('ptw.swal_warning') }}",
+                    text: "{{ __('ptw.swal_at_least_one_record') }}",
+                    icon: "warning",
+                    confirmButtonText: "{{ __('common.ok') }}"
+                });
+                return;
+            }
 
-    // If record exists in DB → confirm & ajax delete
-    if (subcategoryId) {
-        Swal.fire({
-            title: "{{ __('ptw.swal_are_you_sure') }}",
-            text: "{{ __('ptw.swal_delete_check_point') }}",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonText: "{{ __('common.yes') }}",
-            cancelButtonText: "{{ __('common.no') }}"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: "{{ admin_url('ptw/check_point/delete_one') }}",
-                    type: "POST",
-                    headers: {
-                        "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
-                    },
-                    data: {
-                        id: subcategoryId
-                    },
-                    success: function (response) {
-                        row.remove();
+            // If record exists in DB → confirm & ajax delete
+            if (subcategoryId) {
+                Swal.fire({
+                    title: "{{ __('ptw.swal_are_you_sure') }}",
+                    text: "{{ __('ptw.swal_delete_check_point') }}",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonText: "{{ __('common.yes') }}",
+                    cancelButtonText: "{{ __('common.no') }}"
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: "{{ admin_url('ptw/check_point/delete_one') }}",
+                            type: "POST",
+                            headers: {
+                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content")
+                            },
+                            data: {
+                                id: subcategoryId
+                            },
+                            success: function(response) {
+                                row.remove();
 
-                        Swal.fire({
-                            icon: "success",
-                            title: response.msg,
-                            toast: true,
-                            position: "top-end",
-                            timer: 3000,
-                            showConfirmButton: false
+                                Swal.fire({
+                                    icon: "success",
+                                    title: response.msg,
+                                    toast: true,
+                                    position: "top-end",
+                                    timer: 3000,
+                                    showConfirmButton: false
+                                });
+                            }
                         });
                     }
                 });
             }
+            // New row (not saved yet)
+            else {
+                row.remove();
+            }
         });
-    }
-    // New row (not saved yet)
-    else {
-        row.remove();
-    }
-});
-
     </script>
 @endpush

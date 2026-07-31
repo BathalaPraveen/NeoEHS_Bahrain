@@ -1,18 +1,18 @@
 @extends('admin.layouts.pdf-layout')
 @section('title', __('ptw.ptw_category_pdf'))
 @section('pdf')
-<div style="width:100%;">
-    <table class="table" style="width:100%;border: 0.5px solid;">
-        <thead>
-            <tr style="background-color: #f2f2f2;">
-                @foreach ($header as $key => $value)
-                <td style='padding: 7px;border: 0.5px solid;font-weight:bold;text-align:center;'>
-                    {{ $value }}
-                </td>
-                @endforeach
-            </tr>
-        </thead>
-        <tbody>
+    <div style="width:100%;">
+        <table class="table" style="width:100%;border: 0.5px solid;">
+            <thead>
+                <tr style="background-color: #f2f2f2;">
+                    @foreach ($header as $key => $value)
+                        <td style='padding: 7px;border: 0.5px solid;font-weight:bold;text-align:center;'>
+                            {{ $value }}
+                        </td>
+                    @endforeach
+                </tr>
+            </thead>
+            <tbody>
                 @php
                     $i = 1;
 
@@ -36,7 +36,7 @@
                     @endphp
                 @endforeach
             </tbody>
-    </table>
-    <br>
-</div>
+        </table>
+        <br>
+    </div>
 @stop

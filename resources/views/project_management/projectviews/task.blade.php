@@ -57,9 +57,11 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">{{__('project.project_management')}}</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('project_management/project/list') }}">{{__('project.project_list')}}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{__('project.project_ass_task')}}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('project.project_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('project_management/project/list') }}">{{ __('project.project_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('project.project_ass_task') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -75,7 +77,7 @@
                                     <div class="d-lg-flex align-items-center gap-3">
 
                                         <div class="position-relative">
-                                            <h5 class="card-title">{{__('project.project_ass_task')}}</h5>
+                                            <h5 class="card-title">{{ __('project.project_ass_task') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back
@@ -86,22 +88,23 @@
                                 <hr />
                                 <div class="col-12">
                                     <div class="card p-3">
-                                        <label for=""
-                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                            id="card-header-box">{{__('project.project_basic_det')}}</label>
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('project.project_basic_det') }}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <div class="table-responsive">
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{__('project.project_id')}}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('project.project_id') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $ProjectData->project_unique_id }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{__('common.reporter_name')}}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.reporter_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -109,13 +112,15 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.des_name') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.des_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($ProjectData->designation) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.created_date_time') }}</b></td>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.created_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($ProjectData->created_date_time) }}
@@ -161,22 +166,23 @@
                                         </div>
                                     </div>
                                     <div class="card p-3">
-                                        <label for=""
-                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                id="card-header-box">{{__('project.project_details')}}</label>
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                            id="card-header-box">{{ __('project.project_details') }}</label>
                                         <div class="card-body p-0">
                                             <div class="table-responsive table-bordered">
                                                 <div class="table-responsive">
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_name') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.dept_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $ProjectData->department_groups))) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.employee') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.employee') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -184,13 +190,15 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.start_date') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.start_date') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydateformat($ProjectData->sdate) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.end_date') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.end_date') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -198,7 +206,8 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{__('project.project_description')}}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('project.project_description') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;">
@@ -214,157 +223,171 @@
 
                                     </div>
                                     <form method="POST" id="event_data" enctype="multipart/form-data"
-                                    action="{{ admin_url('project_management/assigntask/submit') }}">
-                                    @csrf
-                                    <input type="hidden" name="project_id" value="{{ $ProjectData->project_id }}">
-                                    <input type="hidden" name="company" value="{{ $ProjectData->company_id }}">
-                                    <input type="hidden" name="location" value="{{ $ProjectData->location_id }}">
-                                    <input type="hidden" name="unit" value="{{ $ProjectData->plant_id }}">
-                                    <input type="hidden" name="department" value="{{ $ProjectData->department }}">
-                                    <input type="hidden" name="repoted_time"
-                                        value="{{ $ProjectData->created_date_time }}">
-                                    <div class="col-12">
-                                        <div class="card p-3">
-                                            <div class="btn-primary p-9 d-flex justify-content-between align-items-center">
-                                                 <label for=""
-                                                class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                id="card-header-box">{{__('project.task_det')}}</label>
+                                        action="{{ admin_url('project_management/assigntask/submit') }}">
+                                        @csrf
+                                        <input type="hidden" name="project_id" value="{{ $ProjectData->project_id }}">
+                                        <input type="hidden" name="company" value="{{ $ProjectData->company_id }}">
+                                        <input type="hidden" name="location" value="{{ $ProjectData->location_id }}">
+                                        <input type="hidden" name="unit" value="{{ $ProjectData->plant_id }}">
+                                        <input type="hidden" name="department" value="{{ $ProjectData->department }}">
+                                        <input type="hidden" name="repoted_time"
+                                            value="{{ $ProjectData->created_date_time }}">
+                                        <div class="col-12">
+                                            <div class="card p-3">
+                                                <div
+                                                    class="btn-primary p-9 d-flex justify-content-between align-items-center">
+                                                    <label for="" class="fw-bold p-2 btn-primary"
+                                                        style="font-size:18px;"
+                                                        id="card-header-box">{{ __('project.task_det') }}</label>
 
-                                                <span class="btn btn-xs btn-success addMore m-2">
-                                                    <i class="fa fa-plus-square"></i> {{ __('common.addmore') }}
-                                                </span>
-                                            </div>
+                                                    <span class="btn btn-xs btn-success addMore m-2">
+                                                        <i class="fa fa-plus-square"></i> {{ __('common.addmore') }}
+                                                    </span>
+                                                </div>
                                                 <div class="row g-3 rounded p-2" id="stock-section">
                                                     @if (!empty($taskData) && count($taskData) > 0)
-                                                    @foreach ($taskData as $index => $task)
-                                                    <div class="position-relative border p-3  rounded addmoreform1 task-box"
-                                                        data-id="{{ $task->task_id }}">
-                                                        <input type="hidden" name="task_id[{{ $index + 1 }}]"
-                                                            id="task_id" value="{{ $task->task_id }}">
-                                                        <button type="button"
-                                                            class="btn btn-sm btn-danger position-absolute delete-task10"
-                                                            style="top: 10px; right: 10px;">
-                                                            <i class="fa fa-trash "></i>
-                                                        </button>
-                                                        <div class="row task-row">
-                                                            <div class="col-md-3">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.title')}}</label>
-                                                                    <input type="text" name="title[{{ $index + 1 }}]"
-                                                                        id="title" class="form-control"
-                                                                        placeholder="Enter Title"
-                                                                        value="{{ $task->task_title }}">
+                                                        @foreach ($taskData as $index => $task)
+                                                            <div class="position-relative border p-3  rounded addmoreform1 task-box"
+                                                                data-id="{{ $task->task_id }}">
+                                                                <input type="hidden" name="task_id[{{ $index + 1 }}]"
+                                                                    id="task_id" value="{{ $task->task_id }}">
+                                                                <button type="button"
+                                                                    class="btn btn-sm btn-danger position-absolute delete-task10"
+                                                                    style="top: 10px; right: 10px;">
+                                                                    <i class="fa fa-trash "></i>
+                                                                </button>
+                                                                <div class="row task-row">
+                                                                    <div class="col-md-3">
+                                                                        <div class="form-group form-input">
+                                                                            <label
+                                                                                class="form-label require">{{ __('project.title') }}</label>
+                                                                            <input type="text"
+                                                                                name="title[{{ $index + 1 }}]"
+                                                                                id="title" class="form-control"
+                                                                                placeholder="Enter Title"
+                                                                                value="{{ $task->task_title }}">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3 mt">
+                                                                        <div class="form-group form-input">
+                                                                            <label
+                                                                                class="form-label require">{{ __('project.title_des') }}</label>
+                                                                            <input type="text"
+                                                                                name="task_details[{{ $index + 1 }}]"
+                                                                                id="task_details" class="form-control"
+                                                                                value="{{ $task->task_description }}">
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        <div class="form-group form-input">
+                                                                            <label
+                                                                                class="form-label require">{{ __('project.assto') }}</label>
+                                                                            <select
+                                                                                name="assigned_to[{{ $index + 1 }}]"
+                                                                                class="form-control select2 assigned_to"
+                                                                                style="width: 100%">
+                                                                                <option value="">
+                                                                                    {{ __('common.select_emp') }}</option>
+                                                                                @foreach ($allemployee as $key => $value)
+                                                                                    <option value="{{ $value->user_id }}"
+                                                                                        {{ $task->assigned_to == $value->user_id ? 'selected' : '' }}>
+                                                                                        {{ $value->emp_name }}
+                                                                                    </option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <span class="text-danger cont_company_error"
+                                                                                style="font-size: 12px;"></span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        <div class="form-group form-input">
+                                                                            <label
+                                                                                class="form-label require">{{ __('project.targetdate') }}</label>
+                                                                            <input type="date"
+                                                                                name="target_date[{{ $index + 1 }}]"
+                                                                                class="form-control target-date"
+                                                                                value="{{ $task->target_date }}">
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-md-3 mt">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.title_des')}}</label>
-                                                                    <input type="text"
-                                                                        name="task_details[{{ $index + 1 }}]"
-                                                                        id="task_details" class="form-control"
-                                                                        value="{{ $task->task_description }}">
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.assto')}}</label>
-                                                                    <select name="assigned_to[{{ $index + 1 }}]"
-                                                                        class="form-control select2 assigned_to"
-                                                                        style="width: 100%">
-                                                                        <option value="">{{ __('common.select_emp') }}</option>
-                                                                        @foreach ($allemployee as $key => $value)
-                                                                        <option value="{{ $value->user_id }}" {{ $task->
-                                                                            assigned_to == $value->user_id ? 'selected' : ''
-                                                                            }}>
-                                                                            {{ $value->emp_name }}
-                                                                        </option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                    <span class="text-danger cont_company_error"
-                                                                        style="font-size: 12px;"></span>
-                                                                </div>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.targetdate')}}</label>
-                                                                    <input type="date"
-                                                                        name="target_date[{{ $index + 1 }}]"
-                                                                        class="form-control target-date"
-                                                                        value="{{ $task->target_date }}">
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    @endforeach
+                                                        @endforeach
                                                     @else
-                                                    <div
-                                                        class="position-relative border p-3  rounded addmoreform1 task-box">
-                                                        <input type="hidden" name="task_id[1]" id="task_id" value="">
-                                                        <button type="button"
-                                                            class="btn btn-sm btn-danger position-absolute delete-task10"
-                                                            style="top: 10px; right: 10px;">
-                                                            <i class="fa fa-trash "></i>
-                                                        </button>
+                                                        <div
+                                                            class="position-relative border p-3  rounded addmoreform1 task-box">
+                                                            <input type="hidden" name="task_id[1]" id="task_id"
+                                                                value="">
+                                                            <button type="button"
+                                                                class="btn btn-sm btn-danger position-absolute delete-task10"
+                                                                style="top: 10px; right: 10px;">
+                                                                <i class="fa fa-trash "></i>
+                                                            </button>
 
-                                                        <div class="row task-row">
-                                                            <div class="col-md-3">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.title')}}</label>
-                                                                    <input type="text" name="title[1]" id="title"
-                                                                        class="form-control" placeholder="Enter Title">
+                                                            <div class="row task-row">
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group form-input">
+                                                                        <label
+                                                                            class="form-label require">{{ __('project.title') }}</label>
+                                                                        <input type="text" name="title[1]"
+                                                                            id="title" class="form-control"
+                                                                            placeholder="Enter Title">
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="col-md-3 mt">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.title_des')}}</label>
-                                                                    <input type="text" name="task_details[1]"
-                                                                        id="task_details" class="form-control"
-                                                                        placeholder="Enter Task Description">
+                                                                <div class="col-md-3 mt">
+                                                                    <div class="form-group form-input">
+                                                                        <label
+                                                                            class="form-label require">{{ __('project.title_des') }}</label>
+                                                                        <input type="text" name="task_details[1]"
+                                                                            id="task_details" class="form-control"
+                                                                            placeholder="Enter Task Description">
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.assto')}}</label>
-                                                                    <select name="assigned_to[1]"
-                                                                        class="form-control select2 assigned_to"
-                                                                        style="width: 100%">
-                                                                        <option value="">{{ __('common.select_emp') }}
-                                                                        </option>
-                                                                        @foreach ($allemployee as $key => $value)
-                                                                        <option value="{{ $value->user_id }}">
-                                                                            {{ $value->emp_name }}</option>
-                                                                        @endforeach
-                                                                    </select>
-                                                                    <span class="text-danger cont_company_error"
-                                                                        style="font-size: 12px;"></span>
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group form-input">
+                                                                        <label
+                                                                            class="form-label require">{{ __('project.assto') }}</label>
+                                                                        <select name="assigned_to[1]"
+                                                                            class="form-control select2 assigned_to"
+                                                                            style="width: 100%">
+                                                                            <option value="">
+                                                                                {{ __('common.select_emp') }}
+                                                                            </option>
+                                                                            @foreach ($allemployee as $key => $value)
+                                                                                <option value="{{ $value->user_id }}">
+                                                                                    {{ $value->emp_name }}</option>
+                                                                            @endforeach
+                                                                        </select>
+                                                                        <span class="text-danger cont_company_error"
+                                                                            style="font-size: 12px;"></span>
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="col-md-3">
-                                                                <div class="form-group form-input">
-                                                                    <label class="form-label require">{{__('project.targetdate')}}</label>
-                                                                    <input type="date" name="target_date[1]"
-                                                                        class="form-control target-date">
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group form-input">
+                                                                        <label
+                                                                            class="form-label require">{{ __('project.targetdate') }}</label>
+                                                                        <input type="date" name="target_date[1]"
+                                                                            class="form-control target-date">
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
                                                     @endif
                                                 </div>
                                             </div>
                                         </div>
                                         <hr>
-                                    </div>
-                                    <div class="submit-button" style="text-align:center;">
-                                        <x-button-submit class="submit"></x-button-submit>
-                                    </div>
-                                </form>
                                 </div>
+                                <div class="submit-button" style="text-align:center;">
+                                    <x-button-submit class="submit"></x-button-submit>
+                                </div>
+                                </form>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </div>
 @stop
 @push('script')
@@ -384,7 +407,7 @@
             });
 
             return isValid;
-        },);
+        }, );
         $(document).ready(function() {
             $(document).on('submit', '#event_data', function(e) {
                 e.preventDefault();
@@ -477,14 +500,14 @@
                                     <div class="col-md-3">
                                 <div class="form-group form-input">
                                     <label class="form-label require">
-                                       {{__('project.title')}} </label>
+                                       {{ __('project.title') }} </label>
                                     <input type="text" name="title[${rowCount}]" id='title'
                                         class="form-control" placeholder=" Enter Title">
                                 </div>
                             </div>
                             <div class="col-md-3 mt">
                                 <div class="form-group form-input">
-                                    <label class="form-label require">{{__('project.title_des')}}</label>
+                                    <label class="form-label require">{{ __('project.title_des') }}</label>
                                     <input type="text" name="task_details[${rowCount}]"
                                         id='task_details' class="form-control"
                                         placeholder=" Enter Task Description">
@@ -493,7 +516,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group form-input">
-                                    <label class="form-label require">{{__('project.assto')}}</label>
+                                    <label class="form-label require">{{ __('project.assto') }}</label>
                                     <select name="assigned_to[${rowCount}]"
                                         class="form-control select2 assigned_to"
                                         style="width: 100%">
@@ -509,7 +532,7 @@
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group form-input">
-                                    <label class="form-label require">{{__('project.targetdate')}}</label>
+                                    <label class="form-label require">{{ __('project.targetdate') }}</label>
                                     <input type="date" name="target_date[${rowCount}]"
                                         class="form-control target-date">
                                 </div>
@@ -607,12 +630,12 @@
                                         box.remove();
                                     } else {
                                         Swal.fire('Error',
-                                            '{{ __("project.swalerror") }}',
+                                            '{{ __('project.swalerror') }}',
                                             'error');
                                     }
                                 },
                                 error: function() {
-                                    Swal.fire('Error', '{{ __("project.netwerror") }}',
+                                    Swal.fire('Error', '{{ __('project.netwerror') }}',
                                         'error');
                                 }
                             });
@@ -624,8 +647,8 @@
             } else {
                 Swal.fire({
                     icon: 'warning',
-                    title: '{{ __("project.warning") }}',
-                    text: '{{ __("project.atleast_one_task_required") }}',
+                    title: '{{ __('project.warning') }}',
+                    text: '{{ __('project.atleast_one_task_required') }}',
                     confirmButtonColor: '#d33'
                 });
             }

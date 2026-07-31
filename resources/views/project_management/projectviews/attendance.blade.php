@@ -8,28 +8,34 @@
             padding: 8px;
             text-align: center;
         }
+
         #obs_assigner_target_date:disabled,
         #fk_obs_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
+
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
+
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
+
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
+
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
+
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
@@ -50,7 +56,7 @@
                     <div class="col-12">
                         <div class="card mb-2 p-2">
                             <div class="d-flex justify-content-between align-items-center">
-                                <h4>{{__('project.mark_att')}}</h4>
+                                <h4>{{ __('project.mark_att') }}</h4>
                                 <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
                             </div>
                         </div>
@@ -60,7 +66,8 @@
                                     <div class="col-12">
                                         <div class="card p-3">
                                             <div class="card-header m-0 "
-                                                style="background: #203669 !important;padding:10px;color:#ffffff;"><b>{{__('common.basic_detail')}}</b></div>
+                                                style="background: #203669 !important;padding:10px;color:#ffffff;">
+                                                <b>{{ __('common.basic_detail') }}</b></div>
                                             <div class="card-body p-0">
                                                 <div class="table-responsive">
                                                     <table class="table table-bordered"
@@ -132,7 +139,7 @@
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{Displaydateformat($MeetingData->sdate) }}
+                                                                    {{ Displaydateformat($MeetingData->sdate) }}
                                                                 </td>
                                                                 <td style="width: 20%; text-align: left;"><b>End Date</b>
                                                                 </td>

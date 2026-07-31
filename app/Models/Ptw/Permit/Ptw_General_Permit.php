@@ -245,65 +245,65 @@ class Ptw_General_Permit extends Model
         ];
     }
 
-   public function apilist()
-{
-    $query = DB::table('ptw_general_main_flow as h')->select(
+    public function apilist()
+    {
+        $query = DB::table('ptw_general_main_flow as h')->select(
 
-        'h.id',
-        'h.ptw_unique_id',
-        'h.ptw_date',
-        'h.ptw_report_datetime',
-        'h.ptw_review_datetime',
-        'h.ptw_approve_datetime',
-        'h.ptw_reporter_id',
-        'h.ptw_app_status',
-        'h.ptw_status',
-        'h.ptw_exact_location',
-        'h.ptw_shift',
-        'h.ptw_valid_from',
-        'h.ptw_valid_to',
+            'h.id',
+            'h.ptw_unique_id',
+            'h.ptw_date',
+            'h.ptw_report_datetime',
+            'h.ptw_review_datetime',
+            'h.ptw_approve_datetime',
+            'h.ptw_reporter_id',
+            'h.ptw_app_status',
+            'h.ptw_status',
+            'h.ptw_exact_location',
+            'h.ptw_shift',
+            'h.ptw_valid_from',
+            'h.ptw_valid_to',
 
-        DB::raw("
+            DB::raw("
             CASE WHEN comp.status = '0'
             THEN NULL
             ELSE comp.company_name
             END AS company_name
         "),
 
-        DB::raw("
+            DB::raw("
             CASE WHEN loc.status = '0'
             THEN NULL
             ELSE loc.location_name
             END AS location_name
         ")
-    );
+        );
 
-    $query->leftJoin(
-        'company_management as comp',
-        'comp.id',
-        '=',
-        'h.ptw_comp_id'
-    );
+        $query->leftJoin(
+            'company_management as comp',
+            'comp.id',
+            '=',
+            'h.ptw_comp_id'
+        );
 
-    $query->leftJoin(
-        'masters_location as loc',
-        'loc.id',
-        '=',
-        'h.ptw_loc_id'
-    );
+        $query->leftJoin(
+            'masters_location as loc',
+            'loc.id',
+            '=',
+            'h.ptw_loc_id'
+        );
 
-    $query->where('h.ptw_status', 1);
+        $query->where('h.ptw_status', 1);
 
-    $query->orderBy('h.id', 'DESC');
+        $query->orderBy('h.id', 'DESC');
 
-    $data = $query->get();
+        $data = $query->get();
 
-    return [
-        'status' => true,
-        'message' => 'General Permit List',
-        'data' => $data
-    ];
-}
+        return [
+            'status' => true,
+            'message' => 'General Permit List',
+            'data' => $data
+        ];
+    }
     public function store()
     {
         $request = request();

@@ -471,7 +471,7 @@ class Ptw_Height_Permit_Modal extends Model
             );
         }
 
-      
+
 
         $query->orderBy('h.id', 'DESC');
 

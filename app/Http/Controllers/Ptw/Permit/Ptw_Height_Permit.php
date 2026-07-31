@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -28,6 +30,7 @@ use App\Mail\PTW\Height\HeightStoreAndUpdateEmail;
 use App\Mail\PTW\Height\HeightReviewerApp;
 use App\Mail\PTW\Height\HeightApproverApp;
 use App\Mail\PTW\Height\HeightFinalApp;
+
 class Ptw_Height_Permit extends Controller
 {
     private $ptw_height_permit;

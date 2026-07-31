@@ -7,22 +7,27 @@
             background-color: #4b65fb;
             color: #ffffff;
         }
+
         .custom-add-btn:hover {
             background-color: #9ea3ea !important;
             color: #ffffff;
         }
+
         .card-dashbaord {
             box-shadow: 0 2px 6px 0 #6c757d, 0 2px 6px 0 #6c757d !important;
         }
+
         .countclass {
             font-size: 30px;
             /* color: black; */
         }
+
         .dashboard_metric_name {
             font-weight: bold;
             /* color: #fff; */
             text-transform: uppercase;
         }
+
         .maindash-widgets-icons {
             width: 60px;
             height: 60px;
@@ -34,6 +39,7 @@
             border-radius: 10px;
             font-size: 40px;
         }
+
         .maindash-widgets-icons {
             background-image: linear-gradient(to bottom right, red, yellow);
             color: white;
@@ -138,12 +144,13 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[0]['name']) ? $masterLink[0]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="general_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="general_total">
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
-                                                            class="text-success font-14" id="general_closer">0.00</span>%
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}
+                                                        <span class="text-success font-14" id="general_closer">0.00</span>%
                                                     </p>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
@@ -163,12 +170,14 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[1]['name']) ? $masterLink[1]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="hot_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="hot_total">
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
-                                                            class="text-success font-14" id="hot_closer">0.00</span>%
+                                                    <p class="text-success mt-1 mb-0 font-13">
+                                                        {{ __('common.cls_perc') }}<span class="text-success font-14"
+                                                            id="hot_closer">0.00</span>%
                                                     </p>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
@@ -188,12 +197,13 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[2]['name']) ? $masterLink[2]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="height_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="height_total">
                                                             {{ isset($masterLink[2]['count']) ? $masterLink[2]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
-                                                            class="text-success font-14" id="height_closer">0.00</span>%
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}
+                                                        <span class="text-success font-14" id="height_closer">0.00</span>%
                                                     </p>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
@@ -213,12 +223,14 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[3]['name']) ? $masterLink[3]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="lifting_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="lifting_total">
                                                             {{ isset($masterLink[3]['count']) ? $masterLink[3]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
-                                                            class="text-success font-14" id="lifting_closer">0.00</span>%
+                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}
+                                                        <span class="text-success font-14"
+                                                            id="lifting_closer">0.00</span>%
                                                     </p>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
@@ -238,12 +250,14 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[4]['name']) ? $masterLink[4]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="night_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="night_total">
                                                             {{ isset($masterLink[4]['count']) ? $masterLink[4]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
-                                                            class="text-success font-14" id="night_closer">0.00</span>%
+                                                    <p class="text-success mt-1 mb-0 font-13">
+                                                        {{ __('common.cls_perc') }}<span class="text-success font-14"
+                                                            id="night_closer">0.00</span>%
                                                     </p>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
@@ -263,12 +277,14 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[5]['name']) ? $masterLink[5]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="excavation_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="excavation_total">
                                                             {{ isset($masterLink[5]['count']) ? $masterLink[5]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }}<span
-                                                            class="text-success font-14" id="excavation_total">0.00</span>%
+                                                    <p class="text-success mt-1 mb-0 font-13">
+                                                        {{ __('common.cls_perc') }}<span class="text-success font-14"
+                                                            id="excavation_total">0.00</span>%
                                                     </p>
                                                 </div>
                                                 <div class="maindash-widgets-icons text-white"
@@ -427,6 +443,7 @@
             ExcavationStatusCount();
             NightStatusCount();
         });
+
         function GeneralDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/GeneralDisplayCardDashboard') }}";
@@ -457,6 +474,7 @@
                 }
             });
         }
+
         function HotDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/HotDisplayCardDashboard') }}";
@@ -486,6 +504,7 @@
                 }
             });
         }
+
         function HeightDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/HeightDisplayCardDashboard') }}";
@@ -515,6 +534,7 @@
                 }
             });
         }
+
         function LiftingDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/LiftingDisplayCardDashboard') }}";
@@ -544,6 +564,7 @@
                 }
             });
         }
+
         function NightDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/NightDisplayCardDashboard') }}";
@@ -573,6 +594,7 @@
                 }
             });
         }
+
         function ExcavationDisplayDashboardCount(company_id = "", location_id = "", unit_id = "", department_id = "",
             start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/ExcavationDisplayCardDashboard') }}";
@@ -603,7 +625,9 @@
             });
         }
         var generalMonthchart = null;
-        function DisplayGeneralPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayGeneralPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/GeneralPermitMonth') }}";
             $('#general_permit_month').html('');
             if (generalMonthchart) {
@@ -697,7 +721,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -733,7 +757,9 @@
             });
         }
         var generalstatuschart = null;
-        function GeneralStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function GeneralStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/GeneralStatusCount') }}";
             $('#general_permit_status').html("");
             if (generalstatuschart) {
@@ -863,7 +889,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
                     generalstatuschart.render();
@@ -877,7 +903,9 @@
             });
         }
         var hotMonthchart = null;
-        function DisplayHotPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayHotPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/HotPermitMonth') }}";
             $('#hot_permit_month').html('');
             if (hotMonthchart) {
@@ -971,7 +999,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -1007,7 +1035,9 @@
             });
         }
         var hotstatuschart = null;
-        function HotStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function HotStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/HotStatusCount') }}";
             $('#hot_permit_status').html("");
             if (hotstatuschart) {
@@ -1137,7 +1167,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
                     hotstatuschart.render();
@@ -1151,7 +1181,9 @@
             });
         }
         var heightMonthchart = null;
-        function DisplayHeightPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayHeightPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/HeightPermitMonth') }}";
             $('#height_permit_month').html('');
             if (heightMonthchart) {
@@ -1245,7 +1277,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -1281,7 +1313,9 @@
             });
         }
         var heightstatuschart = null;
-        function HeightStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function HeightStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/HeightStatusCount') }}";
             $('#height_permit_status').html("");
             if (heightstatuschart) {
@@ -1411,7 +1445,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
                     heightstatuschart.render();
@@ -1425,7 +1459,9 @@
             });
         }
         var liftingMonthchart = null;
-        function DisplayLiftingPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayLiftingPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/LiftingPermitMonth') }}";
             $('#lifting_permit_month').html('');
             if (liftingMonthchart) {
@@ -1519,7 +1555,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -1555,7 +1591,9 @@
             });
         }
         var liftingstatuschart = null;
-        function LiftingStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function LiftingStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/LiftingStatusCount') }}";
             $('#lifting_permit_status').html("");
             if (liftingstatuschart) {
@@ -1633,7 +1671,7 @@
                                         filename: "{{ __('ptw.lifting_permit_status_svg_file') }}"
                                     },
                                     png: {
-                                       filename: "{{ __('ptw.lifting_permit_status_png_file') }}"
+                                        filename: "{{ __('ptw.lifting_permit_status_png_file') }}"
                                     }
                                 }
                             },
@@ -1685,7 +1723,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
                     liftingstatuschart.render();
@@ -1699,7 +1737,9 @@
             });
         }
         var nightMonthchart = null;
-        function DisplayNightPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayNightPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/NightPermitMonth') }}";
             $('#night_permit_month').html('');
             if (nightMonthchart) {
@@ -1793,7 +1833,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -1829,7 +1869,9 @@
             });
         }
         var nightstatuschart = null;
-        function NightStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function NightStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/NightStatusCount') }}";
             $('#night_permit_status').html("");
             if (nightstatuschart) {
@@ -1959,7 +2001,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
                     nightstatuschart.render();
@@ -1973,7 +2015,9 @@
             });
         }
         var excavationMonthchart = null;
-        function DisplayExcavationPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayExcavationPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
+            start_date = "", end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/ExcavationPermitMonth') }}";
             $('#excavation_permit_month').html('');
             if (excavationMonthchart) {
@@ -2067,7 +2111,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -2103,7 +2147,9 @@
             });
         }
         var Excavationstatuschart = null;
-        function ExcavationStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function ExcavationStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('ptw/dashboard/ExcavationStatusCount') }}";
             $('#excavation_permit_status').html("");
             if (Excavationstatuschart) {
@@ -2240,7 +2286,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
                     Excavationstatuschart.render();
@@ -2261,7 +2307,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
+                        $('#location_id').empty().append(
+                            '<option value="">{{ __('ptw.select_location') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -2285,7 +2332,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
+                        $('#unit_id').empty().append(
+                            '<option value="">{{ __('ptw.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -2371,6 +2419,7 @@
             searchApplied = false;
         });
         let searchApplied = false;
+
         function cardRedirectUrl(url) {
             let form = $('<form>', {
                 method: 'POST',

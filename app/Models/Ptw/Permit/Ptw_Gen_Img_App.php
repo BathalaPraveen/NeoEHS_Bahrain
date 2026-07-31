@@ -44,7 +44,7 @@ class Ptw_Gen_Img_App extends Model
         'trash'       => 'NO',
     ];
 
-    public function storeRevAppDoc($logId,$ptw_id,$ptw_pre_assigner_id)
+    public function storeRevAppDoc($logId, $ptw_id, $ptw_pre_assigner_id)
     {
         $request = request();
 
@@ -89,7 +89,7 @@ class Ptw_Gen_Img_App extends Model
         return $doc->id;
     }
 
-    public function storeAppDoc($logId,$ptw_id,$ptw_pre_assigner_id)
+    public function storeAppDoc($logId, $ptw_id, $ptw_pre_assigner_id)
     {
         $request = request();
 
@@ -134,7 +134,7 @@ class Ptw_Gen_Img_App extends Model
         return $doc->id;
     }
 
-    public function storeFinalDoc($logId,$ptw_id,$ptw_pre_assigner_id)
+    public function storeFinalDoc($logId, $ptw_id, $ptw_pre_assigner_id)
     {
         $request = request();
 

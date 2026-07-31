@@ -41,26 +41,27 @@
 
         /* MODAL HEADER */
         /* .modal-header {
-            background-color: #2C4F82;
-            color: #fff;
-        } */
+                background-color: #2C4F82;
+                color: #fff;
+            } */
 
         /* CLOSE BUTTON */
         /* .btn-close-custom {
-            background: none;
-            border: none;
-            font-size: 20px;
-            color: #fff;
-        } */
+                background: none;
+                border: none;
+                font-size: 20px;
+                color: #fff;
+            } */
 
-      .modal-header {
+        .modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             background-color: #2C4F82;
             padding: 12px 16px;
         }
-       .btn-close-custom {
+
+        .btn-close-custom {
             border: 1px solid #ced4da;
             background: #fff;
             color: #333;
@@ -72,8 +73,9 @@
             text-align: center;
             cursor: pointer;
             margin-left: 10px;
-           /* gap from title */
+            /* gap from title */
         }
+
         .btn-close-custom:hover {
             background: #dc3545;
             color: #fff;
@@ -167,7 +169,9 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
-                           <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/night_work_permit_list') }}">{{ __('ptw.night_permit_list') }}</a></li>
+                            <li class="breadcrumb-item active"><a
+                                    href="{{ admin_url('ptw/night_work_permit_list') }}">{{ __('ptw.night_permit_list') }}</a>
+                            </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.edit_night_permit') }}</li>
                         </ol>
                     </nav>
@@ -193,22 +197,23 @@
                                     </div>
                                 </div>
                                 <hr />
-                                <form id="Night_Edit" novalidate method="POST"
-                                    action="{{ admin_url('ptw/night/update') }}" autocomplete="off"
-                                    enctype="multipart/form-data" novalidate>
+                                <form id="Night_Edit" novalidate method="POST" action="{{ admin_url('ptw/night/update') }}"
+                                    autocomplete="off" enctype="multipart/form-data" novalidate>
                                     @csrf
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
-                                        <input type="hidden" name="ptw_id" id="ptw_id" value="{{$ptw_night_main->id}}">
+                                        <input type="hidden" name="ptw_id" id="ptw_id"
+                                            value="{{ $ptw_night_main->id }}">
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.reporter_name') }}</label>
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
-                                            <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
 
                                         </div>
                                         <div class="col-md-4">
@@ -299,9 +304,11 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_specific_area') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_specific_area') }}</label>
                                                 <input type="text" name="specific_area" id='specific_area'
-                                                    class="form-control" placeholder="{{ __('ptw.placeholder_specific_area') }}"
+                                                    class="form-control"
+                                                    placeholder="{{ __('ptw.placeholder_specific_area') }}"
                                                     value = "{{ $ptw_night_main->ptw_exact_location }}">
                                                 <span class="text-danger specific_area_error"
                                                     style="font-size: 12px;"></span>
@@ -309,7 +316,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_approved_by') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_approved_by') }}</label>
                                                 <select name="approved_by[]" id="approved_by"
                                                     class="form-control select2" multiple style="width: 100%">
                                                 </select>
@@ -324,7 +332,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_date_of_permit') }}</label>
                                                 <input type="text" name ="ptw_date" id="ptw_date"
                                                     class="form-control"
                                                     value="{{ $ptw_night_main->ptw_date ? Displaydateformat($ptw_night_main->ptw_date) : '' }}">
@@ -335,7 +344,8 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label require">{{ __('ptw.label_valid_from') }}</label>
                                                 <input type="text" name ="fromtime" id="fromtime"
-                                                    class="form-control" value="{{ substr($ptw_night_main->ptw_valid_from, 0, 5) }}">
+                                                    class="form-control"
+                                                    value="{{ substr($ptw_night_main->ptw_valid_from, 0, 5) }}">
                                                 <span class="text-danger fromtime_error" style="font-size: 12px;"></span>
                                             </div>
                                         </div>
@@ -355,10 +365,12 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_name_of_safety_sup') }}</label>
-                                                <select name="safety_sup_id" id="safety_sup_id" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('ptw.select_safety_supervisor') }}</option>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_name_of_safety_sup') }}</label>
+                                                <select name="safety_sup_id" id="safety_sup_id"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('ptw.select_safety_supervisor') }}
+                                                    </option>
                                                     @foreach ($employeelist as $employee)
                                                         <option value="{{ encryptId($employee->user_id) }}"
                                                             @if ($ptw_night_main->ptw_safety_sup_id == $employee->user_id) selected @endif>
@@ -372,9 +384,10 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_electrician') }}</label>
-                                                <select name="electrician_id" id="electrician_id" class=" form-control select2"
-                                                    style="width: 100%">
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_electrician') }}</label>
+                                                <select name="electrician_id" id="electrician_id"
+                                                    class=" form-control select2" style="width: 100%">
                                                     <option value="">{{ __('ptw.select_electrician') }}</option>
                                                     @foreach ($employeelist as $employee)
                                                         <option value="{{ encryptId($employee->user_id) }}"
@@ -390,10 +403,12 @@
 
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_name_of_project_eng') }}</label>
-                                                <select name="project_eng_id" id="project_eng_id" class=" form-control select2"
-                                                    style="width: 100%">
-                                                    <option value="">{{ __('ptw.select_project_engineer') }}</option>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_name_of_project_eng') }}</label>
+                                                <select name="project_eng_id" id="project_eng_id"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('ptw.select_project_engineer') }}
+                                                    </option>
                                                     @foreach ($employeelist as $employee)
                                                         <option value="{{ encryptId($employee->user_id) }}"
                                                             @if ($ptw_night_main->ptw_project_eng_id == $employee->user_id) selected @endif>
@@ -409,50 +424,57 @@
                                         <div class="col-md-12 card">
                                             <div class="workerWrapper" id="workerWrapper">
 
-                                                @if($items->count() > 0)
+                                                @if ($items->count() > 0)
 
-                                                    @foreach($items as $index => $item)
-
+                                                    @foreach ($items as $index => $item)
                                                         <div class="row mt-3 workerDetailsRow">
 
-                                                            <input type="hidden" name="work[{{ $index }}][work_edit_id]" value="{{ $item->id }}">
+                                                            <input type="hidden"
+                                                                name="work[{{ $index }}][work_edit_id]"
+                                                                value="{{ $item->id }}">
 
                                                             <div class="col-md-12 d-flex justify-content-end mb-2">
                                                                 <span class="btn btn-sm btn-success addMoreWorker">
-                                                                    <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
+                                                                    <i class="fa fa-plus-square"></i>
+                                                                    {{ __('common.add_more') }}
                                                                 </span>
 
                                                                 <button type="button"
-                                                                        class="btn btn-sm btn-danger removeWorker ms-2">
+                                                                    class="btn btn-sm btn-danger removeWorker ms-2">
                                                                     <i class="fa fa-trash"></i>
                                                                 </button>
                                                             </div>
 
                                                             <div class="col-md-4">
-                                                                <label class="form-label require">{{ __('ptw.label_work_activity_night') }}</label>
-                                                                <textarea name="work[{{ $index }}][work_activity]"
-                                                                        class="form-control"
-                                                                        placeholder="{{ __('ptw.placeholder_work_activity') }}">{{ $item->ptw_work_activity }}</textarea>
+                                                                <label
+                                                                    class="form-label require">{{ __('ptw.label_work_activity_night') }}</label>
+                                                                <textarea name="work[{{ $index }}][work_activity]" class="form-control"
+                                                                    placeholder="{{ __('ptw.placeholder_work_activity') }}">{{ $item->ptw_work_activity }}</textarea>
                                                             </div>
 
                                                             <div class="col-md-2">
-                                                                <label class="form-label require">{{ __('ptw.label_skilled_workers') }}</label>
+                                                                <label
+                                                                    class="form-label require">{{ __('ptw.label_skilled_workers') }}</label>
                                                                 <input type="number"
                                                                     name="work[{{ $index }}][skilled_workers]"
                                                                     class="form-control"
-                                                                    value="{{ $item->ptw_skilled_workers }}" min="0">
+                                                                    value="{{ $item->ptw_skilled_workers }}"
+                                                                    min="0">
                                                             </div>
 
                                                             <div class="col-md-2">
-                                                                <label class="form-label require">{{ __('ptw.label_unskilled_workers') }}</label>
+                                                                <label
+                                                                    class="form-label require">{{ __('ptw.label_unskilled_workers') }}</label>
                                                                 <input type="number"
                                                                     name="work[{{ $index }}][unskilled_workers]"
                                                                     class="form-control"
-                                                                    value="{{ $item->ptw_unskilled_workers }}" min="0">
+                                                                    value="{{ $item->ptw_unskilled_workers }}"
+                                                                    min="0">
                                                             </div>
 
                                                             <div class="col-md-4">
-                                                                <label class="form-label require">{{ __('ptw.label_foreman_contractor_name') }}</label>
+                                                                <label
+                                                                    class="form-label require">{{ __('ptw.label_foreman_contractor_name') }}</label>
                                                                 <input type="text"
                                                                     name="work[{{ $index }}][foreman_name]"
                                                                     class="form-control"
@@ -461,46 +483,44 @@
 
                                                         </div>
                                                         <hr>
-
                                                     @endforeach
-
                                                 @else
-
                                                     {{-- If no records, show one empty row --}}
 
                                                     <div class="row mt-3 workerDetailsRow">
 
                                                         <div class="col-md-12 d-flex justify-content-end mb-2">
                                                             <span class="btn btn-sm btn-success addMoreWorker">
-                                                                <i class="fa fa-plus-square"></i> {{ __('common.add_more') }}
+                                                                <i class="fa fa-plus-square"></i>
+                                                                {{ __('common.add_more') }}
                                                             </span>
                                                         </div>
 
                                                         <div class="col-md-4">
-                                                            <label class="form-label require">{{ __('ptw.label_work_activity_night') }}</label>
-                                                            <textarea name="work[0][work_activity]"
-                                                                    class="form-control"
-                                                                    placeholder="{{ __('ptw.placeholder_work_activity') }}"></textarea>
+                                                            <label
+                                                                class="form-label require">{{ __('ptw.label_work_activity_night') }}</label>
+                                                            <textarea name="work[0][work_activity]" class="form-control"
+                                                                placeholder="{{ __('ptw.placeholder_work_activity') }}"></textarea>
                                                         </div>
 
                                                         <div class="col-md-2">
-                                                            <label class="form-label require">{{ __('ptw.label_skilled_workers') }}</label>
-                                                            <input type="number"
-                                                                name="work[0][skilled_workers]"
+                                                            <label
+                                                                class="form-label require">{{ __('ptw.label_skilled_workers') }}</label>
+                                                            <input type="number" name="work[0][skilled_workers]"
                                                                 class="form-control" min="0">
                                                         </div>
 
                                                         <div class="col-md-2">
-                                                            <label class="form-label require">{{ __('ptw.label_unskilled_workers') }}</label>
-                                                            <input type="number"
-                                                                name="work[0][unskilled_workers]"
+                                                            <label
+                                                                class="form-label require">{{ __('ptw.label_unskilled_workers') }}</label>
+                                                            <input type="number" name="work[0][unskilled_workers]"
                                                                 class="form-control" min="0">
                                                         </div>
 
                                                         <div class="col-md-4">
-                                                            <label class="form-label require">{{ __('ptw.label_foreman_contractor_name') }}</label>
-                                                            <input type="text"
-                                                                name="work[0][foreman_name]"
+                                                            <label
+                                                                class="form-label require">{{ __('ptw.label_foreman_contractor_name') }}</label>
+                                                            <input type="text" name="work[0][foreman_name]"
                                                                 class="form-control">
                                                         </div>
 
@@ -514,100 +534,95 @@
 
                                         <div class="col-sm-4 m-t-10">
                                             <div class="form-group">
-                                                <label class="form-label require">{{ __('ptw.label_sufficient_lighting') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_sufficient_lighting') }}</label>
                                                 <div class="radio-group">
                                                     <label class="radio-inline">
-                                                        <input type="radio"
-                                                            style="margin-right: 3px;"
-                                                            name="sufficient_lighting"
-                                                            value="1"
+                                                        <input type="radio" style="margin-right: 3px;"
+                                                            name="sufficient_lighting" value="1"
                                                             {{ $ptw_night_main->ptw_sufficient_lighting == '1' ? 'checked' : '' }}>
                                                         {{ __('common.yes') }}
                                                     </label>
 
                                                     <label class="radio-inline" style="margin-left: 10px;">
-                                                        <input type="radio"
-                                                            style="margin-right: 3px;"
-                                                            name="sufficient_lighting"
-                                                            value="2"
+                                                        <input type="radio" style="margin-right: 3px;"
+                                                            name="sufficient_lighting" value="2"
                                                             {{ $ptw_night_main->ptw_sufficient_lighting == '2' ? 'checked' : '' }}>
                                                         {{ __('common.no') }}
                                                     </label>
-                                                    <span class="text-danger sufficient_lighting_error" style="font-size: 12px;"></span>
+                                                    <span class="text-danger sufficient_lighting_error"
+                                                        style="font-size: 12px;"></span>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-sm-4 m-t-10">
                                             <div class="form-group">
-                                                <label class="form-label require">{{ __('ptw.label_area_cleaned') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_area_cleaned') }}</label>
                                                 <div class="radio-group">
                                                     <label class="radio-inline">
-                                                        <input type="radio"
-                                                            style="margin-right: 3px;"
-                                                            name="area_cleaned"
-                                                            value="1"
+                                                        <input type="radio" style="margin-right: 3px;"
+                                                            name="area_cleaned" value="1"
                                                             {{ $ptw_night_main->ptw_area_cleaned == '1' ? 'checked' : '' }}>
                                                         {{ __('common.yes') }}
                                                     </label>
 
                                                     <label class="radio-inline" style="margin-left: 10px;">
-                                                        <input type="radio"
-                                                            style="margin-right: 3px;"
-                                                            name="area_cleaned"
-                                                            value="2"
+                                                        <input type="radio" style="margin-right: 3px;"
+                                                            name="area_cleaned" value="2"
                                                             {{ $ptw_night_main->ptw_area_cleaned == '2' ? 'checked' : '' }}>
                                                         {{ __('common.no') }}
                                                     </label>
-                                                    <span class="text-danger area_cleaned_error" style="font-size: 12px;"></span>
+                                                    <span class="text-danger area_cleaned_error"
+                                                        style="font-size: 12px;"></span>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-sm-4 m-t-10">
                                             <div class="form-group">
-                                                <label class="form-label require">{{ __('ptw.label_emergency_vehicle') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_emergency_vehicle') }}</label>
                                                 <div class="radio-group">
                                                     <label class="radio-inline">
-                                                        <input type="radio"
-                                                            name="emergency_vehicle"
-                                                            id="emergency_vehicle_yes"
-                                                            value="1"
+                                                        <input type="radio" name="emergency_vehicle"
+                                                            id="emergency_vehicle_yes" value="1"
                                                             {{ $ptw_night_main->ptw_emergency_vehicle == '1' ? 'checked' : '' }}>
                                                         {{ __('common.yes') }}
                                                     </label>
 
                                                     <label class="radio-inline" style="margin-left: 10px;">
-                                                        <input type="radio"
-                                                            name="emergency_vehicle"
-                                                            id="emergency_vehicle_no"
-                                                            value="2"
+                                                        <input type="radio" name="emergency_vehicle"
+                                                            id="emergency_vehicle_no" value="2"
                                                             {{ $ptw_night_main->ptw_emergency_vehicle == '2' ? 'checked' : '' }}>
                                                         {{ __('common.no') }}
                                                     </label>
-                                                    <span class="text-danger emergency_vehicle_error" style="font-size: 12px;"></span>
+                                                    <span class="text-danger emergency_vehicle_error"
+                                                        style="font-size: 12px;"></span>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="col-sm-4 m-t-10" id="vehicle_number_field">
                                             <div class="form-group">
                                                 <label class="form-label require">{{ __('ptw.label_vehicle_no') }}</label>
-                                                <input type="text"
-                                                    name="vehicle_number"
-                                                    class="form-control" value="{{ $ptw_night_main->ptw_vehicle_number }}"
+                                                <input type="text" name="vehicle_number" class="form-control"
+                                                    value="{{ $ptw_night_main->ptw_vehicle_number }}"
                                                     placeholder="{{ __('ptw.placeholder_vehicle_number') }}">
                                             </div>
-                                            <span class="text-danger vehicle_number_error" style="font-size: 12px;"></span>
+                                            <span class="text-danger vehicle_number_error"
+                                                style="font-size: 12px;"></span>
                                         </div>
 
                                         <!-- Driver Contact -->
                                         <div class="col-sm-4 m-t-10" id="driver_contact_field">
                                             <div class="form-group">
-                                                <label class="form-label require">{{ __('ptw.label_emergency_driver_contact') }}</label>
-                                                <input type="text"
-                                                    name="driver_contact"
-                                                    class="form-control" value="{{ $ptw_night_main->ptw_driver_contact }}"
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_emergency_driver_contact') }}</label>
+                                                <input type="text" name="driver_contact" class="form-control"
+                                                    value="{{ $ptw_night_main->ptw_driver_contact }}"
                                                     placeholder="{{ __('ptw.placeholder_contact_number') }}">
                                             </div>
-                                            <span class="text-danger driver_contact_error" style="font-size: 12px;"></span>
+                                            <span class="text-danger driver_contact_error"
+                                                style="font-size: 12px;"></span>
                                         </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
@@ -616,10 +631,12 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('ptw.label_hira_number') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('ptw.label_hira_number') }}</label>
                                                 <select name="ptw_hira[]" id="ptw_hira" class="form-control select2"
                                                     multiple style="width: 100%">
-                                                    <option value="" disabled>{{ __('ptw.select_hira_number') }}</option>
+                                                    <option value="" disabled>{{ __('ptw.select_hira_number') }}
+                                                    </option>
                                                     @php
                                                         $selectedHira = explode(',', $ptw_night_main->ptw_hira);
                                                     @endphp
@@ -760,7 +777,7 @@
                                                                 value="{{ $doc->id }}">
 
                                                             <p class="mini-txt mt-1">
-                                                               {{ __('common.doc_limit') }}
+                                                                {{ __('common.doc_limit') }}
                                                             </p>
                                                         </div>
 
@@ -811,12 +828,12 @@
                                         <div class="col-12 mt-2 mb-3 text-center">
                                             <hr>
                                             <button type="button" id="submitBtn" class="btn btn-primary">
-                                              {{ __('common.submit') }}
+                                                {{ __('common.submit') }}
                                             </button>
-                                            @if($ptw_night_main->ptw_app_status == 0)
-                                            <button type="button" id="draftBtn" class="btn btn-info">
-                                                {{ __('common.draft') }}
-                                            </button>
+                                            @if ($ptw_night_main->ptw_app_status == 0)
+                                                <button type="button" id="draftBtn" class="btn btn-info">
+                                                    {{ __('common.draft') }}
+                                                </button>
                                             @endif
                                             <input type="hidden" name="action_type" id="action_type" value="1">
 
@@ -866,7 +883,7 @@
                 autoclose: true,
                 donetext: "{{ __('common.done') }}",
             });
-          $('#fromtime').on('change', function () {
+            $('#fromtime').on('change', function() {
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
 
@@ -884,7 +901,7 @@
                 }
             });
 
-            $('#totime').on('change', function () {
+            $('#totime').on('change', function() {
 
                 var from = $('#fromtime').val();
                 var to = $('#totime').val();
@@ -1035,18 +1052,14 @@
                     // ✅ OTHER FILE INPUTS
                     else if (element.attr('type') === 'file') {
                         error.appendTo(element.closest('.form-input'));
-                    }
-
-                    else if (element.closest('.workerDetailsRow').length) {
-                        error.insertAfter(element);   // ✅ Show below input
+                    } else if (element.closest('.workerDetailsRow').length) {
+                        error.insertAfter(element); // ✅ Show below input
                     }
 
                     // RADIO BUTTONS
                     else if (element.attr('type') === 'radio') {
                         error.appendTo(element.closest('.radio-group'));
-                    }
-
-                    else {
+                    } else {
                         error.insertAfter(element);
                     }
                 },
@@ -1079,7 +1092,7 @@
                 addWorkerValidation();
 
                 if ($('#Night_Edit').valid()) {
-                    $('#Night_Edit')[0].submit();   // ✅ IMPORTANT
+                    $('#Night_Edit')[0].submit(); // ✅ IMPORTANT
                 }
             });
 
@@ -1152,8 +1165,10 @@
                     }
 
                     var cont_company = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('ptw.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
 
                     if (cont_company) {
                         fetchLocations(cont_company, null);
@@ -1166,8 +1181,10 @@
                     }
 
                     var cont_location = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('ptw.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
 
                     if (cont_location) {
                         fetchUnits(cont_location, null);
@@ -1180,7 +1197,8 @@
                     }
 
                     var cont_unit = $(this).val();
-                    $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('ptw.select_department') }}</option>');
 
                     if (cont_unit) {
                         fetchDepartments(cont_unit, null);
@@ -1232,7 +1250,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_location').empty().append(
-                                    '<option value="">{{ __('ptw.select_location') }}</option>');
+                                    '<option value="">{{ __('ptw.select_location') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedLocationId) ?
                                         'selected' : '';
@@ -1243,11 +1262,13 @@
                                 $('#cont_location').val(preselectedLocationId);
                                 if (callback) callback();
                                 $('#cont_location').append(
-                                    '<option value="">{{ __('ptw.select_location') }}</option>');
+                                    '<option value="">{{ __('ptw.select_location') }}</option>'
+                                    );
                             }
                         });
                     } else {
-                        $('#cont_location').empty().append('<option value="">{{ __('ptw.select_location') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('ptw.select_location') }}</option>');
                     }
                 }
 
@@ -1260,7 +1281,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_unit').empty().append(
-                                    '<option value="">{{ __('ptw.select_unit') }}</option>');
+                                    '<option value="">{{ __('ptw.select_unit') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedUnitId) ?
                                         'selected' : '';
@@ -1272,7 +1294,8 @@
                             }
                         });
                     } else {
-                        $('#cont_unit').empty().append('<option value="">{{ __('ptw.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('ptw.select_unit') }}</option>');
                     }
                 }
 
@@ -1285,7 +1308,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_dept').empty().append(
-                                    '<option value="">{{ __('ptw.select_department') }}</option>');
+                                    '<option value="">{{ __('ptw.select_department') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id ==
                                         preselectedDepartmentId) ? 'selected' : '';
@@ -1297,7 +1321,8 @@
                             }
                         });
                     } else {
-                        $('#cont_dept').empty().append('<option value="">{{ __('ptw.select_department') }}</option>');
+                        $('#cont_dept').empty().append(
+                            '<option value="">{{ __('ptw.select_department') }}</option>');
                     }
                 }
             });
@@ -1515,26 +1540,28 @@
                             id: id
                         },
                         success: function(response) {
-                            Swal.fire("{{ __('ptw.swal_deleted') }}", response.msg, "success");
+                            Swal.fire("{{ __('ptw.swal_deleted') }}", response.msg,
+                            "success");
                             card.remove(); // ✅ remove only if more than one exists
                         },
                         error: function() {
-                            Swal.fire("{{ __('ptw.swal_error') }}", "{{ __('ptw.swal_unable_delete_document') }}", "error");
+                            Swal.fire("{{ __('ptw.swal_error') }}",
+                                "{{ __('ptw.swal_unable_delete_document') }}", "error");
                         }
                     });
                 }
             });
         });
 
-        $(document).ready(function () {
+        $(document).ready(function() {
 
-    // ✅ Get existing row count (important for edit mode)
-    let workerIndex = $('.workerDetailsRow').length;
+            // ✅ Get existing row count (important for edit mode)
+            let workerIndex = $('.workerDetailsRow').length;
 
-    /* ================= ADD MORE ================= */
-    $(document).on('click', '.addMoreWorker', function () {
+            /* ================= ADD MORE ================= */
+            $(document).on('click', '.addMoreWorker', function() {
 
-        let html = `
+                let html = `
         <div class="row mt-3 workerDetailsRow">
 
             <div class="col-md-12 d-flex justify-content-end mb-2 gap-2">
@@ -1580,29 +1607,29 @@
         <hr>
         `;
 
-        $('#workerWrapper').append(html);
-        workerIndex++;
-    });
+                $('#workerWrapper').append(html);
+                workerIndex++;
+            });
 
 
-    /* ================= REMOVE ================= */
-    $(document).on('click', '.removeWorker', function () {
+            /* ================= REMOVE ================= */
+            $(document).on('click', '.removeWorker', function() {
 
-        if ($('.workerDetailsRow').length <= 1) {
-            alert("{{ __('ptw.at_least_one_worker') }}");
-            return;
-        }
+                if ($('.workerDetailsRow').length <= 1) {
+                    alert("{{ __('ptw.at_least_one_worker') }}");
+                    return;
+                }
 
-        $(this).closest('.workerDetailsRow').next('hr').remove();
-        $(this).closest('.workerDetailsRow').remove();
-    });
+                $(this).closest('.workerDetailsRow').next('hr').remove();
+                $(this).closest('.workerDetailsRow').remove();
+            });
 
-});
+        });
 
 
         function addWorkerValidation() {
 
-            $('.workerDetailsRow').each(function () {
+            $('.workerDetailsRow').each(function() {
 
                 $(this).find('textarea[name*="[work_activity]"]').rules("add", {
                     required: true,

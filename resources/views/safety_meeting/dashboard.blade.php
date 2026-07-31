@@ -56,7 +56,8 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item " aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.meeting_dashboard') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">
+                                {{ __('safety_meeting.meeting_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -147,11 +148,13 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[0]['name']) ? $masterLink[0]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="meeting_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="meeting_total">
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('safety_meeting.closure_percentage') }} <span
+                                                    <p class="text-success mt-1 mb-0 font-13">
+                                                        {{ __('safety_meeting.closure_percentage') }} <span
                                                             class="text-success font-14" id="meeting_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -172,11 +175,13 @@
                                                         <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
                                                             {{ isset($masterLink[1]['name']) ? $masterLink[1]['name'] : '' }}
                                                         </p>
-                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="task_total">
+                                                        <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
+                                                            id="task_total">
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13">{{ __('safety_meeting.closure_percentage') }} <span
+                                                    <p class="text-success mt-1 mb-0 font-13">
+                                                        {{ __('safety_meeting.closure_percentage') }} <span
                                                             class="text-success font-14" id="task_closer">0.00</span>%
                                                     </p>
                                                 </div>
@@ -342,7 +347,8 @@
 
         var meetingCalendar = null;
 
-        function DisplayMeetingCalendar(company_id = "", location_id = "", unit_id = "", department_id = "",start_date = "", end_date = "") {
+        function DisplayMeetingCalendar(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+            "", end_date = "") {
 
             var url = "{{ admin_url('meeting/dashboard/MeetingCalendar') }}";
 
@@ -383,9 +389,9 @@
                             initialView: 'dayGridMonth',
                             direction: getCalendarDirection(),
                             locale: getCalendarLocale(),
-                            height: 'auto',          // 👈 KEY
-                            expandRows: true,        // fill available space
-                            contentHeight: 'auto',   // no internal scroll
+                            height: 'auto', // 👈 KEY
+                            expandRows: true, // fill available space
+                            contentHeight: 'auto', // no internal scroll
                             aspectRatio: 1.8,
                             headerToolbar: window.isRtl ? {
                                 left: '',
@@ -430,7 +436,9 @@
         }
 
         var meetingMonthchart = null;
-        function DisplayMeetingMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayMeetingMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
+            "", end_date = "") {
             var url = "{{ admin_url('meeting/dashboard/MeetingMonthCount') }}";
             $('#meeting_month').html('');
             if (meetingMonthchart) {
@@ -524,7 +532,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -562,7 +570,9 @@
         }
 
         var meetingstatuschart = null;
-        function MeetingStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function MeetingStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
 
             var url = "{{ admin_url('meeting/dashboard/MeetingStatusCount') }}";
 
@@ -683,7 +693,7 @@
                             '#f39c12', // Scheduled  (Orange)
                             '#3498db', // In Progress (Blue)
                             '#e74c3c', // Over Due    (Red)
-                            '#2ecc71'  // Completed   (Green)
+                            '#2ecc71' // Completed   (Green)
                         ]
                     });
 
@@ -702,7 +712,9 @@
         }
 
         var taskMonthchart = null;
-        function DisplayTaskMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date ="") {
+
+        function DisplayTaskMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
             var url = "{{ admin_url('meeting/dashboard/TaskMonthCount') }}";
             $('#task_month').html('');
             if (taskMonthchart) {
@@ -796,7 +808,7 @@
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
-                                    formatter: function (val) {
+                                    formatter: function(val) {
                                         return Number.isInteger(val) ? val : '';
                                     }
                                 }
@@ -834,7 +846,9 @@
         }
 
         var taskstatuschart = null;
-        function TaskStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
+
+        function TaskStatusCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "",
+            end_date = "") {
 
             var url = "{{ admin_url('meeting/dashboard/TaskStatusCount') }}";
 
@@ -964,7 +978,7 @@
                             '#2c3e50', // Permit Approved By Approver (green)
                             '#c0392b', // Permit Rejected By Approver (dark red)
                             '#8e44ad', // Reopen - Reviewer Not Reviewed (dark purple)
-                            '#d35400'  // Reopen - Approver Not Approved (dark orange)
+                            '#d35400' // Reopen - Approver Not Approved (dark orange)
                         ]
                     });
 
@@ -990,7 +1004,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#location_id').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -1014,7 +1029,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#unit_id').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -1096,6 +1112,7 @@
         });
 
         let searchApplied = false;
+
         function cardRedirectUrl(url) {
             let form = $('<form>', {
                 method: 'POST',
@@ -1142,25 +1159,25 @@
         $('.task_total').on('click', function() {
             cardRedirectUrl("{{ admin_url('meeting/task_list') }}");
         });
-        $(document).ready(function () {
+        $(document).ready(function() {
             $('.start_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
-            }).on('changeDate', function (e) {
-    
+            }).on('changeDate', function(e) {
+
                 $('.end_date').datepicker('setStartDate', e.date);
             });
-    
+
             $('.end_date').datepicker({
                 format: 'dd-mm-yyyy',
                 autoclose: true,
                 todayHighlight: true
-            }).on('changeDate', function (e) {
-    
+            }).on('changeDate', function(e) {
+
                 $('.start_date').datepicker('setEndDate', e.date);
             });
-    
+
         });
     </script>
 @endpush

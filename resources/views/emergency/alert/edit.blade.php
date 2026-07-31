@@ -118,7 +118,8 @@
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
-                                            <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
 
                                         </div>
                                         <div class="col-md-4">
@@ -204,10 +205,12 @@
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('emergency.disater_typ') }}</label>
                                                 <select name="disaster" id="disaster" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
+                                                    <option value="">{{ __('emergency.select_disast_typ') }}
+                                                    </option>
                                                     @foreach ($typ_disaster as $disaster)
                                                         <option value="{{ encryptId($disaster->id) }}"
                                                             @if ($EmergencyData->disaster_type_id == $disaster->id) selected @endif>
@@ -490,8 +493,10 @@
                 }
                 $('#cont_company').on('change', function() {
                     var cont_company = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $('#department').empty();
                     $('#employee').empty();
 
@@ -503,8 +508,10 @@
                 });
                 $('#cont_location').on('change', function() {
                     var cont_location = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $('#department').empty();
                     $('#employee').empty();
                     if (cont_location) {
@@ -515,7 +522,8 @@
                 });
                 $('#cont_unit').on('change', function() {
                     var cont_unit = $(this).val();
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $('#department').empty();
                     $('#employee').empty();
                     if (cont_unit) {
@@ -548,6 +556,7 @@
                         $(this).val(allEmpIds).trigger('change.select2');
                     }
                 });
+
                 function getEmployee(deptIds) {
                     if (!deptIds || deptIds.length === 0) {
                         $('#employee').empty();
@@ -558,7 +567,7 @@
                         type: 'GET',
                         url: "{{ route('emergency.alert.getmultemp') }}",
                         data: {
-                            'empIds[]': deptIds, 
+                            'empIds[]': deptIds,
                             _token: '{{ csrf_token() }}'
                         },
                         success: function(response) {
@@ -567,7 +576,8 @@
                             $employeeSelect.empty();
 
                             $.each(response.result, function(index, employee) {
-                                var isSelected = selectedEmployees.includes(employee.user_id.toString());
+                                var isSelected = selectedEmployees.includes(employee
+                                    .user_id.toString());
                                 $employeeSelect.append($('<option>', {
                                     value: employee.user_id,
                                     text: employee.emp_name,
@@ -575,7 +585,9 @@
                                 }));
                             });
                             if (response.result.length > 0) {
-                                $employeeSelect.append('<option value="all">{{ __('common.select_all_dept') }}</option>');
+                                $employeeSelect.append(
+                                    '<option value="all">{{ __('common.select_all_dept') }}</option>'
+                                    );
                             }
 
                             $employeeSelect.trigger('change.select2');
@@ -597,7 +609,8 @@
 
                                 var $department = $('#department').empty();
                                 $.each(data, function(index, dept) {
-                                    var isSelected = selectedDepartments.includes(dept.id.toString());
+                                    var isSelected = selectedDepartments.includes(dept
+                                        .id.toString());
                                     $department.append($('<option>', {
                                         value: dept.id,
                                         text: dept.name,
@@ -606,7 +619,9 @@
                                 });
 
                                 if (data.length > 0) {
-                                    $department.append('<option value="all">{{ __('common.select_all_emp') }}</option>');
+                                    $department.append(
+                                        '<option value="all">{{ __('common.select_all_emp') }}</option>'
+                                        );
                                 }
 
                                 $department.trigger('change');
@@ -629,7 +644,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_location').empty().append(
-                                    '<option value="">{{ __('common.select_loc') }}</option>');
+                                    '<option value="">{{ __('common.select_loc') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedLocationId) ?
                                         'selected' : '';
@@ -641,11 +657,13 @@
                                     'change');
                                 if (callback) callback();
                                 $('#cont_location').append(
-                                    '<option value="">{{ __('common.select_loc') }}</option>');
+                                    '<option value="">{{ __('common.select_loc') }}</option>'
+                                    );
                             }
                         });
                     } else {
-                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                     }
                 }
 
@@ -658,7 +676,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_unit').empty().append(
-                                    '<option value="">{{ __('common.select_unit') }}</option>');
+                                    '<option value="">{{ __('common.select_unit') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id == preselectedUnitId) ?
                                         'selected' : '';
@@ -670,7 +689,8 @@
                             }
                         });
                     } else {
-                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                     }
                 }
 
@@ -683,7 +703,8 @@
                             dataType: 'json',
                             success: function(data) {
                                 $('#cont_dept').empty().append(
-                                    '<option value="">{{ __('common.select_dept') }}</option>');
+                                    '<option value="">{{ __('common.select_dept') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
                                     var selected = (value.id ==
                                         preselectedDepartmentId) ? 'selected' : '';
@@ -695,7 +716,8 @@
                             }
                         });
                     } else {
-                        $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                        $('#cont_dept').empty().append(
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                     }
                 }
                 $(document).on('change', '#disaster', function() {

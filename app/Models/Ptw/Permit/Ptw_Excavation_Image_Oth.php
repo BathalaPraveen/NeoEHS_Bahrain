@@ -175,13 +175,12 @@ class Ptw_Excavation_Image_Oth extends Model
 
             // ✅ UPDATE
             $existing->update($fileData);
-
         } else {
 
             // ✅ INSERT
             $fileData += [
                 'fk_ptw_id'        => $ptw_id,
-                'ptw_pre_file_type'=> 2, // Work Location File
+                'ptw_pre_file_type' => 2, // Work Location File
                 'created_by'       => Auth::id(),
             ];
 
@@ -243,8 +242,7 @@ class Ptw_Excavation_Image_Oth extends Model
 
             /* =====================================
             CASE 2️⃣ INSERT NEW DOCUMENT
-            ===================================== */
-            else {
+            ===================================== */ else {
                 $doc = $this->create([
                     'fk_ptw_id'         => $ptw_id,
                     'ptw_pre_file_type' => 1, // Other docs

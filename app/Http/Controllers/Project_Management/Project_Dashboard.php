@@ -78,18 +78,27 @@ class Project_Dashboard extends Controller
             $end_date = $request->input('end_date');
 
             $ProjectStatus = $this->projects->getProjectCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
 
             $TaskStatus = $this->pro_task->getTaskCardStatus(
-                $company_id, $location_id, $unit_id, $department_id,$start_date,$end_date
+                $company_id,
+                $location_id,
+                $unit_id,
+                $department_id,
+                $start_date,
+                $end_date
             );
 
             return response()->json([
                 'ProjectStatus' => $ProjectStatus,
                 'TaskStatus'    => $TaskStatus
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json(['error' => __('common.something_went_wrong')], 500);
@@ -106,7 +115,7 @@ class Project_Dashboard extends Controller
             $end_date = $request->end_date;
 
             // Fetch DB data
-            $rows = $this->projects->getProjectByMonth($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+            $rows = $this->projects->getProjectByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month'); // important
 
             $categories = [];
@@ -147,13 +156,12 @@ class Project_Dashboard extends Controller
             $start_date      = $request->start_date;
             $end_date = $request->end_date;
 
-            $statusData = $this->projects->getProjectStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->projects->getProjectStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
             // dd($statusData);
 
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json(['error' => __('common.something_went_wrong')], 500);
@@ -171,7 +179,7 @@ class Project_Dashboard extends Controller
             $end_date = $request->end_date;
 
             $rows = $this->pro_task
-                ->getTaskByMonth($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date)
+                ->getTaskByMonth($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date)
                 ->keyBy('month');
 
             $categories = [];
@@ -210,12 +218,11 @@ class Project_Dashboard extends Controller
             $start_date      = $request->start_date;
             $end_date = $request->end_date;
 
-            $statusData = $this->pro_task->getTaskStatusCount($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
+            $statusData = $this->pro_task->getTaskStatusCount($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
 
             return response()->json([
                 'status_data' => $statusData
             ]);
-
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
@@ -233,11 +240,10 @@ class Project_Dashboard extends Controller
                 $request->unit_id,
                 $request->department_id,
                 $request->start_date,
-             $request->end_date
+                $request->end_date
             );
 
             return response()->json($events);
-
         } catch (\Exception $ex) {
             dd($ex);
             return response()->json([], 500);
@@ -351,7 +357,7 @@ class Project_Dashboard extends Controller
             ->map(function ($item) {
                 $item->month_name = Carbon::create()->month($item->month)->format('F');
                 return $item;
-        });
+            });
         $projects = DB::table(PROJECTS)
             ->select(
                 DB::raw('MONTH(created_at) as month'),
@@ -401,7 +407,7 @@ class Project_Dashboard extends Controller
             return ['status' => $status, 'value' => $count];
         })->values();
         $filteredProjects = DB::table(PROJECTS)
-            ->select('project_id','project_unique_id','sdate', 'edate', DB::raw('MONTH(created_at) as month'))
+            ->select('project_id', 'project_unique_id', 'sdate', 'edate', DB::raw('MONTH(created_at) as month'))
             ->where('status', '!=', 0)
             ->where('trash', '!=', 'YES')
             ->when($request->filled('company'), function ($q) use ($request) {
@@ -420,10 +426,10 @@ class Project_Dashboard extends Controller
 
         $calendarEvents = $filteredProjects->map(function ($project) {
             return [
-            'id' => encryptId($project->project_id),
-            'title' => $project->project_unique_id,
-            'start' => $project->sdate,
-            'end' => $project->edate,
+                'id' => encryptId($project->project_id),
+                'title' => $project->project_unique_id,
+                'start' => $project->sdate,
+                'end' => $project->edate,
             ];
         });
 

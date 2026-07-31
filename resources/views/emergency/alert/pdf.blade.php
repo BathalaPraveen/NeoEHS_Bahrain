@@ -172,36 +172,33 @@
                 <td class="label-cell" style="width:40%;">
                     {{ __('emergency.equ_typ') }}
                 </td>
-                <td class="label-cell"
-                    style="width:5%; text-align:center;">
+                <td class="label-cell" style="width:5%; text-align:center;">
                     :
                 </td>
                 <td class="label-cell" style="width:55%;">
                     {{ __('emergency.usg_steps') }}
                 </td>
             </tr>
-            @if(count($equipmentUsage) > 0)
-                @foreach($equipmentUsage as $equipmentGroup)
+            @if (count($equipmentUsage) > 0)
+                @foreach ($equipmentUsage as $equipmentGroup)
                     @php
                         $rowspan = 0;
-                        foreach($equipmentGroup as $item) {
+                        foreach ($equipmentGroup as $item) {
                             $rowspan += count(explode(',', $item->equipment_steps));
                         }
                         $firstRow = true;
                     @endphp
-                    @foreach($equipmentGroup as $item)
+                    @foreach ($equipmentGroup as $item)
                         @php
                             $steps = explode(',', $item->equipment_steps);
                         @endphp
-                        @foreach($steps as $step)
+                        @foreach ($steps as $step)
                             <tr>
-                                @if($firstRow)
-                                    <td rowspan="{{ $rowspan }}"
-                                        style="vertical-align:middle; font-weight:bold;">
+                                @if ($firstRow)
+                                    <td rowspan="{{ $rowspan }}" style="vertical-align:middle; font-weight:bold;">
                                         {{ $equipmentGroup[0]->equipment_type }}
                                     </td>
-                                    <td rowspan="{{ $rowspan }}"
-                                        style="vertical-align:middle; text-align:center;">
+                                    <td rowspan="{{ $rowspan }}" style="vertical-align:middle; text-align:center;">
                                         :
                                     </td>
                                     @php
@@ -229,8 +226,8 @@
                     {{ __('emergency.pro_steps') }}
                 </td>
             </tr>
-            @if(count($procedures) > 0)
-                @foreach($procedures as $procedure)
+            @if (count($procedures) > 0)
+                @foreach ($procedures as $procedure)
                     <tr>
                         <td>
                             {{ $procedure->procedures }}
@@ -254,18 +251,17 @@
             </tr>
             <tr>
                 <td class="label-cell" style="width:40%;">
-                     {{ __('emergency.emg_cont_name') }}
+                    {{ __('emergency.emg_cont_name') }}
                 </td>
-                <td class="label-cell"
-                    style="width:5%; text-align:center;">
+                <td class="label-cell" style="width:5%; text-align:center;">
                     :
                 </td>
                 <td class="label-cell" style="width:55%;">
                     {{ __('emergency.emg_cont_num') }}
                 </td>
             </tr>
-            @if(count($contacts) > 0)
-                @foreach($contacts as $contact)
+            @if (count($contacts) > 0)
+                @foreach ($contacts as $contact)
                     <tr>
                         <td>
                             {{ $contact->emp_name }}

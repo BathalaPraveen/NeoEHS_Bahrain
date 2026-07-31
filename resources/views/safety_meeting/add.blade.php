@@ -38,8 +38,11 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.add_meeting') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.add_meeting') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -77,7 +80,8 @@
                                                 <input type="text" readonly name="report_name" id='report_name'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
-                                            <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
 
                                         </div>
                                         <div class="col-md-4">
@@ -91,7 +95,8 @@
                                         </div>
                                         <div class="col-md-4">
                                             <div class="form-group form-input">
-                                                <label class="form-label">{{ __('safety_meeting.created_date_time') }}</label>
+                                                <label
+                                                    class="form-label">{{ __('safety_meeting.created_date_time') }}</label>
                                                 <input type="text" readonly name="reported_date" id='reported_date'
                                                     class="form-control"
                                                     value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -103,145 +108,137 @@
                                             <h5>{{ __('safety_meeting.operating_management_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label
-                                                                class="form-label require">{{ __('common.company_name') }}</label>
-                                                            <select name="cont_company" id="cont_company"
-                                                                class=" form-control select2" style="width: 100%">
-                                                                <option value="">{{ __('common.select_comp') }}
-                                                                </option>
-                                                                @foreach ($companyList as $company)
-                                                                    <option value="{{ encryptId($company->id) }}">
-                                                                        {{ $company->company_name }}</option>
-                                                                @endforeach
-                                                            </select>
-                                                            <span class="text-danger cont_company_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label
-                                                                class="form-label require">{{ __('common.loc_name') }}</label>
-                                                            <select name="cont_location" id="cont_location"
-                                                                class=" form-control select2" style="width: 100%">
-                                                                <option value="">{{ __('common.select_loc') }}
-                                                                </option>
-                                                            </select>
-                                                            <span class="text-danger cont_location_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label
-                                                                class="form-label require">{{ __('common.unit_name') }}</label>
-                                                            <select name="cont_unit" id="cont_unit"
-                                                                class=" form-control select2" style="width: 100%">
-                                                                <option value="">{{ __('common.select_unit') }}
-                                                                </option>
-                                                            </select>
-                                                            <span class="text-danger cont_unit_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label
-                                                                class="form-label require">{{ __('common.dept_name') }}</label>
-                                                            <select name="cont_dept" id="cont_dept"
-                                                                class=" form-control select2" style="width: 100%">
-                                                                <option value="">{{ __('common.select_dept') }}
-                                                                </option>
-                                                            </select>
-                                                            <span class="text-danger cont_dept_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div>
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.company_name') }}</label>
+                                                <select name="cont_company" id="cont_company" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_comp') }}
+                                                    </option>
+                                                    @foreach ($companyList as $company)
+                                                        <option value="{{ encryptId($company->id) }}">
+                                                            {{ $company->company_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                                <span class="text-danger cont_company_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                                <select name="cont_location" id="cont_location"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('common.select_loc') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger cont_location_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.unit_name') }}</label>
+                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_unit') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_dept') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_meeting.meeting_details') }}</h5>
                                         </div>
                                         <div class="col-md-4 mt-2">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('safety_meeting.meeting_title') }}</label>
-                                                            <input type="text" name="meeting_title" id='meeting_title'
-                                                                class="form-control" placeholder="{{ __('safety_meeting.meeting_title_placeholder') }}">
-                                                        </div>
-                                                    </div>
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.meeting_title') }}</label>
+                                                <input type="text" name="meeting_title" id='meeting_title'
+                                                    class="form-control"
+                                                    placeholder="{{ __('safety_meeting.meeting_title_placeholder') }}">
+                                            </div>
+                                        </div>
 
-                                                    <div class="col-md-4 mt-2">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('common.start_date') }}</label>
-                                                            <input type="date" name="start_date"
-                                                                class="form-control start_date">
-                                                        </div>
-                                                    </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.start_date') }}</label>
+                                                <input type="date" name="start_date" class="form-control start_date">
+                                            </div>
+                                        </div>
 
-                                                    <div class="col-md-4 mt-2">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('common.end_date') }}</label>
-                                                            <input type="date" name="end_date"
-                                                                class="form-control end_date">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-4 mt-2">
-                                                        <div class="form-group form-input clockpicker"
-                                                            data-autoclose="true">
-                                                            <label class="form-label require">{{ __('safety_meeting.start_time') }}</label>
-                                                            <input type="text" name="start_time" id="start_time"
-                                                                class="form-control">
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-4 mt-2">
-                                                        <div class="form-group form-input clockpicker"
-                                                            data-autoclose="true">
-                                                            <label class="form-label require">{{ __('safety_meeting.end_time') }}</label>
-                                                            <input type="text" name="end_time" id="end_time"
-                                                                class="form-control ">
-                                                        </div>
-                                                    </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.end_date') }}</label>
+                                                <input type="date" name="end_date" class="form-control end_date">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input clockpicker" data-autoclose="true">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.start_time') }}</label>
+                                                <input type="text" name="start_time" id="start_time"
+                                                    class="form-control">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input clockpicker" data-autoclose="true">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.end_time') }}</label>
+                                                <input type="text" name="end_time" id="end_time"
+                                                    class="form-control ">
+                                            </div>
+                                        </div>
 
-                                                    <div class="col-md-12">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('safety_meeting.meeting_agenda') }}</label>
-                                                            <textarea name="meet_agenda" id="meet_agenda"></textarea>
-                                                        </div>
-                                                    </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.meeting_agenda') }}</label>
+                                                <textarea name="meet_agenda" id="meet_agenda"></textarea>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_meeting.employee_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label
-                                                                class="form-label require">{{ __('common.dept_name') }}</label>
-                                                            <select name="department[]" id="department"
-                                                                class="form-control select2" multiple
-                                                                style="width: 100%">
-                                                                <option value="">{{ __('common.select_dept') }}
-                                                                </option>
-                                                            </select>
-                                                            <span class="text-danger department_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div>
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                <select name="department[]" id="department" class="form-control select2"
+                                                    multiple style="width: 100%">
+                                                    <option value="">{{ __('common.select_dept') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger department_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
 
-                                                    <div class="col-md-4">
-                                                        <div class="form-group form-input">
-                                                            <label class="form-label require">{{ __('safety_meeting.employee') }}</label>
-                                                            <select name="employee[]" id="employee"
-                                                                class="form-control select2" multiple
-                                                                style="width: 100%">
-                                                                <option value="">{{ __('common.select_emp') }}
-                                                                </option>
-                                                            </select>
-                                                            <span class="text-danger employee_error"
-                                                                style="font-size: 12px;"></span>
-                                                        </div>
-                                                    </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.employee') }}</label>
+                                                <select name="employee[]" id="employee" class="form-control select2"
+                                                    multiple style="width: 100%">
+                                                    <option value="">{{ __('common.select_emp') }}
+                                                    </option>
+                                                </select>
+                                                <span class="text-danger employee_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row card-bottom d-flex">
                                         <div class="col-12 mt-2 mb-3 text-center">
@@ -502,7 +499,8 @@
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                    $('#cont_location').empty().append(
+                        '<option value="">{{ __('common.select_loc') }}</option>');
                     $('#cont_location').trigger('change');
                 }
             });
@@ -528,7 +526,8 @@
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
                     $('#cont_unit').trigger('change');
                 }
             });
@@ -555,7 +554,8 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $('#cont_dept').trigger('change');
                 }
                 getmultidept(departmentId);

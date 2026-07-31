@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models\Project_Management;
+
 use Illuminate\Database\Eloquent\Model;
 use App\Scopes\TrashScope;
 use Illuminate\Support\Facades\DB;

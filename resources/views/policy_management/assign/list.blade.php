@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Assign List')
+@section('title', __('policy.assign_list'))
 @section('pageurl', admin_url('policy/assignpolicy'))
 @section('content')
     <style>
@@ -49,8 +49,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Policy Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Policy</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('policy.policy_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('policy.assign_policy') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -63,14 +63,14 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Assign Policy List</h5>
+                                        <h5 class="card-title">{{ __('policy.assign_policy_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
                                             <x-button-filter dataId="" class="search me-1"
                                                 href=""></x-button-filter>
                                             <x-button-add dataId="" class="add btn btn-primary"
-                                                href="{{ admin_url('policy/assignpolicy/add') }}">Add Assign Policy</x-button-add>
+                                                href="{{ admin_url('policy/assignpolicy/add') }}">{{ __('policy.assign_policy') }}</x-button-add>
                                         @endif
                                     </div>
                                 </div>
@@ -100,7 +100,7 @@
                                                 <div class="col-md-12">
                                                     <div class="row">
                                                         <div class="col-md-3 form-input">
-                                                            <label class="form-label">Company Name</label>
+                                                            <label class="form-label">{{ __('common.company_name') }}</label>
                                                             <select name="cont_company" id="cont_company"
                                                                 class=" form-control select2" style="width: 100%">
                                                                 <option value="">{{ __('common.select_comp') }}
@@ -152,8 +152,8 @@
                                             <thead class="thead-primary">
                                                 <tr>
                                                     <th>{{ __('common.sno') }}</th>
-                                                    <th>Policy Name</th>
-                                                    <th>Policy Type</th>
+                                                    <th>{{ __('policy.policy_name') }}</th>
+                                                    <th>{{ __('policy.policy_type') }}</th>
                                                     <th>{{ __('common.company_name') }}</th>
                                                     <th>{{ __('common.loc_name') }}</th>
                                                     <th>{{ __('common.unit_name') }}</th>
@@ -184,7 +184,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -197,7 +197,7 @@
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -209,7 +209,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -221,7 +221,7 @@
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -234,7 +234,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -247,7 +247,7 @@
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });

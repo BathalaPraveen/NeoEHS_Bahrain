@@ -625,10 +625,11 @@ class Project_Task_Model extends Model
             'task_pending_count' => $taskPending,
         ];
     }
-    public function getTaskByMonth($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null) {
+    public function getTaskByMonth($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
+    {
 
-    $query = DB::table(PRO_TAS)
-        ->where('status', 1);
+        $query = DB::table(PRO_TAS)
+            ->where('status', 1);
 
         if ($company_id) {
             $query->where('task_com_id', decryptId($company_id));

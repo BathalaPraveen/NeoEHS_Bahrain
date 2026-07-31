@@ -135,13 +135,15 @@
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('emergency.emg_alert_id') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('emergency.emg_alert_id') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ $EmergencyData->alert_unique_id }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.reporter_name') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -149,13 +151,15 @@
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_dis') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.reporter_dis') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getDesignationname($EmergencyData->reporter_designation_id) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.created_date_time') }}</b></td>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.created_date_time') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ Displaydatetimeformat($EmergencyData->created_date_time) }}
@@ -210,13 +214,15 @@
                                                     <table class="table " style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.dept_list') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.dept_list') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ implode(', ', array_map(fn($id) => getDepartment($id), explode(',', $EmergencyData->department_groups))) }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('administration.employee_list') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('administration.employee_list') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
@@ -231,7 +237,8 @@
                                                                 <td style="width: 25%; text-align: left;">
                                                                     {{ getEmgcyDisastername(isset($EmergencyData->disaster_type_id) ? $EmergencyData->disaster_type_id : '-') }}
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.description') }}</b>
+                                                                <td style="width: 20%; text-align: left;">
+                                                                    <b>{{ __('common.description') }}</b>
                                                                 </td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td colspan="4" style="width: 25%; text-align: left;">

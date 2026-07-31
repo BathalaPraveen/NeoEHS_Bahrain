@@ -91,11 +91,11 @@ class Meeting_Task_Model extends Model
         if (in_array($user_type, $TaskPermission['view_supadmin'])) {
             $query->where('s.status', '1');
         } elseif (in_array($user_type, $TaskPermission['view_ad'])) {
-            $query->where( 's.status', '1');
+            $query->where('s.status', '1');
             $query->where('s.task_comp_id', $user_clid);
         } elseif (in_array($user_type, $TaskPermission['approve'])) {
             $query->where('s.status', '1');
-        }else {
+        } else {
             $query->where('s.status', '1');
             $query->where('s.assigned_to', $userid);
         }
@@ -120,13 +120,13 @@ class Meeting_Task_Model extends Model
         }
 
         if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse( $request->start_date)
+            $startDate = Carbon::parse($request->start_date)
                 ->startOfDay()
                 ->format('Y-m-d H:i:s');
             $query->where('s.created_at', '>=', $startDate);
         }
         if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse( $request->end_date)
+            $endDate = Carbon::parse($request->end_date)
                 ->endOfDay()
                 ->format('Y-m-d H:i:s');
             $query->where('s.created_at', '<=', $endDate);
@@ -221,11 +221,11 @@ class Meeting_Task_Model extends Model
             ];
             if ($taskid) {
                 unset($insert_array['task_unique_id']);
-                $insert_array['updated_by']= Auth::id();
+                $insert_array['updated_by'] = Auth::id();
                 $this->where('task_id', $taskid)->update($insert_array);
                 $results[] = array_merge(['task_id' => $taskid, 'action' => 'updated'], $insert_array);
             } else {
-                $insert_array['created_by']= Auth::id();
+                $insert_array['created_by'] = Auth::id();
                 $newId = $this->insertGetId($insert_array);
                 $results[] = array_merge(['task_id' => $newId, 'action' => 'created'], $insert_array);
             }
@@ -352,11 +352,11 @@ class Meeting_Task_Model extends Model
             if (in_array($user_type, $TaskPermission['view_supadmin'])) {
                 $query->where('s.status', '1');
             } elseif (in_array($user_type, $TaskPermission['view_ad'])) {
-                $query->where( 's.status', '1');
+                $query->where('s.status', '1');
                 $query->where('s.task_comp_id', $user_clid);
             } elseif (in_array($user_type, $TaskPermission['approve'])) {
                 $query->where('s.status', '1');
-            }else {
+            } else {
                 $query->where('s.status', '1');
                 $query->where('s.assigned_to', $userid);
             }
@@ -381,16 +381,16 @@ class Meeting_Task_Model extends Model
             }
 
             if ($request->has('start_date') && !empty($request->start_date)) {
-                $startDate = Carbon::parse(  $request->start_date)->startOfDay()->format('Y-m-d H:i:s');
+                $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
                 $query->where('s.created_at', '>=', $startDate);
             }
             if ($request->has('end_date') && !empty($request->end_date)) {
-                $endDate = Carbon::parse(  $request->end_date)->endOfDay()->format('Y-m-d H:i:s');
+                $endDate = Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s');
                 $query->where('s.created_at', '<=', $endDate);
             }
             if ($request->has('start_date') && $request->has('end_date') && !empty($request->start_date) && !empty($request->end_date)) {
-                $startDate = Carbon::parse(  $request->start_date)->startOfDay()->format('Y-m-d H:i:s');
-                $endDate = Carbon::parse(  $request->end_date)->endOfDay()->format('Y-m-d H:i:s');
+                $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
+                $endDate = Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s');
                 $query->whereBetween('s.created_at', [$startDate, $endDate]);
             }
 
@@ -440,7 +440,7 @@ class Meeting_Task_Model extends Model
         }
     }
 
-      public function actstatusupdate()
+    public function actstatusupdate()
     {
         $request = request();
         $id = $request->task_id;
@@ -451,7 +451,7 @@ class Meeting_Task_Model extends Model
         ];
         return $this->where('task_id', $id)->update($status_log);
     }
- public function TaskAppRejStatus()
+    public function TaskAppRejStatus()
     {
         $request = request();
         $id = $request->task_id;
@@ -461,7 +461,6 @@ class Meeting_Task_Model extends Model
                 'task_assign_approve_desc' => $request->reason,
                 'updated_by' => Auth::id()
             ];
-
         } elseif ($request->reject == "Reject") {
             $approval_log = [
                 "task_status" => 7,
@@ -470,8 +469,8 @@ class Meeting_Task_Model extends Model
             ];
         }
         return $this->where('task_id', $id)->update($approval_log);
-       }
- public function Reassignupdate()
+    }
+    public function Reassignupdate()
     {
         $request = request();
         $user = Auth::user();
@@ -505,7 +504,7 @@ class Meeting_Task_Model extends Model
         return $results;
     }
 
-  public function cronststus($taskDetails)
+    public function cronststus($taskDetails)
     {
         $currentDate = Carbon::now();
         $taskid = $taskDetails['task_id'];
@@ -518,7 +517,7 @@ class Meeting_Task_Model extends Model
     }
 
 
-    public static function getMeetingCard($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null)
+    public static function getMeetingCard($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query();
         if (!empty($company_id)) {
@@ -569,12 +568,12 @@ class Meeting_Task_Model extends Model
     }
 
 
-    public function taskmonthwise( $company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function taskmonthwise($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->where(MEET_TASK . '.status', '!=', 0);
 
-         // Filters
+        // Filters
         if (!empty($company_id)) {
             $query->where(MEET_TASK . '.task_comp_id', decryptId($company_id));
         }
@@ -606,47 +605,47 @@ class Meeting_Task_Model extends Model
         return $query->select(
             DB::raw('MONTH(' . MEET_TASK . '.created_at) as month'),
             DB::raw('COUNT(*) as count')
-            )
+        )
             ->groupBy(DB::raw('MONTH(' . MEET_TASK . '.created_at)'))
             ->orderBy(DB::raw('MONTH(' . MEET_TASK . '.created_at)'))
             ->get();
     }
 
 
-    public function taskStatusCount($company_id = null, $location_id = null,$unit_id = null,$department_id = null,$start_date= null,$end_date= null)
+    public function taskStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
             ->where(MEET_TASK . '.status', 1);
 
-            // Filters
-            if (!empty($company_id)) {
-                $query->where(MEET_TASK . '.task_comp_id', decryptId($company_id));
-            }
+        // Filters
+        if (!empty($company_id)) {
+            $query->where(MEET_TASK . '.task_comp_id', decryptId($company_id));
+        }
 
-            if (!empty($location_id)) {
-                $query->where(MEET_TASK . '.task_spec_loc_id', decryptId($location_id));
-            }
-            if (!empty($unit_id)) {
-                $query->where(MEET_TASK . '.task_loc_id', decryptId($unit_id));
-            }
-            if (!empty($department_id)) {
-                $query->where(MEET_TASK . '.task_dept_id', decryptId($department_id));
-            }
-            if (!empty($start_date)) {
-                $startDate = Carbon::parse($start_date)
-                    ->startOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($location_id)) {
+            $query->where(MEET_TASK . '.task_spec_loc_id', decryptId($location_id));
+        }
+        if (!empty($unit_id)) {
+            $query->where(MEET_TASK . '.task_loc_id', decryptId($unit_id));
+        }
+        if (!empty($department_id)) {
+            $query->where(MEET_TASK . '.task_dept_id', decryptId($department_id));
+        }
+        if (!empty($start_date)) {
+            $startDate = Carbon::parse($start_date)
+                ->startOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(MEET_TASK . '.created_at', '>=', $startDate);
-            }
+            $query->where(MEET_TASK . '.created_at', '>=', $startDate);
+        }
 
-            if (!empty($end_date)) {
-                $endDate = Carbon::parse($end_date)
-                    ->endOfDay()
-                    ->format('Y-m-d H:i:s');
+        if (!empty($end_date)) {
+            $endDate = Carbon::parse($end_date)
+                ->endOfDay()
+                ->format('Y-m-d H:i:s');
 
-                $query->where(MEET_TASK . '.created_at', '<=', $endDate);
-            }
+            $query->where(MEET_TASK . '.created_at', '<=', $endDate);
+        }
         $results = $query
             ->select(
                 MEET_TASK . '.task_status',
@@ -657,39 +656,39 @@ class Meeting_Task_Model extends Model
             ->toArray();
 
         return [
-                [
-                    'status' => __('common.pending'),
-                    'count'  => $results[1] ?? 0,
-                ],
-                [
-                    'status' => __('common.irrelevant'),
-                    'count'  => $results[2] ?? 0,
-                ],
-                [
-                    'status' => __('safety_meeting.approved_closed'),
-                    'count'  => $results[3] ?? 0,
-                ],
-                [
-                    'status' => __('safety_meeting.ca_pending'),
-                    'count'  => $results[4] ?? 0,
-                ],
-                [
-                    'status' => __('common.waiting_for_approval'),
-                    'count'  => $results[5] ?? 0,
-                ],
-                [
-                    'status' => __('common.approved'),
-                    'count'  => $results[6] ?? 0,
-                ],
-                [
-                    'status' => __('common.rejected'),
-                    'count'  => $results[7] ?? 0,
-                ],
-                [
-                    'status' => __('safety_meeting.overdue'),
-                    'count'  => $results[8] ?? 0,
-                ],
-            ];
+            [
+                'status' => __('common.pending'),
+                'count'  => $results[1] ?? 0,
+            ],
+            [
+                'status' => __('common.irrelevant'),
+                'count'  => $results[2] ?? 0,
+            ],
+            [
+                'status' => __('safety_meeting.approved_closed'),
+                'count'  => $results[3] ?? 0,
+            ],
+            [
+                'status' => __('safety_meeting.ca_pending'),
+                'count'  => $results[4] ?? 0,
+            ],
+            [
+                'status' => __('common.waiting_for_approval'),
+                'count'  => $results[5] ?? 0,
+            ],
+            [
+                'status' => __('common.approved'),
+                'count'  => $results[6] ?? 0,
+            ],
+            [
+                'status' => __('common.rejected'),
+                'count'  => $results[7] ?? 0,
+            ],
+            [
+                'status' => __('safety_meeting.overdue'),
+                'count'  => $results[8] ?? 0,
+            ],
+        ];
     }
     protected static function booted()
     {

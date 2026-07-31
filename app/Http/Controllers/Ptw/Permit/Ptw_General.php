@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -28,6 +30,7 @@ use App\Mail\PTW\general\GeneralStoreAndUpdateEmail;
 use App\Mail\PTW\general\GeneralReviewerApp;
 use App\Mail\PTW\general\GeneralApproverApp;
 use App\Mail\PTW\general\GeneralFinalApp;
+
 class Ptw_General extends Controller
 {
     private $ptw_general_permit;

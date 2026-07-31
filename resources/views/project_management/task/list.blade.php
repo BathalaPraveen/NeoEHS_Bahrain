@@ -45,52 +45,59 @@
             filter: invert(1);
         }
     </style>
-<div class="main-content app-content">
-    <div class="container-fluid">
-        {{-- Breadcrumb --}}
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item">{{__('project.project_management')}}</li>
-                    <li class="breadcrumb-item active">{{__('project.task_list')}}</li>
-                </ol>
-            </nav>
-        </div>
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
-                    {{-- Header --}}
-                    <div class="card-header">
-                        <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">{{__('project.task_list')}}</h5>
-                            <div class="ms-auto">
-                                <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            {{-- Breadcrumb --}}
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item">{{ __('project.project_management') }}</li>
+                        <li class="breadcrumb-item active">{{ __('project.task_list') }}</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
+                        {{-- Header --}}
+                        <div class="card-header">
+                            <div class="d-lg-flex align-items-center gap-3">
+                                <h5 class="card-title">{{ __('project.task_list') }}</h5>
+                                <div class="ms-auto">
+                                    <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
-                    <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
-                    <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
-                    <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept" value="{{ $department }}">
-                    <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
-                    <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date" value="{{ $end_date }}">
-                    <input type="hidden" class="" name="task_status" id="task_status" value="{{ $selectedStatus }}">
-                    <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
-                        value="{{ $month }}">
-                    <div class="card-body">
-                        {{-- Search Filter --}}
-                        <div id="search" class="collapse">
-                            <form id="formsearch">
-                                <div class="row">
+                        <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit"
+                            value="{{ $unit }}">
+                        <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc"
+                            value="{{ $location }}">
+                        <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp"
+                            value="{{ $company }}">
+                        <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept"
+                            value="{{ $department }}">
+                        <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
+                            value="{{ $start_date }}">
+                        <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
+                            value="{{ $end_date }}">
+                        <input type="hidden" class="" name="task_status" id="task_status"
+                            value="{{ $selectedStatus }}">
+                        <input type="hidden" class="" name="dashboard_month" id="dashboard_month"
+                            value="{{ $month }}">
+                        <div class="card-body">
+                            {{-- Search Filter --}}
+                            <div id="search" class="collapse">
+                                <form id="formsearch">
+                                    <div class="row">
 
-                                    <div class="col-md-3 mb-3 form-input">
+                                        <div class="col-md-3 mb-3 form-input">
                                             <label for="cont_company"
                                                 class="form-label ">{{ __('common.company_name') }}</label>
-                                            <select name="cont_company" id="cont_company"
-                                                class=" form-control select2" style="width: 100%">
+                                            <select name="cont_company" id="cont_company" class=" form-control select2"
+                                                style="width: 100%">
                                                 <option value="">{{ __('common.select_comp') }}</option>
                                                 @foreach ($companyList as $company)
                                                     <option value="{{ encryptId($company->id) }}">
@@ -101,8 +108,8 @@
                                         <div class="col-md-3 mb-3 form-input">
                                             <label for="cont_location"
                                                 class="form-label ">{{ __('common.loc_name') }}</label>
-                                            <select name="cont_location" id="cont_location"
-                                                class=" form-control select2" style="width: 100%">
+                                            <select name="cont_location" id="cont_location" class=" form-control select2"
+                                                style="width: 100%">
                                                 <option value="">{{ __('common.select_loc') }}</option>
                                             </select>
                                         </div>
@@ -164,44 +171,44 @@
                                             </div>
                                         </div>
 
-                                    <div class="col-md-3 mt-3 d-flex gap-2">
-                                        <x-button-search />
-                                        <x-button-reset />
+                                        <div class="col-md-3 mt-3 d-flex gap-2">
+                                            <x-button-search />
+                                            <x-button-reset />
+                                        </div>
+
                                     </div>
+                                </form>
+                                <hr>
+                            </div>
 
-                                </div>
-                            </form>
-                            <hr>
-                        </div>
-
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>{{ __('common.sno') }}</th>
-                                        <th>{{__('project.project_id')}}</th>
-                                        <th>{{__('project.task_id')}}</th>
-                                        <th>{{ __('common.company_name') }}</th>
-                                        <th>{{ __('common.loc_name') }}</th>
-                                        <th>{{ __('common.unit_name') }}</th>
-                                        <th>{{ __('common.dept_name') }}</th>
-                                        <th>{{__('project.task_title')}}</th>
-                                        <th>{{__('project.ass_per')}}</th>
-                                        <th>{{__('project.targetdate')}}</th>
-                                        <th>{{ __('common.status') }}</th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody></tbody>
-                            </table>
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('project.project_id') }}</th>
+                                            <th>{{ __('project.task_id') }}</th>
+                                            <th>{{ __('common.company_name') }}</th>
+                                            <th>{{ __('common.loc_name') }}</th>
+                                            <th>{{ __('common.unit_name') }}</th>
+                                            <th>{{ __('common.dept_name') }}</th>
+                                            <th>{{ __('project.task_title') }}</th>
+                                            <th>{{ __('project.ass_per') }}</th>
+                                            <th>{{ __('project.targetdate') }}</th>
+                                            <th>{{ __('common.status') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 @stop
 @push('script')
     <script type="text/javascript">
@@ -228,7 +235,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -253,7 +261,8 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -524,7 +533,7 @@
             $(document).on('click', '#searchform', function() {
                 table.draw();
             });
-            $(document).on('click', '#resetform', function () {
+            $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#start_date').val('');
                 $('#end_date').val('');
@@ -534,12 +543,12 @@
                 }, 150);
             });
 
-            $(document).ready(function () {
+            $(document).ready(function() {
                 $('.start_date').datepicker({
                     format: 'dd-mm-yyyy',
                     autoclose: true,
                     todayHighlight: true
-                }).on('changeDate', function (e) {
+                }).on('changeDate', function(e) {
 
                     $('.end_date').datepicker('setStartDate', e.date);
                 });
@@ -548,7 +557,7 @@
                     format: 'dd-mm-yyyy',
                     autoclose: true,
                     todayHighlight: true
-                }).on('changeDate', function (e) {
+                }).on('changeDate', function(e) {
 
                     $('.start_date').datepicker('setEndDate', e.date);
                 });

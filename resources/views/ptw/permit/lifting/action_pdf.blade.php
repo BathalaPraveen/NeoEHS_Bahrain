@@ -81,7 +81,7 @@
     }
 
     .pdf-table th {
-        background-color: #000000; 
+        background-color: #000000;
         color: #ffffff;
         font-weight: bold;
         text-align: center;
@@ -142,7 +142,7 @@
     }
 
     .pdf-section-title td {
-        background-color: #000000; 
+        background-color: #000000;
         color: #ffffff;
         font-weight: bold;
         text-align: center;
@@ -431,7 +431,8 @@
                             @php
                                 $docPath = $ptw_lifting_img_work->ptw_pre_file_path ?? '';
                                 $docName =
-                                    $ptw_lifting_img_work->ptw_pre_filename ?? ($ptw_lifting_img_work->ptw_pre_file_name ?? '');
+                                    $ptw_lifting_img_work->ptw_pre_filename ??
+                                    ($ptw_lifting_img_work->ptw_pre_file_name ?? '');
                                 $docExt = strtolower(pathinfo($docName, PATHINFO_EXTENSION));
                                 $fullPath = $docPath ? public_path($docPath) : '';
                             @endphp

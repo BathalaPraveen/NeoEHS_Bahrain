@@ -1,5 +1,5 @@
 @extends('admin.layouts.pdf-layout')
-@section('title',__('ptw.hwp_pdf_title'))
+@section('title', __('ptw.hwp_pdf_title'))
 @section('pdf')
     <div style="width:100%;">
         <table class="table" style="width:100%;border: 0.5px solid;">
@@ -22,10 +22,10 @@
                             {{ $i }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
-                            {{  trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($value->precaution)))) }}
+                            {{ trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($value->precaution)))) }}
                         </td>
-                       <td style='padding: 7px;border: 0.5px solid'>
-                            {{Displaydateformat( $value->created_at) }}
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ Displaydateformat($value->created_at) }}
                         </td>
                     </tr>
                     @php

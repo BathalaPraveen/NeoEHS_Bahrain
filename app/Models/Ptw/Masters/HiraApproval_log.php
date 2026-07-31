@@ -122,7 +122,7 @@ class HiraApproval_log extends Model
             ->update(['trash' => 'YES']);
     }
 
-     protected static function booted()
+    protected static function booted()
     {
         static::addGlobalScope(new TrashScope(PTW_HIRA_LOG));
     }

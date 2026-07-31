@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models\safety_meeting;
+
 use Illuminate\Database\Eloquent\Model;
 use App\Scopes\TrashScope;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

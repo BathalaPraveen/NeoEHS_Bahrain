@@ -33,7 +33,8 @@
                             </li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.emg_contact_list') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('emergency.emg_contact_list') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -346,19 +347,19 @@
                 messages: {
 
                     emp_name: {
-                        required:"{{__('common.emp_name_req')}}"
+                        required: "{{ __('common.emp_name_req') }}"
                     },
 
                     contact_no: {
                         required: "{{ __('emergency.emg_contact_req') }}",
                         remote: "{{ __('emergency.emg_contact_exist') }}",
                         digits: "{{ __('common.only_no_allow') }}",
-                        minlength:"{{ __('common.cont_must_digit') }}",
-                        maxlength:"{{ __('common.cont_must_digit') }}"
+                        minlength: "{{ __('common.cont_must_digit') }}",
+                        maxlength: "{{ __('common.cont_must_digit') }}"
                     },
 
                     disaster_type: {
-                        required:"{{__('emergency.dis_typ_req')}}"
+                        required: "{{ __('emergency.dis_typ_req') }}"
                     }
                 },
 
@@ -433,12 +434,12 @@
                         required: "{{ __('emergency.emg_contact_req') }}",
                         remote: "{{ __('emergency.emg_contact_exist') }}",
                         digits: "{{ __('common.only_no_allow') }}",
-                        minlength:"{{ __('common.cont_must_digit') }}",
-                        maxlength:"{{ __('common.cont_must_digit') }}"
+                        minlength: "{{ __('common.cont_must_digit') }}",
+                        maxlength: "{{ __('common.cont_must_digit') }}"
                     },
 
                     edit_disaster_type: {
-                        required: "{{__('emergency.dis_typ_req')}}"
+                        required: "{{ __('emergency.dis_typ_req') }}"
                     }
                 },
 

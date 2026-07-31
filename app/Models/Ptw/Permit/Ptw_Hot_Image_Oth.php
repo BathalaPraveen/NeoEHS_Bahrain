@@ -149,7 +149,7 @@ class Ptw_Hot_Image_Oth extends Model
         $file = $request->file('work_loc_doc')[0];
         if (!$file->isValid()) return;
 
-        $fileName = Str::uuid().'.'.$file->getClientOriginalExtension();
+        $fileName = Str::uuid() . '.' . $file->getClientOriginalExtension();
         $path = storage_path('app/public/ptw/hot/work_location');
 
         File::ensureDirectoryExists($path);
@@ -160,83 +160,82 @@ class Ptw_Hot_Image_Oth extends Model
             'ptw_pre_file_type' => 2
         ])->update([
             'ptw_pre_filename' => $fileName,
-            'ptw_pre_file_path' => 'storage/ptw/hot/work_location/'.$fileName,
+            'ptw_pre_file_path' => 'storage/ptw/hot/work_location/' . $fileName,
             'updated_by' => Auth::id(),
         ]);
     }
 
     public function updateOtherDocs(int $ptw_id)
-{
-    $request = request();
+    {
+        $request = request();
 
-    if (!$request->file('other_doc')) {
-        return [];
-    }
-
-    $files = $request->file('other_doc');
-    $existingIds = $request->input('other_doc_id', []); // 👈 key line
-
-    $destinationPath = storage_path('app/public/ptw/hot/others');
-    File::ensureDirectoryExists($destinationPath);
-
-    $affectedIds = [];
-
-    foreach ($files as $index => $file) {
-
-        if (!$file || !$file->isValid()) {
-            continue;
+        if (!$request->file('other_doc')) {
+            return [];
         }
 
-        $fileName = Str::uuid() . '.' . $file->getClientOriginalExtension();
-        $fileExt  = $file->getClientOriginalExtension();
-        $fileSize = $file->getSize();
-        $fileType = $file->getClientMimeType();
+        $files = $request->file('other_doc');
+        $existingIds = $request->input('other_doc_id', []); // 👈 key line
 
-        $file->move($destinationPath, $fileName);
+        $destinationPath = storage_path('app/public/ptw/hot/others');
+        File::ensureDirectoryExists($destinationPath);
 
-        $filePath = 'storage/ptw/hot/others/' . $fileName;
+        $affectedIds = [];
 
-        /* =====================================
+        foreach ($files as $index => $file) {
+
+            if (!$file || !$file->isValid()) {
+                continue;
+            }
+
+            $fileName = Str::uuid() . '.' . $file->getClientOriginalExtension();
+            $fileExt  = $file->getClientOriginalExtension();
+            $fileSize = $file->getSize();
+            $fileType = $file->getClientMimeType();
+
+            $file->move($destinationPath, $fileName);
+
+            $filePath = 'storage/ptw/hot/others/' . $fileName;
+
+            /* =====================================
            CASE 1️⃣ UPDATE EXISTING DOCUMENT
         ===================================== */
-        if (isset($existingIds[$index]) && !empty($existingIds[$index])) {
+            if (isset($existingIds[$index]) && !empty($existingIds[$index])) {
 
-            $docId = $existingIds[$index];
+                $docId = $existingIds[$index];
 
-            $this->where('id', $docId)->update([
-                'ptw_pre_filename'  => $fileName,
-                'ptw_pre_file_path' => $filePath,
-                'ptw_pre_file_ext'  => $fileExt,
-                'ptw_pre_file_size' => $fileSize,
-                'ptw_pre_filetype'  => $fileType,
-                'updated_by'        => Auth::id(),
-                'updated_at'        => now(),
-            ]);
+                $this->where('id', $docId)->update([
+                    'ptw_pre_filename'  => $fileName,
+                    'ptw_pre_file_path' => $filePath,
+                    'ptw_pre_file_ext'  => $fileExt,
+                    'ptw_pre_file_size' => $fileSize,
+                    'ptw_pre_filetype'  => $fileType,
+                    'updated_by'        => Auth::id(),
+                    'updated_at'        => now(),
+                ]);
 
-            $affectedIds[] = $docId;
-        }
+                $affectedIds[] = $docId;
+            }
 
-        /* =====================================
+            /* =====================================
            CASE 2️⃣ INSERT NEW DOCUMENT
-        ===================================== */
-        else {
-            $doc = $this->create([
-                'fk_ptw_id'         => $ptw_id,
-                'ptw_pre_file_type' => 1, // Other docs
-                'ptw_pre_filename'  => $fileName,
-                'ptw_pre_file_path' => $filePath,
-                'ptw_pre_file_ext'  => $fileExt,
-                'ptw_pre_file_size' => $fileSize,
-                'ptw_pre_filetype'  => $fileType,
-                'created_by'        => Auth::id(),
-            ]);
+        ===================================== */ else {
+                $doc = $this->create([
+                    'fk_ptw_id'         => $ptw_id,
+                    'ptw_pre_file_type' => 1, // Other docs
+                    'ptw_pre_filename'  => $fileName,
+                    'ptw_pre_file_path' => $filePath,
+                    'ptw_pre_file_ext'  => $fileExt,
+                    'ptw_pre_file_size' => $fileSize,
+                    'ptw_pre_filetype'  => $fileType,
+                    'created_by'        => Auth::id(),
+                ]);
 
-            $affectedIds[] = $doc->id;
+                $affectedIds[] = $doc->id;
+            }
         }
-    }
 
-    return $affectedIds;
-}
+        return $affectedIds;
+    }
 
 
 

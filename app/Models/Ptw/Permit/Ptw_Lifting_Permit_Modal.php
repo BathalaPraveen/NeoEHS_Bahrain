@@ -461,7 +461,7 @@ class Ptw_Lifting_Permit_Modal extends Model
             );
         }
 
-      
+
         $query->orderBy('h.id', 'DESC');
 
         $data = $query->get();

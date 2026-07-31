@@ -112,10 +112,8 @@
                         <div class="mb-3">
                             <div class="form-group form-input">
                                 <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
-                                <select name="equipment_type_id[]" id="equipment_type_id"
-                                    class="form-control select2"
-                                    multiple
-                                    style="width:100%">
+                                <select name="equipment_type_id[]" id="equipment_type_id" class="form-control select2"
+                                    multiple style="width:100%">
 
                                     @foreach ($equipment_type as $equ)
                                         <option value="{{ encryptId($equ->id) }}">
@@ -166,11 +164,8 @@
                         <div class="mb-3">
                             <label class="form-label require">{{ __('emergency.equ_typ') }}</label>
 
-                            <select name="edit_equipment_type_id[]"
-                                id="edit_equipment_type_id"
-                                class="form-control select2"
-                                multiple
-                                style="width:100%">
+                            <select name="edit_equipment_type_id[]" id="edit_equipment_type_id"
+                                class="form-control select2" multiple style="width:100%">
 
                                 <option value="">{{ __('emergency.select_equ_typ') }}</option>
 
@@ -336,7 +331,7 @@
                         required: "{{ __('emergency.dis_typ_req') }}",
                     },
                     'equipment_type_id[]': {
-                        required:"{{ __('emergency.equ_typ_req') }}"
+                        required: "{{ __('emergency.equ_typ_req') }}"
                     }
                 },
 
@@ -384,7 +379,7 @@
                     },
 
                     'edit_equipment_type_id[]': {
-                        required:"{{ __('emergency.equ_typ_req') }}"
+                        required: "{{ __('emergency.equ_typ_req') }}"
                     }
                 },
 

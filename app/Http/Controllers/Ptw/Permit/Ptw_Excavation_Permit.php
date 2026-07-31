@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -29,6 +31,7 @@ use App\Mail\PTW\Excavation\ExcavationStoreAndUpdateEmail;
 use App\Mail\PTW\Excavation\ExcavationReviewerApp;
 use App\Mail\PTW\Excavation\ExcavationApproverApp;
 use App\Mail\PTW\Excavation\ExcavationFinalApp;
+
 class Ptw_Excavation_Permit extends Controller
 {
     private $ptw_excavation_permit;

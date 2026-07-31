@@ -1,63 +1,63 @@
 @extends('admin.layouts.layout')
-@section('title',__('emergency.pro_to_follow_list'))
+@section('title', __('emergency.pro_to_follow_list'))
 @section('pageurl', admin_url('emergency/proceduretofollow'))
 @section('content')
 
-<div class="main-content app-content">
-    <div class="container-fluid">
+    <div class="main-content app-content">
+        <div class="container-fluid">
 
-        {{-- Breadcrumb --}}
-        <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0 p-0">
-                    <li class="breadcrumb-item">
-                        <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
-                    </li>
-                    <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
-                    <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
-                    <li class="breadcrumb-item" aria-current="page">{{ __('emergency.pro_to_follow_list') }}</li>
-                </ol>
-            </nav>
-        </div>
+            {{-- Breadcrumb --}}
+            <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-0 p-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
+                        </li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('emergency.emg_manag') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('emergency.pro_to_follow_list') }}</li>
+                    </ol>
+                </nav>
+            </div>
 
-        <div class="row">
-            <div class="col-12">
-                <div class="card mainCard">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mainCard">
 
-                    {{-- Header --}}
-                    <div class="card-header">
-                        <div class="d-lg-flex align-items-center gap-3">
-                            <h5 class="card-title">{{ __('emergency.pro_to_follow_list') }}</h5>
-                            <div class="ms-auto">
-                                <x-button-add href="{{ admin_url('emergency/proceduretofollow/add') }}" dataId=""
-                                    class=""></x-button-add>
+                        {{-- Header --}}
+                        <div class="card-header">
+                            <div class="d-lg-flex align-items-center gap-3">
+                                <h5 class="card-title">{{ __('emergency.pro_to_follow_list') }}</h5>
+                                <div class="ms-auto">
+                                    <x-button-add href="{{ admin_url('emergency/proceduretofollow/add') }}" dataId=""
+                                        class=""></x-button-add>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="card-body">
-                        {{-- Table --}}
-                        <div class="table-responsive">
-                            <table id="datatable-list"
-                                class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
-                                <thead class="thead-primary">
-                                    <tr>
-                                        <th>{{ __('common.sno') }}</th>
-                                        <th>{{ __('emergency.disater_typ') }}</th>
-                                        <th>{{ __('emergency.pro_to_follow') }}</th>
-                                        <th>{{ __('common.created_date') }}</th>
-                                        <th>{{ __('common.action') }}</th>
-                                    </tr>
-                                </thead>
-                            </table>
-                        </div>
+                        <div class="card-body">
+                            {{-- Table --}}
+                            <div class="table-responsive">
+                                <table id="datatable-list"
+                                    class="table primary-table-bordered table-bordered table-striped display responsive nowrap w-100 mt-2 datatable-list">
+                                    <thead class="thead-primary">
+                                        <tr>
+                                            <th>{{ __('common.sno') }}</th>
+                                            <th>{{ __('emergency.disater_typ') }}</th>
+                                            <th>{{ __('emergency.pro_to_follow') }}</th>
+                                            <th>{{ __('common.created_date') }}</th>
+                                            <th>{{ __('common.action') }}</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
 
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
+        </div>
     </div>
-</div>
 @stop
 @push('script')
     <script type="text/javascript">

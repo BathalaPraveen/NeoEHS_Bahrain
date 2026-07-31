@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Add Assign Policy')
+@section('title', __('policy.add_assign_policy'))
 @section('pageurl', admin_url('policy/assignpolicy'))
 <style>
     .version-row .btn {
@@ -21,10 +21,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item" aria-current="page">Policy Management</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('policy.policy_management') }}</li>
                             <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('policy/assignpolicy') }}"
-                                    class="">Assign Policy List</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Assign Policy Add</li>
+                                    class="">{{ __('policy.assign_policy_list') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('policy.assign_policy_add') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -38,7 +38,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">Add Assign Policy</h5>
+                                            <h5 class="card-title">{{ __('policy.add_assign_policy') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('policy/assignpolicy') }}"></x-button-back>
@@ -61,7 +61,7 @@
                                                             value="{{ $user_id }}">
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Reported By</label>
+                                                                <label class="form-label">{{ __('policy.reported_by') }}</label>
                                                                 <input type="text" readonly name="DES_NAME"
                                                                     id='DES_NAME' class="form-control"
                                                                     value="{{ $username }}">
@@ -69,7 +69,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label">Reported Date & Time</label>
+                                                                <label class="form-label">{{ __('common.reported_date_time') }}</label>
                                                                 <input type="text" readonly name="reported_date"
                                                                     id='reported_date' class="form-control"
                                                                     value="{{ Displaydatetimeformat($currentDateTime) }}">
@@ -81,7 +81,7 @@
                                                     <div class="row g-3 border rounded m-2 my-1 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;"
-                                                            id="card-header-box">Operating Management Details</label>
+                                                            id="card-header-box">{{ __('common.operating_management_details') }}</label>
                                                         <div class="col-md-3">
                                                             <div class="form-group form-input">
                                                                 <label
@@ -144,14 +144,14 @@
                                                     <div class="row g-3 border rounded m-2 my-2 p-2 pb-4">
                                                         <label for="" class="fw-bold p-2 bg-primary"
                                                             style="color:white; font-size:18px;"
-                                                            id="card-header-box">Policy List Detail</label>
+                                                            id="card-header-box">{{ __('policy.policy_list_detail') }}</label>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Policy Category</label>
+                                                                <label class="form-label require">{{ __('policy.policy_category') }}</label>
                                                                 <select name="category" id="category"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Category</option>
+                                                                       {{ __('policy.select_category') }}</option>
                                                                     @foreach ($PolicyCat as $cat)
                                                                         <option value="{{ encryptId($cat->id) }}">
                                                                             {{ $cat->category }}</option>
@@ -163,11 +163,11 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Policy Type</label>
+                                                                <label class="form-label require">{{ __('policy.policy_type') }}</label>
                                                                 <select name="policy_type" id="policy_type"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Policy Type</option>
+                                                                        {{ __('policy.select_policy_type') }}</option>
                                                                 </select>
                                                                 <span class="text-danger policy_type_error"
                                                                     style="font-size: 12px;"></span>
@@ -175,11 +175,11 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <div class="form-group form-input">
-                                                                <label class="form-label require">Policy Name</label>
+                                                                <label class="form-label require">{{ __('policy.policy_name') }}</label>
                                                                 <select name="policyname" id="policyname"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        Select Policy Name</option>
+                                                                        {{ __('policy.select_policy_name') }}</option>
                                                                     @foreach ($PolicyName as $polname)
                                                                         <option value="{{ encryptId($polname->id) }}">
                                                                             {{ $polname->policy_name }}</option>
@@ -190,14 +190,14 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-md-4 form-input">
-                                                            <label class="form-label require">Start Date</label>
+                                                            <label class="form-label require">{{ __('common.start_date') }}</label>
                                                             <input type="text" name="start_date" id="start_date"
                                                                 class="form-control">
                                                             <span class="text-danger other_cert_start_date_error"
                                                                 style="font-size: 12px;"></span>
                                                         </div>
                                                         <div class="col-md-4 form-input">
-                                                            <label class="form-label require">End Date</label>
+                                                            <label class="form-label require">{{ __('common.end_date') }}</label>
                                                             <input type="text" name="end_date" id="end_date"
                                                                 class="form-control">
                                                             <span class="text-danger other_cert_end_date_error"
@@ -207,8 +207,7 @@
                                                 </div>
                                                 <div class="row g-3 border rounded m-2 my-2 p-2 pb-4">
                                                     <label for="" class="fw-bold p-2 bg-primary"
-                                                        style="color:white; font-size:18px;" id="card-header-box">Employee
-                                                        Details</label>
+                                                        style="color:white; font-size:18px;" id="card-header-box">{{ __('common.employee_details') }}</label>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
                                                             <label
@@ -224,10 +223,10 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label require">Employee</label>
+                                                            <label class="form-label require">{{ __('common.employee') }}</label>
                                                             <select name="employee[]" id="employee"
                                                                 class="form-control select2" multiple style="width: 100%">
-                                                                <option value="">{{ __('Select Employee Name') }}
+                                                                <option value="">{{ __('common.select_emp') }}
                                                                 </option>
                                                             </select>
                                                             <span class="text-danger employee_error"
@@ -278,7 +277,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_location').empty().append(
-                            '<option value="">Select Location</option>');
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value
                                 .id + '">' + value
@@ -287,11 +286,11 @@
                         $('#cont_location').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __('policy.error_fetch_locations') }}');
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -304,7 +303,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_unit').empty().append(
-                            '<option value="">Select Unit</option>');
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id +
                                 '">' + value
@@ -313,11 +312,11 @@
                         $('#cont_unit').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __('policy.error_fetch_unit') }}');
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -330,7 +329,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id +
                                 '">' +
@@ -340,15 +339,15 @@
                         $('#cont_dept').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __('policy.error_fetch_department') }}');
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
             getmultidept(departmentId)
-            $('#employee').empty().append('<option value="">Select Employee</option>');
+            $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
         });
         $('#department').on('change', function() {
             var selected = $(this).val();
@@ -373,11 +372,11 @@
                         }
                     },
                     error: function() {
-                        alert('Error fetching departments. Please try again.');
+                        alert('{{ __('policy.error_fetch_departments') }}');
                     }
                 });
             } else {
-                $('#department').empty().append('<option value="">Select Department</option>');
+                $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 selectedDeptIds = [];
                 getEmployee([]);
             }
@@ -416,7 +415,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#policy_type').empty().append(
-                            '<option value="">Select Policy Type</option>');
+                            '<option value="">{{ __('policy.select_policy_type') }}</option>');
                         $.each(data, function(key, value) {
                             $('#policy_type').append('<option value="' + value.id + '">' +
                                 value
@@ -425,11 +424,11 @@
                         $('#policy_type').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching Policy Type. Please try again.');
+                        alert('{{ __('policy.error_fetch_policy_type') }}');
                     }
                 });
             } else {
-                $('#policy_type').empty().append('<option value="">Select Policy Type</option>');
+                $('#policy_type').empty().append('<option value="">{{ __('policy.select_policy_type') }}</option>');
                 $('#policy_type').trigger('change.');
             }
         });
@@ -473,39 +472,39 @@
                         required: true
                     },
                 },
-                messages: {
+               messages: {
                     cont_company: {
-                        required: "Company Name is required",
+                        required: "{{ __('common.company_name_required') }}",
                     },
                     cont_location: {
-                        required: "Location Name is required",
+                        required: "{{ __('common.location_name_required') }}",
                     },
                     cont_unit: {
-                        required: "Unit Name is required",
+                        required: "{{ __('common.unit_name_required') }}",
                     },
                     cont_dept: {
-                        required: "Location Name is required",
+                        required: "{{ __('common.department_name_required') }}",
                     },
                     category: {
-                        required: "Policy Category is required",
+                        required: "{{ __('policy.policy_category_required') }}",
                     },
                     policy_type: {
-                        required: "Policy Type is required",
+                        required: "{{ __('policy.policy_type_required') }}",
                     },
                     start_date: {
-                        required: "Start Date is required",
+                        required: "{{ __('common.start_date_required') }}",
                     },
                     end_date: {
-                        required: "End Date is required",
+                        required: "{{ __('common.end_date_required') }}",
                     },
                     policyname: {
-                        required: "Policy Name is required",
+                        required: "{{ __('policy.policy_name_required') }}",
                     },
                     "employee[]": {
-                        required: "Employee is required"
+                        required: "{{ __('common.employee_required') }}"
                     },
                     "department[]": {
-                        required: "Department is required"
+                        required: "{{ __('common.department_required') }}"
                     },
                 },
                 errorElement: 'span',
@@ -540,14 +539,14 @@
     }
 
     Swal.fire({
-        title: 'Are you sure?',
-        text: "Do you want to submit?",
+        title: '{{ __('common.are_you_sure') }}',
+        text: '{{ __('policy.submit_confirm_message') }}',
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#0cac1a',
         cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No'
+        confirmButtonText: '{{ __('common.yes') }}',
+        cancelButtonText: '{{ __('common.no') }}'
     }).then((result) => {
 
         if (result.isConfirmed) {

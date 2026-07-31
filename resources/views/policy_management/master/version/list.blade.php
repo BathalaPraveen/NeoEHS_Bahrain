@@ -22,9 +22,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                             <li class="breadcrumb-item" aria-current="page">Policy Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Version</li>
+                             <li class="breadcrumb-item" aria-current="page">{{ __('policy.policy_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('commmon.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('policy.version') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -37,7 +37,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Version</h5>
+                                        <h5 class="card-title">{{ __('policy.version') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         @if (CheckUserPermission('add'))
@@ -54,7 +54,7 @@
                                     <thead class="thead-primary">
                                         <tr>
                                             <th>{{ __('common.sno') }}</th>
-                                            <th>Version</th>
+                                            <th>{{ __('policy.version') }}</th>
                                             <th>{{ __('common.created_date') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -73,7 +73,7 @@
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Add Version</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('policy.add_version') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -81,9 +81,9 @@
                         @csrf
                         <div class="mb-3">
                             <div class="form-group form-input mb-2">
-                                <label class="form-label require">Version</label>
+                                <label class="form-label require">{{ __('policy.version') }}</label>
                                 <input type="text" name="version" id="version" class="form-control"
-                                    placeholder="Enter The Version">
+                                    placeholder="{{ __('policy.version') }}">
                             </div>
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -99,7 +99,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-white">
                 <div class="modal-header bg-primary">
-                    <h5 class="modal-title" id="addLabel">Edit Version</h5>
+                    <h5 class="modal-title" id="addLabel">{{ __('policy.edit_version') }}</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -107,7 +107,7 @@
                         @csrf
                         <input type="hidden" name="edit_id" id="edit_id">
                         <div class="mb-2">
-                            <label class="form-label require">Version</label>
+                            <label class="form-label require">{{ __('policy.version') }}</label>
                             <input type="text" name="edit_version" id="edit_version" class="form-control">
                         </div>
                         <div class="submit-button" style="text-align: center;">
@@ -243,7 +243,7 @@
                     table.draw();
                 }, 150);
             });
-      
+
         });
         $(document).ready(function() {
             function validateForms(formId) {
@@ -287,20 +287,20 @@
 ,
                         },
                     },
-                    messages: {
+                  messages: {
                         version: {
-                            required: "Version  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Version already exists"
+                            required: "{{ __('policy.version_required') }}",
+                            minlength: "{{ __('policy.min_3_characters') }}",
+                            maxlength: "{{ __('policy.max_100_characters') }}",
+                            pattern: "{{ __('policy.first_three_alphanumeric') }}",
+                            remote: "{{ __('policy.version_exists') }}"
                         },
                         edit_version: {
-                            required: "Version  is required",
-                            minlength: "Minimum 3 characters required",
-                            maxlength: "Maximum 100 characters allowed",
-                            pattern: "The first three characters must be alphanumeric.",
-                            remote: "Version already exists"
+                            required: "{{ __('policy.version_required') }}",
+                            minlength: "{{ __('policy.min_3_characters') }}",
+                            maxlength: "{{ __('policy.max_100_characters') }}",
+                            pattern: "{{ __('policy.first_three_alphanumeric') }}",
+                            remote: "{{ __('policy.version_exists') }}"
                         },
                     },
                     errorElement: 'span',

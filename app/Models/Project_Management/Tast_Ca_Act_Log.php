@@ -42,9 +42,9 @@ class Tast_Ca_Act_Log extends Model
         $request = request();
         $task_log = [
             'fk_task_id' => $request->task_id,
-            "fk_project_id" =>$request->project_id,
+            "fk_project_id" => $request->project_id,
             'approval_type_id' => 2,
-            'fk_task_assigner_login_id' =>$request->user_id,
+            'fk_task_assigner_login_id' => $request->user_id,
             'fk_task_assigner_role_id' => $request->role_id,
             'fk_task_assigner_des_id' => $request->designation_id,
             'task_ca_desc' => $request->assigner_desc,
@@ -58,8 +58,9 @@ class Tast_Ca_Act_Log extends Model
     public function CaActionget($id)
     {
         $data = $this->where([
-                ['fk_task_id', '=', $id],['approval_type_id', '=', 2],
-            ])
+            ['fk_task_id', '=', $id],
+            ['approval_type_id', '=', 2],
+        ])
             ->get();
 
         return $data;
@@ -68,8 +69,8 @@ class Tast_Ca_Act_Log extends Model
     public function finalAppget($id)
     {
         $data = $this->whereIn('approval_type_id', [3, 4])
-        ->where('fk_task_id', $id)
-        ->get();
+            ->where('fk_task_id', $id)
+            ->get();
 
         return $data;
     }
@@ -77,53 +78,49 @@ class Tast_Ca_Act_Log extends Model
     public function plantheadapproval($id)
     {
         $request = request();
-            if($request->approve == "Approve")
-            {
-                $approval_log = [
-                    'fk_task_id' => $id,
-                    'fk_project_id' =>$request->project_id,
-                    'approval_type_id' => 3,
-                    'fk_task_assigner_login_id' =>$request->user_id,
-                    'fk_task_assigner_role_id' => $request->role_id,
-                    'fk_task_assigner_des_id' => $request->designation_id,
-                    'task_ca_desc' =>$request->task_plant_hd_approve_res,
-                    'task_ca_datetime' =>DBdatetimeformat ($request->datetime),
-                    'created_by' => Auth::id()
-                ];
-            }
-            elseif($request->reject == "Reject")
-            {
-                $approval_log = [
-                    'fk_task_id' => $id,
-                    'fk_project_id' =>$request->project_id,
-                    'approval_type_id' => 4,
-                    'fk_task_assigner_login_id' =>$request->user_id,
-                    'fk_task_assigner_role_id' => $request->role_id,
-                    'fk_task_assigner_des_id' => $request->designation_id,
-                    'task_ca_desc' =>$request->task_plant_hd_approve_res,
-                    'task_ca_datetime' =>DBdatetimeformat ($request->datetime),
-                    'created_by' => Auth::id()
-                ];
-            }
-            return $this->create($approval_log);
+        if ($request->approve == "Approve") {
+            $approval_log = [
+                'fk_task_id' => $id,
+                'fk_project_id' => $request->project_id,
+                'approval_type_id' => 3,
+                'fk_task_assigner_login_id' => $request->user_id,
+                'fk_task_assigner_role_id' => $request->role_id,
+                'fk_task_assigner_des_id' => $request->designation_id,
+                'task_ca_desc' => $request->task_plant_hd_approve_res,
+                'task_ca_datetime' => DBdatetimeformat($request->datetime),
+                'created_by' => Auth::id()
+            ];
+        } elseif ($request->reject == "Reject") {
+            $approval_log = [
+                'fk_task_id' => $id,
+                'fk_project_id' => $request->project_id,
+                'approval_type_id' => 4,
+                'fk_task_assigner_login_id' => $request->user_id,
+                'fk_task_assigner_role_id' => $request->role_id,
+                'fk_task_assigner_des_id' => $request->designation_id,
+                'task_ca_desc' => $request->task_plant_hd_approve_res,
+                'task_ca_datetime' => DBdatetimeformat($request->datetime),
+                'created_by' => Auth::id()
+            ];
+        }
+        return $this->create($approval_log);
     }
- public function cronstore($taskDetails, $officer_email)
-{
-    try {
-        $data = [
-            'fk_task_id' => $taskDetails['task_id'] ?? null,
-            'fk_project_id' => $taskDetails['fk_project_id'] ?? null,
-            'assigned_to' => $taskDetails['assigned_to'] ?? null,
-            'cron_notify_login_id' => $taskDetails['task_reporter_id'] ?? null,
-            'cron_notify_email_id' => $officer_email,
-            'approval_type_id' => 5,
-        ];
+    public function cronstore($taskDetails, $officer_email)
+    {
+        try {
+            $data = [
+                'fk_task_id' => $taskDetails['task_id'] ?? null,
+                'fk_project_id' => $taskDetails['fk_project_id'] ?? null,
+                'assigned_to' => $taskDetails['assigned_to'] ?? null,
+                'cron_notify_login_id' => $taskDetails['task_reporter_id'] ?? null,
+                'cron_notify_email_id' => $officer_email,
+                'approval_type_id' => 5,
+            ];
 
-        return $this->create($data);
-
-    } catch (Exception $e) {
-        Log::error('CronStore error: '.$e->getMessage());
-        dd($e->getMessage());
+            return $this->create($data);
+        } catch (Exception $e) {
+            Log::error('CronStore error: ' . $e->getMessage());
+            dd($e->getMessage());
+        }
     }
-}
 }

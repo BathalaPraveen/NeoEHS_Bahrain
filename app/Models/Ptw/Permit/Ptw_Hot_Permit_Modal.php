@@ -523,7 +523,7 @@ class Ptw_Hot_Permit_Modal extends Model
         ];
     }
 
-    
+
     public function store()
     {
         $request = request();

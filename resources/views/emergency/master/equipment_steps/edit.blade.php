@@ -240,7 +240,7 @@
                 let total = $('.equ-box').length;
                 if (total <= 1) {
                     Swal.fire({
-                        icon:"{{__('common.warning')}}",
+                        icon: "{{ __('common.warning') }}",
                         title: "{{ __('emergency.atleast_one_usg_equ') }}"
                     });
                     return;

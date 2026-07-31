@@ -17,7 +17,8 @@
                         </li>
                         <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
                         <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
-                        <li class="breadcrumb-item"><a href="{{ admin_url('ptw/hiwt_list') }}">{{ __('ptw.hiwp_risk_control') }}</a></li>
+                        <li class="breadcrumb-item"><a
+                                href="{{ admin_url('ptw/hiwt_list') }}">{{ __('ptw.hiwp_risk_control') }}</a></li>
                         <li class="breadcrumb-item active">{{ __('ptw.edit_hiwp') }}</li>
                     </ol>
                 </nav>
@@ -60,8 +61,10 @@
                                 </label>
                                 <select name="required_status" class="form-control select2">
                                     <option value="">{{ __('ptw.select_mandatory') }}</option>
-                                    <option value="1" {{ $data->required_status == 1 ? 'selected' : '' }}>{{ __('common.yes') }}</option>
-                                    <option value="0" {{ $data->required_status == 0 ? 'selected' : '' }}>{{ __('common.no') }}</option>
+                                    <option value="1" {{ $data->required_status == 1 ? 'selected' : '' }}>
+                                        {{ __('common.yes') }}</option>
+                                    <option value="0" {{ $data->required_status == 0 ? 'selected' : '' }}>
+                                        {{ __('common.no') }}</option>
                                 </select>
                             </div>
 

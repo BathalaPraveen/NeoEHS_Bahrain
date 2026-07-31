@@ -34,7 +34,7 @@ class Meeting_Employee_Model extends Model
         'status' => '1',
         'trash' => 'NO',
     ];
-     public function getAcknowldge_details($id)
+    public function getAcknowldge_details($id)
     {
         $query = DB::table(MEET_EMP)
             ->leftJoin(SAFETY_MEET, MEET_EMP . '.fk_meeting_id', '=', SAFETY_MEET . '.meeting_id')
@@ -43,7 +43,7 @@ class Meeting_Employee_Model extends Model
             ->where(MEET_EMP . '.fk_meeting_id', $id)
             ->select(
                 MEET_EMP . '.*',
-                MAS_EMP .'.emp_id as emp_id',
+                MAS_EMP . '.emp_id as emp_id',
                 DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE " . MAS_EMP . ".emp_name END AS emp_name")
             );
         $data = $query->get();

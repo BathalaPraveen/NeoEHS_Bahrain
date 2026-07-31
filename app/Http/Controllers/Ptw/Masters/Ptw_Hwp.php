@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Masters;
+
 use App\Http\Controllers\Controller;
 use App\Models\Ptw\Masters\PTW_HWP_Model;
 use Illuminate\Support\Facades\Validator;
@@ -9,6 +11,7 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Session;
 use Exception;
 use DataTables;
+
 class Ptw_Hwp extends Controller
 {
     private $ptw;

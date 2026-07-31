@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Masters;
+
 use App\Http\Controllers\Controller;
 use App\Models\Ptw\Masters\PTW_HIRA_Model;
 use App\Models\Ptw\Masters\HiraApproval_log;
@@ -17,6 +19,7 @@ use Spatie\SimpleExcel\SimpleExcelWriter;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\PTW\Hira\HiraEmail;
 use App\Mail\PTW\Hira\HiraApprovalLogEmail;
+
 class Ptw_Hira extends Controller
 {
     private $ptw;

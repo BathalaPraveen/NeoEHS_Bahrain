@@ -28,7 +28,7 @@ class PTW_GWP_Model extends Model
         'trash' => 'NO'
     ];
 
-  
+
     public function list()
     {
         $request = request();
@@ -41,7 +41,7 @@ class PTW_GWP_Model extends Model
 
         if ($request->length != -1) {
             $query->offset($request->start)
-                  ->limit($request->length);
+                ->limit($request->length);
         }
 
         return [
@@ -58,13 +58,13 @@ class PTW_GWP_Model extends Model
         return $this->create($data);
     }
 
-       public function updates($id, $data)
+    public function updates($id, $data)
     {
         $data['updated_at'] = now();
         return $this->where('id', $id)->update($data);
     }
 
-       public function exportdata()
+    public function exportdata()
     {
         try {
             $request = request();
@@ -72,7 +72,7 @@ class PTW_GWP_Model extends Model
             $query = $this->select('*');
             if (!empty($request->search)) {
                 $search = $request->search;
-                
+
                 $query->where(function ($query) use ($search) {
                     $query
                         ->orWhere('precaution', 'LIKE', '%' . $search . '%')
@@ -87,7 +87,7 @@ class PTW_GWP_Model extends Model
         }
     }
 
-    
+
     public function deleterecord($id)
     {
         return $this->where('id', $id)->update([
@@ -96,7 +96,7 @@ class PTW_GWP_Model extends Model
         ]);
     }
 
-  
+
     public function checkUnique($precaution, $id = null)
     {
         $query = $this->where('precaution', $precaution);
@@ -108,7 +108,7 @@ class PTW_GWP_Model extends Model
         return $query->exists();
     }
 
-  
+
     protected static function booted()
     {
         static::addGlobalScope(new TrashScope(PTW_GTP));

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Exception;
+
 class Ptw_Check_Points_Model extends Model
 {
     use HasFactory;
@@ -87,7 +88,7 @@ class Ptw_Check_Points_Model extends Model
 
         foreach ($subcategorydatas as $row) {
             // Generate unique subcat ID
-            $subidUniq = uniqueIntRefId('SUBCATDATA',PTW_SUB_CAT,'subcatdata_un_id');
+            $subidUniq = uniqueIntRefId('SUBCATDATA', PTW_SUB_CAT, 'subcatdata_un_id');
             $insert_array = [
                 'subcatdata_un_id'   => $subidUniq,
                 'fk_cat_id'     => $categoryId,
@@ -110,7 +111,7 @@ class Ptw_Check_Points_Model extends Model
             if (!empty($row['id'])) {
 
                 $id = decryptId($row['id']);
-                $update_array =[
+                $update_array = [
                     'subcategorydata' => $row['text'],
                     'required_status' => $row['required'],
                     'updated_by'      => Auth::id(),
@@ -172,31 +173,31 @@ class Ptw_Check_Points_Model extends Model
         try {
             $request = request();
             $query = DB::table(PTW_SUB_CAT)
-            ->leftJoin(PTW_CAT, PTW_SUB_CAT . '.fk_cat_id', '=', PTW_CAT . '.id')
-            ->where(PTW_SUB_CAT . '.subcategorydata_status', '1')
-            ->where(PTW_SUB_CAT . '.trash', 'NO')
-            ->select(
-                PTW_SUB_CAT . '.fk_cat_id as id',
-                PTW_CAT . '.category',
-                DB::raw(
-                    'GROUP_CONCAT(
+                ->leftJoin(PTW_CAT, PTW_SUB_CAT . '.fk_cat_id', '=', PTW_CAT . '.id')
+                ->where(PTW_SUB_CAT . '.subcategorydata_status', '1')
+                ->where(PTW_SUB_CAT . '.trash', 'NO')
+                ->select(
+                    PTW_SUB_CAT . '.fk_cat_id as id',
+                    PTW_CAT . '.category',
+                    DB::raw(
+                        'GROUP_CONCAT(
                         ' . PTW_SUB_CAT . '.subcategorydata
                         ORDER BY ' . PTW_SUB_CAT . '.id
                         SEPARATOR ", "
                     ) as check_points'
-                ),
-                DB::raw('MAX(' . PTW_SUB_CAT . '.created_at) as created_at')
-            )
-            ->groupBy(
-                PTW_SUB_CAT . '.fk_cat_id',
-                PTW_CAT . '.category'
-            )
-            ->orderBy(PTW_SUB_CAT . '.fk_cat_id', 'DESC');
+                    ),
+                    DB::raw('MAX(' . PTW_SUB_CAT . '.created_at) as created_at')
+                )
+                ->groupBy(
+                    PTW_SUB_CAT . '.fk_cat_id',
+                    PTW_CAT . '.category'
+                )
+                ->orderBy(PTW_SUB_CAT . '.fk_cat_id', 'DESC');
 
-        // Category filter (Search dropdown)
-        if (!empty($request->category)) {
-            $query->where(PTW_SUB_CAT . '.fk_cat_id', decryptId($request->category));
-        }
+            // Category filter (Search dropdown)
+            if (!empty($request->category)) {
+                $query->where(PTW_SUB_CAT . '.fk_cat_id', decryptId($request->category));
+            }
 
             return $query->get();
         } catch (Exception $e) {

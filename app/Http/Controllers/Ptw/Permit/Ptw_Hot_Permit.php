@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Http\Controllers\Ptw\Permit;
+
 use Exception;
 use DataTables;
 use Illuminate\Http\Request;
@@ -28,6 +30,7 @@ use App\Mail\PTW\hot\HotStoreAndUpdateEmail;
 use App\Mail\PTW\hot\HotReviewerApp;
 use App\Mail\PTW\hot\HotApproverApp;
 use App\Mail\PTW\hot\HotFinalApp;
+
 class Ptw_Hot_Permit extends Controller
 {
     private $ptw_hot_permit;

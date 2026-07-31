@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Policy Type')
+@section('title', __('policy.policy_type'))
 @section('pageurl', admin_url('policy/policy_type'))
 @section('content')
     <div class="main-content app-content">
@@ -11,9 +11,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                             <li class="breadcrumb-item" aria-current="page">Policy Management</li>
-                            <li class="breadcrumb-item" aria-current="page">Master</li>
-                            <li class="breadcrumb-item active" aria-current="page">Policy Type</li>
+                             <li class="breadcrumb-item" aria-current="page">{{ __('policy.policy_management') }}</li>
+                            <li class="breadcrumb-item" aria-current="page">{{ __('common.master') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('policy.policy_type') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -24,7 +24,7 @@
                         <div class="card-header">
                             <div class="d-lg-flex align-items-center gap-3">
                                 <div class="position-relative">
-                                    <h5 class="card-title">Policy Type</h5>
+                                    <h5 class="card-title">{{ __('policy.policy_type') }}</h5>
                                 </div>
                                 <div class="ms-auto">
                                     @if (CheckUserPermission('add'))
@@ -45,10 +45,10 @@
                                                 <div class="row">
                                                     <div class="col-md-3">
                                                         <div class="form-group form-input">
-                                                            <label class="form-label">Category</label>
+                                                            <label class="form-label">{{ __('policy.category') }}</label>
                                                             <select name="category" id="category"
                                                                 class=" form-control select2" style="width: 100%">
-                                                                <option value="">Select Category</option>
+                                                                <option value="">{{ __('policy.select_category') }}</option>
                                                                 @foreach ($CategoryList as $cat)
                                                                     <option value="{{ encryptId($cat->id) }}">
                                                                         {{ $cat->category }}</option>
@@ -72,8 +72,8 @@
                                         <thead class="thead-primary">
                                             <tr>
                                                 <th>{{ __('common.sno') }}</th>
-                                                <th>Category</th>
-                                                <th>Policy Type</th>
+                                                <th>{{ __('policy.category') }}</th>
+                                                <th>{{ __('policy.policy_type') }}</th>
                                                 <th>{{ __('common.created_date') }}</th>
                                                 <th>{{ __('common.action') }}</th>
                                             </tr>

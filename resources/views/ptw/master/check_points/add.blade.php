@@ -20,7 +20,9 @@
                             <li class="breadcrumb-item">{{ __('ptw.ptw') }}</li>
                             <li class="breadcrumb-item">{{ __('ptw.master') }}</li>
                             <li class="breadcrumb-item">{{ __('ptw.excavation_work_permit') }}</li>
-                            <li class="breadcrumb-item active"><a href="{{ admin_url('ptw/exc_checkpoints_list/list') }}">{{ __('ptw.check_points_list') }}</a></li>
+                            <li class="breadcrumb-item active"><a
+                                    href="{{ admin_url('ptw/exc_checkpoints_list/list') }}">{{ __('ptw.check_points_list') }}</a>
+                            </li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('ptw.add_check_points') }}</li>
                         </ol>
                     </nav>
@@ -89,7 +91,8 @@
                                                 <div class="col-md-6">
                                                     <div class="form-input">
                                                         <input type="text" name="subcategorydata[0][text]"
-                                                            class="form-control" placeholder="{{ __('ptw.placeholder_check_point') }}">
+                                                            class="form-control"
+                                                            placeholder="{{ __('ptw.placeholder_check_point') }}">
                                                     </div>
                                                 </div>
 
@@ -178,7 +181,8 @@
 
                 messages: {
                     category: {
-                    required: "{{ __('ptw.ptw_category_req') }}"                    }
+                        required: "{{ __('ptw.ptw_category_req') }}"
+                    }
                 },
 
                 errorPlacement: function(error, element) {
@@ -263,7 +267,7 @@
 
                 addValidation(index);
 
-                $(`input[name="subcategorydata[${index}][text]"]`).on('keyup blur', function () {
+                $(`input[name="subcategorydata[${index}][text]"]`).on('keyup blur', function() {
                     $(this).valid();
                 });
             });
@@ -291,7 +295,7 @@
                     normalizer: function(value) {
                         return $.trim(value);
                     },
-                   remote: {
+                    remote: {
                         url: "{{ admin_url('ptw/check_point/unique') }}",
                         type: "post",
                         cache: false,

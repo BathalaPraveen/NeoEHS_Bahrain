@@ -118,7 +118,8 @@
                                                 <input type="text" readonly name="reporter_id" id='reporter_id'
                                                     class="form-control" value="{{ $username }}">
                                             </div>
-                                            <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
 
                                         </div>
                                         <div class="col-md-4">
@@ -196,10 +197,12 @@
                                         </div>
                                         <div class="col-md-4 mt-2">
                                             <div class="form-group form-input">
-                                                <label class="form-label require">{{ __('emergency.disater_typ') }}</label>
+                                                <label
+                                                    class="form-label require">{{ __('emergency.disater_typ') }}</label>
                                                 <select name="disaster" id="disaster" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">{{ __('emergency.select_disast_typ') }}</option>
+                                                    <option value="">{{ __('emergency.select_disast_typ') }}
+                                                    </option>
                                                     @foreach ($typ_disaster as $disaster)
                                                         <option value="{{ encryptId($disaster->id) }}">
                                                             {{ $disaster->typeof_disasters }}</option>
@@ -487,7 +490,8 @@
                         }
                     });
                 } else {
-                    $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                    $('#cont_location').empty().append(
+                        '<option value="">{{ __('common.select_loc') }}</option>');
                     $('#cont_location').trigger('change.');
                 }
             });
@@ -513,7 +517,8 @@
                         }
                     });
                 } else {
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
                     $('#cont_unit').trigger('change.');
                 }
             });
@@ -540,13 +545,14 @@
                         }
                     });
                 } else {
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
                     $('#cont_dept').trigger('change.');
                 }
                 getmultidept(departmentId)
                 $('#employee').empty();
             });
-            
+
             $('#department').on('change', function() {
                 let selected = $(this).val() || [];
 
@@ -590,7 +596,8 @@
                             // "Select All" appended LAST only after data loads
                             if (data.length > 0) {
                                 $department.append(
-                                    '<option value="all">{{ __('common.select_all_dept') }}</option>');
+                                    '<option value="all">{{ __('common.select_all_dept') }}</option>'
+                                    );
                             }
 
                             $department.trigger('change.select2');
@@ -634,7 +641,7 @@
                         if (response.result.length > 0) {
                             $employeeSelect.append(
                                 '<option value="all">{{ __('common.select_all_emp') }}</option>');
-                            }
+                        }
                     },
                     error: function() {
                         console.log("Error fetching employee list");

@@ -38,8 +38,11 @@
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
                             <li class="breadcrumb-item" aria-current="page">{{ __('safety_meeting.safety_meeting') }}</li>
-                            <li class="breadcrumb-item" aria-current="page"><a href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.edit_meeting') }}</li>
+                            <li class="breadcrumb-item" aria-current="page"><a
+                                    href="{{ admin_url('meeting/list') }}">{{ __('safety_meeting.safety_meeting_list') }}</a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('safety_meeting.edit_meeting') }}
+                            </li>
                         </ol>
                     </nav>
                 </div>
@@ -58,203 +61,194 @@
                                             <h5 class="card-title">{{ __('safety_meeting.edit_meeting') }}</h5>
                                         </div>
                                         <div class="ms-auto">
-                                            <x-button-back
-                                                href="{{ admin_url('meeting/list') }}"></x-button-back>
+                                            <x-button-back href="{{ admin_url('meeting/list') }}"></x-button-back>
                                         </div>
                                     </div>
                                 </div>
                                 <hr />
-                                <form id="meetingAdd" novalidate method="POST"
-                                    action="{{ admin_url('meeting/update') }}" autocomplete="off"
-                                    enctype="multipart/form-data" novalidate>
+                                <form id="meetingAdd" novalidate method="POST" action="{{ admin_url('meeting/update') }}"
+                                    autocomplete="off" enctype="multipart/form-data" novalidate>
                                     @csrf
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('common.basic_detail') }}</h5>
                                         </div>
                                         <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">{{ __('safety_meeting.reporter_name') }}</label>
-                                                        <input type="text" readonly name="report_name" id='report_name'
-                                                            class="form-control" value="{{ $username }}">
-                                                    </div>
-                                                    <input type="hidden" id="user_id" name="user_id"
-                                                        value="{{ $user_id }}">
-                                                </div>
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('safety_meeting.reporter_name') }}</label>
+                                                <input type="text" readonly name="report_name" id='report_name'
+                                                    class="form-control" value="{{ $username }}">
+                                            </div>
+                                            <input type="hidden" id="user_id" name="user_id"
+                                                value="{{ $user_id }}">
+                                        </div>
 
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">{{ __('common.des_name') }}</label>
-                                                        <input type="text" readonly name="DES_NAME" id='DES_NAME'
-                                                            class="form-control" value="{{getDesignationname($MeetingData->designation) }}">
-                                                        <input type="hidden" id="designation_id" name="designation_id"
-                                                            value="{{ $user->designation_id }}">
-                                                    </div>
-                                                </div>
-                                                <input type="hidden" name="meeting_id" id="meeting_id"
-                                                    value="{{ $MeetingData->meeting_id }}">
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('common.des_name') }}</label>
+                                                <input type="text" readonly name="DES_NAME" id='DES_NAME'
+                                                    class="form-control"
+                                                    value="{{ getDesignationname($MeetingData->designation) }}">
+                                                <input type="hidden" id="designation_id" name="designation_id"
+                                                    value="{{ $user->designation_id }}">
+                                            </div>
+                                        </div>
+                                        <input type="hidden" name="meeting_id" id="meeting_id"
+                                            value="{{ $MeetingData->meeting_id }}">
 
-                                                <input type="hidden" name="unique_id"
-                                                    value="{{ $MeetingData->meeting_unique_id }}">
+                                        <input type="hidden" name="unique_id"
+                                            value="{{ $MeetingData->meeting_unique_id }}">
 
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label">{{ __('safety_meeting.created_date_time') }}</label>
-                                                        <input type="text" readonly name="reported_date"
-                                                            id='reported_date' class="form-control"
-                                                            value="{{ Displaydatetimeformat($currentDateTime) }}">
-                                                    </div>
-                                                </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label">{{ __('safety_meeting.created_date_time') }}</label>
+                                                <input type="text" readonly name="reported_date" id='reported_date'
+                                                    class="form-control"
+                                                    value="{{ Displaydatetimeformat($currentDateTime) }}">
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_meeting.operating_management_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.company_name')
-                                                            }}</label>
-                                                        <select name="cont_company" id="cont_company"
-                                                            class=" form-control select2" style="width: 100%">
-                                                            <option value="">{{ __('common.select_comp') }}</option>
-                                                            @foreach ($companyList as $list)
-                                                            <option value="{{ encryptId($list->id) }}"
-                                                                @if($MeetingData->company_id == $list->id) selected
-                                                                @endif>
-                                                                {{ $list->company_name }}
-                                                            </option>
-                                                            @endforeach
-                                                        </select>
-                                                        <span class="text-danger cont_company_error"
-                                                            style="font-size: 12px;"></span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.loc_name')
-                                                            }}</label>
-                                                        <select name="cont_location" id="cont_location"
-                                                            class=" form-control select2" style="width: 100%">
-                                                            <option value="">{{ __('common.select_loc') }}</option>
-                                                        </select>
-                                                        <span class="text-danger cont_location_error"
-                                                            style="font-size: 12px;"></span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.unit_name')
-                                                            }}</label>
-                                                        <select name="cont_unit" id="cont_unit"
-                                                            class=" form-control select2" style="width: 100%">
-                                                            <option value="">{{ __('common.select_unit') }}</option>
-                                                        </select>
-                                                        <span class="text-danger cont_unit_error"
-                                                            style="font-size: 12px;"></span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.dept_name')
-                                                            }}</label>
-                                                        <select name="cont_dept" id="cont_dept"
-                                                            class=" form-control select2" style="width: 100%">
-                                                            <option value="">{{ __('common.select_dept') }}</option>
-                                                        </select>
-                                                        <span class="text-danger cont_dept_error"
-                                                            style="font-size: 12px;"></span>
-                                                    </div>
-                                                </div>
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.company_name') }}</label>
+                                                <select name="cont_company" id="cont_company" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_comp') }}</option>
+                                                    @foreach ($companyList as $list)
+                                                        <option value="{{ encryptId($list->id) }}"
+                                                            @if ($MeetingData->company_id == $list->id) selected @endif>
+                                                            {{ $list->company_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                <span class="text-danger cont_company_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.loc_name') }}</label>
+                                                <select name="cont_location" id="cont_location"
+                                                    class=" form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('common.select_loc') }}</option>
+                                                </select>
+                                                <span class="text-danger cont_location_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.unit_name') }}</label>
+                                                <select name="cont_unit" id="cont_unit" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_unit') }}</option>
+                                                </select>
+                                                <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                <select name="cont_dept" id="cont_dept" class=" form-control select2"
+                                                    style="width: 100%">
+                                                    <option value="">{{ __('common.select_dept') }}</option>
+                                                </select>
+                                                <span class="text-danger cont_dept_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_meeting.meeting_details') }}</h5>
                                         </div>
                                         <div class="col-md-4 mt-2">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('safety_meeting.meeting_title') }}</label>
-                                                        <input type="text" name="meeting_title" id='meeting_title'
-                                                            class="form-control" placeholder="{{ __('safety_meeting.meeting_title_placeholder') }}"
-                                                            value="{{ $MeetingData->meeting_title }}">
-                                                    </div>
-                                                </div>
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.meeting_title') }}</label>
+                                                <input type="text" name="meeting_title" id='meeting_title'
+                                                    class="form-control"
+                                                    placeholder="{{ __('safety_meeting.meeting_title_placeholder') }}"
+                                                    value="{{ $MeetingData->meeting_title }}">
+                                            </div>
+                                        </div>
 
-                                                <div class="col-md-4 mt-2">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.start_date') }}</label>
-                                                        <input type="date" name="start_date"
-                                                            class="form-control start_date"
-                                                            value="{{ $MeetingData->sdate }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 mt-2">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.end_date') }}</label>
-                                                        <input type="date" name="end_date" class="form-control end_date"
-                                                            value="{{ $MeetingData->edate }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 mt-2">
-                                                    <div class="form-group form-input clockpicker"
-                                                        data-autoclose="true">
-                                                        <label class="form-label require">{{ __('safety_meeting.start_time') }}</label>
-                                                        <input type="text" name="start_time" id="start_time"
-                                                            class="form-control"
-                                                            value="{{ substr($MeetingData->meetingstarttime, 0, 5) }}">
-                                                    </div>
-                                                </div>
-                                                <div class="col-md-4 mt-2">
-                                                    <div class="form-group form-input clockpicker"
-                                                        data-autoclose="true">
-                                                        <label class="form-label require">{{ __('safety_meeting.end_time') }}</label>
-                                                        <input type="text" name="end_time" id="end_time"
-                                                            class="form-control"
-                                                            value="{{ substr($MeetingData->meetingendtime, 0, 5) }}">
-                                                    </div>
-                                                </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.start_date') }}</label>
+                                                <input type="date" name="start_date" class="form-control start_date"
+                                                    value="{{ $MeetingData->sdate }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.end_date') }}</label>
+                                                <input type="date" name="end_date" class="form-control end_date"
+                                                    value="{{ $MeetingData->edate }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input clockpicker" data-autoclose="true">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.start_time') }}</label>
+                                                <input type="text" name="start_time" id="start_time"
+                                                    class="form-control"
+                                                    value="{{ substr($MeetingData->meetingstarttime, 0, 5) }}">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mt-2">
+                                            <div class="form-group form-input clockpicker" data-autoclose="true">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.end_time') }}</label>
+                                                <input type="text" name="end_time" id="end_time"
+                                                    class="form-control"
+                                                    value="{{ substr($MeetingData->meetingendtime, 0, 5) }}">
+                                            </div>
+                                        </div>
 
-                                                <div class="col-md-12">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('safety_meeting.meeting_agenda') }}</label>
-                                                        <textarea name="meet_agenda" id="meet_agenda"
-                                                            class="form-control">{{ $MeetingData->meeting_agenda }}</textarea>
-                                                    </div>
-                                                </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.meeting_agenda') }}</label>
+                                                <textarea name="meet_agenda" id="meet_agenda" class="form-control">{{ $MeetingData->meeting_agenda }}</textarea>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row g-3 border rounded m-2 p-2 pb-4">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_meeting.employee_details') }}</h5>
                                         </div>
                                         <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('common.dept_name')
-                                                            }}</label>
-                                                        <select name="department[]" id="department"
-                                                            class="form-control select2" multiple
-                                                            style="width: 100%">
-                                                            <option value="">{{ __('common.select_dept') }}
-                                                            </option>
-                                                            <!-- Add your dynamic options here -->
-                                                        </select>
-                                                        <span class="text-danger department_error"
-                                                            style="font-size: 12px;"></span>
-                                                    </div>
-                                                </div>
+                                            <div class="form-group form-input">
+                                                <label class="form-label require">{{ __('common.dept_name') }}</label>
+                                                <select name="department[]" id="department" class="form-control select2"
+                                                    multiple style="width: 100%">
+                                                    <option value="">{{ __('common.select_dept') }}
+                                                    </option>
+                                                    <!-- Add your dynamic options here -->
+                                                </select>
+                                                <span class="text-danger department_error"
+                                                    style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
 
-                                                <div class="col-md-4">
-                                                    <div class="form-group form-input">
-                                                        <label class="form-label require">{{ __('safety_meeting.employee') }}</label>
-                                                        <select name="employee[]" id="employee"
-                                                            class="form-control select2" multiple
-                                                            style="width: 100%">
-                                                            <option value="">{{ __('common.select_dept') }}
-                                                            </option>
-                                                            <!-- Add your dynamic options here -->
-                                                        </select>
-                                                        <span class="text-danger employee_error"
-                                                            style="font-size: 12px;"></span>
-                                                    </div>
-                                                </div>
+                                        <div class="col-md-4">
+                                            <div class="form-group form-input">
+                                                <label
+                                                    class="form-label require">{{ __('safety_meeting.employee') }}</label>
+                                                <select name="employee[]" id="employee" class="form-control select2"
+                                                    multiple style="width: 100%">
+                                                    <option value="">{{ __('common.select_dept') }}
+                                                    </option>
+                                                    <!-- Add your dynamic options here -->
+                                                </select>
+                                                <span class="text-danger employee_error" style="font-size: 12px;"></span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row card-bottom d-flex">
                                         <div class="col-12 mt-2 mb-3 text-center">
@@ -273,8 +267,8 @@
     </div>
 @stop
 @push('script')
-<script type="text/javascript" nonce="projectcab">
-    CKEDITOR.replace('meet_agenda', {
+    <script type="text/javascript" nonce="projectcab">
+        CKEDITOR.replace('meet_agenda', {
             toolbar: [{
                     name: 'basicstyles',
                     items: ['Bold', 'Italic', 'Underline', 'Strike', 'RemoveFormat']
@@ -357,7 +351,7 @@
                         normalizer: function(value) {
                             return $.trim(value);
                         },
-                        minlength:3,
+                        minlength: 3,
 
                     },
                     start_date: {
@@ -501,10 +495,14 @@
                 }
                 $('#cont_company').on('change', function() {
                     var cont_company = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                    $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#department').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#employee').empty().append(
+                        '<option value="">{{ __('common.select_emp') }}</option>');
 
                     if (cont_company) {
                         fetchLocations(cont_company, preselectedLocationId, function() {
@@ -514,10 +512,14 @@
                 });
                 $('#cont_location').on('change', function() {
                     var cont_location = $(this).val();
-                    $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                    $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
+                    $('#cont_unit').empty().append(
+                        '<option value="">{{ __('common.select_unit') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#department').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#employee').empty().append(
+                        '<option value="">{{ __('common.select_emp') }}</option>');
                     if (cont_location) {
                         fetchUnits(cont_location, preselectedUnitId, function() {
                             $('#cont_unit').trigger('change');
@@ -526,9 +528,12 @@
                 });
                 $('#cont_unit').on('change', function() {
                     var cont_unit = $(this).val();
-                    $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                    $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
-                    $('#employee').empty().append('<option value="">{{ __('common.select_emp') }}</option>');
+                    $('#cont_dept').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#department').empty().append(
+                        '<option value="">{{ __('common.select_dept') }}</option>');
+                    $('#employee').empty().append(
+                        '<option value="">{{ __('common.select_emp') }}</option>');
                     if (cont_unit) {
                         fetchDepartments(cont_unit, preselectedDepartmentId);
                         getmultidept(cont_unit);
@@ -538,6 +543,7 @@
                     var selectedDeptIds = $(this).val();
                     getEmployee(selectedDeptIds);
                 });
+
                 function getEmployee(deptIds) {
                     $.ajax({
                         type: 'GET',
@@ -552,7 +558,8 @@
                             $employeeSelect.empty();
 
                             $.each(response.result, function(index, employee) {
-                                var isSelected = selectedEmployees.includes(employee.user_id.toString());
+                                var isSelected = selectedEmployees.includes(employee
+                                    .user_id.toString());
                                 $employeeSelect.append($('<option>', {
                                     value: employee.user_id,
                                     text: employee.emp_name,
@@ -567,6 +574,7 @@
                         }
                     });
                 }
+
                 function getmultidept(cont_unit) {
                     if (cont_unit) {
                         $.ajax({
@@ -579,7 +587,8 @@
 
                                 var $department = $('#department').empty();
                                 $.each(data, function(index, dept) {
-                                    var isSelected = selectedDepartments.includes(dept.id.toString());
+                                    var isSelected = selectedDepartments.includes(dept
+                                        .id.toString());
                                     $department.append($('<option>', {
                                         value: dept.id,
                                         text: dept.name,
@@ -593,69 +602,98 @@
                             }
                         });
                     } else {
-                        $('#department').empty().append('<option value="">{{ __('common.select_dept') }}</option>').trigger('change');
+                        $('#department').empty().append(
+                            '<option value="">{{ __('common.select_dept') }}</option>').trigger(
+                            'change');
                     }
                 }
+
                 function fetchLocations(cont_company, preselectedLocationId, callback) {
                     if (cont_company) {
                         $.ajax({
-                            url: "{{ admin_url('location/ajax-list/') }}" + cont_company + '/' + preselectedLocationId,
+                            url: "{{ admin_url('location/ajax-list/') }}" + cont_company + '/' +
+                                preselectedLocationId,
                             type: 'GET',
                             dataType: 'json',
                             success: function(data) {
-                                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                                $('#cont_location').empty().append(
+                                    '<option value="">{{ __('common.select_loc') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedLocationId) ? 'selected' : '';
-                                    $('#cont_location').append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                                    var selected = (value.id == preselectedLocationId) ?
+                                        'selected' : '';
+                                    $('#cont_location').append('<option value="' + value
+                                        .id + '" ' + selected + '>' + value.name +
+                                        '</option>');
                                 });
-                                $('#cont_location').val(preselectedLocationId).trigger('change');
+                                $('#cont_location').val(preselectedLocationId).trigger(
+                                'change');
                                 if (callback) callback();
-                                $('#cont_location').append('<option value="">{{ __('common.select_loc') }}</option>');
+                                $('#cont_location').append(
+                                    '<option value="">{{ __('common.select_loc') }}</option>'
+                                    );
                             }
                         });
                     } else {
-                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
+                        $('#cont_location').empty().append(
+                            '<option value="">{{ __('common.select_loc') }}</option>');
                     }
                 }
+
                 function fetchUnits(cont_location, preselectedUnitId, callback) {
                     if (cont_location) {
                         $.ajax({
-                            url: "{{ admin_url('unit/ajax-list/') }}" + cont_location + '/' + preselectedUnitId,
+                            url: "{{ admin_url('unit/ajax-list/') }}" + cont_location + '/' +
+                                preselectedUnitId,
                             type: 'GET',
                             dataType: 'json',
                             success: function(data) {
-                                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                                $('#cont_unit').empty().append(
+                                    '<option value="">{{ __('common.select_unit') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedUnitId) ? 'selected' : '';
-                                    $('#cont_unit').append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                                    var selected = (value.id == preselectedUnitId) ?
+                                        'selected' : '';
+                                    $('#cont_unit').append('<option value="' + value
+                                        .id + '" ' + selected + '>' + value.name +
+                                        '</option>');
                                 });
                                 if (callback) callback();
                             }
                         });
                     } else {
-                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
+                        $('#cont_unit').empty().append(
+                            '<option value="">{{ __('common.select_unit') }}</option>');
                     }
                 }
+
                 function fetchDepartments(cont_unit, preselectedDepartmentId, callback) {
                     if (cont_unit) {
                         $.ajax({
-                            url: "{{ admin_url('department/ajax-list/') }}" + cont_unit + '/' + preselectedDepartmentId,
+                            url: "{{ admin_url('department/ajax-list/') }}" + cont_unit + '/' +
+                                preselectedDepartmentId,
                             type: 'GET',
                             dataType: 'json',
                             success: function(data) {
-                                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                                $('#cont_dept').empty().append(
+                                    '<option value="">{{ __('common.select_dept') }}</option>'
+                                    );
                                 $.each(data, function(key, value) {
-                                    var selected = (value.id == preselectedDepartmentId) ? 'selected' : '';
-                                    $('#cont_dept').append('<option value="' + value.id + '" ' + selected + '>' + value.name + '</option>');
+                                    var selected = (value.id ==
+                                        preselectedDepartmentId) ? 'selected' : '';
+                                    $('#cont_dept').append('<option value="' + value
+                                        .id + '" ' + selected + '>' + value.name +
+                                        '</option>');
                                 });
                                 if (callback) callback();
                             }
                         });
                     } else {
-                        $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
+                        $('#cont_dept').empty().append(
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                     }
                 }
             });
         });
-</script>
+    </script>
 @endpush

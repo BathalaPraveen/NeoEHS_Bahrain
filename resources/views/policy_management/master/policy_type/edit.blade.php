@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Policy Type')
+@section('title', __('policy.policy_type_edit'))
 @section('pageurl', admin_url('policy/policy_type/add'))
 @section('content')
 <div class="main-content app-content">
@@ -12,9 +12,9 @@
                         <li class="breadcrumb-item">
                             <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                         </li>
-                        <li class="breadcrumb-item" aria-current="page">Master</li>
-                        <li class="breadcrumb-item" aria-current="page">Policy Type</li>
-                        <li class="breadcrumb-item active" aria-current="page">Policy Type Edit</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('commmon.master') }}</li>
+                        <li class="breadcrumb-item" aria-current="page">{{ __('policy.policy_type') }}</li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ __('policy.policy_type_edit') }}</li>
                     </ol>
                 </nav>
             </div>
@@ -28,7 +28,7 @@
                             <div class="card-header">
                                 <div class="d-lg-flex align-items-center gap-3">
                                     <div class="position-relative">
-                                        <h5 class="card-title">Policy Type Edit</h5>
+                                        <h5 class="card-title">{{ __('policy.policy_type_edit') }}</h5>
                                     </div>
                                     <div class="ms-auto">
                                         <x-button-back href="{{ admin_url('policy/policy_type') }}"></x-button-back>
@@ -45,10 +45,10 @@
                                         <div class="row">
                                             <div class="col-md-4 mt-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Category</label>
+                                                    <label class="form-label require">{{ __('policy.category') }}</label>
                                                         <select name="edit_category" id="edit_category"
                                                             class=" form-control select2" style="width: 100%">
-                                                            <option value="">>Select Category</option>
+                                                            <option value="">{{ __('policy.select_category') }}</option>
                                                             @foreach ($CategoryList as $cat)
                                                             <option @if ($poli_type->category == $cat->id) selected @endif value="{{ encryptId($cat->id) }}">
                                                                 {{ $cat->category }}</option>
@@ -59,7 +59,7 @@
                                             </div>
                                             <div class="col-md-4 mt-3">
                                                 <div class="form-group form-input">
-                                                    <label class="form-label require">Policy Type</label>
+                                                    <label class="form-label require">{{ __('policy.policy_type') }}</label>
                                                     <input type="text" name="edit_policy_type" id="edit_policy_type"
                                                         class="form-control" placeholder="Policy Type" value="{{ $poli_type->policy_type }}">
                                                     <span class="invalid-feedback" id="policy_type_error"></span>
