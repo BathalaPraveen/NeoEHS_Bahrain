@@ -94,7 +94,7 @@ class Policy_Assign_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('policy.try_after_some_time')], 406);
                 }
             }
         }
@@ -155,17 +155,17 @@ class Policy_Assign_Controller extends Controller
                 'start_date' => 'required',
                 'end_date' => 'required',
             ];
-            $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
-                'category.required' => 'Policy Category is required.',
-                'policyname.required' => 'Policy Name is required.',
-                'policy_type.required' => 'Policy Type is required.',
-                'start_date.required' => 'Start Date is required.',
-                'end_date.required' => 'End Date is required.',
-            ];
+          $messages = [
+                'cont_company.required' => __('policy.company_required'),
+                'cont_location.required' => __('policy.location_required'),
+                'cont_unit.required' => __('policy.unit_required'),
+                'cont_dept.required' => __('policy.department_required'),
+                'category.required' => __('policy.policy_category_required'),
+                'policyname.required' => __('policy.policy_name_required'),
+                'policy_type.required' => __('policy.policy_type_required'),
+                'start_date.required' => __('policy.start_date_required'),
+                'end_date.required' => __('policy.end_date_required'),
+                 ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -203,7 +203,7 @@ class Policy_Assign_Controller extends Controller
                     new AssignStoreAndUpdateEmail($details)
                 );
                 $notfid = $assigndata['assign_auto_id'];
-                $message = 'Policy has been Assigned';
+                $message = __('policy.assigned_title');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -211,7 +211,7 @@ class Policy_Assign_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => (getUsername($assigndata['reported_by'])) . ' has Assigned a Policy on ' . displaydateformat($assigndata['reported_date']) ,
+                       'message' => __('policy.assigned_message', [ 'user' => getUsername($assigndata['reported_by']), 'date' => displaydateformat($assigndata['reported_date']), ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -221,15 +221,15 @@ class Policy_Assign_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('policy.create_success'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('policy.something_wrong'));
             }
             return redirect(admin_url('policy/assignpolicy'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('policy.something_wrong'));
             return redirect(admin_url('policy/assignpolicy'));
         }
     }
@@ -238,9 +238,9 @@ class Policy_Assign_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->polyassign->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Assign Policy deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('policy.assign_delete_success')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('policy.try_after_some_time')], 406);
         }
     }
     public function Edit(Request $request)
@@ -299,17 +299,17 @@ class Policy_Assign_Controller extends Controller
                 'start_date' => 'required',
                 'end_date' => 'required',
             ];
-            $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
-                'category.required' => 'Policy Category is required.',
-                'policyname.required' => 'Policy Name is required.',
-                'policy_type.required' => 'Policy Type is required.',
-                'start_date.required' => 'Start Date is required.',
-                'end_date.required' => 'End Date is required.',
-            ];
+             $messages = [
+                'cont_company.required' => __('policy.company_required'),
+                'cont_location.required' => __('policy.location_required'),
+                'cont_unit.required' => __('policy.unit_required'),
+                'cont_dept.required' => __('policy.department_required'),
+                'category.required' => __('policy.policy_category_required'),
+                'policyname.required' => __('policy.policy_name_required'),
+                'policy_type.required' => __('policy.policy_type_required'),
+                'start_date.required' => __('policy.start_date_required'),
+                'end_date.required' => __('policy.end_date_required'),
+                 ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
@@ -348,7 +348,7 @@ class Policy_Assign_Controller extends Controller
                     new AssignStoreAndUpdateEmail($details)
                 );
                 $notfid = $assigndata['assign_auto_id'];
-                $message = 'Assigned Policy has been Updated';
+                $message = __('policy.updated_title');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -356,7 +356,7 @@ class Policy_Assign_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => (getUsername($assigndata['reported_by'])) . ' has Updated An Assigned Policy on ' . displaydateformat($assigndata['reported_date']) ,
+                       'message' => __('policy.updated_message', [ 'user' => getUsername($assigndata['reported_by']), 'date' => displaydateformat($assigndata['reported_date']), ]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -366,12 +366,12 @@ class Policy_Assign_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('policy.update_success'));
             return redirect(admin_url('policy/assignpolicy'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('policy.something_wrong'));
             return redirect(admin_url('policy/assignpolicy'));
         }
     }
@@ -380,12 +380,12 @@ class Policy_Assign_Controller extends Controller
         try {
             $allData = $this->polyassign->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Policy Name',
-                'Policy Type',
+               __('policy.policy_name'),
+                __('policy.policy_type'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
@@ -396,14 +396,14 @@ class Policy_Assign_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Assign Policy Details",
+                'pagetitle' => __('policy.assign_policy'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -411,8 +411,10 @@ class Policy_Assign_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('policy_management.assign.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Assign Policy.pdf";
+            $filename = __('policy.assign_policy') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -423,12 +425,12 @@ class Policy_Assign_Controller extends Controller
         try {
             $allData = $this->polyassign->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                  __("common.sno"),
-                'Policy Name',
-                'Policy Type',
+                __('policy.policy_name'),
+                __('policy.policy_type'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
@@ -436,6 +438,9 @@ class Policy_Assign_Controller extends Controller
                 __('common.status'),
                 __("common.created_date"),
             ];
+              if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -448,10 +453,13 @@ class Policy_Assign_Controller extends Controller
                 $export[] =  $data->department_name;
                 $export[] =  strip_tags($data->status_text);
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Assign Policy.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('policy.assign_policy') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -530,10 +538,10 @@ public function task_expire_status_update()
                 $taskdataupdate = $this->polyassign->cronststus($taskDetails);
             }
         }
-        Session::flash('success', 'Overdue Atar processed successfully!');
+        Session::flash('success', __('policy.cron_success'));
     } catch (Exception $ex) {
         report($ex);
-        Session::flash('error', 'Something went wrong. Please try again.');
+        Session::flash('error', __('policy.something_wrong'));
     }
     return redirect(admin_url('policy/assignpolicy'));
 }

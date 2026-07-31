@@ -52,7 +52,11 @@ class Policy_Type_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json([
+                        'status' => 'error',
+                        'msg' => __('policy.try_after_some_time')
+                    ], 406);
+
                 }
             }
         }
@@ -101,8 +105,8 @@ class Policy_Type_Controller extends Controller
                 'policy_type' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
-                'policy_type' => 'Please enter the Policy Type',
+                'category' => __('policy.enter_category'),
+                'policy_type' => __('policy.enter_policy_type'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -110,16 +114,16 @@ class Policy_Type_Controller extends Controller
             }
             try {
                 $policytypedata = $this->poli_type->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('policy.create_success'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('policy.something_wrong'));
             }
             return redirect(admin_url('policy/policy_type'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('policy.something_wrong'));
             return redirect(admin_url('policy/policy_type'));
         }
     }
@@ -147,20 +151,20 @@ class Policy_Type_Controller extends Controller
                 'edit_policy_type' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
-                'edit_policy_type.required' => 'Please enter Policy Type',
+                'edit_category.required' => __('policy.enter_category'),
+                'edit_policy_type.required' => __('policy.enter_policy_type'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->poli_type->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success', __('policy.update_success'));
             return redirect(admin_url('policy/policy_type'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('policy.something_wrong'));
             return redirect(admin_url('policy/policy_type'));
         }
     }
@@ -169,9 +173,15 @@ class Policy_Type_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->poli_type->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Policy Type deleted successfully'], 200);
+            return response()->json([
+                'status' => 'success',
+                'msg' => __('policy.delete_success')
+            ], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json([
+            'status' => 'error',
+            'msg' => __('policy.try_after_some_time')
+        ], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -179,25 +189,25 @@ class Policy_Type_Controller extends Controller
         try {
             $allData = $this->poli_type->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                 'Category',
-                 'Policy Type',
+                __('policy.category'),
+                __('policy.policy_type'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Policy Type Details",
+                'pagetitle' => __('policy.policy_type_details'),
             );
             $property = [
-                'tempDir' => 'public/pdf/temp/',
-                'mode' => 'c',
-                'margin_left' => 10,
-                'margin_right' => 10,
-                'margin_top' => 10,
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
             ];
             $mpdf = new \Mpdf\Mpdf($property);
             $mpdf->setAutoTopMargin = 'stretch';
@@ -205,8 +215,10 @@ class Policy_Type_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('policy_management.master.policy_type.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Policy Type.pdf";
+            $filename = __('policy.policy_type') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -217,14 +229,17 @@ class Policy_Type_Controller extends Controller
         try {
             $allData = $this->poli_type->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
-                 'Policy Type',
+                __('policy.category'),
+                __('policy.policy_type'),
                 __("common.created_date")
             ];
+              if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -232,10 +247,13 @@ class Policy_Type_Controller extends Controller
                 $export[] =  $data->category;
                 $export[] =  $data->policy_type;
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Policy Type.xlsx')
+            $writer = SimpleExcelWriter::streamDownload( __('policy.policy_type') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData

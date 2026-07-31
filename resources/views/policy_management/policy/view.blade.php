@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Policy Details')
+@section('title', __('policy.view_policy_details'))
 @section('pageurl', admin_url('policy/policylist/view'))
 @push('style')
     <style>
@@ -57,10 +57,10 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">Policy Management</li>
+                            <li class="breadcrumb-item">{{ __('policy.policy_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('policy/policylist') }}"
                                     class="">Policy</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">Policy View</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('policy.policy_view') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -74,7 +74,7 @@
                                 <div class="card-header">
                                     <div class="d-lg-flex align-items-center gap-3">
                                         <div class="position-relative">
-                                            <h5 class="card-title">View Policy Details</h5>
+                                            <h5 class="card-title">{{ __('policy.view_policy_details') }}</h5>
                                         </div>
                                         <div class="ms-auto">
                                             <x-button-back href="{{ admin_url('policy/policylist') }}"></x-button-back>
@@ -100,7 +100,7 @@
                                                 <div class="col-12">
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b>Operating Management Details</b>
+                                                            <b>{{ __('common.operating_management_details') }}</b>
                                                         </div>
                                                         <div class="card-body p-0">
                                                             <div class="table-responsive table-bordered">
@@ -109,7 +109,7 @@
                                                                     <tbody>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Company Name</b>
+                                                                                <b>{{ __('common.company_name') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -117,7 +117,7 @@
                                                                                 {{ getCompanyname(isset($PolicyData->company_id) ? $PolicyData->company_id : '-') }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Location Name</b>
+                                                                                <b>{{ __('common.loc_name') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -127,14 +127,13 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Unit
-                                                                                    Name</b></td>
+                                                                                <b>{{ __('common.unit_name') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 {{ getUnitname(isset($PolicyData->unit_id) ? $PolicyData->unit_id : '-') }}
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Department Name</b>
+                                                                                <b>{{ __('common.dept_name') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -150,7 +149,7 @@
                                                 <div class="col-12">
                                                     <div class="card p-3">
                                                         <div class="container-bg p-9">
-                                                            <b>Policy Details</b>
+                                                            <b>{{ __('policy.policy_details') }}</b>
                                                         </div>
                                                         <input type="hidden" name="mainid" id="mainid"
                                                             value="{{ $PolicyData->id }}">
@@ -161,7 +160,7 @@
                                                                     <tbody>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Policy ID</b>
+                                                                                <b>{{ __('policy.policy_id') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -169,7 +168,7 @@
                                                                                 {{ $PolicyData->unique_id }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Policy Name</b>
+                                                                                <b>{{ __('policy.policy_name') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -179,7 +178,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Policy Type</b>
+                                                                                <b>{{ __('policy.policy_type') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -187,8 +186,7 @@
                                                                                 {{ getpolicytype($PolicyData->policy_type) ?: '-' }}
                                                                             </td>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Policy
-                                                                                    Date</b></td>
+                                                                                <b>{{ __('policy.policy_date') }}</b></td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
                                                                             <td style="width: 25%; text-align: left;">
@@ -196,7 +194,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>category</b>
+                                                                                <b>{{ __('policy.policy_category') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -206,7 +204,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Policy Description</b>
+                                                                                <b>{{ __('policy.policy_description') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -216,7 +214,7 @@
                                                                         </tr>
                                                                         <tr>
                                                                             <td style="width: 20%; text-align: left;">
-                                                                                <b>Create New Policy</b>
+                                                                                <b>{{ __('policy.create_new_policy') }}</b>
                                                                             </td>
                                                                             <td style="width: 5%; text-align: center;">:
                                                                             </td>
@@ -231,17 +229,17 @@
                                                         @if ($VersionData->isNotEmpty())
                                                             <div class="mt-4">
                                                                 <div class="container-bg p-9 mb-2">
-                                                                    <b>Policy Versions</b>
+                                                                    <b>{{ __('policy.policy_versions') }}</b>
                                                                 </div>
                                                                 <div class="table-responsive">
                                                                     <table
                                                                         class="table table-bordered align-middle text-center">
                                                                         <thead class="table-light">
                                                                             <tr>
-                                                                                <th style="width: 20%">File</th>
-                                                                                <th style="width: 15%">Version</th>
-                                                                                <th style="width: 35%">Description</th>
-                                                                                <th style="width: 15%">Uploaded On</th>
+                                                                                <th style="width: 20%">{{ __('policy.file') }}</th>
+                                                                                <th style="width: 15%">{{ __('policy.version') }}</th>
+                                                                                <th style="width: 35%">{{ __('policy.description') }}</th>
+                                                                                <th style="width: 15%">{{ __('policy.uploaded_on') }}</th>
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody>
@@ -281,7 +279,7 @@
                                                                                             <a href="{{ $filePath }}"
                                                                                                 target="_blank"
                                                                                                 class="btn btn-sm btn-info">
-                                                                                                View PDF
+                                                                                                {{ __('policy.view_pdf') }}
                                                                                             </a>
                                                                                         @else
                                                                                             <img src="{{ asset('assets/images/photo.png') }}"
@@ -309,7 +307,7 @@
                                                         @if ($referenceimage->isNotEmpty())
                                                             <div class="mt-4">
                                                                 <div class="container-bg p-9">
-                                                                    <b>Reference Images</b>
+                                                                    <b>{{ __('policy.reference_images') }}</b>
                                                                 </div>
 
                                                                 <div class="row g-3">
@@ -338,7 +336,7 @@
                                                                                 @else
 
                                                                                     <a href="{{ $fileFullpath }}" target="_blank">
-                                                                                        <div class="mt-1 text-primary">Click to Open File</div>
+                                                                                        <div class="mt-1 text-primary">{{ __('policy.click_to_open_file') }}</div>
                                                                                     </a>
 
                                                                                 @endif
@@ -365,7 +363,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Status</b>
+                                                                                        <b>{{ __('common.status') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -374,15 +372,15 @@
                                                                                         style="width: 25%; text-align: left;">
                                                                                         @if ($data->approval_type_id == 1)
                                                                                             <span
-                                                                                                class="badge bg-success">Approved</span>
+                                                                                                class="badge bg-success">{{ __('common.approved') }}</span>
                                                                                         @else
                                                                                             <span
-                                                                                                class="badge bg-danger">Rejected</span>
+                                                                                                class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected Date & Time</b>
+                                                                                        <b>{{ __('common.app_rej_DT') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -396,7 +394,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>Approved/Rejected By</b>
+                                                                                        <b>{{ __('common.app_rej_by') }}</b>
                                                                                     </td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
@@ -411,7 +409,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Rejected for Reason</b>
+                                                                                            <b>{{ __('common.rej_for_res') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -428,7 +426,7 @@
                                                                                     <tr>
                                                                                         <td
                                                                                             style="width: 20%; text-align: left;">
-                                                                                            <b>Approved Reason</b>
+                                                                                            <b>{{ __('common.app_res') }}</b>
                                                                                         </td>
                                                                                         <td
                                                                                             style="width: 5%; text-align: center;">
@@ -459,7 +457,7 @@
                                                                 <div class="row">
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Name</label>
+                                                                            <label class="form-label">{{ __('common.name') }}</label>
                                                                             <input type="text" readonly name="so_name"
                                                                                 id='so_name' class="form-control"
                                                                                 value="{{ getUsername($user_id) }}">
@@ -467,7 +465,7 @@
                                                                     </div>
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Designation</label>
+                                                                            <label class="form-label">{{ __('common.designation') }}</label>
                                                                             <input type="text" readonly
                                                                                 name="desg_name" id='desg_name'
                                                                                 class="form-control"
@@ -486,8 +484,7 @@
                                                                     </div>
                                                                     <div class="col-md-4">
                                                                         <div class="form-group form-input">
-                                                                            <label class="form-label">Date and
-                                                                                Time</label>
+                                                                            <label class="form-label">{{ __('common.date_and_time') }}</label>
                                                                             <input type="text" id="planthd_so_datetime"
                                                                                 name="planthd_so_datetime"
                                                                                 value="{{ Displaydatetimeformat(now()) }}"
@@ -500,7 +497,7 @@
                                                                     <div class="col-md-12 mt-2">
                                                                         <div class="form-group form-input">
                                                                             <label
-                                                                                class="form-label require">Reason</label>
+                                                                                class="form-label require">{{ __('common.reason') }}</label>
                                                                             <textarea id="approve_des" class="form-control" name='approve_des' rows="4" cols="4"></textarea>
                                                                             <span class="text-danger approve_des"
                                                                                 style="font-size: 12px;"></span>
