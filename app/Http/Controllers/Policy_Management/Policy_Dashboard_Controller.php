@@ -42,14 +42,14 @@ class Policy_Dashboard_Controller extends Controller
                 $masterLink = [
                     [
                         'link' => 'policy/policylist',
-                        'name' => 'policy',
+                        'name' => __('policy.policy'),
                         'count' => gettotalCount('policy'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ],
                     [
                         'link' => 'machinary/schedule',
-                        'name' => 'assign policy',
+                        'name' => __('policy.assign_policy'),
                         'count' => gettotalCount('assignpolicy'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
@@ -85,7 +85,7 @@ class Policy_Dashboard_Controller extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('policy.something_wrong')], 500);
         }
     }
     public function PolicyMonthchart(Request $request)
@@ -120,7 +120,7 @@ class Policy_Dashboard_Controller extends Controller
         } catch (\Exception $ex) {
             report($ex);
             dd($ex);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('policy.something_wrong')], 500);
         }
     }
 public function PolicyStatus(Request $request)
@@ -144,7 +144,7 @@ public function PolicyStatus(Request $request)
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('policy.something_wrong')
             ], 500);
         }
     }
@@ -180,7 +180,7 @@ public function PolicyStatus(Request $request)
             ]);
         } catch (\Exception $e) {
             report($e);
-            return response()->json(['error' => 'Something went wrong'], 500);
+            return response()->json(['error' => __('policy.something_wrong')], 500);
         }
     }
    public function AssignStatus(Request $request)
@@ -204,7 +204,7 @@ public function PolicyStatus(Request $request)
         } catch (\Exception $ex) {
             report($ex);
             return response()->json([
-                'error' => 'Something went wrong'
+                'error' => __('policy.something_wrong')
             ], 500);
         }
     }

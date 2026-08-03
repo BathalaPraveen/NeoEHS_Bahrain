@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'View Assign Policy Details')
+@section('title', __('policy.view_assign_policy_details'))
 @section('pageurl', admin_url('policy/assignpolicy/view'))
 @push('style')
     <style>

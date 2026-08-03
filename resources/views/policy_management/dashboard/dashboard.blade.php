@@ -45,7 +45,7 @@
             color: white;
         }
     </style>
-    <div class="main-content app-content">
+    <div class="main-content app-content" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
         <div class="container-fluid">
             <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
                 <div class="">
@@ -54,8 +54,8 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item " aria-current="page">Policy Management</li>
-                            <li class="breadcrumb-item active" aria-current="page">Policy Dashboard</li>
+                            <li class="breadcrumb-item " aria-current="page">{{ __('policy.policy_management') }}</li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ __('policy.policy_dashboard') }}</li>
                         </ol>
                     </nav>
                 </div>
@@ -63,7 +63,7 @@
             <div class="card mainCard border-top border-0 border-4 border-primary">
                 <div class="card-header">
                     <div class="card-header d-flex justify-content-between align-items-center p-0 border-0">
-                        <h5 class="card-title mb-0">Policy Dashboard</h5>
+                        <h5 class="card-title mb-0">{{ __('policy.policy_dashboard') }}</h5>
                         <x-button-filter dataId="" class="search me-1" href=""></x-button-filter>
                     </div>
                 </div>
@@ -73,10 +73,10 @@
                             <div class="col-md-12">
                                 <div class="row location-group-data">
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="company_id" class="form-label ">Company Name</label>
+                                        <label for="company_id" class="form-label ">{{ __('common.company_name') }}</label>
                                         <select name="company_id" id="company_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Company Name</option>
+                                            <option value="">{{ __('common.select_comp') }}</option>
                                             @foreach ($companyList as $company)
                                                 <option value="{{ encryptId($company->id) }}">
                                                     {{ $company->company_name }}
@@ -85,24 +85,24 @@
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="location_id" class="form-label ">Location Name </label>
+                                        <label for="location_id" class="form-label ">{{ __('common.loc_name') }}</label>
                                         <select name="location_id" id="location_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Location Name</option>
+                                            <option value="">{{ __('common.select_loc') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="unit_id" class="form-label ">Unit Name </label>
+                                        <label for="unit_id" class="form-label ">{{ __('common.unit_name') }}</label>
                                         <select name="unit_id" id="unit_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Unit Name</option>
+                                            <option value="">{{ __('common.select_unit') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
-                                        <label for="department_id" class="form-label ">Department Name </label>
+                                        <label for="department_id" class="form-label ">{{ __('common.dept_name') }}</label>
                                         <select name="department_id" id="department_id" class=" form-control select2"
                                             style="width: 100%">
-                                            <option value="">Select Department Name</option>
+                                            <option value="">{{ __('common.select_dept') }}</option>
                                         </select>
                                     </div>
                                     <div class="col-md-3 mb-3 form-input">
@@ -121,7 +121,7 @@
                                     </div>
                                     <div class="col-md-3 mb-3 d-flex align-items-end gap-2">
                                         <button type="submit" class="btn search-btn" id="searchBtn">
-                                            Search
+                                            {{ __('common.search') }}
                                         </button>
                                         <x-button-reset class="ms-1"></x-button-reset>
                                     </div>
@@ -149,8 +149,7 @@
                                                             {{ isset($masterLink[0]['count']) ? $masterLink[0]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13"id="machinecard">Closure
-                                                        Percentage <span class="text-success font-14"
+                                                    <p class="text-success mt-1 mb-0 font-13"id="machinecard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                             id="policy_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -176,8 +175,7 @@
                                                             {{ isset($masterLink[1]['count']) ? $masterLink[1]['count'] : 0 }}
                                                         </h4>
                                                     </div>
-                                                    <p class="text-success mt-1 mb-0 font-13"id="auditplancard">Closure
-                                                        Percentage <span class="text-success font-14"
+                                                    <p class="text-success mt-1 mb-0 font-13"id="auditplancard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                             id="assign_closure">0.00</span>%
                                                     </p>
                                                 </div>
@@ -198,7 +196,7 @@
                 <div class="col-md-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Policy - Based on Months</h5>
+                            <h5 class="card-title">{{ __('policy.policy_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="policybarchat"></div>
                     </div>
@@ -206,7 +204,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Policy - Based on Status</h5>
+                            <h5 class="card-title">{{ __('policy.policy_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="policypiechart"></div>
                     </div>
@@ -216,7 +214,7 @@
                 <div class="col-lg-8 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Assign Policy - Based on Months</h5>
+                            <h5 class="card-title">{{ __('policy.assign_policy_based_on_months') }}</h5>
                         </div>
                         <div class="card-body" id="assignMonthChart">
                         </div>
@@ -225,7 +223,7 @@
                 <div class="col-md-4 mb-3">
                     <div class="card radius-10 card-8-gradient">
                         <div class="card-header">
-                            <h5 class="card-title">Assign Policy - Based on Status</h5>
+                            <h5 class="card-title">{{ __('policy.assign_policy_based_on_status') }}</h5>
                         </div>
                         <div class="card-body" id="assignpiechart"></div>
                     </div>
@@ -340,7 +338,6 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
-                    let maxValue = Math.max(...formattedData.series[0].data);
                     if (
                         !formattedData ||
                         !formattedData.series ||
@@ -348,16 +345,19 @@
                     ) {
                         $('#policybarchat').html(`
                             <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                No Data Found
+                                {{ __('common.no_data_found') }}
                             </div>
                         `);
                         return;
                     }
+                    let maxValue = Math.max(...formattedData.series[0].data);
+                    let chartData = prepareMonthChartData(formattedData);
                     PolicyMonthChart = new ApexCharts(
                         document.querySelector("#policybarchat"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -366,8 +366,8 @@
                                     export: {
                                         csv: {
                                             filename: "Policy_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "Policy"
+                                            headerCategory: "{{ __('policy.month') }}",
+                                            headerValue: "{{ __('policy.policy') }}"
                                         },
                                         svg: {
                                             filename: "Policy_Monthwise"
@@ -381,11 +381,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -399,9 +398,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -409,6 +408,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -432,7 +432,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Policy"
+                                    formatter: val => val + " {{ __('policy.policy') }}"
                                 }
                             }
                         }
@@ -442,7 +442,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#policybarchat').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -476,7 +476,7 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#policypiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -489,7 +489,7 @@
 
                     if (total === 0) {
                         $('#policypiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -506,6 +506,7 @@
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -514,8 +515,8 @@
                                     export: {
                                         csv: {
                                             filename: "Policy_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            headerCategory: "{{ __('common.status') }}",
+                                            headerValue: "{{ __('common.count') }}"
                                         },
                                         svg: {
                                             filename: "Policy_Status"
@@ -563,7 +564,7 @@
                             ],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Policy"
+                                    formatter: val => val + " {{ __('policy.policy') }}"
                                 }
                             }
                         }
@@ -575,7 +576,7 @@
                 error: function(xhr) {
                     console.error("Policy status error:", xhr.responseText);
                     $('#policypiechart').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -606,7 +607,6 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
-                    let maxValue = Math.max(...formattedData.series[0].data);
                     // No data case (SAME AS PROJECT)
                     if (
                         !formattedData ||
@@ -615,16 +615,19 @@
                     ) {
                         $('#assignMonthChart').html(`
                     <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        No Data Found
+                        {{ __('common.no_data_found') }}
                     </div>
                 `);
                         return;
                     }
+                    let maxValue = Math.max(...formattedData.series[0].data);
+                    let chartData = prepareMonthChartData(formattedData);
                     AssgnMonthChart = new ApexCharts(
                         document.querySelector("#assignMonthChart"), {
                             chart: {
                                 type: 'bar',
                                 height: 320,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -633,8 +636,8 @@
                                     export: {
                                         csv: {
                                             filename: "AssignPolicy_MonthWise",
-                                            headerCategory: "Month",
-                                            headerValue: "Count"
+                                            headerCategory: "{{ __('policy.month') }}",
+                                            headerValue: "{{ __('common.count') }}"
                                         },
                                         svg: {
                                             filename: "AssignPolicy_MonthWise"
@@ -648,11 +651,10 @@
                                     dataPointSelection: function(event, chartContext, config) {
                                         let index = config.dataPointIndex;
                                         if (index < 0) return;
-                                        let months = formattedData.months || [];
-                                        let count = formattedData.series[0].data[index];
-                                        if (!months[index] || count === 0) return;
+                                        let count = chartData.series[0].data[index];
+                                        if (!chartData.months[index] || count === 0) return;
                                         let params = new URLSearchParams({
-                                            month: months[index],
+                                            month: chartData.months[index],
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -666,9 +668,9 @@
                                     }
                                 }
                             },
-                            series: formattedData.series,
+                            series: chartData.series,
                             xaxis: {
-                                categories: formattedData.categories,
+                                categories: chartData.categories,
                                 labels: {
                                     rotate: -45,
                                     hideOverlappingLabels: false
@@ -676,6 +678,7 @@
                             },
                             yaxis: {
                                 min: 0,
+                                opposite: window.isRtl,
                                 tickAmount: maxValue <= 5 ? maxValue : 6,
                                 forceNiceScale: true,
                                 labels: {
@@ -699,7 +702,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Assign"
+                                    formatter: val => val + " {{ __('policy.assign_suffix') }}"
                                 }
                             }
                         }
@@ -709,7 +712,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#assignMonthChart').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -743,7 +746,7 @@
 
                     if (!Array.isArray(data) || data.length === 0) {
                         $('#assignpiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -756,7 +759,7 @@
 
                     if (total === 0) {
                         $('#assignpiechart').html(
-                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>No Data Found</div>"
+                            "<div class='d-flex justify-content-center align-items-center h-100 text-danger fw-bold'>{{ __('common.no_data_found') }}</div>"
                         );
                         return;
                     }
@@ -771,6 +774,7 @@
                             chart: {
                                 type: 'pie',
                                 height: 300,
+                                ...getApexLocaleConfig(),
                                 toolbar: {
                                     show: true,
                                     tools: {
@@ -779,8 +783,8 @@
                                     export: {
                                         csv: {
                                             filename: "AssignPolicy_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            headerCategory: "{{ __('common.status') }}",
+                                            headerValue: "{{ __('common.count') }}"
                                         },
                                         svg: {
                                             filename: "AssignPolicy_Status"
@@ -826,7 +830,7 @@
                             ],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Assign Policy"
+                                    formatter: val => val + " {{ __('policy.assign_policy') }}"
                                 }
                             }
                         }
@@ -838,7 +842,7 @@
                 error: function(xhr) {
                     console.error("Assign Policy status error:", xhr.responseText);
                     $('#assignpiechart').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -851,7 +855,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -859,11 +863,11 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching locations. Please try again.');
+                        alert('{{ __("policy.error_fetch_locations") }}');
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __("common.select_loc") }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -875,7 +879,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -883,11 +887,11 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert('Error fetching unit. Please try again.');
+                        alert('{{ __("policy.error_fetch_unit") }}');
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __("common.select_unit") }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -900,7 +904,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __("common.select_dept") }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -911,11 +915,11 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert('Error fetching Department. Please try again.');
+                        alert('{{ __("policy.error_fetch_department") }}');
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __("common.select_dept") }}</option>');
                 $('#department_id').trigger('change');
             }
         });
