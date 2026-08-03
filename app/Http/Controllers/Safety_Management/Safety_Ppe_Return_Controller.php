@@ -438,6 +438,7 @@ class Safety_Ppe_Return_Controller extends Controller
         }
         return view('safety.return.unusable_list',$data);
     }
+
       public function usable_view(Request $request)
     {
         try {
@@ -460,6 +461,7 @@ class Safety_Ppe_Return_Controller extends Controller
             report($error->getMessage());
         }
     }
+
     public function usable_pdf(Request $request)
     {
         try {
@@ -491,6 +493,7 @@ class Safety_Ppe_Return_Controller extends Controller
             dd($ex);
         }
     }
+
     public function unusable_ExportExcel(Request $request)
     {
         try {
