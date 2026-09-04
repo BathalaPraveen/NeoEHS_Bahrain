@@ -1370,28 +1370,28 @@
                 },
                 messages: {
                     audit_hod_approve_res: {
-                        required: "{{ __('common.reason_required') }}",
-                        minlength: "{{ __('common.reason_min_3_characters') }}",
+                        required: "{{ __('audit.reason_required') }}",
+                        minlength: "{{ __('audit.reason_min_3_characters') }}",
                         maxlength: "{{ __('audit.max_255_characters') }}"
                     },
                     audit_plant_hd_approve_res: {
-                        required: "{{ __('common.reason_required') }}",
-                        minlength: "{{ __('common.reason_min_3_characters') }}",
+                        required: "{{ __('audit.reason_required') }}",
+                        minlength: "{{ __('audit.reason_min_3_characters') }}",
                         maxlength: "{{ __('audit.max_255_characters') }}"
                     },
                     audit_plan_approve_res: {
-                        required: "{{ __('common.reason_required') }}",
-                         minlength: "{{ __('common.reason_min_3_characters') }}",
+                        required: "{{ __('audit.reason_required') }}",
+                         minlength: "{{ __('audit.reason_min_3_characters') }}",
                         maxlength: "{{ __('audit.max_255_characters') }}"
                     },
                     audit_sched_approve_res: {
-                        required: "{{ __('common.reason_required') }}",
-                        minlength: "{{ __('common.reason_min_3_characters') }}",
+                        required: "{{ __('audit.reason_required') }}",
+                        minlength: "{{ __('audit.reason_min_3_characters') }}",
                         maxlength: "{{ __('audit.max_255_characters') }}"
                     },
                     sched_approve_res: {
-                        required: "{{ __('common.reason_required') }}",
-                        minlength: "{{ __('common.reason_min_3_characters') }}",
+                        required: "{{ __('audit.reason_required') }}",
+                        minlength: "{{ __('audit.reason_min_3_characters') }}",
                         maxlength: "{{ __('audit.max_255_characters') }}"
                     },
                 },

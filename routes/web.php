@@ -296,11 +296,12 @@ Route::middleware(['securityheader'])->group(function () {
             Route::group(['prefix' => 'company'], function () {
                 Route::get('/list', [CompanyController::class, 'index']);
                 Route::post('/list', [CompanyController::class, 'index']);
-                Route::get('/add', [CompanyController::class, 'add'])->middleware('role:company,add');
+                Route::get('/add', [CompanyController::class, 'add']);
                 Route::post('/add/submit', [CompanyController::class, 'store']);
-                Route::get('/edit/{id}', [CompanyController::class, 'edit'])->middleware('role:company,edit');
+                Route::get('/edit/{id}', [CompanyController::class, 'edit']);
                 Route::post('/edit/submit', [CompanyController::class, 'update']);
-                Route::post('/delete', [CompanyController::class, 'delete'])->middleware('role:company,delete');
+                Route::post('/delete', [CompanyController::class, 'delete']);
+                // Route::post('/delete', [CompanyController::class, 'delete'])->middleware('role:company,delete');
                 Route::get('/export/excel', [CompanyController::class, 'exportExcel']);
                 Route::get('/export/pdf', [CompanyController::class, 'exportPdf']);
                 Route::get('/sampledownload', [CompanyController::class, 'DownloadSample']);
