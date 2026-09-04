@@ -91,7 +91,7 @@ class Policy_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('policy.try_after_some_time')], 406);
                 }
             }
         }
@@ -248,7 +248,7 @@ class Policy_Controller extends Controller
                 $assigned_user = implode(',', array_keys($officer));
                 Mail::to($officer_email)->queue(new PolicyStoreAndUpdateEmail($details));
                 // // // Notification
-                $message = 'Policy has been Created and Waiting For the Approval';
+                $message = __('policy.created_waiting_approval');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -256,7 +256,7 @@ class Policy_Controller extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => getUsername($details['reported_by']) . ' has Created Policy and Waiting For The Approval ',
+                        'message' => __('policy.created_by_waiting', ['user' => getUsername($details['reported_by'])]),
                         'icon' => $img,
                         'module' => 1,
                         'style' => 'font-size: 1rem;'
@@ -266,15 +266,15 @@ class Policy_Controller extends Controller
                     'created_by' => Auth::id(),
                 );
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success',__('policy.create_success'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',  __('policy.something_wrong'));
             }
             return redirect(admin_url('policy/policylist'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',  __('policy.something_wrong'));
             return redirect(admin_url('policy/policylist'));
         }
     }
@@ -283,9 +283,9 @@ class Policy_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->policymain->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Policy deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' =>__('policy.delete_success_policy')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('policy.try_after_some_time')], 406);
         }
     }
     public function Edit(Request $request)
@@ -334,12 +334,12 @@ class Policy_Controller extends Controller
                 'policy_date' => 'required',
             ];
             $messages = [
-                'cont_company.required' => 'Company Name is required.',
-                'cont_location.required' => 'Location Name is required.',
-                'cont_unit.required' => 'Unit Name is required.',
-                'cont_dept.required' => 'Department Name is required.',
-                'category.required' => 'Policy Category is required.',
-                'policy_date.required' => 'Policy Date is required.',
+                'cont_company.required'  => __('policy.company_required'),
+                'cont_location.required' => __('policy.location_required'),
+                'cont_unit.required'     => __('policy.unit_required'),
+                'cont_dept.required'     => __('policy.department_required'),
+                'category.required'      => __('policy.policy_category_required'),
+                'policy_date.required'   => __('policy.policy_date_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -461,7 +461,7 @@ class Policy_Controller extends Controller
             $assigned_user = implode(',', array_keys($officer));
             Mail::to($officer_email)->queue(new PolicyStoreAndUpdateEmail($details));
             // // // Notification
-            $message = 'Policy has been Updated and Waiting For the Approval';
+            $message = __('policy.updated_waiting_approval');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -469,7 +469,7 @@ class Policy_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(value: array(
                     'title' => $message,
-                    'message' => getUsername($details['reported_by']) . ' has Updated Policy and Waiting For The Approval ',
+                    'message' => __('policy.updated_by_waiting', ['user' => getUsername($details['reported_by'])]),
                     'icon' => $img,
                     'module' => 1,
                     'style' => 'font-size: 1rem;'
@@ -479,12 +479,12 @@ class Policy_Controller extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success',  __('policy.update_success'));
             return redirect(admin_url('policy/policylist'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',  __('policy.something_wrong'));
             return redirect(admin_url('policy/policylist'));
         }
     }
@@ -493,13 +493,13 @@ class Policy_Controller extends Controller
         try {
             $allData = $this->policymain->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Policy ID',
-                'Policy Name',
-                'Policy Type',
+                __('policy.policy_id'),
+                __('policy.policy_name'),
+                __('policy.policy_type'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
@@ -510,8 +510,16 @@ class Policy_Controller extends Controller
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Policy Details",
+                'pagetitle' =>   __('policy.policy_details'),
             );
+            $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ]);
@@ -520,8 +528,10 @@ class Policy_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('policy_management.policy.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Policy.pdf";
+           $filename = __('policy.policy') . '.pdf';
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
@@ -532,13 +542,13 @@ class Policy_Controller extends Controller
         try {
             $allData = $this->policymain->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Policy ID',
-                'Policy Name',
-                'Policy Type',
+                __('policy.policy_id'),
+                __('policy.policy_name'),
+                __('policy.policy_type'),
                 __('common.company_name'),
                 __('common.loc_name'),
                 __('common.unit_name'),
@@ -546,6 +556,9 @@ class Policy_Controller extends Controller
                 __('common.status'),
                 __("common.created_date"),
             ];
+              if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
@@ -559,10 +572,13 @@ class Policy_Controller extends Controller
                 $export[] =  $data->department_name;
                 $export[] =  strip_tags($data->status_text);
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Policy.xlsx')
+            $writer = SimpleExcelWriter::streamDownload( __('policy.policy') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
@@ -607,7 +623,7 @@ class Policy_Controller extends Controller
                 'approve_des' => 'required|string|max:255',
             ];
             $messages = [
-                'approve_des.required' => 'Description is required.',
+                'approve_des.required' =>   __('common.des_req'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -619,10 +635,10 @@ class Policy_Controller extends Controller
                 // Notification
                 $notid = $request->mainid;
                 if ($request->approve == "Approve") {
-                    $message = 'Policy has been Approved And Closed, details are as follows:';
+                    $message = __('policy.approved_closed');
                     $assigned_user = $request->reported_by;
                 } else {
-                    $message = 'Policy rejected. Details are as follows:';
+                    $message = __('policy.rejected_details');
                     $assigned_user = $request->scheduled_by;
                 }
                 $details = [
@@ -638,9 +654,9 @@ class Policy_Controller extends Controller
                 $img = asset('assets/images/notifcation.png');
                 $notificationMessage = getUsername($request->reported_by) . ' Is ';
                 if ($request->approve == "Approve") {
-                    $notificationMessage .= 'Approved';
+                    $notificationMessage .= __('policy.approved');
                 } else {
-                    $notificationMessage .= 'Rejected Policy. Details are as follows:';
+                    $notificationMessage .= __('policy.rejected_details');
                 }
                 $notificationData = [
                     'notification_type' => 1,
@@ -658,15 +674,15 @@ class Policy_Controller extends Controller
                     'updated_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success',__('policy.create_success'));
             } catch (Exception $ex) {
                 dd($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error',  __('policy.something_wrong'));
             }
             return redirect(admin_url('policy/policylist'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error',  __('policy.something_wrong'));
             return redirect(admin_url('policy/policylist'));
         }
     }

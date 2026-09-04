@@ -1,5 +1,5 @@
 @extends('admin.layouts.layout')
-@section('title', 'Edit Assign Policy')
+@section('title', __('policy.edit_assign_policy'))
 @section('pageurl', admin_url('policy/assignpolicy'))
 <style>
     .version-row .btn {

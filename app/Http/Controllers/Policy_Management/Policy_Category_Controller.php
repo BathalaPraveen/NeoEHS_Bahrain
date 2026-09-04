@@ -53,7 +53,7 @@ class Policy_Category_Controller extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('policy.try_after_some_time')], 406);
                 }
             }
             $data = array(
@@ -69,7 +69,7 @@ class Policy_Category_Controller extends Controller
                 'category' => 'required',
             ];
             $messages = [
-                'category' => 'Please enter the Category',
+                'category' => __('policy.enter_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -77,16 +77,16 @@ class Policy_Category_Controller extends Controller
             }
             try {
                 $categorydata = $this->poli_cat->store();
-                Session::flash('success', 'Your data has been created successfully!');
+                Session::flash('success', __('policy.create_success'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', 'Something went wrong, Please try after sometimes!');
+                Session::flash('error', __('policy.something_wrong'));
             }
             return redirect(admin_url('policy/category'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('policy.something_wrong'));
             return redirect(admin_url('policy/category'));
         }
     }
@@ -109,19 +109,19 @@ class Policy_Category_Controller extends Controller
                 'edit_category' => 'required',
             ];
             $messages = [
-                'edit_category.required' => 'Please enter Category',
+                'edit_category.required' => __('policy.enter_category'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
             $this->poli_cat->updates($id);
-            Session::flash('success', 'Your data has been updated successfully!');
+            Session::flash('success',  __('policy.update_success'));
             return redirect(admin_url('policy/category'));
         } catch (Exception $ex) {
             dd($ex);
             report($ex);
-            Session::flash('error', 'Something went wrong, Please try after sometimes!');
+            Session::flash('error', __('policy.something_wrong'));
             return redirect(admin_url('policy/category'));
         }
     }
@@ -130,9 +130,9 @@ class Policy_Category_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->poli_cat->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => 'Category deleted successfully'], 200);
+            return response()->json(['status' => 'success', 'msg' => __('policy.delete_category')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => 'Please try after some time'], 406);
+            return response()->json(['status' => 'error', 'msg' => __('policy.try_after_some_time')], 406);
         }
     }
     public function exportPdf(Request $request)
@@ -140,18 +140,26 @@ class Policy_Category_Controller extends Controller
         try {
             $allData = $this->poli_cat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                 'Category',
+                __('policy.category'),
                 __("common.created_date"),
             ];
             $data = array(
                 'header' => $header,
                 'content' => $allData,
-                'pagetitle' => "Category Details",
+                'pagetitle' => __('policy.category_details'),
             );
+            $property = [
+                'tempDir' => public_path('pdf/temp/'),
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr'
+            ];
+            $mpdf = new \Mpdf\Mpdf($property);
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
             ]);
@@ -160,9 +168,11 @@ class Policy_Category_Controller extends Controller
             $mpdf->showWatermarkText = true;
             $view = view('policy_management.master.category.export_pdf', $data);
             $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
-            $filename = "Category.pdf";
-            $mpdf->Output($filename, 'D');
+             $filename = __('policy.category') . '.pdf';
+            $mpdf->Output($filename, 'I');
         } catch (Exception $ex) {
             report($ex);
         }
@@ -172,23 +182,29 @@ class Policy_Category_Controller extends Controller
         try {
             $allData = $this->poli_cat->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', 'No data found');
+                return redirect()->back()->with('error', __('policy.no_data_found'));
             }
             $header = [
                 __("common.sno"),
-                'Category',
+                __('policy.category'),
                 __("common.created_date")
             ];
+              if (app()->getLocale() == 'ar') {
+                $header = array_reverse($header);
+            }
             $i = 1;
             foreach ($allData as $data) {
                 $export = [];
                 $export[] =  $i;
                 $export[] =  $data->category;
                 $export[] =  Displaydateformat($data->created_at);
+                 if (app()->getLocale() == 'ar') {
+                    $export = array_reverse($export);
+                }
                 $exportData[] = $export;
                 $i++;
             }
-            $writer = SimpleExcelWriter::streamDownload('Category.xlsx')
+            $writer = SimpleExcelWriter::streamDownload(__('policy.category') . '.xlsx')
                 ->addHeader($header)
                 ->addRows(
                     $exportData
