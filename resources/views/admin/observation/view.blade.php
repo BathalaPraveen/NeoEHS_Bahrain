@@ -718,7 +718,7 @@
 
                                     <div class="btn-submit-section text-center">
                                         <input type="hidden" name="editobtype" value="{{ $observationData->obs_type_id}}" />
-                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve}" />
+                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
                                         <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
                                     </div>
                                 </div>
