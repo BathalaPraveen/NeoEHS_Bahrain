@@ -133,27 +133,6 @@ class AppServiceProvider extends ServiceProvider
         defined('PERMIS') or define('PERMIS', $Permission);
 
 
-        $PTWMasterPermission = [
-            'view_supadmin' => [1, 4],
-            'view_ad' => [4],
-            'view_assigner' => [5, 4, 1], //auditee,auditor
-            'dept_head' => [6],
-            'listadd' => [1, 2, 3, 4, 5, 7],
-            'view_filter' => [1, 2, 3, 4, 5, 7],
-
-            'fix' => [3],
-            'approve' => [3],
-            'approve_final' => [5],
-
-            //Log
-            'view_approval_log' => [3, 4, 5, 7],
-            'view_approve_final_log' =>  [3, 4, 5, 7],
-            'view_action_log' =>  [3, 4, 5, 7],
-
-            'reviewer' => [7],
-
-        ];
-        defined('PTWMASTPERMIS') or define('PTWMASTPERMIS', $PTWMasterPermission);
         $IncidentPermission = [
             'view_supadmin' => [1],
             'view_ad' => [4],
@@ -196,17 +175,9 @@ class AppServiceProvider extends ServiceProvider
         defined('MAS_EMP') or define('MAS_EMP', 'master_employee');
         defined('EMP_TYP') or define('EMP_TYP', 'employee_type');
 
-        //Observation
-        defined('OBS_MAIN') or define('OBS_MAIN', 'obs_main_flow');
-        defined('OBS_IMG') or define('OBS_IMG', 'obs_image_upload');
-        defined('OBS_ACT_LOG') or define('OBS_ACT_LOG', 'obs_action_taken_log');
-        defined('OBS_APP_ESC') or define('OBS_APP_ESC', 'obs_approval_escalation_log');
+        // Shared status/master constants (used by Training_Management and Legal_Compliance)
         defined('MAS_HSE') or define('MAS_HSE', 'master_hse_activities');
-        defined('MAS_HSE_CAT') or define('MAS_HSE_CAT', 'master_hse_category');
-        defined('OBS_ESC_LOG') or define('OBS_ESC_LOG', 'obs_escalation_log');
-        defined('OBS_RSK_LOG') or define('OBS_RSK_LOG', 'obs_risk_log');
         defined('OBS_MAN_STUS') or define('OBS_MAN_STUS', 'obs_main_status');
-        defined('SAFE_OBS') or define('SAFE_OBS', '3');
         defined('HSSE_APPR') or define('HSSE_APPR', '9');
 
 
@@ -259,16 +230,7 @@ class AppServiceProvider extends ServiceProvider
         defined('TASK_CA_ACT_LOG') or define('TASK_CA_ACT_LOG', 'project_task_log');
         defined('PRO_TAS_UPL') or define('PRO_TAS_UPL', 'project_task_upload');
         defined('TASK_STUS') or define('TASK_STUS', 'task_main_status');
-
-        // meeting and task
-        defined('MEET_TASK') or define('MEET_TASK', 'safety_meeting_task');
-        defined('SAFETY_MEET') or define('SAFETY_MEET', 'safety_meeting');
         defined('TRA_STAS') or define('TRA_STAS', 'training_main_status');
-        defined('MEET_EMP') or define('MEET_EMP', 'meeting_employee');
-        defined('MEET_EVENT') or define('MEET_EVENT', 'safety_meeting_event');
-        defined('MEET_TASK_IMAGE') or define('MEET_TASK_IMAGE', 'task_image_upload');
-        defined('TASK_APP_LOG') or define('TASK_APP_LOG', 'task_approval_escalation_log');
-        defined('TASK_CA_LOG') or define('TASK_CA_LOG', 'task_action_taken_log');
 
         // Waste Management System
 
@@ -280,13 +242,7 @@ class AppServiceProvider extends ServiceProvider
         defined('WAS_VEN_MAIN_FLOW') or define('WAS_VEN_MAIN_FLOW', 'was_vendor_main_flow');
         defined('WAS_REP_MAIN_FLOW') or define('WAS_REP_MAIN_FLOW', 'was_disposal_report_main_flow');
         defined('WAS_UOM_MAS') or define('WAS_UOM_MAS', 'was_uom_master');
-        // Legal Management
-        defined('LEG_TYP_MAS') or define('LEG_TYP_MAS', 'hmp_legal_type_master');
-        defined('LEG_IMG') or define('LEG_IMG', 'atar_image_upload_legal');
-        defined('LEG_MAIN_FLOW') or define('LEG_MAIN_FLOW', 'atar_main_flow_legal');
-        defined('LEG_COM_ACT') or define('LEG_COM_ACT', 'legal_compliance_action_taken_log');
-        defined('LEG_APP_ESC') or define('LEG_APP_ESC', 'atar_approval_escalation_log_legal');
-        defined('LEG_ESC_LOG') or define('LEG_ESC_LOG', 'atar_escalation_log_legal');
+        // Shared ATAR status constant (used by Chemical, Equipment, and Waste Management via getAtarStatus)
         defined('LEG_STUS') or define('LEG_STUS', 'atar_main_status_legal');
         // Audit Management
         defined('MAS_AUD_TYP') or define('MAS_AUD_TYP', 'master_audit_type');
@@ -315,19 +271,6 @@ class AppServiceProvider extends ServiceProvider
         defined('MACH_SCHE_REP') or define('MACH_SCHE_REP', 'mach_schedule_report');
         defined('MACH_SCHE_STS') or define('MACH_SCHE_STS', 'mach_sche_main_status');
         defined('MACH_SCHE_LOG') or define('MACH_SCHE_LOG', 'sche_approval_log');
-
-        //Policy Management
-        defined('POLI_CAT') or define('POLI_CAT', 'policy_category_master');
-        defined('POLI_TYP') or define('POLI_TYP', 'policy_type_master');
-        defined('POLI_VERS') or define('POLI_VERS', 'policy_version_master');
-        defined('POLI_MAIN') or define('POLI_MAIN', 'policy_main_table');
-        defined('POLI_REF_UPL') or define('POLI_REF_UPL', 'policy_ref_image_upload');
-        defined('POLI_VER_UPL') or define('POLI_VER_UPL', 'policy_versi_image_upload');
-        defined('POLI_APP_LOG') or define('POLI_APP_LOG', 'policy_approval_log');
-        defined('POLI_STS') or define('POLI_STS', 'policy_main_status');
-        defined('POLI_ASSIGN') or define('POLI_ASSIGN', 'policy_assign_table');
-        // defined('ASS_STUS') or define('ASS_STUS', 'document_assign_status');
-
 
         // Safety Management
         // Master's
@@ -387,58 +330,6 @@ class AppServiceProvider extends ServiceProvider
         defined('INS_MON_RISK') or define('INS_MON_RISK', 'insp_monthly_risk_log_flow');
         defined('MAS_PROJ') or define('MAS_PROJ', 'master_project');
 
-        //PTW MASTERS
-        defined('PTW_CAT') or define('PTW_CAT', 'excavation_category_master');
-        defined('PTW_SUB_CAT') or define('PTW_SUB_CAT', 'excavation_subcategorydata_master');
-        defined('PTW_GTP') or define('PTW_GTP', 'ptw_gwp_master');
-        defined('PTW_HWP') or define('PTW_HWP', 'ptw_hwp_master');
-        defined('PTW_HIWT') or define('PTW_HIWT', 'ptw_hiwp_master');
-        defined('PTW_LWT') or define('PTW_LWT', 'ptw_lwp_master');
-        defined('PTW_HIRA') or define('PTW_HIRA', 'ptw_hira_master');
-        defined('PTW_HIRA_LOG') or define('PTW_HIRA_LOG', 'ptw_hira_approval_esc_log');
-        //PTW GENERAL
-        defined('PTW_GENERAL_FLOW_SEE') or define('PTW_GENERAL_FLOW_SEE', 'ptw_general_main_flow');
-        defined('PTW_GENERAL_ITEMS') or define('PTW_GENERAL_ITEMS', 'ptw_general_items_main_flow');
-        defined('PTW_GEN_IMG') or define('PTW_GEN_IMG', 'ptw_general_image_upload_flow');
-        defined('PTW_GEN_IMG_OTH') or define('PTW_GEN_IMG_OTH', 'ptw_general_image_upload_others');
-        defined('PTW_GEN_APP') or define('PTW_GEN_APP', 'ptw_general_approval_esc_log');
-        defined('PTW_GEN_IMG_APP') or define('PTW_GEN_IMG_APP', 'ptw_general_image_upload_approval');
-        //PTW HOT
-        defined('PTW_HOT_FLOW_SEE') or define('PTW_HOT_FLOW_SEE', 'ptw_hot_main_flow');
-        defined('PTW_HOT_ITEMS') or define('PTW_HOT_ITEMS', 'ptw_hot_items_main_flow');
-        defined('PTW_HOT_IMG') or define('PTW_HOT_IMG', 'ptw_hot_image_upload_flow');
-        defined('PTW_HOT_IMG_OTH') or define('PTW_HOT_IMG_OTH', 'ptw_hot_image_upload_others');
-        defined('PTW_HOT_APP') or define('PTW_HOT_APP', 'ptw_hot_approval_esc_log');
-        defined('PTW_HOT_IMG_APP') or define('PTW_HOT_IMG_APP', 'ptw_hot_image_upload_approval');
-        //PTW HEIGHT
-        defined('PTW_HEIGHT_FLOW_SEE') or define('PTW_HEIGHT_FLOW_SEE', 'ptw_height_main_flow');
-        defined('PTW_HEIGHT_ITEMS') or define('PTW_HEIGHT_ITEMS', 'ptw_height_items_main_flow');
-        defined('PTW_HEIGHT_IMG') or define('PTW_HEIGHT_IMG', 'ptw_height_image_upload_flow');
-        defined('PTW_HEIGHT_IMG_OTH') or define('PTW_HEIGHT_IMG_OTH', 'ptw_height_image_upload_others');
-        defined('PTW_HEIGHT_APP') or define('PTW_HEIGHT_APP', 'ptw_height_approval_esc_log');
-        defined('PTW_HEIGHT_IMG_APP') or define('PTW_HEIGHT_IMG_APP', 'ptw_height_image_upload_approval');
-        //PTW LIFTING
-        defined('PTW_LIFTING_FLOW_SEE') or define('PTW_LIFTING_FLOW_SEE', 'ptw_lifting_main_flow');
-        defined('PTW_LIFTING_ITEMS') or define('PTW_LIFTING_ITEMS', 'ptw_lifting_items_main_flow');
-        defined('PTW_LIFTING_IMG') or define('PTW_LIFTING_IMG', 'ptw_lifting_image_upload_flow');
-        defined('PTW_LIFTING_IMG_OTH') or define('PTW_LIFTING_IMG_OTH', 'ptw_lifting_image_upload_others');
-        defined('PTW_LIFTING_APP') or define('PTW_LIFTING_APP', 'ptw_lifting_approval_esc_log');
-        defined('PTW_LIFTING_IMG_APP') or define('PTW_LIFTING_IMG_APP', 'ptw_lifting_image_upload_approval');
-        //PTW NIGHT
-        defined('PTW_NIGHT_FLOW_SEE') or define('PTW_NIGHT_FLOW_SEE', 'ptw_night_main_flow');
-        defined('PTW_NIGHT_ITEMS') or define('PTW_NIGHT_ITEMS', 'ptw_night_items_main_flow');
-        defined('PTW_NIGHT_IMG_OTH') or define('PTW_NIGHT_IMG_OTH', 'ptw_night_image_upload_others');
-        defined('PTW_NIGHT_APP') or define('PTW_NIGHT_APP', 'ptw_night_approval_esc_log');
-        defined('PTW_NIGHT_IMG_APP') or define('PTW_NIGHT_IMG_APP', 'ptw_night_image_upload_approval');
-
-        //PTW EXCAVATION
-        defined('PTW_EXCAVATION_FLOW_SEE') or define('PTW_EXCAVATION_FLOW_SEE', 'ptw_excavation_main_flow');
-        defined('PTW_EXCAVATION_ITEMS') or define('PTW_EXCAVATION_ITEMS', 'ptw_excavation_items_main_flow');
-        defined('PTW_EXCAVATION_IMG') or define('PTW_EXCAVATION_IMG', 'ptw_excavation_image_upload_flow');
-        defined('PTW_EXCAVATION_IMG_OTH') or define('PTW_EXCAVATION_IMG_OTH', 'ptw_excavation_image_upload_others');
-        defined('PTW_EXCAVATION_APP') or define('PTW_EXCAVATION_APP', 'ptw_excavation_approval_esc_log');
-        defined('PTW_EXCAVATION_IMG_APP') or define('PTW_EXCAVATION_IMG_APP', 'ptw_excavation_image_upload_approval');
-
         //Carbon  Emission
         defined('CAR_CAT_MAS') or define('CAR_CAT_MAS', 'carbon_category_master');
         defined('CAR_SUBCAT_MAS') or define('CAR_SUBCAT_MAS', 'carbon_subcategory_master');
@@ -453,52 +344,6 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
         defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
-
-        //Emergency
-        defined('EMG_TYP_DISA') or define('EMG_TYP_DISA', 'emergency_typeof_disasters_master');
-        defined('EMG_EQU_TYP') or define('EMG_EQU_TYP', 'emergency_equipment_type_master');
-        defined('EMG_PRO_EQU') or define('EMG_PRO_EQU', 'emergency_protective_equipment_master');
-        defined('EMG_USE_EQU') or define('EMG_USE_EQU', 'emergency_steps_using_equ');
-        defined('EMG_PRO_FOL') or define('EMG_PRO_FOL', 'emergency_procedure_to_follow');
-        defined('EMG_CONT') or define('EMG_CONT', 'emergency_contact');
-        defined('EMG_ALERT') or define('EMG_ALERT', 'emergency_alert');
-
-        $equip_type = [
-            '1' => 'Excavator',
-            '2' => 'Dumber',
-            '3' => 'JCB',
-            '4' => 'Hydra',
-            '5' => ' F15',
-            '6' => 'Crane',
-            '7' => 'Other',
-
-        ];
-        defined('EXC_EQUIP_TYPE') or define('EXC_EQUIP_TYPE', $equip_type);
-
-        $probable_hazard = [
-            '1' => 'Falls into trenches or excavations',
-            '2' => 'Tripping over equipment, debris and spoil',
-            '3' => 'Excavated material or other objects falling on workers',
-            '4' => 'Unstable adjacent structures',
-            '5' => 'Mishandled or poorly placed materials',
-            '6' => 'Exposure to underground services or overhead electrical cables',
-            '7' => 'Hazardous atmosphere (noxious gases/lack of oxygen)',
-            '8' => 'Toxic, irritating, flammable or explosive gases',
-            '9' => 'Incidents involving vehicles and other mobile equipment'
-        ];
-
-        defined('EXC_PRO_HAZ') or define('EXC_PRO_HAZ', $probable_hazard);
-
-
-        $allpermit = [
-            '1' => 'General Work Permit',
-            '2' => 'Hot Work Permit',
-            '3' => 'Height Work Permit',
-            '4' => 'Lifting Work Permit',
-            '5' => 'Night Work Permit',
-            '6' => 'Excavation Work Permit',
-        ];
-        defined('ALL_PERMIT_DROP') or define('ALL_PERMIT_DROP', $allpermit);
 
         $AuditPermission = [
             'view_supadmin' => [1, 4], //sup,admin
@@ -535,21 +380,6 @@ class AppServiceProvider extends ServiceProvider
 
 
         defined('FREQUENCY') or define('FREQUENCY', $frequency);
-
-        $ptw_status_label = [
-            ''  => 'Select Status',
-            '0' => "<label class='btn btn-xs btn-warning'>Drafted</label>",
-            '1' => "<label class='btn btn-xs btn-success'>Reviewer Pending</label>",
-            '2' => "<label class='btn btn-xs btn-danger'>Permit Reopen/Stopped</label>",
-            '3' => "<label class='btn btn-xs btn-success'>Permit Closed</label>",
-            '4' => "<label class='btn btn-xs btn-warning'>Approver - Approval Pending</label>",
-            '5' => "<label class='btn btn-xs btn-danger'>Permit Rejected By Reviewer</label>",
-            '6' => "<label class='btn btn-xs btn-warning'>Permit Approved By Approver</label>",
-            '7' => "<label class='btn btn-xs btn-danger'>Permit Rejected By Approver</label>",
-            '8' => "<label class='btn btn-xs btn-warning'>Reopen - Reviewer Not Reviewed</label>",
-            '9' => "<label class='btn btn-xs btn-warning'>Reopen - Approver Not Approved</label>",
-        ];
-        defined('PTW_STATUS') or define('PTW_STATUS', $ptw_status_label);
 
         $shift_drop = [
             '' => 'Select Shift',

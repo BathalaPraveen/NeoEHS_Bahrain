@@ -20,7 +20,7 @@ return [
     'dashboard_inspection_link' => 'निरीक्षण',
     'dashboard_general_permit_link' => 'सामान्य परमिट',
     'dashboard_policy_link' => 'नीति',
-    'dashboard_safety_equipment_stock_link' => 'सुरक्षा उपकरण स्टॉक',
+    'dashboard_safety_equipment_stock_link' => 'उपकरण स्टॉक',
     'dashboard_chemical_stock_link' => 'रासायनिक स्टॉक',
     'dashboard_waste_management_link' => 'अपशिष्ट प्रबंधन',
     'dashboard_machine_link' => 'मशीन',
@@ -30,7 +30,7 @@ return [
 
     // Static (non-masterLink) card labels
     'project_card_label' => 'प्रोजेक्ट',
-    'hira_card_label' => 'हिरा',
+    'hira_card_label' => 'जोखिम',
     'incident_card_label' => 'घटना',
     'hse_induction_card_label' => 'कुल HSE इंडक्शन कुल',
     'visitor_induction_card_label' => 'कुल विज़िटर इंडक्शन',
@@ -40,7 +40,7 @@ return [
 
     // Chart card titles
     'project_report_month_title' => 'प्रोजेक्ट रिपोर्ट - महीनों के आधार पर',
-    'hira_report_month_title' => 'HIRA - महीनों के आधार पर',
+    'hira_report_month_title' => 'जोखिम - महीनों के आधार पर',
     'observation_report_month_title' => 'निरीक्षण रिपोर्ट - महीनों के आधार पर',
     'incident_report_month_title' => 'घटना रिपोर्ट - महीनों के आधार पर',
     'training_calendar_title' => 'प्रशिक्षण कैलेंडर',
@@ -72,7 +72,7 @@ return [
     'waste_stoke_monthwise_filename' => 'Waste_Stoke_Monthwise',
     'meeting_monthwise_filename' => 'Meeting_Monthwise',
     'machine_monthwise_filename' => 'Machine_Monthwise',
-    'hira_monthwise_filename' => 'Hira_Monthwise',
+    'hira_monthwise_filename' => 'Risk_Monthwise',
     'legal_monthwise_filename' => 'Legal_Monthwise',
     'document_monthwise_filename' => 'Document_Monthwise',
     'emergency_report_filename' => 'Emergency_Report',
@@ -88,7 +88,7 @@ return [
     'waste_label' => 'अपशिष्ट',
     'meeting_count_label' => 'बैठक गणना',
     'machine_label' => 'मशीन',
-    'hira_count_label' => 'हिरा गणना',
+    'hira_count_label' => 'जोखिम गणना',
     'legal_label' => 'कानूनी',
     'document_label' => 'दस्तावेज़',
 

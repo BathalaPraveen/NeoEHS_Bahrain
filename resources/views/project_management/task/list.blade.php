@@ -147,14 +147,14 @@
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
                                                 <input type="text" name="start_date" id="start_date"
-                                                    class="form-control start_date">
+                                                    class="form-control start_date" value="{{ $start_date ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date"
-                                                    class="form-control end_date">
+                                                    class="form-control end_date" value="{{ $end_date ?? '' }}">
                                             </div>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
@@ -164,16 +164,60 @@
                                                     class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __('common.select_status') }}</option>
                                                     @foreach ($AtarStatus as $status)
-                                                        <option value="{{ encryptId($status->status_id) }}">
+                                                        <option value="{{ encryptId($status->status_id) }}" {{ (isset($selectedStatus) && ($selectedStatus == $status->status_id || $selectedStatus == encryptId($status->status_id))) ? 'selected' : '' }}>
                                                             {{ $status->status_text }}</option>
                                                     @endforeach
                                                 </select>
                                             </div>
                                         </div>
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('project.reviewer') }}</label>
+                                                <select name="reviewer_id" id="reviewer_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('project.select_reviewer') }}</option>
+                                                    @if(isset($reviewerEmployees))
+                                                        @foreach ($reviewerEmployees as $emp)
+                                                            <option value="{{ $emp->user_id }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('project.verifier') }}</label>
+                                                <select name="verifier_id" id="verifier_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('project.select_verifier') }}</option>
+                                                    @if(isset($verifierEmployees))
+                                                        @foreach ($verifierEmployees as $emp)
+                                                            <option value="{{ $emp->user_id }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('project.approver') }}</label>
+                                                <select name="approver_id" id="approver_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('project.select_approver') }}</option>
+                                                    @if(isset($approverEmployees))
+                                                        @foreach ($approverEmployees as $emp)
+                                                            <option value="{{ $emp->user_id }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                        </div>
 
-                                        <div class="col-md-3 mt-3 d-flex gap-2">
-                                            <x-button-search />
-                                            <x-button-reset />
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label d-none d-md-block">&nbsp;</label>
+                                                <div class="d-flex gap-2">
+                                                    <x-button-search />
+                                                    <x-button-reset />
+                                                </div>
+                                            </div>
                                         </div>
 
                                     </div>
@@ -196,6 +240,12 @@
                                             <th>{{ __('project.task_title') }}</th>
                                             <th>{{ __('project.ass_per') }}</th>
                                             <th>{{ __('project.targetdate') }}</th>
+                                            <th>{{ __('project.col_reviewed_by') }}</th>
+                                            <th>{{ __('project.col_reviewed_date_time') }}</th>
+                                            <th>{{ __('project.col_verifier_by') }}</th>
+                                            <th>{{ __('project.col_verified_date_time') }}</th>
+                                            <th>{{ __('project.col_approved_by') }}</th>
+                                            <th>{{ __('project.col_approved_date_time') }}</th>
                                             <th>{{ __('common.status') }}</th>
                                             <th>{{ __('common.action') }}</th>
                                         </tr>
@@ -342,6 +392,9 @@
                         d.cont_unit = $('#cont_unit').val();
                         d.cont_dept = $('#cont_dept').val();
                         d.task_assigner_id = $('#task_assigner_id').val();
+                        d.reviewer_id = $('#reviewer_id').val();
+                        d.verifier_id = $('#verifier_id').val();
+                        d.approver_id = $('#approver_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.task_app_status = $('#task_app_status').val();
@@ -397,6 +450,30 @@
                         name: 'target_date',
                     },
                     {
+                        data: 'reviewed_by',
+                        name: 'reviewed_by',
+                    },
+                    {
+                        data: 'review_datetime',
+                        name: 'review_datetime',
+                    },
+                    {
+                        data: 'verified_by',
+                        name: 'verified_by',
+                    },
+                    {
+                        data: 'verifier_datetime',
+                        name: 'verifier_datetime',
+                    },
+                    {
+                        data: 'approved_by',
+                        name: 'approved_by',
+                    },
+                    {
+                        data: 'approve_datetime',
+                        name: 'approve_datetime',
+                    },
+                    {
                         data: 'task_status',
                         name: 'task_status',
                     },
@@ -409,7 +486,7 @@
                 language: {
                     paginate: {
                         first: '<i title="{{ __('common.first') }}" class="fa fa-angle-double-left" aria-hidden="true"></i>',
-                        last: '<i title="{{ __('common.last') }}" title="Next" class="fa fa-angle-double-right" aria-hidden="true"></i>',
+                        last: '<i title="{{ __('common.last') }}" class="fa fa-angle-double-right" aria-hidden="true"></i>',
                         next: '<i title="{{ __('common.next') }}" class="fa fa-angle-right" aria-hidden="true"></i>',
                         previous: '<i title="{{ __('common.previous') }}" class="fa fa-angle-left" aria-hidden="true"></i>',
                     },
@@ -434,6 +511,9 @@
                                     cont_unit = $('#cont_unit').val();
                                     cont_dept = $('#cont_dept').val();
                                     task_assigner_id = $('#task_assigner_id').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     dashboard_comp = $('#dashboard_comp').val();
@@ -457,6 +537,9 @@
                                         '&cont_unit=' + cont_unit +
                                         '&cont_dept=' + cont_dept +
                                         '&task_assigner_id=' + task_assigner_id +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus +
@@ -482,6 +565,9 @@
                                     cont_unit = $('#cont_unit').val();
                                     cont_dept = $('#cont_dept').val();
                                     task_assigner_id = $('#task_assigner_id').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     task_app_status = $('#task_app_status').val();
@@ -504,6 +590,11 @@
                                         '&cont_unit=' + cont_unit +
                                         '&cont_dept=' + cont_dept +
                                         '&task_assigner_id=' + task_assigner_id +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
+                                        '&start_date=' + start_date +
+                                        '&end_date=' + end_date +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +

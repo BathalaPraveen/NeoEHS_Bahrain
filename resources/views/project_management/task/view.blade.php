@@ -384,7 +384,7 @@
                                             <div class="card p-3">
                                                 <label for="" class="fw-bold p-2 btn-primary"
                                                     style="font-size:18px;"
-                                                    id="card-header-box">{{ __('common.app_loc_det') }}</label>
+                                                    id="card-header-box">{{ __('project.reviewer_approval') }}</label>
                                                 <div class="card-body p-0 ">
                                                     @foreach ($final_log as $Plantdata)
                                                         <div class="table-responsive table-bordered">
@@ -396,7 +396,7 @@
                                                                             <b>{{ __('common.status') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
-                                                                        <td style="width: 25%; text-align: left;">
+                                                                        <td colspan="4" style="text-align: left;">
                                                                             @if ($Plantdata->approval_type_id == 3)
                                                                                 <span
                                                                                     class="badge bg-success">{{ __('common.approved') }}</span>
@@ -405,6 +405,8 @@
                                                                                     class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                             @endif
                                                                         </td>
+                                                                    </tr>
+                                                                    <tr>
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>{{ __('common.app_rej_DT') }}</b>
                                                                         </td>
@@ -412,8 +414,6 @@
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ Displaydatetimeformat($Plantdata->task_ca_datetime) ?? '-' }}
                                                                         </td>
-                                                                    </tr>
-                                                                    <tr>
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>{{ __('common.app_rej_by') }}</b>
                                                                         </td>
@@ -421,41 +421,156 @@
                                                                         <td style="width: 25%; text-align: left;">
                                                                             {{ getUsername($Plantdata->fk_task_assigner_login_id) ?? '-' }}
                                                                         </td>
+                                                                    </tr>
+                                                                    <tr>
                                                                         <td style="width: 20%; text-align: left;">
                                                                             <b>{{ __('common.ca_com_by') }}</b>
                                                                         </td>
                                                                         <td style="width: 5%; text-align: center;">:</td>
                                                                         <td style="width: 25%; text-align: left;">
-                                                                            {{ getUsername($Task_data->assigned_to) ?? '-' }}
+                                                                            @php
+                                                                                $caLogEntry = $log_data[$loop->index] ?? $log_data->last();
+                                                                            @endphp
+                                                                            {{ $caLogEntry ? getUsername($caLogEntry->fk_task_assigner_login_id) : (getUsername($Task_data->assigned_to) ?? '-') }}
+                                                                        </td>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ $Plantdata->approval_type_id == 4 ? __('common.rej_for_res') : __('common.app_res') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ $Plantdata->task_ca_desc }}
                                                                         </td>
                                                                     </tr>
-                                                                    @if ($Plantdata->approval_type_id == 4)
-                                                                        <tr>
-                                                                            <td style="width: 20%; text-align: left;">
-                                                                                <b>{{ __('common.rej_for_res') }}</b>
-                                                                            </td>
-                                                                            <td style="width: 5%; text-align: center;">:
-                                                                            </td>
-                                                                            <td style="width: 75%; text-align: left;"
-                                                                                colspan="5">
-                                                                                {{ $Plantdata->task_ca_desc }}
-                                                                            </td>
-                                                                        </tr>
-                                                                    @endif
-                                                                    @if ($Plantdata->approval_type_id == 3)
-                                                                        <tr>
-                                                                            <td style="width: 20%; text-align: left;">
-                                                                                <b>{{ __('common.app_res') }}</b>
-                                                                            </td>
-                                                                            <td style="width: 5%; text-align: center;">:
-                                                                            </td>
-                                                                            <td style="width: 75%; text-align: left;"
-                                                                                colspan="5">
-                                                                                {{ $Plantdata->task_ca_desc }}
-                                                                            </td>
-                                                                        </tr>
-                                                                    @endif
-                                                                    </td>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @endif
+                                        @if (isset($verifier_log) && $verifier_log->count() > 0)
+                                            <div class="card p-3">
+                                                <label for="" class="fw-bold p-2 btn-primary"
+                                                    style="font-size:18px;"
+                                                    id="card-header-box">{{ __('project.verifier_approval') }}</label>
+                                                <div class="card-body p-0 ">
+                                                    @foreach ($verifier_log as $VLog)
+                                                        <div class="table-responsive table-bordered">
+                                                            <table class="table mt-2" style="width: 100%; margin-bottom: 0;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('common.status') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td colspan="4" style="text-align: left;">
+                                                                            @if ($VLog->approval_type_id == 6)
+                                                                                <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                            @else
+                                                                                <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                            @endif
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('common.app_rej_DT') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ Displaydatetimeformat($VLog->task_ca_datetime) ?? '-' }}
+                                                                        </td>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('common.app_rej_by') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ getUsername($VLog->fk_task_assigner_login_id) ?? '-' }}
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('project.col_reviewed_by') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            @php
+                                                                                $revLogEntry = isset($final_log) ? ($final_log->where('approval_type_id', 3)->last() ?? $final_log->last()) : null;
+                                                                            @endphp
+                                                                            {{ $revLogEntry ? getUsername($revLogEntry->fk_task_assigner_login_id) : '-' }}
+                                                                        </td>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ $VLog->approval_type_id == 5 ? __('common.rej_for_res') : __('common.app_res') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ $VLog->task_ca_desc }}
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        @endif
+                                        @if (isset($approver_log) && $approver_log->count() > 0)
+                                            <div class="card p-3">
+                                                <label for="" class="fw-bold p-2 btn-primary"
+                                                    style="font-size:18px;"
+                                                    id="card-header-box">{{ __('project.approver_approval') }}</label>
+                                                <div class="card-body p-0 ">
+                                                    @foreach ($approver_log as $ALog)
+                                                        <div class="table-responsive table-bordered">
+                                                            <table class="table mt-2" style="width: 100%; margin-bottom: 0;">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('common.status') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td colspan="4" style="text-align: left;">
+                                                                            @if ($ALog->approval_type_id == 8)
+                                                                                <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                            @else
+                                                                                <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                            @endif
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('common.app_rej_DT') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ Displaydatetimeformat($ALog->task_ca_datetime) ?? '-' }}
+                                                                        </td>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('common.app_rej_by') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ getUsername($ALog->fk_task_assigner_login_id) ?? '-' }}
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ __('project.col_verifier_by') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            @php
+                                                                                $verLogEntry = isset($verifier_log) ? ($verifier_log->where('approval_type_id', 6)->last() ?? $verifier_log->last()) : null;
+                                                                            @endphp
+                                                                            {{ $verLogEntry ? getUsername($verLogEntry->fk_task_assigner_login_id) : '-' }}
+                                                                        </td>
+                                                                        <td style="width: 20%; text-align: left;">
+                                                                            <b>{{ $ALog->approval_type_id == 7 ? __('common.rej_for_res') : __('common.app_res') }}</b>
+                                                                        </td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 25%; text-align: left;">
+                                                                            {{ $ALog->task_ca_desc }}
+                                                                        </td>
+                                                                    </tr>
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -465,15 +580,28 @@
                                         @endif
                                         @php
                                             $url = '';
+                                            $userRoleIds = $userRoleId ?? getUserRoleId($user_id);
+                                            $isSupAdmin = !empty(array_intersect($userRoleIds, $atarPermission['view_supadmin']));
+                                            $canReviewer = in_array($Task_data->task_status, [5, 10]) && ($isSupAdmin || !empty(array_intersect($userRoleIds, $atarPermission['reviewer'])));
+                                            $canVerifier = in_array($Task_data->task_status, [6, 12]) && ($isSupAdmin || !empty(array_intersect($userRoleIds, $atarPermission['verifier'])));
+                                            $canApprover = $Task_data->task_status == 11 && ($isSupAdmin || !empty(array_intersect($userRoleIds, $atarPermission['approve'])));
+                                            $approvalTitle = $canReviewer
+                                                ? __('project.reviewer_approval')
+                                                : ($canVerifier ? __('project.verifier_approval') : __('project.approver_approval'));
+
                                             if (
                                                 isset($Task_data) &&
                                                 ($Task_data->atar_assign_unit_id == $user_type ||
                                                     !empty($atarPermission['view_ad']))
                                             ) {
-                                                if ($Task_data->task_status == 4 || $Task_data->task_status == 7) {
+                                                if (in_array($Task_data->task_status, [4, 7])) {
                                                     $url = 'project_management/task/saveCADetails';
-                                                } elseif ($Task_data->task_status == 5) {
-                                                    $url = 'project_management/task/savePlantHeadApprove';
+                                                } elseif (in_array($Task_data->task_status, [5, 10])) {
+                                                    $url = 'project_management/task/saveReviewerApprove';
+                                                } elseif (in_array($Task_data->task_status, [6, 12])) {
+                                                    $url = 'project_management/task/saveVerifierApprove';
+                                                } elseif ($Task_data->task_status == 11) {
+                                                    $url = 'project_management/task/saveApproverApprove';
                                                 } elseif ($Task_data->task_status == 8) {
                                                     $url = 'project_management/task/saveReassignDetails';
                                                 }
@@ -483,7 +611,7 @@
                                             enctype="multipart/form-data">
                                             @csrf
                                             @if (
-                                                ($Task_data->task_status == 4 || $Task_data->task_status == 7) &&
+                                                in_array($Task_data->task_status, [4, 7]) &&
                                                     (in_array((int) $user_type, $atarPermission['view_supadmin']) ||
                                                         (isset($Task_data->assigned_to) && $Task_data->assigned_to == $user_id)))
                                                 <div class="card p-3">
@@ -512,7 +640,7 @@
                                                                 <div class="form-group form-input">
                                                                     <label
                                                                         class="form-label require">{{ __('common.description') }}</label>
-                                                                    <textarea id="assigner_desc" class="form-control" placeholder="Enter Description" name='assigner_desc'
+                                                                    <textarea id="assigner_desc" class="form-control" placeholder="{{ __('common.enter_description') }}" name='assigner_desc'
                                                                         rows="4" cols="4"></textarea>
                                                                     <span class="text-danger assigner_desc_error"
                                                                         style="font-size: 12px;"></span>
@@ -574,14 +702,11 @@
                                                     <x-button-submit class="submit"></x-button-submit>
                                                 </div>
                                             @endif
-                                            @if (
-                                                (in_array((int) $user_type, $atarPermission['approve']) ||
-                                                    in_array((int) $user_type, $atarPermission['view_supadmin'])) &&
-                                                    $Task_data->task_status == 5)
+                                            @if ($canReviewer || $canVerifier || $canApprover)
                                                 <div class="card p-3">
                                                     <label for="" class="fw-bold p-2 btn-primary"
                                                         style="font-size:18px;"
-                                                        id="card-header-box">{{ __('common.app_doc') }}</label>
+                                                        id="card-header-box">{{ $approvalTitle }}</label>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-md-4">
@@ -683,7 +808,7 @@
                                                                                 class="form-label require">{{ __('project.task_det') }}</label>
                                                                             <input type="text" name="task_details"
                                                                                 id="task_details" class="form-control"
-                                                                                placeholder="Enter Task Details"
+                                                                                placeholder="{{ __('project.enter_task_details') }}"
                                                                                 value="{{ $Task_data->task_description }}">
                                                                         </div>
                                                                     </div>
@@ -767,7 +892,7 @@
                         <div style="margin-right: 5px;">
                             <span class="btn-file" style="display: inline-block;">
                                 <span class="btn btn-sm btn-primary fileinput-new">{{ __('common.upload_attachment') }}</span>
-                                <span class="btn btn-sm btn-warning fileinput-exists">Change</span>
+                                <span class="btn btn-sm btn-warning fileinput-exists">{{ __('project.change') }}</span>
                                 <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="
                                     application/pdf,
                                     application/msword,

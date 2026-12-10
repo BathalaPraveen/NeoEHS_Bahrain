@@ -27,8 +27,6 @@ use App\Models\Admin\Master\Project;
 use App\Models\Inspection\Inspection_Category_Model;
 use App\Models\Inspection\Inspection_SubCategory_Model;
 use App\Models\Inspection\Inspection_SubCategoryData_Model;
-use App\Models\Admin\Observation\Obs_images;
-use App\Models\Admin\Observation\Observation_Activities_Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use App\Models\Admin\EmployeeManagement\Employee;
@@ -36,7 +34,6 @@ use App\Models\Inspection\Monthly\MonthlyRisk_log;
 use App\Models\Inspection\Monthly\MonthlyEscalation_log;
 use App\Models\Inspection\Monthly\MonthlyAction_log;
 use App\Models\Inspection\Monthly\MonthlyApproval_log;
-use App\Models\Admin\Observation\StatusMain;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Inspection\InspectionSupervisoremail;
@@ -57,14 +54,11 @@ class Monthly_Controller extends Controller
     private $Designation;
     private $EmployeeType;
     private $inspection_category;
-    private $observation_activities;
-    private $Obs_images;
     private $employee;
     private $MonthlyRisk_log;
     private $MonthlyEscalation_log;
     private $MonthlyAction_log;
     private $MonthlyApproval_log;
-    private $StatusMain;
     private $category;
     private $Project;
     private $sub_category;
@@ -87,15 +81,12 @@ class Monthly_Controller extends Controller
         $this->Designation = new Designation();
         $this->EmployeeType = new EmployeeType();
         $this->inspection_category = new Inspection_Category_Model();
-        $this->observation_activities = new Observation_Activities_Model();
-        $this->Obs_images = new Obs_images();
         $this->Project = new Project();
         $this->employee = new Employee();
         $this->MonthlyRisk_log = new MonthlyRisk_log();
         $this->MonthlyEscalation_log = new MonthlyEscalation_log();
         $this->MonthlyAction_log = new MonthlyAction_log();
         $this->MonthlyApproval_log = new MonthlyApproval_log();
-        $this->StatusMain = new StatusMain();
     }
     public function index(Request $request)
     {

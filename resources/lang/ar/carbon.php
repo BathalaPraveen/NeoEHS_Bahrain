@@ -12,7 +12,7 @@ return [
     'category_add_success' => 'تمت إضافة الفئة بنجاح',
     'category_update_success' => 'تم تحديث الفئة بنجاح',
     'category_delete_success' => 'تم حذف الفئة بنجاح',
-    'carbon_emission' => 'انبعاثات الكربون',
+    'carbon_emission' => 'البصمة الكربونية',
     'master' => 'الرئيسي',
     'export_pdf' => 'تصدير PDF',
     'export_excel' => 'تصدير Excel',
@@ -275,8 +275,8 @@ return [
     'scope3_emission_intensity_report' => 'تقرير كثافة انبعاثات النطاق 3',
     // ===== SCOPE 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
-    'carbon_emission_management' => 'إدارة انبعاثات الكربون',
-    'carbon_emission_dashboard' => 'لوحة تحكم انبعاثات الكربون',
+    'carbon_emission_management' => 'إدارة البصمة الكربونية',
+    'carbon_emission_dashboard' => 'لوحة تحكم البصمة الكربونية',
     'total_production_based_on_year' => 'إجمالي الإنتاج - حسب السنة',
     'total_emission_based_on_year' => 'إجمالي الانبعاثات - حسب السنة',
     'total_emission_based_on_category' => 'إجمالي الانبعاثات - حسب الفئة',

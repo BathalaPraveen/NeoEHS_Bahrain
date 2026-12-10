@@ -20,7 +20,7 @@ return [
     'dashboard_inspection_link' => 'التفتيش',
     'dashboard_general_permit_link' => 'تصريح عام',
     'dashboard_policy_link' => 'السياسة',
-    'dashboard_safety_equipment_stock_link' => 'مخزون معدات السلامة',
+    'dashboard_safety_equipment_stock_link' => 'مخزون المعدات',
     'dashboard_chemical_stock_link' => 'مخزون المواد الكيميائية',
     'dashboard_waste_management_link' => 'إدارة النفايات',
     'dashboard_machine_link' => 'الآلة',
@@ -30,7 +30,7 @@ return [
 
     // Static (non-masterLink) card labels
     'project_card_label' => 'المشروع',
-    'hira_card_label' => 'هيرا',
+    'hira_card_label' => 'المخاطر',
     'incident_card_label' => 'الحادث',
     'hse_induction_card_label' => 'إجمالي تعريف HSE الإجمالي',
     'visitor_induction_card_label' => 'إجمالي تعريف الزوار',
@@ -40,7 +40,7 @@ return [
 
     // Chart card titles
     'project_report_month_title' => 'تقرير المشروع - حسب الأشهر',
-    'hira_report_month_title' => 'HIRA - حسب الأشهر',
+    'hira_report_month_title' => 'المخاطر - حسب الأشهر',
     'observation_report_month_title' => 'تقرير الملاحظات - حسب الأشهر',
     'incident_report_month_title' => 'تقرير الحوادث - حسب الأشهر',
     'training_calendar_title' => 'تقويم التدريب',
@@ -72,7 +72,7 @@ return [
     'waste_stoke_monthwise_filename' => 'Waste_Stoke_Monthwise',
     'meeting_monthwise_filename' => 'Meeting_Monthwise',
     'machine_monthwise_filename' => 'Machine_Monthwise',
-    'hira_monthwise_filename' => 'Hira_Monthwise',
+    'hira_monthwise_filename' => 'Risk_Monthwise',
     'legal_monthwise_filename' => 'Legal_Monthwise',
     'document_monthwise_filename' => 'Document_Monthwise',
     'emergency_report_filename' => 'Emergency_Report',
@@ -88,7 +88,7 @@ return [
     'waste_label' => 'النفايات',
     'meeting_count_label' => 'عدد الاجتماعات',
     'machine_label' => 'الآلة',
-    'hira_count_label' => 'عدد Hira',
+    'hira_count_label' => 'عدد المخاطر',
     'legal_label' => 'قانوني',
     'document_label' => 'المستند',
 

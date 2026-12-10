@@ -12,7 +12,7 @@ return [
     'category_add_success' => 'பிரிவு வெற்றிகரமாக சேர்க்கப்பட்டது',
     'category_update_success' => 'பிரிவு வெற்றிகரமாக புதுப்பிக்கப்பட்டது',
     'category_delete_success' => 'பிரிவு வெற்றிகரமாக நீக்கப்பட்டது',
-    'carbon_emission' => 'கார்பன் உமிழ்வு',
+    'carbon_emission' => 'கார்பன் தடம்',
     'master' => 'மாஸ்டர்',
     'export_pdf' => 'PDF ஏற்றுமதி',
     'export_excel' => 'Excel ஏற்றுமதி',
@@ -275,8 +275,8 @@ return [
     'scope3_emission_intensity_report' => 'ஸ்கோப் 3 உமிழ்வு தீவிர அறிக்கை',
     // ===== SCOPE 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
-    'carbon_emission_management' => 'கார்பன் உமிழ்வு மேலாண்மை',
-    'carbon_emission_dashboard' => 'கார்பன் உமிழ்வு டாஷ்போர்டு',
+    'carbon_emission_management' => 'கார்பன் தடம் மேலாண்மை',
+    'carbon_emission_dashboard' => 'கார்பன் தடம் டாஷ்போர்டு',
     'total_production_based_on_year' => 'மொத்த உற்பத்தி - ஆண்டின் அடிப்படையில்',
     'total_emission_based_on_year' => 'மொத்த உமிழ்வு - ஆண்டின் அடிப்படையில்',
     'total_emission_based_on_category' => 'மொத்த உமிழ்வு - பிரிவின் அடிப்படையில்',

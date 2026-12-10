@@ -3,10 +3,10 @@
 return [
 
     // Dashboard master links
-    'safety_equipment_stock' => 'सुरक्षा उपकरण स्टॉक',
-    'safety_equipment_issue' => 'सुरक्षा उपकरण जारी करना',
-    'safety_equipment_return' => 'सुरक्षा उपकरण वापसी',
-    'safety_equipment_unusable' => 'सुरक्षा उपकरण अनुपयोगी',
+    'safety_equipment_stock' => 'उपकरण स्टॉक',
+    'safety_equipment_issue' => 'उपकरण जारी करना',
+    'safety_equipment_return' => 'उपकरण वापसी',
+    'safety_equipment_unusable' => 'उपकरण अनुपयोगी',
     'equipment_stock_chart_series' => 'उपकरण स्टॉक',
 
     // Category
@@ -64,10 +64,10 @@ return [
     'expiry_date' => 'समाप्ति तिथि',
     'expiry_date_required' => 'समाप्ति तिथि आवश्यक है।',
     'total_quantity' => 'कुल मात्रा',
-    'safety_equipment_deleted_success' => 'सुरक्षा उपकरण सफलतापूर्वक हटा दिया गया',
-    'stock_excel_filename' => 'Safety Equipment.xlsx',
-    'equipment_report_pdf_title' => 'सुरक्षा/PPE उपकरण रिपोर्ट',
-    'equipment_report_pdf_filename' => 'Safety-PPE Equipment.pdf',
+    'safety_equipment_deleted_success' => 'उपकरण सफलतापूर्वक हटा दिया गया',
+    'stock_excel_filename' => 'Equipment.xlsx',
+    'equipment_report_pdf_title' => 'उपकरण रिपोर्ट',
+    'equipment_report_pdf_filename' => 'Equipment.pdf',
 
     // Issue
     'issue_excel_filename' => 'Equipment Issue Details.xlsx',
@@ -93,8 +93,8 @@ return [
     'something_went_wrong_try_again' => 'कुछ गलत हो गया, कृपया बाद में पुनः प्रयास करें!',
 
     // Root / shared breadcrumbs
-    'safety_ppe_root' => 'सुरक्षा / PPE उपकरण',
-    'safety_equipments_dashboard' => 'सुरक्षा उपकरण डैशबोर्ड',
+    'safety_ppe_root' => 'उपकरण प्रबंधन',
+    'safety_equipments_dashboard' => 'उपकरण डैशबोर्ड',
 
     // Category
     'category_list' => 'श्रेणी सूची',
@@ -142,8 +142,8 @@ return [
     'unusable_label' => 'अनुपयोगी',
 
     // Issue
-    'issue_title' => 'सुरक्षा उपकरण जारी करना',
-    'issue_list_title' => 'सुरक्षा उपकरण जारी करने की सूची',
+    'issue_title' => 'उपकरण जारी करना',
+    'issue_list_title' => 'उपकरण जारी करने की सूची',
     'add_issue_equipment' => 'जारी करने हेतु उपकरण जोड़ें',
     'view_issued_equipment' => 'जारी किया गया उपकरण देखें',
     'issue_export_pdf_title' => 'उपकरण जारी करने का विवरण पीडीएफ',
@@ -156,8 +156,8 @@ return [
     'please_enter_value_lte_balance' => 'कृपया शेष मात्रा से कम या उसके बराबर मान दर्ज करें',
 
     // Return
-    'return_title' => 'सुरक्षा उपकरण वापसी',
-    'return_list_title' => 'सुरक्षा उपकरण वापसी सूची',
+    'return_title' => 'उपकरण वापसी',
+    'return_list_title' => 'उपकरण वापसी सूची',
     'add_return_equipment' => 'वापसी उपकरण जोड़ें',
     'view_return_equipment' => 'वापस किया गया उपकरण देखें',
     'return_export_pdf_title' => 'उपकरण वापसी विवरण पीडीएफ',
@@ -171,23 +171,23 @@ return [
     'please_enter_value_lt_issued' => 'कृपया जारी की गई मात्रा से कम मान दर्ज करें',
 
     // Unusable
-    'unusable_list_title' => 'सुरक्षा उपकरण अनुपयोगी सूची',
+    'unusable_list_title' => 'अनुपयोगी उपकरण सूची',
     'unusable_pdf_title' => 'अनुपयोगी उपकरण पीडीएफ',
     'view_unusable_equipment' => 'अनुपयोगी उपकरण देखें',
     'unusable_export_pdf_title' => 'अनुपयोगी उपकरण विवरण पीडीएफ',
 
     // Stock
-    'stock_add_title' => 'सुरक्षा उपकरण जोड़ें',
-    'stock_edit_title' => 'सुरक्षा उपकरण संपादित करें',
-    'add_safety_equipment_breadcrumb' => 'सुरक्षा उपकरण जोड़ें',
-    'edit_safety_equipment_breadcrumb' => 'सुरक्षा उपकरण संपादित करें',
-    'safety_equipment' => 'सुरक्षा उपकरण',
-    'safety_equipment_list' => 'सुरक्षा उपकरण सूची',
-    'stock_list_title' => 'सुरक्षा उपकरण स्टॉक सूची',
-    'stock_pdf_title' => 'सुरक्षा उपकरण पीडीएफ',
+    'stock_add_title' => 'उपकरण जोड़ें',
+    'stock_edit_title' => 'उपकरण संपादित करें',
+    'add_safety_equipment_breadcrumb' => 'उपकरण जोड़ें',
+    'edit_safety_equipment_breadcrumb' => 'उपकरण संपादित करें',
+    'safety_equipment' => 'उपकरण',
+    'safety_equipment_list' => 'उपकरण सूची',
+    'stock_list_title' => 'उपकरण स्टॉक सूची',
+    'stock_pdf_title' => 'उपकरण पीडीएफ',
     'stock_report_title' => 'उपकरण स्टॉक रिपोर्ट',
-    'view_safety_equipment_stock' => 'सुरक्षा उपकरण स्टॉक देखें',
-    'safety_equipment_stock_header' => 'सुरक्षा उपकरण स्टॉक',
+    'view_safety_equipment_stock' => 'उपकरण स्टॉक देखें',
+    'safety_equipment_stock_header' => 'उपकरण स्टॉक',
     'stock_id_label' => 'स्टॉक आईडी',
     'stock_reported_by' => 'स्टॉक रिपोर्ट करने वाला',
     'stock_reported_date' => 'स्टॉक रिपोर्ट की तिथि',

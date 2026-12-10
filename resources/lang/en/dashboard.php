@@ -20,7 +20,7 @@ return [
     'dashboard_inspection_link' => 'Inspection',
     'dashboard_general_permit_link' => 'General Permit',
     'dashboard_policy_link' => 'policy',
-    'dashboard_safety_equipment_stock_link' => 'Safety Equipment Stock',
+    'dashboard_safety_equipment_stock_link' => 'Equipment Stock',
     'dashboard_chemical_stock_link' => 'Chemical Stock',
     'dashboard_waste_management_link' => 'waste management',
     'dashboard_machine_link' => 'machine',
@@ -30,7 +30,7 @@ return [
 
     // Static (non-masterLink) card labels
     'project_card_label' => 'Project',
-    'hira_card_label' => 'Hira',
+    'hira_card_label' => 'Risk',
     'incident_card_label' => 'Incident',
     'hse_induction_card_label' => 'Total HSE Induction Total',
     'visitor_induction_card_label' => 'Total Visitor Induction',
@@ -40,7 +40,7 @@ return [
 
     // Chart card titles
     'project_report_month_title' => 'Project Report - Based on Months',
-    'hira_report_month_title' => 'HIRA - Based on Months',
+    'hira_report_month_title' => 'Risk - Based on Months',
     'observation_report_month_title' => 'Observation Report - Based on Months',
     'incident_report_month_title' => 'Incident Report - Based on Months',
     'training_calendar_title' => 'Training Calendar',
@@ -72,7 +72,7 @@ return [
     'waste_stoke_monthwise_filename' => 'Waste_Stoke_Monthwise',
     'meeting_monthwise_filename' => 'Meeting_Monthwise',
     'machine_monthwise_filename' => 'Machine_Monthwise',
-    'hira_monthwise_filename' => 'Hira_Monthwise',
+    'hira_monthwise_filename' => 'Risk_Monthwise',
     'legal_monthwise_filename' => 'Legal_Monthwise',
     'document_monthwise_filename' => 'Document_Monthwise',
     'emergency_report_filename' => 'Emergency_Report',
@@ -88,7 +88,7 @@ return [
     'waste_label' => 'Waste',
     'meeting_count_label' => 'Meeting Count',
     'machine_label' => 'Machine',
-    'hira_count_label' => 'Hira Count',
+    'hira_count_label' => 'Risk Count',
     'legal_label' => 'Legal',
     'document_label' => 'Document',
 

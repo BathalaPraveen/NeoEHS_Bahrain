@@ -1,6 +1,6 @@
 <?php
 return [
-    'training_management'        => 'إدارة التدريب',
+    'training_management'        => 'إدارة الشهادات',
     'hse_induction_management'   => 'إدارة التعريف بالصحة والسلامة والبيئة',
     'hse_induction'              => 'التعريف بالصحة والسلامة والبيئة',
     'hse_induction_list'         => 'قائمة التعريف بالصحة والسلامة والبيئة',
@@ -201,7 +201,7 @@ return [
     'pdf_hse_training_other_employee'    => 'تفاصيل الموظفين الآخرين في تدريب HSE',
     'hse_training'                       => 'تدريب HSE',
     'hse_training_list'                  => 'قائمة تدريب HSE',
-    'hse_training_management'            => 'إدارة تدريب HSE',
+    'hse_training_management'            => 'إدارة شهادات HSE',
     'hse_training_add'                   => 'إضافة تدريب HSE',
     'hse_training_add_bc'                => 'إضافة تدريب',
     'hse_training_view'                  => 'عرض تدريب HSE',
@@ -363,8 +363,8 @@ return [
     'assessment_qa'                    => 'أسئلة وأجوبة التقييم',
     'question_list'                    => 'قائمة الأسئلة',
     'question_pdf'                     => 'ملف PDF للأسئلة',
-    'training_management_dashboard'    => 'لوحة معلومات إدارة التدريب',
-    'learning_training_dashboard'      => 'لوحة معلومات إدارة التعلم والتدريب',
+    'training_management_dashboard'    => 'لوحة معلومات إدارة الشهادات',
+    'learning_training_dashboard'      => 'لوحة معلومات إدارة التعلم والشهادات',
     'total_hse_induction_card'         => 'إجمالي برامج تعريف الصحة والسلامة والبيئة',
     'total_visitor_induction_card'     => 'إجمالي برامج تعريف الزوار',
     'total_hse_training_card'          => 'إجمالي تدريبات الصحة والسلامة والبيئة',

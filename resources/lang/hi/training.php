@@ -1,6 +1,6 @@
 <?php
 return [
-    'training_management'        => 'प्रशिक्षण प्रबंधन',
+    'training_management'        => 'प्रमाणपत्र प्रबंधन',
     'hse_induction_management'   => 'HSE अभिमुखीकरण प्रबंधन',
     'hse_induction'              => 'HSE अभिमुखीकरण',
     'hse_induction_list'         => 'HSE अभिमुखीकरण सूची',
@@ -201,7 +201,7 @@ return [
     'pdf_hse_training_other_employee' => 'HSE अन्य कर्मचारी विवरण',
     'hse_training'                  => 'HSE प्रशिक्षण',
     'hse_training_list'             => 'HSE प्रशिक्षण सूची',
-    'hse_training_management'       => 'HSE प्रशिक्षण प्रबंधन',
+    'hse_training_management'       => 'HSE प्रमाणपत्र प्रबंधन',
     'hse_training_add'              => 'HSE प्रशिक्षण जोड़ें',
     'hse_training_add_bc'           => 'प्रशिक्षण जोड़ें',
     'hse_training_view'             => 'HSE प्रशिक्षण देखें',
@@ -363,8 +363,8 @@ return [
     'assessment_qa'                   => 'मूल्यांकन प्रश्न/उत्तर',
     'question_list'                   => 'प्रश्न सूची',
     'question_pdf'                    => 'प्रश्न PDF',
-    'training_management_dashboard'   => 'प्रशिक्षण प्रबंधन डैशबोर्ड',
-    'learning_training_dashboard'     => 'सीख एवं प्रशिक्षण प्रबंधन डैशबोर्ड',
+    'training_management_dashboard'   => 'प्रमाणपत्र प्रबंधन डैशबोर्ड',
+    'learning_training_dashboard'     => 'सीख एवं प्रमाणपत्र प्रबंधन डैशबोर्ड',
     'total_hse_induction_card'        => 'कुल HSE अभिमुखीकरण',
     'total_visitor_induction_card'    => 'कुल आगंतुक अभिमुखीकरण',
     'total_hse_training_card'         => 'कुल HSE प्रशिक्षण',

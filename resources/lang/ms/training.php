@@ -1,6 +1,6 @@
 <?php
 return [
-    'training_management'        => 'Pengurusan Latihan',
+    'training_management'        => 'Pengurusan Sijil',
     'hse_induction_management'   => 'Pengurusan Induksi HSE',
     'hse_induction'              => 'Induksi HSE',
     'hse_induction_list'         => 'Senarai Induksi HSE',
@@ -201,7 +201,7 @@ return [
     'pdf_hse_training_other_employee' => 'Butiran Pekerja Lain Latihan HSE',
     'hse_training'                   => 'Latihan HSE',
     'hse_training_list'              => 'Senarai Latihan HSE',
-    'hse_training_management'        => 'Pengurusan Latihan HSE',
+    'hse_training_management'        => 'Pengurusan Sijil HSE',
     'hse_training_add'               => 'Tambah Latihan HSE',
     'hse_training_add_bc'            => 'Tambah Latihan',
     'hse_training_view'              => 'Lihat Latihan HSE',
@@ -363,8 +363,8 @@ return [
     'assessment_qa'                => 'Soalan/Jawapan Penilaian',
     'question_list'                => 'Senarai Soalan',
     'question_pdf'                 => 'PDF Soalan',
-    'training_management_dashboard'        => 'Papan Pemuka Pengurusan Latihan',
-    'learning_training_dashboard'          => 'Papan Pemuka Pengurusan Pembelajaran & Latihan',
+    'training_management_dashboard'        => 'Papan Pemuka Pengurusan Sijil',
+    'learning_training_dashboard'          => 'Papan Pemuka Pengurusan Pembelajaran & Sijil',
     'total_hse_induction_card'             => 'Jumlah Induksi HSE',
     'total_visitor_induction_card'         => 'Jumlah Induksi Pelawat',
     'total_hse_training_card'              => 'Jumlah Latihan HSE',

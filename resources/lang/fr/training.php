@@ -1,6 +1,6 @@
 <?php
 return [
-    'training_management'        => 'Gestion des formations',
+    'training_management'        => 'Gestion des certificats',
     'hse_induction_management'   => 'Gestion des inductions HSE',
     'hse_induction'              => 'Induction HSE',
     'hse_induction_list'         => 'Liste des inductions HSE',
@@ -201,7 +201,7 @@ return [
     'pdf_hse_training_other_employee' => 'Détails des autres employés de la formation HSE',
     'hse_training'                   => 'Formation HSE',
     'hse_training_list'              => 'Liste des formations HSE',
-    'hse_training_management'        => 'Gestion des formations HSE',
+    'hse_training_management'        => 'Gestion des certificats HSE',
     'hse_training_add'               => 'Ajouter une formation HSE',
     'hse_training_add_bc'            => 'Ajouter une formation',
     'hse_training_view'              => 'Voir la formation HSE',
@@ -363,8 +363,8 @@ return [
     'assessment_qa'                      => 'Questions/Réponses d’évaluation',
     'question_list'                      => 'Liste des questions',
     'question_pdf'                       => 'PDF des questions',
-    'training_management_dashboard'      => 'Tableau de bord de la gestion des formations',
-    'learning_training_dashboard'        => 'Tableau de bord de la gestion de l’apprentissage et des formations',
+    'training_management_dashboard'      => 'Tableau de bord de la gestion des certificats',
+    'learning_training_dashboard'        => 'Tableau de bord de la gestion de l’apprentissage et des certificats',
     'total_hse_induction_card'           => 'Nombre total d’inductions HSE',
     'total_visitor_induction_card'       => 'Nombre total d’inductions des visiteurs',
     'total_hse_training_card'            => 'Nombre total de formations HSE',

@@ -12,7 +12,7 @@ return [
     'category_add_success' => 'Kategori berjaya ditambah',
     'category_update_success' => 'Kategori berjaya dikemas kini',
     'category_delete_success' => 'Kategori berjaya dipadam',
-    'carbon_emission' => 'Pelepasan Karbon',
+    'carbon_emission' => 'Jejak Karbon',
     'master' => 'Induk',
     'export_pdf' => 'Eksport PDF',
     'export_excel' => 'Eksport Excel',
@@ -275,8 +275,8 @@ return [
     'scope3_emission_intensity_report' => 'Laporan Keamatan Pelepasan Skop 3',
     // ===== SCOPE 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
-    'carbon_emission_management' => 'Pengurusan Pelepasan Karbon',
-    'carbon_emission_dashboard' => 'Papan Pemuka Pelepasan Karbon',
+    'carbon_emission_management' => 'Pengurusan Jejak Karbon',
+    'carbon_emission_dashboard' => 'Papan Pemuka Jejak Karbon',
     'total_production_based_on_year' => 'Jumlah Pengeluaran - Mengikut Tahun',
     'total_emission_based_on_year' => 'Jumlah Pelepasan - Mengikut Tahun',
     'total_emission_based_on_category' => 'Jumlah Pelepasan - Mengikut Kategori',

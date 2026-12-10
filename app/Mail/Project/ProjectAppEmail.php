@@ -31,8 +31,7 @@ class ProjectAppEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $subject = ($this->details['status'] == 3)
-            ? 'Project has been "Approved" the CA "Closed", details are as follows :
-'
+            ? 'Project has been "Approved" the CA "Closed", details are as follows :'
             : 'Project has been "Rejected", details are as follows :';
 
         return new Envelope(subject: $subject);

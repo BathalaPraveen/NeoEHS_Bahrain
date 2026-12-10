@@ -12,7 +12,7 @@ return [
     'category_add_success' => 'श्रेणी सफलतापूर्वक जोड़ी गई',
     'category_update_success' => 'श्रेणी सफलतापूर्वक अपडेट की गई',
     'category_delete_success' => 'श्रेणी सफलतापूर्वक हटाई गई',
-    'carbon_emission' => 'कार्बन उत्सर्जन',
+    'carbon_emission' => 'कार्बन फुटप्रिंट',
     'master' => 'मास्टर',
     'export_pdf' => 'PDF निर्यात करें',
     'export_excel' => 'Excel निर्यात करें',
@@ -275,8 +275,8 @@ return [
     'scope3_emission_intensity_report' => 'स्कोप 3 उत्सर्जन तीव्रता रिपोर्ट',
     // ===== SCOPE 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
-    'carbon_emission_management' => 'कार्बन उत्सर्जन प्रबंधन',
-    'carbon_emission_dashboard' => 'कार्बन उत्सर्जन डैशबोर्ड',
+    'carbon_emission_management' => 'कार्बन फुटप्रिंट प्रबंधन',
+    'carbon_emission_dashboard' => 'कार्बन फुटप्रिंट डैशबोर्ड',
     'total_production_based_on_year' => 'कुल उत्पादन - वर्ष के आधार पर',
     'total_emission_based_on_year' => 'कुल उत्सर्जन - वर्ष के आधार पर',
     'total_emission_based_on_category' => 'कुल उत्सर्जन - श्रेणी के आधार पर',

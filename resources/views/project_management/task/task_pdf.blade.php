@@ -269,40 +269,85 @@
                 @foreach ($final_log as $Plantdata)
                     <tr>
                         <td class="label-cell">{{ __('common.status') }}</td>
-                        <td class="value-cell">
-                            {{ $Plantdata->approval_type_id == 3 ? 'Approved' : 'Rejected' }}
-                        </td>
-                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
-                        <td class="value-cell">
-                            {{ Displaydatetimeformat($Plantdata->task_ca_datetime) ?? '-' }}
+                        <td class="value-cell" colspan="3">
+                            {{ $Plantdata->approval_type_id == 3 ? __('common.approved') : __('common.rejected') }}
                         </td>
                     </tr>
                     <tr>
+                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($Plantdata->task_ca_datetime) ?? '-' }}</td>
                         <td class="label-cell">{{ __('common.app_rej_by') }}</td>
-                        <td class="value-cell">
-                            {{ getUsername($Plantdata->fk_task_assigner_login_id) ?? '-' }}
-                        </td>
+                        <td class="value-cell">{{ getUsername($Plantdata->fk_task_assigner_login_id) ?? '-' }}</td>
+                    </tr>
+                    <tr>
                         <td class="label-cell">{{ __('common.ca_com_by') }}</td>
-                        <td class="value-cell">
-                            {{ getUsername($Plantdata->fk_task_assigner_role_id) ?? '-' }}
+                        @php
+                            $caLogEntry = $log_data[$loop->index] ?? $log_data->last();
+                        @endphp
+                        <td class="value-cell">{{ $caLogEntry ? getUsername($caLogEntry->fk_task_assigner_login_id) : (getUsername($Task_data->assigned_to) ?? '-') }}</td>
+                        <td class="label-cell">{{ $Plantdata->approval_type_id == 4 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+                        <td class="value-cell">{{ $Plantdata->task_ca_desc }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+        @if (isset($verifier_log) && $verifier_log->count() > 0)
+            <table class="info-table">
+                <tr>
+                    <td colspan="4" class="section-header">{{ __('project.verifier_approval') }}</td>
+                </tr>
+                @foreach ($verifier_log as $VLog)
+                    <tr>
+                        <td class="label-cell">{{ __('common.status') }}</td>
+                        <td class="value-cell" colspan="3">
+                            {{ $VLog->approval_type_id == 6 ? __('common.approved') : __('common.rejected') }}
                         </td>
                     </tr>
-                    @if ($Plantdata->approval_type_id == 4)
-                        <tr>
-                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-                            <td class="value-cell" colspan="3">
-                                {{ $Plantdata->task_ca_desc }}
-                            </td>
-                        </tr>
-                    @endif
-                    @if ($Plantdata->approval_type_id == 3)
-                        <tr>
-                            <td class="label-cell">{{ __('common.app_res') }}</td>
-                            <td class="value-cell" colspan="3">
-                                {{ $Plantdata->task_ca_desc }}
-                            </td>
-                        </tr>
-                    @endif
+                    <tr>
+                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($VLog->task_ca_datetime) ?? '-' }}</td>
+                        <td class="label-cell">{{ __('common.app_rej_by') }}</td>
+                        <td class="value-cell">{{ getUsername($VLog->fk_task_assigner_login_id) ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('project.col_reviewed_by') }}</td>
+                        @php
+                            $revLogEntry = isset($final_log) ? ($final_log->where('approval_type_id', 3)->last() ?? $final_log->last()) : null;
+                        @endphp
+                        <td class="value-cell">{{ $revLogEntry ? getUsername($revLogEntry->fk_task_assigner_login_id) : '-' }}</td>
+                        <td class="label-cell">{{ $VLog->approval_type_id == 5 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+                        <td class="value-cell">{{ $VLog->task_ca_desc }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+        @if (isset($approver_log) && $approver_log->count() > 0)
+            <table class="info-table">
+                <tr>
+                    <td colspan="4" class="section-header">{{ __('project.approver_approval') }}</td>
+                </tr>
+                @foreach ($approver_log as $ALog)
+                    <tr>
+                        <td class="label-cell">{{ __('common.status') }}</td>
+                        <td class="value-cell" colspan="3">
+                            {{ $ALog->approval_type_id == 8 ? __('common.approved') : __('common.rejected') }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($ALog->task_ca_datetime) ?? '-' }}</td>
+                        <td class="label-cell">{{ __('common.app_rej_by') }}</td>
+                        <td class="value-cell">{{ getUsername($ALog->fk_task_assigner_login_id) ?? '-' }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('project.col_verifier_by') }}</td>
+                        @php
+                            $verLogEntry = isset($verifier_log) ? ($verifier_log->where('approval_type_id', 6)->last() ?? $verifier_log->last()) : null;
+                        @endphp
+                        <td class="value-cell">{{ $verLogEntry ? getUsername($verLogEntry->fk_task_assigner_login_id) : '-' }}</td>
+                        <td class="label-cell">{{ $ALog->approval_type_id == 7 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+                        <td class="value-cell">{{ $ALog->task_ca_desc }}</td>
+                    </tr>
                 @endforeach
             </table>
         @endif

@@ -12,7 +12,7 @@ return [
     'category_add_success' => 'Category added successfully',
     'category_update_success' => 'Category updated successfully',
     'category_delete_success' => 'Category deleted successfully',
-    'carbon_emission' => 'Carbon Emission',
+    'carbon_emission' => 'Carbon Footprint',
     'master' => 'Master',
     'export_pdf' => 'Export PDF',
     'export_excel' => 'Export Excel',
@@ -275,8 +275,8 @@ return [
     'scope3_emission_intensity_report' => 'Scope 3 Emission Intensity Report',
     // ===== SCOPE 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     // ===== DASHBOARD STRINGS (Add these to carbon.php) =====
-    'carbon_emission_management' => 'Carbon Emission Management',
-    'carbon_emission_dashboard' => 'Carbon Emission Dashboard',
+    'carbon_emission_management' => 'Carbon Footprint Management',
+    'carbon_emission_dashboard' => 'Carbon Footprint Dashboard',
     'total_production_based_on_year' => 'Total Production - Based on Year',
     'total_emission_based_on_year' => 'Total Emission - Based on Year',
     'total_emission_based_on_category' => 'Total Emission - Based on Category',

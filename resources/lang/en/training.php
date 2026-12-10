@@ -1,6 +1,6 @@
 <?php
 return [
-    'training_management'        => 'Training Management',
+    'training_management'        => 'Certificate Management',
     'hse_induction_management'   => 'HSE Induction Management',
     'hse_induction'              => 'HSE Induction',
     'hse_induction_list'         => 'HSE Induction List',
@@ -201,7 +201,7 @@ return [
     'pdf_hse_training_other_employee'    => 'HSE Training Other Employee Details',
     'hse_training'                       => 'HSE Training',
     'hse_training_list'                  => 'HSE Training List',
-    'hse_training_management'            => 'HSE Training Management',
+    'hse_training_management'            => 'HSE Certificate Management',
     'hse_training_add'                   => 'Add HSE Training',
     'hse_training_add_bc'                => 'Add Training',
     'hse_training_view'                  => 'View HSE Training',
@@ -363,8 +363,8 @@ return [
     'assessment_qa'          => 'Assessment Q/A',
     'question_list'          => 'Question List',
     'question_pdf'           => 'Question PDF',
-    'training_management_dashboard'        => 'Training Management Dashboard',
-    'learning_training_dashboard'          => 'Learning & Training Management Dashboard',
+    'training_management_dashboard'        => 'Certificate Management Dashboard',
+    'learning_training_dashboard'          => 'Learning & Certificate Management Dashboard',
     'total_hse_induction_card'             => 'Total HSE Induction Total',
     'total_visitor_induction_card'         => 'Total Visitor Induction',
     'total_hse_training_card'              => 'Total HSE Training',

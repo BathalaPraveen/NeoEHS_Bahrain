@@ -20,7 +20,7 @@ return [
     'dashboard_inspection_link' => 'ஆய்வு',
     'dashboard_general_permit_link' => 'பொது அனுமதி',
     'dashboard_policy_link' => 'கொள்கை',
-    'dashboard_safety_equipment_stock_link' => 'பாதுகாப்பு உபகரண கையிருப்பு',
+    'dashboard_safety_equipment_stock_link' => 'உபகரண கையிருப்பு',
     'dashboard_chemical_stock_link' => 'இரசாயன கையிருப்பு',
     'dashboard_waste_management_link' => 'கழிவு மேலாண்மை',
     'dashboard_machine_link' => 'இயந்திரம்',
@@ -30,7 +30,7 @@ return [
 
     // Static (non-masterLink) card labels
     'project_card_label' => 'திட்டம்',
-    'hira_card_label' => 'ஹிரா',
+    'hira_card_label' => 'இடர்',
     'incident_card_label' => 'சம்பவம்',
     'hse_induction_card_label' => 'மொத்த HSE இன்டக்‌ஷன் மொத்தம்',
     'visitor_induction_card_label' => 'மொத்த பார்வையாளர் இன்டக்‌ஷன்',
@@ -40,7 +40,7 @@ return [
 
     // Chart card titles
     'project_report_month_title' => 'திட்ட அறிக்கை - மாதங்கள் அடிப்படையில்',
-    'hira_report_month_title' => 'HIRA - மாதங்கள் அடிப்படையில்',
+    'hira_report_month_title' => 'இடர் - மாதங்கள் அடிப்படையில்',
     'observation_report_month_title' => 'கண்காணிப்பு அறிக்கை - மாதங்கள் அடிப்படையில்',
     'incident_report_month_title' => 'சம்பவ அறிக்கை - மாதங்கள் அடிப்படையில்',
     'training_calendar_title' => 'பயிற்சி நாட்காட்டி',
@@ -72,7 +72,7 @@ return [
     'waste_stoke_monthwise_filename' => 'Waste_Stoke_Monthwise',
     'meeting_monthwise_filename' => 'Meeting_Monthwise',
     'machine_monthwise_filename' => 'Machine_Monthwise',
-    'hira_monthwise_filename' => 'Hira_Monthwise',
+    'hira_monthwise_filename' => 'Risk_Monthwise',
     'legal_monthwise_filename' => 'Legal_Monthwise',
     'document_monthwise_filename' => 'Document_Monthwise',
     'emergency_report_filename' => 'Emergency_Report',
@@ -88,7 +88,7 @@ return [
     'waste_label' => 'கழிவு',
     'meeting_count_label' => 'கூட்ட எண்ணிக்கை',
     'machine_label' => 'இயந்திரம்',
-    'hira_count_label' => 'ஹிரா எண்ணிக்கை',
+    'hira_count_label' => 'இடர் எண்ணிக்கை',
     'legal_label' => 'சட்டம்',
     'document_label' => 'ஆவணம்',
 

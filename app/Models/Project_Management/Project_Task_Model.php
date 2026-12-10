@@ -62,6 +62,21 @@ class Project_Task_Model extends Model
         $TaskPermission = PERMIS;
 
 
+        $revSub = DB::table(TASK_CA_ACT_LOG . ' as l1')
+            ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (3, 4) AND trash = "NO" GROUP BY fk_task_id) as m1'), 'l1.task_log_id', '=', 'm1.max_id')
+            ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_task_assigner_login_id')
+            ->select('l1.fk_task_id', 'l1.fk_task_assigner_login_id as rev_user_id', 'l1.task_ca_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+
+        $verSub = DB::table(TASK_CA_ACT_LOG . ' as l2')
+            ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (5, 6) AND trash = "NO" GROUP BY fk_task_id) as m2'), 'l2.task_log_id', '=', 'm2.max_id')
+            ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_task_assigner_login_id')
+            ->select('l2.fk_task_id', 'l2.fk_task_assigner_login_id as ver_user_id', 'l2.task_ca_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+
+        $appSub = DB::table(TASK_CA_ACT_LOG . ' as l3')
+            ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (7, 8) AND trash = "NO" GROUP BY fk_task_id) as m3'), 'l3.task_log_id', '=', 'm3.max_id')
+            ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_task_assigner_login_id')
+            ->select('l3.fk_task_id', 'l3.fk_task_assigner_login_id as app_user_id', 'l3.task_ca_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+
         $query = DB::table(PRO_TAS . ' as s')
             ->leftJoin(COMP, 's.task_com_id', '=', COMP . '.id')
             ->leftJoin(LOC, 's.task_spec_loc_id', '=', LOC . '.id')
@@ -69,6 +84,9 @@ class Project_Task_Model extends Model
             ->leftJoin(UNT, 's.task_loc_id', '=', UNT . '.id')
             ->leftJoin(PROJECTS, 's.fk_project_id', '=', PROJECTS . '.project_id')
             ->leftJoin(MAS_EMP, 's.assigned_to', '=', MAS_EMP . '.user_id')
+            ->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_task_id', '=', 's.task_id')
+            ->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_task_id', '=', 's.task_id')
+            ->leftJoinSub($appSub, 'app_log', 'app_log.fk_task_id', '=', 's.task_id')
             ->where('s.status', '=', '1');
 
 
@@ -81,14 +99,25 @@ class Project_Task_Model extends Model
             DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
             DB::raw("CASE WHEN " . PROJECTS . ".status = '0' THEN NULL ELSE " . PROJECTS . ".project_unique_id END AS project_unique_id"),
             DB::raw("CASE WHEN " . PROJECTS . ".status = '0' THEN NULL ELSE " . PROJECTS . ".team_members END AS team_members"),
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.approved_by',
+            'app_log.approve_datetime',
         );
 
-        if (in_array($user_type, $TaskPermission['view_supadmin'])) {
+        $userRoleIds = getUserRoleId($userid);
+        if (!empty(array_intersect($userRoleIds, $TaskPermission['view_supadmin']))) {
             $query->where('s.status', '1');
-        } elseif (in_array($user_type, $TaskPermission['view_ad'])) {
+        } elseif (
+            !empty(array_intersect($userRoleIds, $TaskPermission['view_ad'])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['reviewer'])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['verifier']))
+        ) {
             $query->where('s.status', '1');
             $query->where('s.task_com_id', $user_clid);
-        } elseif (in_array($user_type, $TaskPermission['approve'])) {
+        } elseif (!empty(array_intersect($userRoleIds, $TaskPermission['approve']))) {
             $query->where('s.status', '1');
             $query->where('s.task_loc_id', $user_unit);
         } else {
@@ -96,71 +125,85 @@ class Project_Task_Model extends Model
             $query->where('s.assigned_to', $userid);
         }
 
-        if ($request->has('cont_company') && $request->cont_company) {
-            $query = $query->where('s.task_com_id', decryptId($request->cont_company));
+        $compFilter = !empty($request->cont_company) ? $request->cont_company : (!empty($request->dashboard_comp) ? $request->dashboard_comp : null);
+        if (!empty($compFilter)) {
+            $query = $query->where('s.task_com_id', decryptId($compFilter));
         }
-        if ($request->has('cont_unit') && $request->cont_unit) {
-            $query = $query->where('s.task_loc_id', decryptId($request->cont_unit));
+        $unitFilter = !empty($request->cont_unit) ? $request->cont_unit : (!empty($request->dashboard_unit) ? $request->dashboard_unit : null);
+        if (!empty($unitFilter)) {
+            $query = $query->where('s.task_loc_id', decryptId($unitFilter));
         }
-        if ($request->has('cont_location') && $request->cont_location) {
-            $query = $query->where('s.task_spec_loc_id', decryptId($request->cont_location));
+        $locFilter = !empty($request->cont_location) ? $request->cont_location : (!empty($request->dashboard_loc) ? $request->dashboard_loc : null);
+        if (!empty($locFilter)) {
+            $query = $query->where('s.task_spec_loc_id', decryptId($locFilter));
         }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query = $query->where('s.task_dept_id', decryptId($request->cont_dept));
+        $deptFilter = !empty($request->cont_dept) ? $request->cont_dept : (!empty($request->dashboard_dept) ? $request->dashboard_dept : null);
+        if (!empty($deptFilter)) {
+            $query = $query->where('s.task_dept_id', decryptId($deptFilter));
         }
         if ($request->has('task_assigner_id') && $request->task_assigner_id) {
             $query = $query->where('s.assigned_to', decryptId($request->task_assigner_id));
         }
-        if ($request->has('task_app_status') && ($request->task_app_status || $request->task_app_status == '0')) {
-            $query->where('s.task_status', decryptId($request->task_app_status));
+        if ($request->has('reviewer_id') && !empty($request->reviewer_id)) {
+            $rId = is_numeric($request->reviewer_id) ? $request->reviewer_id : decryptId($request->reviewer_id);
+            $query->where('rev_log.rev_user_id', $rId);
         }
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where('s.created_at', '>=', $startDate);
+        if ($request->has('verifier_id') && !empty($request->verifier_id)) {
+            $vId = is_numeric($request->verifier_id) ? $request->verifier_id : decryptId($request->verifier_id);
+            $query->where('ver_log.ver_user_id', $vId);
         }
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where('s.created_at', '<=', $endDate);
+        if ($request->has('approver_id') && !empty($request->approver_id)) {
+            $aId = is_numeric($request->approver_id) ? $request->approver_id : decryptId($request->approver_id);
+            $query->where('app_log.app_user_id', $aId);
+        }
+        $statusFilter = ($request->has('task_app_status') && ($request->task_app_status !== '' && $request->task_app_status !== null))
+            ? decryptId($request->task_app_status)
+            : (($request->has('dashboard_taskstatus') && $request->dashboard_taskstatus !== '' && $request->dashboard_taskstatus !== null)
+                ? (is_numeric($request->dashboard_taskstatus) ? $request->dashboard_taskstatus : decryptId($request->dashboard_taskstatus))
+                : null);
+        if ($statusFilter !== null && $statusFilter !== '') {
+            $query->where('s.task_status', $statusFilter);
+        }
+        $startDateVal = !empty($request->start_date) ? $request->start_date : (!empty($request->dashboard_start_date) ? $request->dashboard_start_date : null);
+        if (!empty($startDateVal)) {
+            try {
+                $startDate = (strpos($startDateVal, '-') !== false && strlen(explode('-', $startDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $startDateVal)->startOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($startDateVal)->startOfDay()->format('Y-m-d H:i:s');
+                $query->where('s.created_at', '>=', $startDate);
+            } catch (\Exception $e) {}
+        }
+        $endDateVal = !empty($request->end_date) ? $request->end_date : (!empty($request->dashboard_end_date) ? $request->dashboard_end_date : null);
+        if (!empty($endDateVal)) {
+            try {
+                $endDate = (strpos($endDateVal, '-') !== false && strlen(explode('-', $endDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $endDateVal)->endOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($endDateVal)->endOfDay()->format('Y-m-d H:i:s');
+                $query->where('s.created_at', '<=', $endDate);
+            } catch (\Exception $e) {}
         }
 
-        //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where('s.task_com_id', decryptId($request->dashboard_comp));
+        $search = $request->input('search.value');
+        if ($search === null || $search === '') {
+            $rawSearch = $request->input('search');
+            $search = is_string($rawSearch) ? $rawSearch : null;
+        }
+        if (!empty($search) && is_string($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('s.task_unique_id', 'like', "%{$search}%")
+                    ->orWhere('s.task_title', 'like', "%{$search}%")
+                    ->orWhere(PROJECTS . '.project_unique_id', 'like', "%{$search}%")
+                    ->orWhere(COMP . '.company_name', 'like', "%{$search}%")
+                    ->orWhere(LOC . '.location_name', 'like', "%{$search}%")
+                    ->orWhere(UNT . '.unit_name', 'like', "%{$search}%")
+                    ->orWhere(DEPT . '.department_name', 'like', "%{$search}%")
+                    ->orWhere(MAS_EMP . '.emp_name', 'like', "%{$search}%");
+            });
         }
 
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where('s.task_loc_id', decryptId($request->dashboard_unit));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where('s.task_spec_loc_id', decryptId($request->dashboard_loc));
-        }
-        if ($request->has('dashboard_dept') && $request->dashboard_dept) {
-            $query = $query->where('s.task_dept_id', decryptId($request->dashboard_dept));
-        }
-        if ($request->has('dashboard_taskstatus') && $request->dashboard_taskstatus) {
-            $query = $query->where('s.task_status', $request->dashboard_taskstatus);
-        }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('s.created_at', $month);
-        }
-        if ($request->filled('dashboard_start_date')) {
-
-            $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
-                ->startOfDay();   // 2026-02-11 00:00:00
-
-            $query->where('s.created_at', '>=', $startDate);
-        }
-        if ($request->filled('dashboard_end_date')) {
-
-            $endDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_end_date)
-                ->endOfDay();     // 2026-02-12 23:59:59
-
-            $query->where('s.created_at', '<=', $endDate);
         }
         $org_total_counts = $query->count();
         $query->orderBy('s.task_id', 'DESC');
@@ -169,7 +212,14 @@ class Project_Task_Model extends Model
         }
         $data = $query->get();
         foreach ($data as $row) {
+            $row->raw_task_status = $row->task_status;
             $row->task_status = getAtarIncStatus($row->task_status);
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
         }
         $datas = array(
             'data' => $data,
@@ -375,6 +425,66 @@ class Project_Task_Model extends Model
         return $this->where('task_id', $id)->update($status_log);
     }
 
+    public function reviewerapprove($id)
+    {
+        $request = request();
+        $id = $request->task_id;
+        if ($request->approve == "Approve") {
+            $approval_log = [
+                "task_status" => '6',
+                'task_assign_approve_desc' => $request->task_plant_hd_approve_res,
+                'updated_by' => Auth::id()
+            ];
+        } elseif ($request->reject == "Reject") {
+            $approval_log = [
+                "task_status" => '7',
+                'task_assign_reject_desc' => $request->task_plant_hd_approve_res,
+                'updated_by' => Auth::id()
+            ];
+        }
+        return $this->where('task_id', $id)->update($approval_log);
+    }
+
+    public function verifierapprove($id)
+    {
+        $request = request();
+        $id = $request->task_id;
+        if ($request->approve == "Approve") {
+            $approval_log = [
+                "task_status" => '11',
+                'task_assign_approve_desc' => $request->task_plant_hd_approve_res,
+                'updated_by' => Auth::id()
+            ];
+        } elseif ($request->reject == "Reject") {
+            $approval_log = [
+                "task_status" => '10',
+                'task_assign_reject_desc' => $request->task_plant_hd_approve_res,
+                'updated_by' => Auth::id()
+            ];
+        }
+        return $this->where('task_id', $id)->update($approval_log);
+    }
+
+    public function approverapprove($id)
+    {
+        $request = request();
+        $id = $request->task_id;
+        if ($request->approve == "Approve") {
+            $approval_log = [
+                "task_status" => '3',
+                'task_assign_approve_desc' => $request->task_plant_hd_approve_res,
+                'updated_by' => Auth::id()
+            ];
+        } elseif ($request->reject == "Reject") {
+            $approval_log = [
+                "task_status" => '12',
+                'task_assign_reject_desc' => $request->task_plant_hd_approve_res,
+                'updated_by' => Auth::id()
+            ];
+        }
+        return $this->where('task_id', $id)->update($approval_log);
+    }
+
     public function finalapprove($id)
     {
         $request = request();
@@ -407,6 +517,21 @@ class Project_Task_Model extends Model
         $userid = $user->id;
         $TaskPermission = PERMIS;
 
+        $revSub = DB::table(TASK_CA_ACT_LOG . ' as l1')
+            ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (3, 4) AND trash = "NO" GROUP BY fk_task_id) as m1'), 'l1.task_log_id', '=', 'm1.max_id')
+            ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_task_assigner_login_id')
+            ->select('l1.fk_task_id', 'l1.fk_task_assigner_login_id as rev_user_id', 'l1.task_ca_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+
+        $verSub = DB::table(TASK_CA_ACT_LOG . ' as l2')
+            ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (5, 6) AND trash = "NO" GROUP BY fk_task_id) as m2'), 'l2.task_log_id', '=', 'm2.max_id')
+            ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_task_assigner_login_id')
+            ->select('l2.fk_task_id', 'l2.fk_task_assigner_login_id as ver_user_id', 'l2.task_ca_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+
+        $appSub = DB::table(TASK_CA_ACT_LOG . ' as l3')
+            ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (7, 8) AND trash = "NO" GROUP BY fk_task_id) as m3'), 'l3.task_log_id', '=', 'm3.max_id')
+            ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_task_assigner_login_id')
+            ->select('l3.fk_task_id', 'l3.fk_task_assigner_login_id as app_user_id', 'l3.task_ca_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+
         $query = DB::table(PRO_TAS . ' as s')
             ->leftJoin(COMP, 's.task_com_id', '=', COMP . '.id')
             ->leftJoin(LOC, 's.task_spec_loc_id', '=', LOC . '.id')
@@ -414,6 +539,9 @@ class Project_Task_Model extends Model
             ->leftJoin(UNT, 's.task_loc_id', '=', UNT . '.id')
             ->leftJoin(PROJECTS, 's.fk_project_id', '=', PROJECTS . '.project_id')
             ->leftJoin(MAS_EMP, 's.assigned_to', '=', MAS_EMP . '.user_id')
+            ->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_task_id', '=', 's.task_id')
+            ->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_task_id', '=', 's.task_id')
+            ->leftJoinSub($appSub, 'app_log', 'app_log.fk_task_id', '=', 's.task_id')
             ->where('s.status', '=', '1');
 
 
@@ -426,14 +554,25 @@ class Project_Task_Model extends Model
             DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
             DB::raw("CASE WHEN " . PROJECTS . ".status = '0' THEN NULL ELSE " . PROJECTS . ".project_unique_id END AS project_unique_id"),
             DB::raw("CASE WHEN " . PROJECTS . ".status = '0' THEN NULL ELSE " . PROJECTS . ".team_members END AS team_members"),
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.approved_by',
+            'app_log.approve_datetime',
         );
 
-        if (in_array($user_type, $TaskPermission['view_supadmin'])) {
+        $userRoleIds = getUserRoleId($userid);
+        if (!empty(array_intersect($userRoleIds, $TaskPermission['view_supadmin']))) {
             $query->where('s.status', '1');
-        } elseif (in_array($user_type, $TaskPermission['view_ad'])) {
+        } elseif (
+            !empty(array_intersect($userRoleIds, $TaskPermission['view_ad'])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['reviewer'])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['verifier']))
+        ) {
             $query->where('s.status', '1');
             $query->where('s.task_com_id', $user_clid);
-        } elseif (in_array($user_type, $TaskPermission['approve'])) {
+        } elseif (!empty(array_intersect($userRoleIds, $TaskPermission['approve']))) {
             $query->where('s.status', '1');
             $query->where('s.task_loc_id', $user_unit);
         } else {
@@ -457,75 +596,79 @@ class Project_Task_Model extends Model
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', '%' . $search . '%');
             });
         }
-        if ($request->has('cont_company') && $request->cont_company) {
-            $query = $query->where('s.task_com_id', decryptId($request->cont_company));
+        $compFilter = !empty($request->cont_company) ? $request->cont_company : (!empty($request->dashboard_comp) ? $request->dashboard_comp : null);
+        if (!empty($compFilter)) {
+            $query = $query->where('s.task_com_id', decryptId($compFilter));
         }
-        if ($request->has('cont_unit') && $request->cont_unit) {
-            $query = $query->where('s.task_loc_id', decryptId($request->cont_unit));
+        $unitFilter = !empty($request->cont_unit) ? $request->cont_unit : (!empty($request->dashboard_unit) ? $request->dashboard_unit : null);
+        if (!empty($unitFilter)) {
+            $query = $query->where('s.task_loc_id', decryptId($unitFilter));
         }
-        if ($request->has('cont_location') && $request->cont_location) {
-            $query = $query->where('s.task_spec_loc_id', decryptId($request->cont_location));
+        $locFilter = !empty($request->cont_location) ? $request->cont_location : (!empty($request->dashboard_loc) ? $request->dashboard_loc : null);
+        if (!empty($locFilter)) {
+            $query = $query->where('s.task_spec_loc_id', decryptId($locFilter));
         }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query = $query->where('s.task_dept_id', decryptId($request->cont_dept));
+        $deptFilter = !empty($request->cont_dept) ? $request->cont_dept : (!empty($request->dashboard_dept) ? $request->dashboard_dept : null);
+        if (!empty($deptFilter)) {
+            $query = $query->where('s.task_dept_id', decryptId($deptFilter));
         }
         if ($request->has('task_assigner_id') && $request->task_assigner_id) {
             $query = $query->where('s.assigned_to', decryptId($request->task_assigner_id));
         }
-        if ($request->has('task_app_status') && ($request->task_app_status || $request->task_app_status == '0')) {
-            $query->where('s.task_status', decryptId($request->task_app_status));
+        if ($request->has('reviewer_id') && !empty($request->reviewer_id)) {
+            $rId = is_numeric($request->reviewer_id) ? $request->reviewer_id : decryptId($request->reviewer_id);
+            $query->where('rev_log.rev_user_id', $rId);
         }
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::createFromFormat('d-m-Y', $request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where('s.created_at', '>=', $startDate);
+        if ($request->has('verifier_id') && !empty($request->verifier_id)) {
+            $vId = is_numeric($request->verifier_id) ? $request->verifier_id : decryptId($request->verifier_id);
+            $query->where('ver_log.ver_user_id', $vId);
         }
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::createFromFormat('d-m-Y', $request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where('s.created_at', '<=', $endDate);
+        if ($request->has('approver_id') && !empty($request->approver_id)) {
+            $aId = is_numeric($request->approver_id) ? $request->approver_id : decryptId($request->approver_id);
+            $query->where('app_log.app_user_id', $aId);
+        }
+        $statusFilter = ($request->has('task_app_status') && ($request->task_app_status !== '' && $request->task_app_status !== null))
+            ? decryptId($request->task_app_status)
+            : (($request->has('dashboard_taskstatus') && $request->dashboard_taskstatus !== '' && $request->dashboard_taskstatus !== null)
+                ? (is_numeric($request->dashboard_taskstatus) ? $request->dashboard_taskstatus : decryptId($request->dashboard_taskstatus))
+                : null);
+        if ($statusFilter !== null && $statusFilter !== '') {
+            $query->where('s.task_status', $statusFilter);
+        }
+        $startDateVal = !empty($request->start_date) ? $request->start_date : (!empty($request->dashboard_start_date) ? $request->dashboard_start_date : null);
+        if (!empty($startDateVal)) {
+            try {
+                $startDate = (strpos($startDateVal, '-') !== false && strlen(explode('-', $startDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $startDateVal)->startOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($startDateVal)->startOfDay()->format('Y-m-d H:i:s');
+                $query->where('s.created_at', '>=', $startDate);
+            } catch (\Exception $e) {}
+        }
+        $endDateVal = !empty($request->end_date) ? $request->end_date : (!empty($request->dashboard_end_date) ? $request->dashboard_end_date : null);
+        if (!empty($endDateVal)) {
+            try {
+                $endDate = (strpos($endDateVal, '-') !== false && strlen(explode('-', $endDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $endDateVal)->endOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($endDateVal)->endOfDay()->format('Y-m-d H:i:s');
+                $query->where('s.created_at', '<=', $endDate);
+            } catch (\Exception $e) {}
         }
 
-        //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where('s.task_com_id', decryptId($request->dashboard_comp));
-        }
-
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where('s.task_loc_id', decryptId($request->dashboard_unit));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where('s.task_spec_loc_id', decryptId($request->dashboard_loc));
-        }
-        if ($request->has('dashboard_dept') && $request->dashboard_dept) {
-            $query = $query->where('s.task_dept_id', decryptId($request->dashboard_dept));
-        }
-        if ($request->has('dashboard_taskstatus') && $request->dashboard_taskstatus) {
-            $query = $query->where('s.task_status', $request->dashboard_taskstatus);
-        }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
             $month = (int) $request->dashboard_month;
             $query = $query->whereMonth('s.created_at', $month);
         }
-        if ($request->filled('dashboard_start_date')) {
-
-            $startDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_start_date)
-                ->startOfDay();   // 2026-02-11 00:00:00
-
-            $query->where('s.created_at', '>=', $startDate);
-        }
-        if ($request->filled('dashboard_end_date')) {
-
-            $endDate = Carbon::createFromFormat('d-m-Y', $request->dashboard_end_date)
-                ->endOfDay();     // 2026-02-12 23:59:59
-
-            $query->where('s.created_at', '<=', $endDate);
-        }
 
         $query->orderBy('s.task_id', 'DESC');
         $data = $query->get();
+        foreach ($data as $row) {
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
+        }
 
         return $data;
     }

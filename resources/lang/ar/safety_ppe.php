@@ -3,10 +3,10 @@
 return [
 
     // Dashboard master links
-    'safety_equipment_stock' => 'مخزون معدات السلامة',
-    'safety_equipment_issue' => 'صرف معدات السلامة',
-    'safety_equipment_return' => 'إرجاع معدات السلامة',
-    'safety_equipment_unusable' => 'معدات السلامة غير القابلة للاستخدام',
+    'safety_equipment_stock' => 'مخزون المعدات',
+    'safety_equipment_issue' => 'صرف المعدات',
+    'safety_equipment_return' => 'إرجاع المعدات',
+    'safety_equipment_unusable' => 'المعدات غير القابلة للاستخدام',
     'equipment_stock_chart_series' => 'مخزون المعدات',
 
     // Category
@@ -64,10 +64,10 @@ return [
     'expiry_date' => 'تاريخ انتهاء الصلاحية',
     'expiry_date_required' => 'تاريخ انتهاء الصلاحية مطلوب.',
     'total_quantity' => 'الكمية الإجمالية',
-    'safety_equipment_deleted_success' => 'تم حذف معدة السلامة بنجاح',
-    'stock_excel_filename' => 'Safety Equipment.xlsx',
-    'equipment_report_pdf_title' => 'تقرير معدات السلامة/PPE',
-    'equipment_report_pdf_filename' => 'Safety-PPE Equipment.pdf',
+    'safety_equipment_deleted_success' => 'تم حذف المعدة بنجاح',
+    'stock_excel_filename' => 'Equipment.xlsx',
+    'equipment_report_pdf_title' => 'تقرير المعدات',
+    'equipment_report_pdf_filename' => 'Equipment.pdf',
 
     // Issue
     'issue_excel_filename' => 'Equipment Issue Details.xlsx',
@@ -93,8 +93,8 @@ return [
     'something_went_wrong_try_again' => 'حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقًا!',
 
     // Root / shared breadcrumbs
-    'safety_ppe_root' => 'معدات السلامة / PPE',
-    'safety_equipments_dashboard' => 'لوحة معلومات معدات السلامة',
+    'safety_ppe_root' => 'إدارة المعدات',
+    'safety_equipments_dashboard' => 'لوحة معلومات المعدات',
 
     // Category
     'category_list' => 'قائمة الفئات',
@@ -142,8 +142,8 @@ return [
     'unusable_label' => 'غير قابل للاستخدام',
 
     // Issue
-    'issue_title' => 'صرف معدات السلامة',
-    'issue_list_title' => 'قائمة صرف معدات السلامة',
+    'issue_title' => 'صرف المعدات',
+    'issue_list_title' => 'قائمة صرف المعدات',
     'add_issue_equipment' => 'إضافة معدة للصرف',
     'view_issued_equipment' => 'عرض المعدة المصروفة',
     'issue_export_pdf_title' => 'ملف PDF لتفاصيل صرف المعدات',
@@ -156,8 +156,8 @@ return [
     'please_enter_value_lte_balance' => 'يرجى إدخال قيمة أقل من أو تساوي الكمية المتبقية',
 
     // Return
-    'return_title' => 'إرجاع معدات السلامة',
-    'return_list_title' => 'قائمة إرجاع معدات السلامة',
+    'return_title' => 'إرجاع المعدات',
+    'return_list_title' => 'قائمة إرجاع المعدات',
     'add_return_equipment' => 'إضافة معدة للإرجاع',
     'view_return_equipment' => 'عرض المعدة المُرجعة',
     'return_export_pdf_title' => 'ملف PDF لتفاصيل إرجاع المعدات',
@@ -171,23 +171,23 @@ return [
     'please_enter_value_lt_issued' => 'يرجى إدخال قيمة أقل من الكمية المصروفة',
 
     // Unusable
-    'unusable_list_title' => 'قائمة معدات السلامة غير القابلة للاستخدام',
+    'unusable_list_title' => 'قائمة المعدات غير القابلة للاستخدام',
     'unusable_pdf_title' => 'ملف PDF للمعدات غير القابلة للاستخدام',
     'view_unusable_equipment' => 'عرض المعدة غير القابلة للاستخدام',
     'unusable_export_pdf_title' => 'ملف PDF لتفاصيل المعدات غير القابلة للاستخدام',
 
     // Stock
-    'stock_add_title' => 'إضافة معدة سلامة',
-    'stock_edit_title' => 'تعديل معدة السلامة',
-    'add_safety_equipment_breadcrumb' => 'إضافة معدة سلامة',
-    'edit_safety_equipment_breadcrumb' => 'تعديل معدة السلامة',
-    'safety_equipment' => 'معدة السلامة',
-    'safety_equipment_list' => 'قائمة معدات السلامة',
-    'stock_list_title' => 'قائمة مخزون معدات السلامة',
-    'stock_pdf_title' => 'ملف PDF لمعدات السلامة',
+    'stock_add_title' => 'إضافة معدة',
+    'stock_edit_title' => 'تعديل المعدة',
+    'add_safety_equipment_breadcrumb' => 'إضافة معدة',
+    'edit_safety_equipment_breadcrumb' => 'تعديل معدة',
+    'safety_equipment' => 'المعدة',
+    'safety_equipment_list' => 'قائمة المعدات',
+    'stock_list_title' => 'قائمة مخزون المعدات',
+    'stock_pdf_title' => 'ملف PDF للمعدات',
     'stock_report_title' => 'تقرير مخزون المعدات',
-    'view_safety_equipment_stock' => 'عرض مخزون معدات السلامة',
-    'safety_equipment_stock_header' => 'مخزون معدات السلامة',
+    'view_safety_equipment_stock' => 'عرض مخزون المعدات',
+    'safety_equipment_stock_header' => 'مخزون المعدات',
     'stock_id_label' => 'معرف المخزون',
     'stock_reported_by' => 'أبلغ عن المخزون بواسطة',
     'stock_reported_date' => 'تاريخ الإبلاغ عن المخزون',

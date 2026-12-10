@@ -1,6 +1,6 @@
 <?php
 return [
-    'training_management'        => 'பயிற்சி மேலாண்மை',
+    'training_management'        => 'சான்றிதழ் மேலாண்மை',
     'hse_induction_management'   => 'HSE அறிமுக மேலாண்மை',
     'hse_induction'              => 'HSE அறிமுகம்',
     'hse_induction_list'         => 'HSE அறிமுக பட்டியல்',
@@ -201,7 +201,7 @@ return [
     'pdf_hse_training_other_employee' => 'HSE பிற பணியாளர் விவரங்கள்',
     'hse_training'                    => 'HSE பயிற்சி',
     'hse_training_list'               => 'HSE பயிற்சி பட்டியல்',
-    'hse_training_management'         => 'HSE பயிற்சி மேலாண்மை',
+    'hse_training_management'         => 'HSE சான்றிதழ் மேலாண்மை',
     'hse_training_add'                => 'HSE பயிற்சியைச் சேர்க்கவும்',
     'hse_training_add_bc'             => 'பயிற்சியைச் சேர்க்கவும்',
     'hse_training_view'               => 'HSE பயிற்சியைப் பார்க்கவும்',
@@ -363,8 +363,8 @@ return [
     'assessment_qa'                => 'மதிப்பீட்டு கேள்வி & பதில்',
     'question_list'                => 'கேள்வி பட்டியல்',
     'question_pdf'                 => 'கேள்வி PDF',
-    'training_management_dashboard' => 'பயிற்சி மேலாண்மை டாஷ்போர்டு',
-    'learning_training_dashboard'  => 'கற்றல் & பயிற்சி மேலாண்மை டாஷ்போர்டு',
+    'training_management_dashboard' => 'சான்றிதழ் மேலாண்மை டாஷ்போர்டு',
+    'learning_training_dashboard'  => 'கற்றல் & சான்றிதழ் மேலாண்மை டாஷ்போர்டு',
     'total_hse_induction_card'     => 'மொத்த HSE அறிமுகங்கள்',
     'total_visitor_induction_card' => 'மொத்த வருகையாளர் அறிமுகங்கள்',
     'total_hse_training_card'      => 'மொத்த HSE பயிற்சிகள்',
