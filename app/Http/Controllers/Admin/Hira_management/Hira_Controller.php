@@ -39,6 +39,9 @@ use App\Mail\Hira_management\HiraUpdateEmail;
 use App\Mail\Hira_management\HiraApprovalEmail;
 use App\Mail\Hira_management\HiraFinalApprovalEmail;
 use App\Mail\Hira_management\HiraAtarEmail;
+use App\Mail\Hira_management\HiraMainReviewerEmail;
+use App\Mail\Hira_management\HiraMainVerifierEmail;
+use App\Mail\Hira_management\HiraMainApproverEmail;
 
 class Hira_Controller extends Controller
 {
@@ -88,6 +91,24 @@ class Hira_Controller extends Controller
                         ->addColumn('reported_datetime', function ($row) {
                             return Displaydatetimeformat($row->reported_datetime);
                         })
+                        ->addColumn('reviewed_by', function ($row) {
+                            return $row->reviewed_by ?? '-';
+                        })
+                        ->addColumn('review_datetime', function ($row) {
+                            return $row->review_datetime ?? '-';
+                        })
+                        ->addColumn('verified_by', function ($row) {
+                            return $row->verified_by ?? '-';
+                        })
+                        ->addColumn('verifier_datetime', function ($row) {
+                            return $row->verifier_datetime ?? '-';
+                        })
+                        ->addColumn('approved_by', function ($row) {
+                            return $row->approved_by ?? '-';
+                        })
+                        ->addColumn('approve_datetime', function ($row) {
+                            return $row->approve_datetime ?? '-';
+                        })
                         ->editColumn('status_text', function ($row) {
                             return $row->status_text;
                         })
@@ -98,7 +119,7 @@ class Hira_Controller extends Controller
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-                            if (CheckUserPermission('edit') && ($row->hirarc_flow_status != 2 && $row->hirarc_flow_status != 3 && $row->hirarc_flow_status != 4)) {
+                            if (CheckUserPermission('edit') && in_array($row->hirarc_flow_status, [0, 7, -3])) {
                                 $btn .= '<a href="' . admin_url('hira/edit/' . encryptId($row->main_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             if (CheckUserPermission('delete')) {
@@ -113,7 +134,7 @@ class Hira_Controller extends Controller
                             }
                             return $btn;
                         })
-                        ->rawColumns(['action', 'reported_datetime', 'status_text'])
+                        ->rawColumns(['action', 'reported_datetime', 'status_text', 'reviewed_by', 'review_datetime', 'verified_by', 'verifier_datetime', 'approved_by', 'approve_datetime'])
                         ->setFilteredRecords($data['filter_records'])
                         ->setTotalRecords($data['total_records'])
                         ->skipPaging()
@@ -131,6 +152,20 @@ class Hira_Controller extends Controller
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
         $ProjectList  = $this->project->ProjectList();
         $Hira_status  = Hira_status;
+        $employeeList = $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->where('trash', 'NO')->get();
+        $Permission = HIRA_PER;
+        $reviewerEmployees = $employeeList->filter(function ($emp) use ($Permission) {
+            $roles = array_map('trim', explode(',', (string)$emp->user_role));
+            return !empty(array_intersect($roles, (array)($Permission['review'] ?? [])));
+        })->values();
+        $verifierEmployees = $employeeList->filter(function ($emp) use ($Permission) {
+            $roles = array_map('trim', explode(',', (string)$emp->user_role));
+            return !empty(array_intersect($roles, (array)($Permission['verify'] ?? [])));
+        })->values();
+        $approverEmployees = $employeeList->filter(function ($emp) use ($Permission) {
+            $roles = array_map('trim', explode(',', (string)$emp->user_role));
+            return !empty(array_intersect($roles, (array)($Permission['approve'] ?? [])));
+        })->values();
         $main_status = [
             '0' => __('common.open'),
             '1' => __('common.closed'),
@@ -142,6 +177,9 @@ class Hira_Controller extends Controller
             'unitList' => $unitList,
             'ProjectList' => $ProjectList,
             'main_status' => $main_status,
+            'reviewerEmployees' => $reviewerEmployees,
+            'verifierEmployees' => $verifierEmployees,
+            'approverEmployees' => $approverEmployees,
             // Dashboard Filter pass
             'month' => $request->get('month'),
             'hira_status' => $request->get('hira_status'),
@@ -751,7 +789,11 @@ class Hira_Controller extends Controller
             $hiraData = $this->hira->find($id);
             $approvolData = $this->Hira_main_log->approvaldata($id);
             $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
-            $hira_permission  = PERMIS;
+            $reviewerApprovalData = $this->Hira_main_log->reviewerapprovaldata($id);
+            $verifierApprovalData = $this->Hira_main_log->verifierapprovaldata($id);
+            $approverApprovalData = $this->Hira_main_log->approverapprovaldata($id);
+            $hira_permission  = HIRA_PER;
+            $userRoleId = getUserRoleId($user_id);
             $risks = $this->Hira_risk_flow
                 ->where('fk_hirarc_main_id', $id)
                 ->get()
@@ -804,8 +846,12 @@ class Hira_Controller extends Controller
                 'RecoCntrlDatas' => $RecoCntrlDatas,
                 'hira_permission' => $hira_permission,
                 'user_type' => $user_type,
+                'userRoleId' => $userRoleId,
                 'finalapprovaldata' => $finalapprovaldata,
                 'approvolData' => $approvolData,
+                'reviewerApprovalData' => $reviewerApprovalData,
+                'verifierApprovalData' => $verifierApprovalData,
+                'approverApprovalData' => $approverApprovalData,
             );
             // dd($risks);
             return view('admin.hira_management.view', $data);
@@ -926,6 +972,12 @@ class Hira_Controller extends Controller
                 __('hira.label_doc_no'),
                 __('hira.label_activity_details'),
                 __('common.reported_date_time'),
+                __('hira.col_reviewed_by'),
+                __('hira.col_reviewed_date_time'),
+                __('hira.col_verifier_by'),
+                __('hira.col_verified_date_time'),
+                __('hira.col_approved_by'),
+                __('hira.col_approved_date_time'),
                 __('common.status'),
             ];
             if (app()->getLocale() == 'ar') {
@@ -945,7 +997,13 @@ class Hira_Controller extends Controller
                 $export[] =  $data->hira_no;
                 $export[] =  $data->activity_details;
                 $export[] =  Displaydatetimeformat($data->reported_datetime);
-                $text = strip_tags($hira_status[$data->hirarc_flow_status]);
+                $export[] =  $data->reviewed_by;
+                $export[] =  $data->review_datetime;
+                $export[] =  $data->verified_by;
+                $export[] =  $data->verifier_datetime;
+                $export[] =  $data->approved_by;
+                $export[] =  $data->approve_datetime;
+                $text = strip_tags($hira_status[$data->hirarc_flow_status] ?? '');
                 $export[] = substr($text, 0, 50);
                 if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
@@ -982,6 +1040,12 @@ class Hira_Controller extends Controller
                 __('hira.label_doc_no'),
                 __('hira.label_activity_details'),
                 __('common.reported_date_time'),
+                __('hira.col_reviewed_by'),
+                __('hira.col_reviewed_date_time'),
+                __('hira.col_verifier_by'),
+                __('hira.col_verified_date_time'),
+                __('hira.col_approved_by'),
+                __('hira.col_approved_date_time'),
                 __('common.status'),
             ];
             $data = array(
@@ -1002,6 +1066,9 @@ class Hira_Controller extends Controller
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('hira.hira_management_pdf_filename_capital');
+            if (!str_ends_with(strtolower($filename), '.pdf')) {
+                $filename .= '.pdf';
+            }
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             dd($ex);
@@ -1224,6 +1291,305 @@ class Hira_Controller extends Controller
             return redirect(admin_url('hira/list'));
         }
     }
+
+    public function saveMainReviewerApprove(Request $request)
+    {
+        $id = $request->main_auto_id;
+        $Permission = HIRA_PER;
+        $userRoleId = getUserRoleId(Auth::id());
+        if (
+            !array_intersect($userRoleId, $Permission['review']) &&
+            !array_intersect($userRoleId, $Permission['view_supadmin'])
+        ) {
+            Session::flash('error', __('master.unauthorized'));
+            return redirect()->back();
+        }
+        try {
+            $hira = $this->hira->find($id);
+            if (!$hira) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect()->back();
+            }
+            $rules = [
+                'main_reviewer_res' => 'required',
+            ];
+            $messages = [
+                'main_reviewer_res.required' => __('common.reason_req'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $this->Hira_main_log->main_reviewerapproval($id);
+            $this->hira->mainReviewerApprove($id);
+
+            $hira = $this->hira->find($id);
+            $isApprove = strtolower((string)$request->approve) === 'approve';
+            $details = [
+                'main_auto_id'            => $hira->main_auto_id,
+                'hirarc_unique_id'        => $hira->hirarc_unique_id,
+                'reporter_id'             => $hira->reporter_id,
+                'reporter_designation_id' => $hira->reporter_designation_id,
+                'reported_datetime'       => $hira->reported_datetime,
+                'fk_company_id'           => $hira->fk_company_id,
+                'fk_location_id'          => $hira->fk_location_id,
+                'fk_unit_id'              => $hira->fk_unit_id,
+                'fk_department_id'        => $hira->fk_department_id,
+                'fk_project_id'           => $hira->fk_project_id,
+                'review_by'               => $hira->review_by,
+                'hirarc_flow_status'      => $hira->hirarc_flow_status,
+                'reported_hod_id'         => Auth::id(),
+                'hod_reason'              => $request->main_reviewer_res,
+                'created_at'              => $hira->created_at,
+                'web_link'                => 'hira/view/' . encryptId($hira->main_auto_id),
+            ];
+
+            if ($isApprove) {
+                $assignedUsers = getMulEmpIds($Permission['verify']);
+                if (empty($assignedUsers)) {
+                    $assignedUsers = [$hira->reporter_id];
+                }
+                $assignedUsers = array_unique(array_filter($assignedUsers));
+                $emails = getMultiUseremail($assignedUsers);
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new HiraMainReviewerEmail($details));
+                }
+                $notifMsg = __('hira.approved_waiting_verifier') . ' - ' . ($hira->hirarc_unique_id ?? '');
+            } else {
+                $assignedUsers = array_unique(array_filter([$hira->reporter_id]));
+                $emails = getMultiUseremail($assignedUsers);
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new HiraMainReviewerEmail($details));
+                }
+                $notifMsg = __('hira.reviewer_rejected_hira') . ' - ' . ($hira->hirarc_unique_id ?? '');
+            }
+
+            notificationSave([
+                'notification_type'    => 1,
+                'module_type'          => 14,
+                'notification_message' => $notifMsg,
+                'mobile_notification'  => json_encode([
+                    'title'   => $notifMsg,
+                    'message' => $notifMsg,
+                    'icon'    => url('assets/images/notifcation.png'),
+                    'module'  => 1,
+                ]),
+                'web_link'      => 'hira/view/' . encryptId($id),
+                'assigned_user' => implode(',', $assignedUsers),
+                'created_by'    => Auth::id(),
+            ]);
+
+            Session::flash('success', __('common.updated_success_msg'));
+            return redirect(admin_url('hira/list'));
+        } catch (Exception $ex) {
+            Log::error('Error in saveMainReviewerApprove: ' . $ex->getMessage());
+            Session::flash('error', __('hira.something_went_wrong_retry'));
+            return redirect()->back();
+        }
+    }
+
+    public function saveMainVerifierApprove(Request $request)
+    {
+        $id = $request->main_auto_id;
+        $Permission = HIRA_PER;
+        $userRoleId = getUserRoleId(Auth::id());
+        if (
+            !array_intersect($userRoleId, $Permission['verify']) &&
+            !array_intersect($userRoleId, $Permission['view_supadmin'])
+        ) {
+            Session::flash('error', __('master.unauthorized'));
+            return redirect()->back();
+        }
+        try {
+            $hira = $this->hira->find($id);
+            if (!$hira) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect()->back();
+            }
+            $rules = [
+                'main_verifier_res' => 'required',
+            ];
+            $messages = [
+                'main_verifier_res.required' => __('common.reason_req'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $this->Hira_main_log->main_verifierapproval($id);
+            $this->hira->mainVerifierApprove($id);
+
+            $hira = $this->hira->find($id);
+            $isApprove = strtolower((string)$request->approve) === 'approve';
+            $details = [
+                'main_auto_id'            => $hira->main_auto_id,
+                'hirarc_unique_id'        => $hira->hirarc_unique_id,
+                'reporter_id'             => $hira->reporter_id,
+                'reporter_designation_id' => $hira->reporter_designation_id,
+                'reported_datetime'       => $hira->reported_datetime,
+                'fk_company_id'           => $hira->fk_company_id,
+                'fk_location_id'          => $hira->fk_location_id,
+                'fk_unit_id'              => $hira->fk_unit_id,
+                'fk_department_id'        => $hira->fk_department_id,
+                'fk_project_id'           => $hira->fk_project_id,
+                'review_by'               => $hira->review_by,
+                'hirarc_flow_status'      => $hira->hirarc_flow_status,
+                'reported_hsse_id'        => Auth::id(),
+                'hsse_reason'             => $request->main_verifier_res,
+                'created_at'              => $hira->created_at,
+                'web_link'                => 'hira/view/' . encryptId($hira->main_auto_id),
+            ];
+
+            if ($isApprove) {
+                $assignedUsers = getMulEmpIds($Permission['approve']);
+                if (empty($assignedUsers)) {
+                    $assignedUsers = [$hira->reporter_id];
+                }
+                $assignedUsers = array_unique(array_filter($assignedUsers));
+                $emails = getMultiUseremail($assignedUsers);
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new HiraMainVerifierEmail($details));
+                }
+                $notifMsg = __('hira.waiting_approver_approval') . ' - ' . ($hira->hirarc_unique_id ?? '');
+            } else {
+                $assignedUsers = getMulEmpIds($Permission['review']);
+                if (empty($assignedUsers)) {
+                    $assignedUsers = [$hira->reporter_id];
+                }
+                $assignedUsers = array_unique(array_filter($assignedUsers));
+                $emails = getMultiUseremail($assignedUsers);
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new HiraMainVerifierEmail($details));
+                }
+                $notifMsg = __('hira.verifier_rejected_hira') . ' - ' . ($hira->hirarc_unique_id ?? '');
+            }
+
+            notificationSave([
+                'notification_type'    => 1,
+                'module_type'          => 14,
+                'notification_message' => $notifMsg,
+                'mobile_notification'  => json_encode([
+                    'title'   => $notifMsg,
+                    'message' => $notifMsg,
+                    'icon'    => url('assets/images/notifcation.png'),
+                    'module'  => 1,
+                ]),
+                'web_link'      => 'hira/view/' . encryptId($id),
+                'assigned_user' => implode(',', $assignedUsers),
+                'created_by'    => Auth::id(),
+            ]);
+
+            Session::flash('success', __('common.updated_success_msg'));
+            return redirect(admin_url('hira/list'));
+        } catch (Exception $ex) {
+            Log::error('Error in saveMainVerifierApprove: ' . $ex->getMessage());
+            Session::flash('error', __('hira.something_went_wrong_retry'));
+            return redirect()->back();
+        }
+    }
+
+    public function saveMainApproverApprove(Request $request)
+    {
+        $id = $request->main_auto_id;
+        $Permission = HIRA_PER;
+        $userRoleId = getUserRoleId(Auth::id());
+        if (
+            !array_intersect($userRoleId, $Permission['approve']) &&
+            !array_intersect($userRoleId, $Permission['view_supadmin'])
+        ) {
+            Session::flash('error', __('master.unauthorized'));
+            return redirect()->back();
+        }
+        try {
+            $hira = $this->hira->find($id);
+            if (!$hira) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect()->back();
+            }
+            $rules = [
+                'main_approver_res' => 'required',
+            ];
+            $messages = [
+                'main_approver_res.required' => __('common.reason_req'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $this->Hira_main_log->main_approverapproval($id);
+            $this->hira->mainApproverApprove($id);
+
+            $hira = $this->hira->find($id);
+            $isApprove = strtolower((string)$request->approve) === 'approve';
+            $details = [
+                'main_auto_id'            => $hira->main_auto_id,
+                'hirarc_unique_id'        => $hira->hirarc_unique_id,
+                'reporter_id'             => $hira->reporter_id,
+                'reporter_designation_id' => $hira->reporter_designation_id,
+                'reported_datetime'       => $hira->reported_datetime,
+                'fk_company_id'           => $hira->fk_company_id,
+                'fk_location_id'          => $hira->fk_location_id,
+                'fk_unit_id'              => $hira->fk_unit_id,
+                'fk_department_id'        => $hira->fk_department_id,
+                'fk_project_id'           => $hira->fk_project_id,
+                'review_by'               => $hira->review_by,
+                'hirarc_flow_status'      => $hira->hirarc_flow_status,
+                'reported_app_id'         => Auth::id(),
+                'app_reason'              => $request->main_approver_res,
+                'created_at'              => $hira->created_at,
+                'web_link'                => 'hira/view/' . encryptId($hira->main_auto_id),
+            ];
+
+            if ($isApprove) {
+                $assignedUsers = array_unique(array_filter(array_merge(
+                    [$hira->reporter_id],
+                    getMulEmpIds($Permission['review']),
+                    getMulEmpIds($Permission['verify'])
+                )));
+                $emails = getMultiUseremail($assignedUsers);
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new HiraMainApproverEmail($details));
+                }
+                $notifMsg = __('hira.approver_approved_completed', ['id' => $hira->hirarc_unique_id]);
+            } else {
+                $assignedUsers = getMulEmpIds($Permission['verify']);
+                if (empty($assignedUsers)) {
+                    $assignedUsers = [$hira->reporter_id];
+                }
+                $assignedUsers = array_unique(array_filter($assignedUsers));
+                $emails = getMultiUseremail($assignedUsers);
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new HiraMainApproverEmail($details));
+                }
+                $notifMsg = __('hira.approver_rejected_hira') . ' - ' . ($hira->hirarc_unique_id ?? '');
+            }
+
+            notificationSave([
+                'notification_type'    => 1,
+                'module_type'          => 14,
+                'notification_message' => $notifMsg,
+                'mobile_notification'  => json_encode([
+                    'title'   => $notifMsg,
+                    'message' => $notifMsg,
+                    'icon'    => url('assets/images/notifcation.png'),
+                    'module'  => 1,
+                ]),
+                'web_link'      => 'hira/view/' . encryptId($id),
+                'assigned_user' => implode(',', $assignedUsers),
+                'created_by'    => Auth::id(),
+            ]);
+
+            Session::flash('success', __('common.updated_success_msg'));
+            return redirect(admin_url('hira/list'));
+        } catch (Exception $ex) {
+            Log::error('Error in saveMainApproverApprove: ' . $ex->getMessage());
+            Session::flash('error', __('hira.something_went_wrong_retry'));
+            return redirect()->back();
+        }
+    }
     public function Pdf(Request $request)
     {
         try {
@@ -1231,6 +1597,9 @@ class Hira_Controller extends Controller
             $hiraData = $this->hira->find($id);
             $approvolData = $this->Hira_main_log->approvaldata($id);
             $finalapprovaldata = $this->Hira_main_log->finalapprovaldata($id);
+            $reviewerApprovalData = $this->Hira_main_log->reviewerapprovaldata($id);
+            $verifierApprovalData = $this->Hira_main_log->verifierapprovaldata($id);
+            $approverApprovalData = $this->Hira_main_log->approverapprovaldata($id);
             $risks = $this->Hira_risk_flow
                 ->where('fk_hirarc_main_id', $id)
                 ->get()
@@ -1284,6 +1653,9 @@ class Hira_Controller extends Controller
                 'RecoCntrlDatas' => $RecoCntrlDatas,
                 'approvolData' => $approvolData,
                 'finalapprovaldata' => $finalapprovaldata,
+                'reviewerApprovalData' => $reviewerApprovalData,
+                'verifierApprovalData' => $verifierApprovalData,
+                'approverApprovalData' => $approverApprovalData,
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
                 'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
@@ -1295,6 +1667,9 @@ class Hira_Controller extends Controller
             $mpdf->autoLangToFont = true;
             $mpdf->WriteHTML($html);
             $filename = __('hira.hira_management_pdf_filename');
+            if (!str_ends_with(strtolower($filename), '.pdf')) {
+                $filename .= '.pdf';
+            }
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);

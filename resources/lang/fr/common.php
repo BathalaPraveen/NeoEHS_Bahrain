@@ -310,4 +310,5 @@ return [
     'reported_by' => 'Signalé par',
     'uploads' => 'Téléchargements',
     'des' => 'Désignation',
+    'reason_req' => 'La raison est requise',
 ];

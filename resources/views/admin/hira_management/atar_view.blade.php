@@ -75,6 +75,14 @@
                                     <div class="card-body ">
                                         @php
                                             $Permission = PERMIS;
+                                            $hiraPerm = $hira_permission ?? HIRA_PER;
+                                            $user_id = Auth::id();
+                                            $userRoleId = $userRoleId ?? getUserRoleId($user_id);
+                                            $isSupAdmin = !empty(array_intersect($userRoleId, (array)($hiraPerm['view_supadmin'] ?? [])));
+                                            $canAtarReviewer = isset($atarData) && in_array((int)$atarData->atar_app_status, [2, 5, 10], true) && ($isSupAdmin || !empty(array_intersect($userRoleId, (array)($hiraPerm['review'] ?? []))));
+                                            $canAtarVerifier = isset($atarData) && in_array((int)$atarData->atar_app_status, [6, 12], true) && ($isSupAdmin || !empty(array_intersect($userRoleId, (array)($hiraPerm['verify'] ?? []))));
+                                            $canAtarApprover = isset($atarData) && ((int)$atarData->atar_app_status === 11) && ($isSupAdmin || !empty(array_intersect($userRoleId, (array)($hiraPerm['approve'] ?? []))));
+
                                             $url = '';
                                             if (isset($atarData)) {
                                                 if (
@@ -87,11 +95,12 @@
                                                     $atarData->atar_app_status == 7
                                                 ) {
                                                     $url = 'hira_atar/add/action';
-                                                } elseif (
-                                                    $atarData->atar_app_status == 5 ||
-                                                    $atarData->atar_app_status == 10
-                                                ) {
-                                                    $url = 'hira_atar/add/saveApproveDetails';
+                                                } elseif ($canAtarReviewer) {
+                                                    $url = 'hira_atar/atar/reviewer_approve';
+                                                } elseif ($canAtarVerifier) {
+                                                    $url = 'hira_atar/atar/verifier_approve';
+                                                } elseif ($canAtarApprover) {
+                                                    $url = 'hira_atar/atar/approver_approve';
                                                 }
                                             }
                                         @endphp
@@ -536,6 +545,147 @@
                                                             @endforeach
                                                         </div>
                                                     @endif
+                                                    @if (isset($reviewerLog) && $reviewerLog->isNotEmpty())
+                                                        <div class="card p-3">
+                                                        <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.reviewer_approval') }}</label>
+                                                            @php
+                                                                $caCompletedUser = (isset($hiracastatus) && $hiracastatus->isNotEmpty() ? $hiracastatus->last()->exec_login_id : null) ?? ($atarData->atar_assign_hod_id ?? $atarData->atar_assign_unit_id);
+                                                            @endphp
+                                                            @foreach ($reviewerLog as $rlog)
+                                                                <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
+                                                                    <div class="table-responsive table-bordered">
+                                                                        <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">
+                                                                                        @if ($rlog->approval_type_id == 6)
+                                                                                            <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                                        @else
+                                                                                            <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                                        @endif
+                                                                                    </td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_date_time') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($rlog->approver_report_dt ?? $rlog->fk_uh_datetime ?? $rlog->exec_report_dt) }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_by') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($rlog->approver_login_id ?? $rlog->fk_uh_login_id) }}</td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.ca_com_by') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($caCompletedUser) ?? '-' }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $rlog->approval_type_id == 7 ? __('common.rej_for_res') : __('common.app_res') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td colspan="4" style="text-align: left;">{{ $rlog->approval_type_id == 6 ? ($rlog->fk_approver_app_desc ?? $rlog->fk_uh_app_desc) : ($rlog->fk_approver_rej_desc ?? $rlog->fk_uh_rej_desc) }}</td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
+                                                    @endif
+                                                    @if (isset($verifierLog) && $verifierLog->isNotEmpty())
+                                                        <div class="card p-3">
+                                                        <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.verifier_approval') }}</label>
+                                                            @php
+                                                                $lastReviewer = isset($reviewerLog) ? ($reviewerLog->where('approval_type_id', 6)->last() ?? $reviewerLog->last()) : null;
+                                                            @endphp
+                                                            @foreach ($verifierLog as $vlog)
+                                                                <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
+                                                                    <div class="table-responsive table-bordered">
+                                                                        <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">
+                                                                                        @if ($vlog->approval_type_id == 11)
+                                                                                            <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                                        @else
+                                                                                            <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                                        @endif
+                                                                                    </td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_date_time') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($vlog->approver_report_dt ?? $vlog->fk_uh_datetime ?? $vlog->exec_report_dt) }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_by') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($vlog->approver_login_id ?? $vlog->fk_uh_login_id) }}</td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.col_reviewed_by') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ $lastReviewer ? getUsername($lastReviewer->approver_login_id ?? $lastReviewer->fk_uh_login_id) : '-' }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $vlog->approval_type_id == 10 ? __('common.rej_for_res') : __('common.app_res') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td colspan="4" style="text-align: left;">{{ $vlog->approval_type_id == 11 ? ($vlog->fk_approver_app_desc ?? $vlog->fk_uh_app_desc) : ($vlog->fk_approver_rej_desc ?? $vlog->fk_uh_rej_desc) }}</td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
+                                                    @endif
+                                                    @if (isset($approverLog) && $approverLog->isNotEmpty())
+                                                        <div class="card p-3">
+                                                        <label for=""
+                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
+                                                            id="card-header-box">{{ __('hira.approver_approval') }}</label>
+                                                            @php
+                                                                $lastVerifier = isset($verifierLog) ? ($verifierLog->where('approval_type_id', 11)->last() ?? $verifierLog->last()) : null;
+                                                            @endphp
+                                                            @foreach ($approverLog as $alog)
+                                                                <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
+                                                                    <div class="table-responsive table-bordered">
+                                                                        <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                            <tbody>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">
+                                                                                        @if ($alog->approval_type_id == 3)
+                                                                                            <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                                        @else
+                                                                                            <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                                        @endif
+                                                                                    </td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_date_time') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($alog->approver_report_dt ?? $alog->fk_uh_datetime ?? $alog->exec_report_dt) }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_by') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($alog->approver_login_id ?? $alog->fk_uh_login_id) }}</td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.col_verifier_by') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ $lastVerifier ? getUsername($lastVerifier->approver_login_id ?? $lastVerifier->fk_uh_login_id) : '-' }}</td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $alog->approval_type_id == 12 ? __('common.rej_for_res') : __('common.app_res') }}</b></td>
+                                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                                    <td colspan="4" style="text-align: left;">{{ $alog->approval_type_id == 3 ? ($alog->fk_approver_app_desc ?? $alog->fk_uh_app_desc) : ($alog->fk_approver_rej_desc ?? $alog->fk_uh_rej_desc) }}</td>
+                                                                                </tr>
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
+                                                    @endif
                                                     @php
                                                         $user_id = Auth::id();
                                                         $userRoleId = getUserRoleId($user_id);
@@ -699,6 +849,7 @@
                                                                                                     name="useeafterfix[]"
                                                                                                     class="form-control other_competency_certi"
                                                                                                     accept="image/*,application/pdf"><br>
+                                                                                            </span>
                                                                                         </div>
                                                                                     </div>
                                                                                     <span
@@ -714,13 +865,11 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        ($atarData->atar_app_status == 5 && array_intersect($userRoleId, $Permission['verifier'])) ||
-                                                            ($atarData->atar_app_status == 5 &&array_intersect($userRoleId, $Permission['view_supadmin'])))
+                                                    @if ($canAtarReviewer || $canAtarVerifier || $canAtarApprover)
                                                         <div class="card p-3">
                                                         <label for=""
                                                             class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                            id="card-header-box">{{ __('common.app_doc') }}</label>
+                                                            id="card-header-box">{{ $canAtarReviewer ? __('hira.reviewer_approval') : ($canAtarVerifier ? __('hira.verifier_approval') : __('hira.approver_approval')) }}</label>
                                                             <div class="card-body">
                                                                 <div class="row">
                                                                     <div class="col-md-4">
@@ -755,10 +904,13 @@
                                                                     <div class="col-md-12 mt-2">
                                                                         <div class="form-group form-input">
                                                                             <label class="form-label require">{{ __("common.reason") }}</label>
-                                                                            <textarea id="atar_assign_hsse_desc" class="form-control" name='atar_assign_hsse_desc' rows="4"
+                                                                            @php
+                                                                                $atarResName = $canAtarReviewer ? 'atar_reviewer_res' : ($canAtarVerifier ? 'atar_verifier_res' : 'atar_approver_res');
+                                                                            @endphp
+                                                                            <textarea id="{{ $atarResName }}" class="form-control" name='{{ $atarResName }}' rows="4"
                                                                                 cols="4"></textarea>
                                                                             <span
-                                                                                class="text-danger other_cert_start_date_error"
+                                                                                class="text-danger {{ $atarResName }}_error"
                                                                                 style="font-size: 12px;"></span>
                                                                         </div>
                                                                     </div>
@@ -928,7 +1080,23 @@
                             return $.trim(value);
                         },
                     },
-                    atar_assign_hsse_desc: {
+                    atar_reviewer_res: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                    },
+                    atar_verifier_res: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                    },
+                    atar_approver_res: {
                         required: true,
                         minlength: 3,
                         maxlength: 255,
@@ -976,7 +1144,17 @@
                         minlength: "{{ __('common.minchar') }}",
                         maxlength: "{{ __('hira.val_max_255_chars') }}"
                     },
-                    atar_assign_hsse_desc: {
+                    atar_reviewer_res: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
+                    },
+                    atar_verifier_res: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
+                    },
+                    atar_approver_res: {
                         required: "{{ __('common.res_req') }}",
                         minlength: "{{ __('common.minchar') }}",
                         maxlength: "{{ __('hira.val_max_255_chars') }}"

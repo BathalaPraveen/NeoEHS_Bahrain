@@ -105,12 +105,12 @@
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
                                                 <input type="text" name="start_date" id="start_date"
-                                                    class="form-control start_date">
+                                                    class="form-control start_date" value="{{ $start_date ?? '' }}">
                                             </div>
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.end_date') }}</label>
                                                 <input type="text" name="end_date" id="end_date"
-                                                    class="form-control end_date">
+                                                    class="form-control end_date" value="{{ $end_date ?? '' }}">
                                             </div>
                                             <div class="col-md-3 form-input mt-2">
                                                 <label class="form-label">{{ __('common.status') }}</label>
@@ -118,15 +118,51 @@
                                                     class="form-control select2" style="width: 100%">
                                                     <option value="">{{ __("common.select_status") }}</option>
                                                    @foreach ($Hira_status as $key => $value)
-                                                        <option value="{{ encryptId($key) }}">
+                                                        <option value="{{ encryptId($key) }}" {{ (isset($atar_status) && $atar_status !== null && $atar_status !== '' && ($atar_status == $key || $atar_status == encryptId($key))) ? 'selected' : '' }}>
                                                             {!! strip_tags($value) !!}
                                                         </option>
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="col-md-3 mt-2 d-flex align-items-end gap-2">
-                                                <x-button-search class="me-2"></x-button-search>
-                                                <x-button-reset class=""></x-button-reset>
+                                            <div class="col-md-3 form-input mt-2">
+                                                <label class="form-label">{{ __('hira.reviewer') }}</label>
+                                                <select name="reviewer_id" id="reviewer_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('hira.select_reviewer') }}</option>
+                                                    @if(isset($reviewerEmployees))
+                                                        @foreach ($reviewerEmployees as $emp)
+                                                            <option value="{{ $emp->user_id }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 form-input mt-2">
+                                                <label class="form-label">{{ __('hira.verifier') }}</label>
+                                                <select name="verifier_id" id="verifier_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('hira.select_verifier') }}</option>
+                                                    @if(isset($verifierEmployees))
+                                                        @foreach ($verifierEmployees as $emp)
+                                                            <option value="{{ $emp->user_id }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 form-input mt-2">
+                                                <label class="form-label">{{ __('hira.approver') }}</label>
+                                                <select name="approver_id" id="approver_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('hira.select_approver') }}</option>
+                                                    @if(isset($approverEmployees))
+                                                        @foreach ($approverEmployees as $emp)
+                                                            <option value="{{ $emp->user_id }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                            <div class="col-md-3 form-input mt-2">
+                                                <label class="form-label d-none d-md-block">&nbsp;</label>
+                                                <div class="d-flex gap-2">
+                                                    <x-button-search class="me-2"></x-button-search>
+                                                    <x-button-reset class=""></x-button-reset>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -148,6 +184,12 @@
                                         <th>{{ __("common.res_person") }}</th>
                                         <th>{{ __("common.target_date") }}</th>
                                         <th>{{ __("common.date_time") }}</th>
+                                        <th>{{ __('hira.col_reviewed_by') }}</th>
+                                        <th>{{ __('hira.col_reviewed_date_time') }}</th>
+                                        <th>{{ __('hira.col_verifier_by') }}</th>
+                                        <th>{{ __('hira.col_verified_date_time') }}</th>
+                                        <th>{{ __('hira.col_approved_by') }}</th>
+                                        <th>{{ __('hira.col_approved_date_time') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -291,6 +333,9 @@
                     d.cont_dept = $('#cont_dept').val();
                     d.fk_project_id = $('#fk_project_id').val();
                     d.hira_assigner_id = $('#hira_assigner_id').val();
+                    d.reviewer_id = $('#reviewer_id').val();
+                    d.verifier_id = $('#verifier_id').val();
+                    d.approver_id = $('#approver_id').val();
                     d.start_date = $('#start_date').val();
                     d.end_date = $('#end_date').val();
                     d.atar_app_status = $('#atar_app_status').val();
@@ -342,6 +387,30 @@
                     name: 'atar_report_datetime',
                 },
                 {
+                    data: 'reviewed_by',
+                    name: 'reviewed_by',
+                },
+                {
+                    data: 'review_datetime',
+                    name: 'review_datetime',
+                },
+                {
+                    data: 'verified_by',
+                    name: 'verified_by',
+                },
+                {
+                    data: 'verifier_datetime',
+                    name: 'verifier_datetime',
+                },
+                {
+                    data: 'approved_by',
+                    name: 'approved_by',
+                },
+                {
+                    data: 'approve_datetime',
+                    name: 'approve_datetime',
+                },
+                {
                     data: 'status_text',
                     name: 'status_text',
                 },
@@ -379,6 +448,9 @@
                                 cont_unit = $('#cont_unit').val();
                                 cont_dept = $('#cont_dept').val();
                                 hira_assigner_id = $('#hira_assigner_id').val();
+                                reviewer_id = $('#reviewer_id').val();
+                                verifier_id = $('#verifier_id').val();
+                                approver_id = $('#approver_id').val();
                                 start_date = $('#start_date').val();
                                 end_date = $('#end_date').val();
                                 atar_app_status = $('#atar_app_status').val();
@@ -401,6 +473,9 @@
                                     '&cont_unit=' + cont_unit +
                                     '&cont_dept=' + cont_dept +
                                     '&hira_assigner_id=' + hira_assigner_id +
+                                    '&reviewer_id=' + reviewer_id +
+                                    '&verifier_id=' + verifier_id +
+                                    '&approver_id=' + approver_id +
                                     '&start_date=' + start_date +
                                     '&end_date=' + end_date +
                                     '&atar_app_status=' + atar_app_status +
@@ -424,6 +499,9 @@
                                 cont_unit = $('#cont_unit').val();
                                 cont_dept = $('#cont_dept').val();
                                 hira_assigner_id = $('#hira_assigner_id').val();
+                                reviewer_id = $('#reviewer_id').val();
+                                verifier_id = $('#verifier_id').val();
+                                approver_id = $('#approver_id').val();
                                 start_date = $('#start_date').val();
                                 end_date = $('#end_date').val();
                                 atar_app_status = $('#atar_app_status').val();
@@ -446,6 +524,9 @@
                                     '&cont_unit=' + cont_unit +
                                     '&cont_dept=' + cont_dept +
                                     '&hira_assigner_id=' + hira_assigner_id +
+                                    '&reviewer_id=' + reviewer_id +
+                                    '&verifier_id=' + verifier_id +
+                                    '&approver_id=' + approver_id +
                                     '&start_date=' + start_date +
                                     '&end_date=' + end_date +
                                     '&atar_app_status=' + atar_app_status +

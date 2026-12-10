@@ -318,4 +318,5 @@ return [
     'des' => 'Designation',
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'Scope 1 and Scope 2 and Scope 3 Emission Intensity Report',
+    'reason_req' => 'Reason is required',
 ];

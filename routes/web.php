@@ -1050,6 +1050,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/action', [Hira_Controller::class, 'saveCADetails']);
                 Route::post('/add/saveApproveDetails', [Hira_Controller::class, 'saveApproveDetails']);
                 Route::post('/add/saveFinalApproveDetails', [Hira_Controller::class, 'saveFinalApproveDetails']);
+                Route::post('/main/reviewer_approve', [Hira_Controller::class, 'saveMainReviewerApprove']);
+                Route::post('/main/verifier_approve', [Hira_Controller::class, 'saveMainVerifierApprove']);
+                Route::post('/main/approver_approve', [Hira_Controller::class, 'saveMainApproverApprove']);
                 Route::post('/getRiskMatrixColor', [Hira_Controller::class, 'getRiskMatrixColor']);
                 Route::post('/risk_delete', [Hira_Controller::class, 'deleteRiskRow']);
                 Route::post('/hazard_delete', [Hira_Controller::class, 'DeleteHazard']);
@@ -1080,6 +1083,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/saveStatus', [Hira_Atar_Controller::class, 'saveStatus']);
                 Route::post('/add/action', [Hira_Atar_Controller::class, 'saveCADetails']);
                 Route::post('/add/saveApproveDetails', [Hira_Atar_Controller::class, 'saveApproveDetails']);
+                Route::post('/atar/reviewer_approve', [Hira_Atar_Controller::class, 'saveAtarReviewerApprove']);
+                Route::post('/atar/verifier_approve', [Hira_Atar_Controller::class, 'saveAtarVerifierApprove']);
+                Route::post('/atar/approver_approve', [Hira_Atar_Controller::class, 'saveAtarApproverApprove']);
             });
 
             /**

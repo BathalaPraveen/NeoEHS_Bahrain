@@ -453,10 +453,15 @@ class AppServiceProvider extends ServiceProvider
 
         $hira_flow_status_label = [
             '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
-            '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
+            '1' => '<label class="btn btn-xs btn-info">Waiting for Reviewer Approval</label>',
             '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
-            '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
+            '3' => '<label class="btn btn-xs btn-success">Approver Approved</label>',
             '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
+            '6' => '<label class="btn btn-xs btn-info">Waiting for Verifier Approval</label>',
+            '7' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
+            '10' => '<label class="btn btn-xs btn-danger">Verifier Rejected</label>',
+            '11' => '<label class="btn btn-xs btn-primary">Waiting for Approver Approval</label>',
+            '12' => '<label class="btn btn-xs btn-danger">Approver Rejected</label>',
             '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
             '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
         ];
@@ -469,10 +474,14 @@ class AppServiceProvider extends ServiceProvider
             '2' => '<label class="btn btn-xs btn-info">Irrelevant</label>',
             '3' => '<label class="btn btn-xs btn-success">Approved & Closed</label>',
             '4' => '<label class="btn btn-xs btn-warning">CA Pending</label>',
-            '5' => '<label class="btn btn-xs btn-primary">Waiting For Approval</label>',
-            '7' => '<label class="btn btn-xs btn-danger">Rejected</label>',
+            '5' => '<label class="btn btn-xs btn-primary">Waiting for Reviewer Approval</label>',
+            '6' => '<label class="btn btn-xs btn-info">Waiting for Verifier Approval</label>',
+            '7' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
             '8' => '<label class="btn btn-xs btn-dark">Overdue</label>',
             '9' => '<label class="btn btn-xs btn-dark">Closed</label>', // Status Details dropdown closed
+            '10' => '<label class="btn btn-xs btn-danger">Verifier Rejected</label>',
+            '11' => '<label class="btn btn-xs btn-primary">Waiting for Approver Approval</label>',
+            '12' => '<label class="btn btn-xs btn-danger">Approver Rejected</label>',
         ];
 
         defined('Hira_atar_status') or define('Hira_atar_status', $status_label_hir);

@@ -310,4 +310,5 @@ return [
     'reported_by' => 'Dilaporkan Oleh',
     'uploads' => 'Muat Naik',
     'des' => 'Jawatan',
+    'reason_req' => 'Sebab diperlukan',
 ];

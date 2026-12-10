@@ -292,15 +292,15 @@
                 @endforelse
             </tbody>
         </table>
-        {{--  Approval Log Details --}}
-        @if ($approvolData->isNotEmpty())
+        {{-- Approval Log Details --}}
+        @if (isset($reviewerApprovalData) && $reviewerApprovalData->isNotEmpty())
             <table class="info-table" style="margin-top:15px;">
                 <tr>
                     <td colspan="4" class="section-header">
                         {{ __('hira.reviewer_approval_details') }}
                     </td>
                 </tr>
-                @foreach ($approvolData as $approval)
+                @foreach ($reviewerApprovalData as $approval)
                     @if (!$loop->first)
                         <tr>
                             <td colspan="4" style="border: none; height: 15px;"></td>
@@ -308,89 +308,124 @@
                     @endif
                     <tr>
                         <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
-                        <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
+                        <td class="value-cell">{{ getUsername($approval->approver_login_id ?? $approval->exec_login_id) }}</td>
                         <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
-                        <td class="value-cell">{{ getRoleName($approval->exec_role_id) }}</td>
+                        <td class="value-cell">{{ getRoleName($approval->approver_role_id ?? $approval->exec_role_id) }}</td>
                     </tr>
                     <tr>
                         <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
-                        <td class="value-cell">{{ getUserdesignation($approval->exec_des_id) }}</td>
+                        <td class="value-cell">{{ getUserdesignation($approval->approver_des_id ?? $approval->exec_des_id) }}</td>
                         <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
-                        <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($approval->action_datetime ?? $approval->exec_report_dt) }}</td>
                     </tr>
                     <tr>
                         <td class="label-cell">{{ __('common.status') }}</td>
                         <td class="value-cell" colspan="3">
-                            @if ($approval->hir_type_id == 2)
+                            @if ($approval->approval_type_id == 6)
                                 <span class="status-approved">{{ __('common.approved') }}</span>
                             @else
                                 <span class="status-rejected">{{ __('common.rejected') }}</span>
                             @endif
                         </td>
                     </tr>
-                    @if ($approval->hir_type_id == 3)
-                        <tr>
-                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
-                        </tr>
-                    @endif
-                    @if ($approval->hir_type_id == 2)
-                        <tr>
-                            <td class="label-cell">{{ __('common.app_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
-                        </tr>
-                    @endif
+                    <tr>
+                        <td class="label-cell">{{ $approval->approval_type_id == 7 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+                        <td class="full-value-cell" colspan="3">{{ $approval->remarks ?? $approval->reason }}</td>
+                    </tr>
                 @endforeach
             </table>
         @endif
-        {{--  Approval Log Details --}}
-        @if ($finalapprovaldata->isNotEmpty())
+        @if (isset($verifierApprovalData) && $verifierApprovalData->isNotEmpty())
             <table class="info-table" style="margin-top:15px;">
                 <tr>
                     <td colspan="4" class="section-header">
-                        {{ __('hira.final_approval_details') }}
+                        {{ __('hira.verifier_approval') }}
                     </td>
                 </tr>
-                @foreach ($finalapprovaldata as $approval)
+                @php
+                    $lastReviewer = isset($reviewerApprovalData) ? ($reviewerApprovalData->where('approval_type_id', 6)->last() ?? $reviewerApprovalData->last()) : null;
+                @endphp
+                @foreach ($verifierApprovalData as $approval)
                     @if (!$loop->first)
                         <tr>
                             <td colspan="4" style="border: none; height: 15px;"></td>
                         </tr>
                     @endif
                     <tr>
+                        <td class="label-cell">{{ __('hira.col_reviewed_by') }}</td>
+                        <td class="value-cell">{{ $lastReviewer ? getUsername($lastReviewer->approver_login_id ?? $lastReviewer->exec_login_id) : '-' }}</td>
                         <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
-                        <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
+                        <td class="value-cell">{{ getUsername($approval->approver_login_id ?? $approval->exec_login_id) }}</td>
+                    </tr>
+                    <tr>
                         <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
-                        <td class="value-cell">{{ getRoleName($approval->exec_role_id) }}</td>
-                    </tr>
-                    <tr>
+                        <td class="value-cell">{{ getRoleName($approval->approver_role_id ?? $approval->exec_role_id) }}</td>
                         <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
-                        <td class="value-cell">{{ getUserdesignation($approval->exec_des_id) }}</td>
-                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
-                        <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
+                        <td class="value-cell">{{ getUserdesignation($approval->approver_des_id ?? $approval->exec_des_id) }}</td>
                     </tr>
                     <tr>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($approval->action_datetime ?? $approval->exec_report_dt) }}</td>
                         <td class="label-cell">{{ __('common.status') }}</td>
-                        <td class="value-cell" colspan="3">
-                            @if ($approval->hir_type_id == 4)
+                        <td class="value-cell">
+                            @if ($approval->approval_type_id == 11)
                                 <span class="status-approved">{{ __('common.approved') }}</span>
                             @else
                                 <span class="status-rejected">{{ __('common.rejected') }}</span>
                             @endif
                         </td>
                     </tr>
-                    @if ($approval->hir_type_id == 5)
+                    <tr>
+                        <td class="label-cell">{{ $approval->approval_type_id == 10 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+                        <td class="full-value-cell" colspan="3">{{ $approval->remarks ?? $approval->reason }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+        @if (isset($approverApprovalData) && $approverApprovalData->isNotEmpty())
+            <table class="info-table" style="margin-top:15px;">
+                <tr>
+                    <td colspan="4" class="section-header">
+                        {{ __('hira.approver_approval') }}
+                    </td>
+                </tr>
+                @php
+                    $lastVerifier = isset($verifierApprovalData) ? ($verifierApprovalData->where('approval_type_id', 11)->last() ?? $verifierApprovalData->last()) : null;
+                @endphp
+                @foreach ($approverApprovalData as $approval)
+                    @if (!$loop->first)
                         <tr>
-                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
+                            <td colspan="4" style="border: none; height: 15px;"></td>
                         </tr>
                     @endif
-                    @if ($approval->hir_type_id == 4)
-                        <tr>
-                            <td class="label-cell">{{ __('common.app_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
-                        </tr>
-                    @endif
+                    <tr>
+                        <td class="label-cell">{{ __('hira.col_verifier_by') }}</td>
+                        <td class="value-cell">{{ $lastVerifier ? getUsername($lastVerifier->approver_login_id ?? $lastVerifier->exec_login_id) : '-' }}</td>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
+                        <td class="value-cell">{{ getUsername($approval->approver_login_id ?? $approval->exec_login_id) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
+                        <td class="value-cell">{{ getRoleName($approval->approver_role_id ?? $approval->exec_role_id) }}</td>
+                        <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
+                        <td class="value-cell">{{ getUserdesignation($approval->approver_des_id ?? $approval->exec_des_id) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($approval->action_datetime ?? $approval->exec_report_dt) }}</td>
+                        <td class="label-cell">{{ __('common.status') }}</td>
+                        <td class="value-cell">
+                            @if ($approval->approval_type_id == 3)
+                                <span class="status-approved">{{ __('common.approved') }}</span>
+                            @else
+                                <span class="status-rejected">{{ __('common.rejected') }}</span>
+                            @endif
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ $approval->approval_type_id == 12 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+                        <td class="full-value-cell" colspan="3">{{ $approval->remarks ?? $approval->reason }}</td>
+                    </tr>
                 @endforeach
             </table>
         @endif
