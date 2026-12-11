@@ -74,6 +74,100 @@ class Atar_Incident_App_Esc_Log extends Model
             }
             return $this->create($approval_log);
     }
+    public function atar_reviewerapproval($id, $request = null)
+    {
+        $request = $request ?? request();
+        $user = Auth::user();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+
+        $approval_log = [
+            'fk_atar_id'           => $id,
+            'approval_type_id'     => $isApprove ? 6 : 7,
+            'fk_uh_login_id'       => $user->id ?? Auth::id(),
+            'fk_uh_role_id'        => $user->role ?? null,
+            'fk_assigner_login_id' => $request->fk_assigner_login_id ?? $request->atar_assign_hod_id ?? null,
+            'fk_assigner_role_id'  => $request->fk_assigner_role_id ?? null,
+            'fk_uh_datetime'       => now(),
+            'fk_uh_app_desc'       => $isApprove ? $request->atar_reviewer_res : null,
+            'fk_uh_rej_desc'       => !$isApprove ? $request->atar_reviewer_res : null,
+            'created_by'           => Auth::id()
+        ];
+
+        return $this->create($approval_log);
+    }
+
+    public function atar_verifierapproval($id, $request = null)
+    {
+        $request = $request ?? request();
+        $user = Auth::user();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+
+        $approval_log = [
+            'fk_atar_id'           => $id,
+            'approval_type_id'     => $isApprove ? 11 : 10,
+            'fk_uh_login_id'       => $user->id ?? Auth::id(),
+            'fk_uh_role_id'        => $user->role ?? null,
+            'fk_assigner_login_id' => $request->fk_assigner_login_id ?? $request->atar_assign_hod_id ?? null,
+            'fk_assigner_role_id'  => $request->fk_assigner_role_id ?? null,
+            'fk_uh_datetime'       => now(),
+            'fk_uh_app_desc'       => $isApprove ? $request->atar_verifier_res : null,
+            'fk_uh_rej_desc'       => !$isApprove ? $request->atar_verifier_res : null,
+            'created_by'           => Auth::id()
+        ];
+
+        return $this->create($approval_log);
+    }
+
+    public function atar_approverapproval($id, $request = null)
+    {
+        $request = $request ?? request();
+        $user = Auth::user();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        $reason = $request->atar_approver_res ?? $request->atar_approve_res;
+
+        $approval_log = [
+            'fk_atar_id'           => $id,
+            'approval_type_id'     => $isApprove ? 3 : 12,
+            'fk_uh_login_id'       => $user->id ?? Auth::id(),
+            'fk_uh_role_id'        => $user->role ?? null,
+            'fk_assigner_login_id' => $request->fk_assigner_login_id ?? $request->atar_assign_hod_id ?? null,
+            'fk_assigner_role_id'  => $request->fk_assigner_role_id ?? null,
+            'fk_uh_datetime'       => now(),
+            'fk_uh_app_desc'       => $isApprove ? $reason : null,
+            'fk_uh_rej_desc'       => !$isApprove ? $reason : null,
+            'created_by'           => Auth::id()
+        ];
+
+        return $this->create($approval_log);
+    }
+
+    public function getReviewerLog($id)
+    {
+        return $this->where('fk_atar_id', $id)
+            ->whereIn('approval_type_id', [6, 7])
+            ->where('trash', 'NO')
+            ->orderBy('atar_app_auto_id', 'asc')
+            ->get();
+    }
+
+    public function getVerifierLog($id)
+    {
+        return $this->where('fk_atar_id', $id)
+            ->whereIn('approval_type_id', [10, 11])
+            ->where('trash', 'NO')
+            ->orderBy('atar_app_auto_id', 'asc')
+            ->get();
+    }
+
+    public function getApproverLog($id)
+    {
+        return $this->where('fk_atar_id', $id)
+            ->whereIn('approval_type_id', [3, 12])
+            ->where('trash', 'NO')
+            ->orderBy('atar_app_auto_id', 'asc')
+            ->get();
+    }
+
     public function AppLogget($id)
     {
         $data = $this->where([

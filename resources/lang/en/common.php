@@ -319,4 +319,20 @@ return [
     // ===== SCOPE 1, 2 AND 3 EMISSION INTENSITY REPORT STRINGS (Add these to carbon.php) =====
     'scope1and2and3_emission_intensity_report' => 'Scope 1 and Scope 2 and Scope 3 Emission Intensity Report',
     'reason_req' => 'Reason is required',
+
+    // Added for Incident Management 3-level approvals
+    'reviewer' => 'Reviewer',
+    'select_reviewer' => 'Select Reviewer',
+    'verifier' => 'Verifier',
+    'select_verifier' => 'Select Verifier',
+    'approver' => 'Approver',
+    'select_approver' => 'Select Approver',
+    'change' => 'Change',
+    'upload_attach' => 'Upload Attachment',
+    'present' => 'Present',
+    'dept_head' => 'Department Head',
+    'reporter_id' => 'Reporter ID',
+    'view_pdf' => 'View PDF',
+    'reported_by' => 'Reported By',
+    'alert' => 'Alert',
 ];

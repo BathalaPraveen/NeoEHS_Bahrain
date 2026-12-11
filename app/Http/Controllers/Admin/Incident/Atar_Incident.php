@@ -32,6 +32,9 @@ use App\Mail\Incident\CronIncidentTaskEmail;
 use App\Mail\Incident\ATARAssignEmail;
 use App\Mail\Incident\ATARCaEmail;
 use App\Mail\Incident\ATARApprovalEmail;
+use App\Mail\Incident\IncidentAtarVerifierEmail;
+use App\Mail\Incident\IncidentAtarApproverEmail;
+use App\Mail\Incident\IncidentAtarRejectEmail;
 
 class Atar_Incident extends Controller
 {
@@ -78,6 +81,24 @@ class Atar_Incident extends Controller
                         })
                         ->addColumn('atar_report_datetime', function ($row) {
                             return Displaydateformat($row->atar_report_datetime);
+                        })
+                        ->addColumn('reviewed_by', function ($row) {
+                            return !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+                        })
+                        ->addColumn('review_datetime', function ($row) {
+                            return !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+                        })
+                        ->addColumn('verified_by', function ($row) {
+                            return !empty($row->verified_by) ? $row->verified_by : '-';
+                        })
+                        ->addColumn('verifier_datetime', function ($row) {
+                            return !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+                        })
+                        ->addColumn('approved_by', function ($row) {
+                            return !empty($row->approved_by) ? $row->approved_by : '-';
+                        })
+                        ->addColumn('approve_datetime', function ($row) {
+                            return !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
                         })
                         ->editColumn('status_text', function ($row) {
                             return $row->status_text;
@@ -126,12 +147,28 @@ class Atar_Incident extends Controller
                 $item->status_text = strip_tags($item->status_text);
                 return $item;
             });
+        $IncidentPermission = INCPERM;
+        $reviewerEmployees = [];
+        foreach ($IncidentPermission['reviewer'] ?? [] as $rRole) {
+            $reviewerEmployees = array_merge($reviewerEmployees, getReviewers($rRole));
+        }
+        $verifierEmployees = [];
+        foreach ($IncidentPermission['verifier'] ?? [] as $vRole) {
+            $verifierEmployees = array_merge($verifierEmployees, getVerifiers($vRole));
+        }
+        $approverEmployees = [];
+        foreach ($IncidentPermission['approve'] ?? [] as $aRole) {
+            $approverEmployees = array_merge($approverEmployees, getApprovers($aRole));
+        }
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
             'AtarStatus' => $AtarStatus,
             'employeeList' => $employeeList,
+            'reviewerEmployees' => $reviewerEmployees,
+            'verifierEmployees' => $verifierEmployees,
+            'approverEmployees' => $approverEmployees,
             'month' => $request->get('month'),
             'company' => $request->get('company'),
             'location' => $request->get('location'),
@@ -152,9 +189,14 @@ class Atar_Incident extends Controller
             $actiontaken_log_data = $this->atar_inc_act_log->CaActionget($atar_auto_id);
             $image = $this->atar_inc_caimg->imageget($atar_auto_id);
             $approval_log_data = $this->atar_inc_approval_log->AppLogget($atar_auto_id);
+            $reviewer_log_data = $this->atar_inc_approval_log->getReviewerLog($atar_auto_id);
+            $verifier_log_data = $this->atar_inc_approval_log->getVerifierLog($atar_auto_id);
+            $approver_log_data = $this->atar_inc_approval_log->getApproverLog($atar_auto_id);
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
+            $userRoles = getUserRoleId($user_id);
+            $IncidentPermission = INCPERM;
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
             $Empdepthead  = $this->employee->emp_depthead();
@@ -166,11 +208,16 @@ class Atar_Incident extends Controller
                 'AtarIncdata' => $AtarIncdata,
                 'esc_log_data' => $esc_log_data,
                 'approval_log_data' => $approval_log_data,
+                'reviewer_log_data' => $reviewer_log_data,
+                'verifier_log_data' => $verifier_log_data,
+                'approver_log_data' => $approver_log_data,
                 'user_id' => $user_id,
                 'user' => $user,
                 'username' => $username,
                 'Designation' => $Designation,
                 'user_type' => $user_type,
+                'userRoles' => $userRoles,
+                'IncidentPermission' => $IncidentPermission,
                 'Empdepthead' => $Empdepthead,
                 'actiontaken_log_data' => $actiontaken_log_data,
                 'image' => $image,
@@ -195,6 +242,9 @@ class Atar_Incident extends Controller
             $actiontaken_log_data = $this->atar_inc_act_log->CaActionget($atar_auto_id);
             $image = $this->atar_inc_caimg->imageget($atar_auto_id);
             $approval_log_data = $this->atar_inc_approval_log->AppLogget($atar_auto_id);
+            $reviewer_log_data = $this->atar_inc_approval_log->getReviewerLog($atar_auto_id);
+            $verifier_log_data = $this->atar_inc_approval_log->getVerifierLog($atar_auto_id);
+            $approver_log_data = $this->atar_inc_approval_log->getApproverLog($atar_auto_id);
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
@@ -205,6 +255,9 @@ class Atar_Incident extends Controller
                 'AtarIncdata' => $AtarIncdata,
                 'esc_log_data' => $esc_log_data,
                 'approval_log_data' => $approval_log_data,
+                'reviewer_log_data' => $reviewer_log_data,
+                'verifier_log_data' => $verifier_log_data,
+                'approver_log_data' => $approver_log_data,
                 'user_id' => $user_id,
                 'user' => $user,
                 'username' => $username,
@@ -336,7 +389,8 @@ class Atar_Incident extends Controller
                 }
             }
               $atar_data=$this->atar_incident->find($id);
-              $employee_Ids = getMulEmpIds($Permission['approve']);
+              $IncidentPermission = INCPERM;
+              $employee_Ids = getMulEmpIds($IncidentPermission['reviewer'] ?? []);
             $details = [
                 'atar_id' => $atar_data->atar_id,
                 'atar_com_id' => $atar_data->atar_com_id,
@@ -348,12 +402,14 @@ class Atar_Incident extends Controller
                 'atar_reporter_id' => $atar_data->atar_reporter_id,
                 'atar_reporter_desig_id' => $atar_data->atar_reporter_desig_id,
             ];
-            $officer_email = getMultiUseremail($employee_Ids);
-            Mail::to($officer_email)->queue(new ATARCaEmail($details));
-              $message = __('incident.atar_waiting_approver_approval');
+            $officer_email = !empty($employee_Ids) ? getMultiUseremail($employee_Ids) : [];
+            if (!empty($officer_email)) {
+                Mail::to($officer_email)->queue(new ATARCaEmail($details));
+            }
+              $message = __('incident.atar_waiting_reviewer_approval');
               $assigned_user = implode(',', $employee_Ids);
                 $img = asset('assets/images/notifcation.png');
-              $notificationMessage = __('incident.atar_waiting_approver_approval_notification', ['id' => $atar_data->atar_id]);
+              $notificationMessage = __('incident.atar_waiting_reviewer_approval_notification') . ' - ' . ($atar_data->atar_id ?? '');
               $notificationData = [
                   'notification_type' => 1,
                   'module_type' => 8,
@@ -449,6 +505,339 @@ class Atar_Incident extends Controller
             return redirect(admin_url('incident/atar/list'));
         }
     }
+
+    public function saveAtarReviewerApprove(Request $request)
+    {
+        $id = $request->atar_auto_id;
+        try {
+            $item = $this->atar_incident->find($id);
+            if (!$item || !in_array((int)$item->atar_app_status, [5, 10])) {
+                Session::flash('info', __('incident.review_action_already_completed'));
+                return redirect(admin_url('incident/atar/view/' . encryptId($id)));
+            }
+            $IncidentPermission = INCPERM;
+            $userRoles = getUserRoleId(Auth::id());
+            if (empty(array_intersect($userRoles, array_merge($IncidentPermission['reviewer'] ?? [], $IncidentPermission['view_supadmin'] ?? [])))) {
+                Session::flash('error', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
+
+            $isApprove = $request->has('ReviewAcpRej')
+                ? strtoupper((string)$request->ReviewAcpRej) === 'A'
+                : strtolower((string)$request->approve) === 'approve';
+            $request->merge(['approve' => $isApprove ? 'Approve' : 'Reject']);
+
+            $validator = Validator::make($request->all(), [
+                'atar_reviewer_res' => 'required',
+            ], [
+                'atar_reviewer_res.required' => __('common.reason_req'),
+            ]);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $this->atar_inc_approval_log->atar_reviewerapproval($id, $request);
+            $this->atar_incident->atarReviewerApprove($id, $request);
+            $item = $this->atar_incident->find($id);
+
+            if ($isApprove) {
+                $verifier_ids = getMulEmpIds($IncidentPermission['verifier'] ?? []);
+                $verifier_email = !empty($verifier_ids) ? getMultiUseremail($verifier_ids) : [];
+                $details = [
+                    'atar_id' => $item->atar_id,
+                    'atar_reporter_id' => $item->atar_reporter_id,
+                    'atar_assign_hod_id' => $item->atar_assign_hod_id,
+                    'atar_com_id' => $item->atar_com_id,
+                    'atar_spec_loc_id' => $item->atar_spec_loc_id,
+                    'atar_loc_id' => $item->atar_loc_id,
+                    'atar_dept_id' => $item->atar_dept_id,
+                    'atar_reviewer_remarks' => $request->atar_reviewer_res,
+                    'reviewed_by' => Auth::id(),
+                ];
+                if (!empty($verifier_email)) {
+                    Mail::to($verifier_email)->queue(new IncidentAtarVerifierEmail($details));
+                }
+                $notifMsg = __('incident.atar_waiting_verifier_approval');
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $notifMsg,
+                    'mobile_notification' => json_encode([
+                        'title' => $notifMsg,
+                        'message' => $notifMsg . ' - ' . ($item->atar_id ?? ''),
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 1,
+                    ]),
+                    'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
+                    'assigned_user' => implode(',', $verifier_ids),
+                    'created_by' => Auth::id(),
+                ]);
+                Session::flash('success', __('incident.atar_reviewed_success'));
+            } else {
+                $assigneeId = $item->atar_assign_hod_id ?: $item->atar_assign_unit_id;
+                $details = [
+                    'atar_id' => $item->atar_id,
+                    'atar_reporter_id' => $item->atar_reporter_id,
+                    'atar_assign_hod_id' => $assigneeId,
+                    'atar_com_id' => $item->atar_com_id,
+                    'atar_spec_loc_id' => $item->atar_spec_loc_id,
+                    'atar_loc_id' => $item->atar_loc_id,
+                    'atar_dept_id' => $item->atar_dept_id,
+                    'approval_type_id' => 7,
+                    'fk_uh_login_id' => Auth::id(),
+                    'fk_uh_datetime' => now(),
+                    'fk_uh_app_desc' => $request->atar_reviewer_res,
+                ];
+                $officer_email = !empty($assigneeId) ? getUseremail([$assigneeId]) : [];
+                if (!empty($officer_email)) {
+                    Mail::to($officer_email)->queue(new IncidentAtarRejectEmail($details));
+                }
+                $notifMsg = __('incident.atar_reviewer_rejected');
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $notifMsg,
+                    'mobile_notification' => json_encode([
+                        'title' => $notifMsg,
+                        'message' => $notifMsg . ' - ' . ($item->atar_id ?? ''),
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 1,
+                    ]),
+                    'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
+                    'assigned_user' => (string)$assigneeId,
+                    'created_by' => Auth::id(),
+                ]);
+                Session::flash('success', __('incident.atar_rejected_success'));
+            }
+            return redirect(admin_url('incident/atar/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', __('incident.something_wrong'));
+            return redirect()->back();
+        }
+    }
+
+    public function saveAtarVerifierApprove(Request $request)
+    {
+        $id = $request->atar_auto_id;
+        try {
+            $item = $this->atar_incident->find($id);
+            if (!$item || !in_array((int)$item->atar_app_status, [6, 12])) {
+                Session::flash('info', __('incident.verification_action_already_completed'));
+                return redirect(admin_url('incident/atar/view/' . encryptId($id)));
+            }
+            $IncidentPermission = INCPERM;
+            $userRoles = getUserRoleId(Auth::id());
+            if (empty(array_intersect($userRoles, array_merge($IncidentPermission['verifier'] ?? [], $IncidentPermission['view_supadmin'] ?? [])))) {
+                Session::flash('error', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
+
+            $isApprove = $request->has('VerifiedAcpRej')
+                ? strtoupper((string)$request->VerifiedAcpRej) === 'A'
+                : strtolower((string)$request->approve) === 'approve';
+            $request->merge(['approve' => $isApprove ? 'Approve' : 'Reject']);
+
+            $validator = Validator::make($request->all(), [
+                'atar_verifier_res' => 'required',
+            ], [
+                'atar_verifier_res.required' => __('common.reason_req'),
+            ]);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $this->atar_inc_approval_log->atar_verifierapproval($id, $request);
+            $this->atar_incident->atarVerifierApprove($id, $request);
+            $item = $this->atar_incident->find($id);
+
+            if ($isApprove) {
+                $approver_ids = getMulEmpIds($IncidentPermission['approve'] ?? []);
+                $approver_email = !empty($approver_ids) ? getMultiUseremail($approver_ids) : [];
+                $details = [
+                    'atar_id' => $item->atar_id,
+                    'atar_reporter_id' => $item->atar_reporter_id,
+                    'atar_assign_hod_id' => $item->atar_assign_hod_id,
+                    'atar_com_id' => $item->atar_com_id,
+                    'atar_spec_loc_id' => $item->atar_spec_loc_id,
+                    'atar_loc_id' => $item->atar_loc_id,
+                    'atar_dept_id' => $item->atar_dept_id,
+                    'atar_verifier_remarks' => $request->atar_verifier_res,
+                    'verified_by' => Auth::id(),
+                ];
+                if (!empty($approver_email)) {
+                    Mail::to($approver_email)->queue(new IncidentAtarApproverEmail($details));
+                }
+                $notifMsg = __('incident.atar_waiting_approver_approval');
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $notifMsg,
+                    'mobile_notification' => json_encode([
+                        'title' => $notifMsg,
+                        'message' => $notifMsg . ' - ' . ($item->atar_id ?? ''),
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 1,
+                    ]),
+                    'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
+                    'assigned_user' => implode(',', $approver_ids),
+                    'created_by' => Auth::id(),
+                ]);
+                Session::flash('success', __('incident.atar_verified_success'));
+            } else {
+                $reviewerIds = getMulEmpIds($IncidentPermission['reviewer'] ?? []);
+                $details = [
+                    'atar_id' => $item->atar_id,
+                    'atar_reporter_id' => $item->atar_reporter_id,
+                    'atar_assign_hod_id' => $item->atar_assign_hod_id,
+                    'atar_com_id' => $item->atar_com_id,
+                    'atar_spec_loc_id' => $item->atar_spec_loc_id,
+                    'atar_loc_id' => $item->atar_loc_id,
+                    'atar_dept_id' => $item->atar_dept_id,
+                    'approval_type_id' => 10,
+                    'fk_uh_login_id' => Auth::id(),
+                    'fk_uh_datetime' => now(),
+                    'fk_uh_app_desc' => $request->atar_verifier_res,
+                ];
+                $officer_email = !empty($reviewerIds) ? getMultiUseremail($reviewerIds) : [];
+                if (!empty($officer_email)) {
+                    Mail::to($officer_email)->queue(new IncidentAtarRejectEmail($details));
+                }
+                $notifMsg = __('incident.atar_verifier_rejected');
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $notifMsg,
+                    'mobile_notification' => json_encode([
+                        'title' => $notifMsg,
+                        'message' => $notifMsg . ' - ' . ($item->atar_id ?? ''),
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 1,
+                    ]),
+                    'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
+                    'assigned_user' => implode(',', $reviewerIds),
+                    'created_by' => Auth::id(),
+                ]);
+                Session::flash('success', __('incident.atar_verifier_rejected_msg'));
+            }
+            return redirect(admin_url('incident/atar/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', __('incident.something_wrong'));
+            return redirect()->back();
+        }
+    }
+
+    public function saveAtarApproverApprove(Request $request)
+    {
+        $id = $request->atar_auto_id;
+        try {
+            $item = $this->atar_incident->find($id);
+            if (!$item || (int)$item->atar_app_status !== 11) {
+                Session::flash('info', __('incident.approval_action_already_completed'));
+                return redirect(admin_url('incident/atar/view/' . encryptId($id)));
+            }
+            $IncidentPermission = INCPERM;
+            $userRoles = getUserRoleId(Auth::id());
+            if (empty(array_intersect($userRoles, array_merge($IncidentPermission['approve'] ?? [], $IncidentPermission['view_supadmin'] ?? [])))) {
+                Session::flash('error', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
+
+            $isApprove = $request->has('ApprovedAcpRej')
+                ? strtoupper((string)$request->ApprovedAcpRej) === 'A'
+                : strtolower((string)$request->approve) === 'approve';
+            $request->merge(['approve' => $isApprove ? 'Approve' : 'Reject']);
+
+            $validator = Validator::make($request->all(), [
+                'atar_approver_res' => 'required',
+            ], [
+                'atar_approver_res.required' => __('common.reason_req'),
+            ]);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $this->atar_inc_approval_log->atar_approverapproval($id, $request);
+            $this->atar_incident->atarApproverApprove($id, $request);
+            $item = $this->atar_incident->find($id);
+
+            if ($isApprove) {
+                $details = [
+                    'fk_uh_login_id' => Auth::id(),
+                    'fk_uh_app_desc' => $request->atar_approver_res,
+                    'fk_uh_datetime' => now(),
+                    'atar_com_id' => $item->atar_com_id,
+                    'atar_spec_loc_id' => $item->atar_spec_loc_id,
+                    'atar_loc_id' => $item->atar_loc_id,
+                    'atar_dept_id' => $item->atar_dept_id,
+                    'approval_type_id' => 3,
+                ];
+                $assigneeId = $item->atar_assign_hod_id ?: $item->atar_assign_unit_id;
+                $notifyUsers = array_values(array_filter(array_unique([$item->atar_reporter_id, $assigneeId])));
+                $notify_emails = !empty($notifyUsers) ? getMultiUseremail($notifyUsers) : [];
+                if (!empty($notify_emails)) {
+                    Mail::to($notify_emails)->queue(new ATARApprovalEmail($details));
+                }
+                $notifMsg = __('incident.atar_ca_closed');
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $notifMsg,
+                    'mobile_notification' => json_encode([
+                        'title' => $notifMsg,
+                        'message' => __('incident.atar_ca_closed_notification', ['id' => $item->atar_id, 'user' => getUsername(Auth::id())]),
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 1,
+                    ]),
+                    'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
+                    'assigned_user' => implode(',', $notifyUsers),
+                    'created_by' => Auth::id(),
+                ]);
+                Session::flash('success', __('incident.atar_ca_closed_msg'));
+            } else {
+                $verifierIds = getMulEmpIds($IncidentPermission['verifier'] ?? []);
+                $details = [
+                    'atar_id' => $item->atar_id,
+                    'atar_reporter_id' => $item->atar_reporter_id,
+                    'atar_assign_hod_id' => $item->atar_assign_hod_id,
+                    'atar_com_id' => $item->atar_com_id,
+                    'atar_spec_loc_id' => $item->atar_spec_loc_id,
+                    'atar_loc_id' => $item->atar_loc_id,
+                    'atar_dept_id' => $item->atar_dept_id,
+                    'approval_type_id' => 12,
+                    'fk_uh_login_id' => Auth::id(),
+                    'fk_uh_datetime' => now(),
+                    'fk_uh_app_desc' => $request->atar_approver_res,
+                ];
+                $officer_email = !empty($verifierIds) ? getMultiUseremail($verifierIds) : [];
+                if (!empty($officer_email)) {
+                    Mail::to($officer_email)->queue(new IncidentAtarRejectEmail($details));
+                }
+                $notifMsg = __('incident.atar_approver_rejected');
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $notifMsg,
+                    'mobile_notification' => json_encode([
+                        'title' => $notifMsg,
+                        'message' => $notifMsg . ' - ' . ($item->atar_id ?? ''),
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 1,
+                    ]),
+                    'web_link' => admin_url('incident/atar/view/' . encryptId($id)),
+                    'assigned_user' => implode(',', $verifierIds),
+                    'created_by' => Auth::id(),
+                ]);
+                Session::flash('success', __('incident.atar_approver_rejected_msg'));
+            }
+            return redirect(admin_url('incident/atar/list'));
+        } catch (Exception $ex) {
+            dd($ex);
+            Session::flash('error', __('incident.something_wrong'));
+            return redirect()->back();
+        }
+    }
     public function ExportExcel(Request $request)
     {
         try {
@@ -468,6 +857,12 @@ class Atar_Incident extends Controller
             __("incident.responsible_person_name"),
             __("incident.target_date"),
             __("incident.reported_date_time"),
+            __("incident.reviewed_by"),
+            __("incident.reviewed_date_time"),
+            __("incident.verified_by"),
+            __("incident.verified_date_time"),
+            __("incident.approved_by"),
+            __("incident.approved_date_time"),
             __("common.status"),
         ];
            if (app()->getLocale() == 'ar') {
@@ -486,6 +881,12 @@ class Atar_Incident extends Controller
                 $export[] =  getEmployeename($data->atar_assign_hod_id);
                 $export[] =  Displaydateformat($data->atar_final_tar_date_time);
                 $export[] =  Displaydatetimeformat($data->atar_report_datetime);
+                $export[] =  !empty($data->reviewed_by) ? $data->reviewed_by : '-';
+                $export[] =  !empty($data->review_datetime) ? Displaydatetimeformat($data->review_datetime) : '-';
+                $export[] =  !empty($data->verified_by) ? $data->verified_by : '-';
+                $export[] =  !empty($data->verifier_datetime) ? Displaydatetimeformat($data->verifier_datetime) : '-';
+                $export[] =  !empty($data->approved_by) ? $data->approved_by : '-';
+                $export[] =  !empty($data->approve_datetime) ? Displaydatetimeformat($data->approve_datetime) : '-';
                 $export[] =  strip_tags(getAtarIncStatus($data->atar_app_status));
                  if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
@@ -521,6 +922,12 @@ class Atar_Incident extends Controller
             __("incident.responsible_person_name"),
             __("incident.target_date"),
             __("incident.reported_date_time"),
+            __("incident.reviewed_by"),
+            __("incident.reviewed_date_time"),
+            __("incident.verified_by"),
+            __("incident.verified_date_time"),
+            __("incident.approved_by"),
+            __("incident.approved_date_time"),
             __("common.status"),
         ];
             $data = array(

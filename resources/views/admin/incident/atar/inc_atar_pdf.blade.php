@@ -258,40 +258,77 @@
 
         @endif
 
-        @if ($approval_log_data->isNotEmpty())
+        @php
+            $caCompletedUser = (isset($actiontaken_log_data) && $actiontaken_log_data->isNotEmpty())
+                ? (getUsername($actiontaken_log_data->last()->fk_emp_id ?? $actiontaken_log_data->last()->created_by ?? null) ?: '-')
+                : '-';
+        @endphp
+
+        @if (isset($reviewer_log_data) && $reviewer_log_data->isNotEmpty())
             <table class="info-table">
                 <tr>
-                    <td colspan="4" class="section-header">{{ __('incident.approval_log_details') }}</td>
+                    <td colspan="4" class="section-header">{{ __('incident.reviewer_approval') }}</td>
                 </tr>
-
-                @foreach ($approval_log_data as $approval)
+                @foreach ($reviewer_log_data as $revLog)
                     <tr>
                         <td class="label-cell">{{ __('common.status') }}</td>
-                        <td class="value-cell">
-                            {{ $approval->approval_type_id == 3 ? __('incident.approved') : __('incident.rejected') }}
-                        </td>
+                        <td class="value-cell">{{ $revLog->approval_type_id == 6 ? __('incident.approved') : __('incident.rejected') }}</td>
                         <td class="label-cell">{{ __('incident.date_time_amp') }}</td>
-                        <td class="value-cell">
-                            {{ Displaydatetimeformat($approval->fk_uh_datetime) }}
-                        </td>
+                        <td class="value-cell">{{ Displaydatetimeformat($revLog->fk_uh_datetime) }}</td>
                     </tr>
-
                     <tr>
                         <td class="label-cell">{{ __('incident.approved_rejected_by') }}</td>
-                        <td class="value-cell">
-                            {{ getUsername($approval->fk_uh_login_id) }}
-                        </td>
-                        <td class="label-cell">{{ __('incident.ca_assigned_to') }}</td>
-                        <td class="value-cell">
-                            {{ getUsername($approval->fk_assigner_role_id) }}
-                        </td>
+                        <td class="value-cell">{{ getUsername($revLog->fk_uh_login_id) ?: '-' }}</td>
+                        <td class="label-cell">{{ __('incident.ca_completed_by') }}</td>
+                        <td class="value-cell">{{ $caCompletedUser }}</td>
                     </tr>
-
                     <tr>
                         <td class="label-cell">{{ __('common.remarks') }}</td>
-                        <td class="value-cell" colspan="3">
-                            {{ $approval->fk_uh_app_desc }}
-                        </td>
+                        <td class="value-cell" colspan="3">{{ $revLog->approval_type_id == 6 ? ($revLog->fk_uh_app_desc ?? '-') : ($revLog->fk_uh_rej_desc ?? $revLog->fk_uh_app_desc ?? '-') }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+
+        @if (isset($verifier_log_data) && $verifier_log_data->isNotEmpty())
+            <table class="info-table">
+                <tr>
+                    <td colspan="4" class="section-header">{{ __('incident.verifier_approval') }}</td>
+                </tr>
+                @foreach ($verifier_log_data as $verLog)
+                    <tr>
+                        <td class="label-cell">{{ __('common.status') }}</td>
+                        <td class="value-cell">{{ $verLog->approval_type_id == 11 ? __('incident.approved') : __('incident.rejected') }}</td>
+                        <td class="label-cell">{{ __('incident.date_time_amp') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($verLog->fk_uh_datetime) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('incident.approved_rejected_by') }}</td>
+                        <td class="value-cell">{{ getUsername($verLog->fk_uh_login_id) ?: '-' }}</td>
+                        <td class="label-cell">{{ __('common.remarks') }}</td>
+                        <td class="value-cell">{{ $verLog->approval_type_id == 11 ? ($verLog->fk_uh_app_desc ?? '-') : ($verLog->fk_uh_rej_desc ?? $verLog->fk_uh_app_desc ?? '-') }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+
+        @if (isset($approver_log_data) && $approver_log_data->isNotEmpty())
+            <table class="info-table">
+                <tr>
+                    <td colspan="4" class="section-header">{{ __('incident.approver_approval') }}</td>
+                </tr>
+                @foreach ($approver_log_data as $appLog)
+                    <tr>
+                        <td class="label-cell">{{ __('common.status') }}</td>
+                        <td class="value-cell">{{ $appLog->approval_type_id == 3 ? __('incident.approved') : __('incident.rejected') }}</td>
+                        <td class="label-cell">{{ __('incident.date_time_amp') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($appLog->fk_uh_datetime) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('incident.approved_rejected_by') }}</td>
+                        <td class="value-cell">{{ getUsername($appLog->fk_uh_login_id) ?: '-' }}</td>
+                        <td class="label-cell">{{ __('common.remarks') }}</td>
+                        <td class="value-cell">{{ $appLog->approval_type_id == 3 ? ($appLog->fk_uh_app_desc ?? '-') : ($appLog->fk_uh_rej_desc ?? $appLog->fk_uh_app_desc ?? '-') }}</td>
                     </tr>
                 @endforeach
             </table>

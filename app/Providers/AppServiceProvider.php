@@ -328,7 +328,89 @@ class AppServiceProvider extends ServiceProvider
         defined('INS_MON_ITEMS') or define('INS_MON_ITEMS', 'insp_monthly_items_main_flow');
         defined('INS_MON_STATUS') or define('INS_MON_STATUS', 'insp_monthly_main_status_flow');
         defined('INS_MON_RISK') or define('INS_MON_RISK', 'insp_monthly_risk_log_flow');
+        defined('INS_MON_MAIN_APP_LOG') or define('INS_MON_MAIN_APP_LOG', 'insp_monthly_main_approval_log_flow');
         defined('MAS_PROJ') or define('MAS_PROJ', 'master_project');
+
+        // Inspection 3-level approval (Reviewer -> Verifier -> Approver).
+        // Status ids are shared by the main inspection (ins_app_status) and ATAR items (insp_app_status)
+        // and match the rows in INS_MON_STATUS.
+        $inspection_status = [
+            'DRAFT'             => 0,
+            'SUBMITTED'         => 1, // Main inspection: legacy "Submitted" (no reviewer selected)
+            'WAITING_CA_ASSIGN' => 1, // ATAR item
+            'APPROVED_CLOSED'   => 3,
+            'CA_PENDING'        => 4,
+            'WAITING_REVIEWER'  => 5,
+            'WAITING_VERIFIER'  => 6,
+            'REVIEWER_REJECTED' => 7,
+            'OVERDUE'           => 8,
+            'VERIFIER_REJECTED' => 10,
+            'WAITING_APPROVER'  => 11,
+            'APPROVER_REJECTED' => 12,
+            'INSPECTION_CLOSED' => 13, // Main inspection approved and every ATAR item closed
+        ];
+        defined('INSP_STATUS') or define('INSP_STATUS', $inspection_status);
+
+        // approval_type_id values written to INS_MON_MAIN_APP_LOG and INS_MON_APP_LOG
+        $inspection_log_type = [
+            'LEGACY_APPROVED'   => 1, // Single-level ATAR approval (before 3-level flow)
+            'LEGACY_REJECTED'   => 2,
+            'REVIEWER_APPROVED' => 6,
+            'REVIEWER_REJECTED' => 7,
+            'VERIFIER_APPROVED' => 11,
+            'VERIFIER_REJECTED' => 10,
+            'APPROVER_APPROVED' => 3,
+            'APPROVER_REJECTED' => 12,
+        ];
+        defined('INSP_LOG_TYPE') or define('INSP_LOG_TYPE', $inspection_log_type);
+
+        // Values posted by the approve / reject buttons on the approval forms
+        $inspection_action = [
+            'APPROVE' => 'approve',
+            'REJECT'  => 'reject',
+        ];
+        defined('INSP_ACTION') or define('INSP_ACTION', $inspection_action);
+
+        // Approval stage => PERMIS role key allowed to act on that stage
+        $inspection_stage_role = [
+            'reviewer' => 'reviewer',
+            'verifier' => 'verifier',
+            'approver' => 'approve',
+        ];
+        defined('INSP_STAGE_ROLE') or define('INSP_STAGE_ROLE', $inspection_stage_role);
+
+        // Approval stage => statuses in which that stage can act (a rejection by the next stage
+        // returns the record to the previous one)
+        $inspection_stage_status = [
+            'reviewer' => [$inspection_status['WAITING_REVIEWER'], $inspection_status['VERIFIER_REJECTED']],
+            'verifier' => [$inspection_status['WAITING_VERIFIER'], $inspection_status['APPROVER_REJECTED']],
+            'approver' => [$inspection_status['WAITING_APPROVER']],
+        ];
+        defined('INSP_STAGE_STATUS') or define('INSP_STAGE_STATUS', $inspection_stage_status);
+
+        // Approval stage => log types and the next / previous stage. Who may act on a stage and who
+        // is notified comes from the stage role in PERMIS (same as Project Management).
+        $inspection_stage = [
+            'reviewer' => [
+                'approve_log' => $inspection_log_type['REVIEWER_APPROVED'],
+                'reject_log'  => $inspection_log_type['REVIEWER_REJECTED'],
+                'next'        => 'verifier',
+                'prev'        => null,
+            ],
+            'verifier' => [
+                'approve_log' => $inspection_log_type['VERIFIER_APPROVED'],
+                'reject_log'  => $inspection_log_type['VERIFIER_REJECTED'],
+                'next'        => 'approver',
+                'prev'        => 'reviewer',
+            ],
+            'approver' => [
+                'approve_log' => $inspection_log_type['APPROVER_APPROVED'],
+                'reject_log'  => $inspection_log_type['APPROVER_REJECTED'],
+                'next'        => null,
+                'prev'        => 'verifier',
+            ],
+        ];
+        defined('INSP_STAGE') or define('INSP_STAGE', $inspection_stage);
 
         //Carbon  Emission
         defined('CAR_CAT_MAS') or define('CAR_CAT_MAS', 'carbon_category_master');

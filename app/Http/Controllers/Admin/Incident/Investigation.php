@@ -131,27 +131,58 @@ class Investigation extends Controller
                                 return Displaydatetimeformat($datetime);
                             }
                         })
+                        ->addColumn('reviewed_by', function ($row) {
+                            if (!empty($row->log_reviewed_by)) {
+                                return $row->log_reviewed_by;
+                            }
+                            return !empty($row->reviewed_by) ? getUsername($row->reviewed_by) : '-';
+                        })
+                        ->addColumn('reviewed_date', function ($row) {
+                            $dt = !empty($row->log_review_datetime) ? $row->log_review_datetime : $row->reviewed_date;
+                            return !empty($dt) ? Displaydatetimeformat($dt) : '-';
+                        })
+                        ->addColumn('verified_by', function ($row) {
+                            if (!empty($row->log_verified_by)) {
+                                return $row->log_verified_by;
+                            }
+                            return !empty($row->verified_by) ? getUsername($row->verified_by) : '-';
+                        })
+                        ->addColumn('verified_date', function ($row) {
+                            $dt = !empty($row->log_verifier_datetime) ? $row->log_verifier_datetime : $row->verified_date;
+                            return !empty($dt) ? Displaydatetimeformat($dt) : '-';
+                        })
+                        ->addColumn('approved_by', function ($row) {
+                            if (!empty($row->log_approved_by)) {
+                                return $row->log_approved_by;
+                            }
+                            return !empty($row->approved_by) ? getUsername($row->approved_by) : '-';
+                        })
+                        ->addColumn('approved_date', function ($row) {
+                            $dt = !empty($row->log_approve_datetime) ? $row->log_approve_datetime : $row->approved_date;
+                            return !empty($dt) ? Displaydatetimeformat($dt) : '-';
+                        })
                         ->editColumn('status_text', function ($row) {
                             return $row->status_text;
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
                             $user_id = Auth::id();
-                            $user = Auth::user();
-                            $user_type = $user->role;
+                            $userRoles = getUserRoleId($user_id);
+                            $IncidentPermission = INCPERM;
+                            $isSupAdmin = !empty(array_intersect($userRoles, $IncidentPermission['view_supadmin'] ?? []));
                             $status = $row->ins_app_status;
                             $url = '';
                             $canAct = false;
-                            if (in_array($status, [4, 5, 7]) && ($user_type == ROLE_SUPERADMIN || $row->lead_investigator_id == $user_id)) {
+                            if (in_array($status, [4, 5, 7]) && ($isSupAdmin || $row->lead_investigator_id == $user_id)) {
                                 $canAct = true;
                             }
-                            elseif (in_array($status, [13, 9]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_REVIEWER])) {
+                            elseif (in_array($status, [13, 9]) && ($isSupAdmin || !empty(array_intersect($userRoles, $IncidentPermission['reviewer'] ?? [])))) {
                                 $canAct = true;
                             }
-                            elseif (in_array($status, [6, 11]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_VERIFIER])) {
+                            elseif (in_array($status, [6, 11]) && ($isSupAdmin || !empty(array_intersect($userRoles, $IncidentPermission['verifier'] ?? [])))) {
                                 $canAct = true;
                             }
-                            elseif (in_array($status, [8]) && in_array($user_type, [ROLE_SUPERADMIN, ROLE_APPROVAL])) {
+                            elseif (in_array($status, [8]) && ($isSupAdmin || !empty(array_intersect($userRoles, array_merge($IncidentPermission['approve'] ?? [], $IncidentPermission['approve_final'] ?? []))))) {
                                 $canAct = true;
                             }
                             if ($canAct) {
@@ -200,12 +231,28 @@ class Investigation extends Controller
                 $item->inc_form_status_name = strip_tags($item->inc_form_status_name);
                 return $item;
             });
+        $IncidentPermission = INCPERM;
+        $reviewerEmployees = [];
+        foreach ($IncidentPermission['reviewer'] ?? [] as $rRole) {
+            $reviewerEmployees = array_merge($reviewerEmployees, getReviewers($rRole));
+        }
+        $verifierEmployees = [];
+        foreach ($IncidentPermission['verifier'] ?? [] as $vRole) {
+            $verifierEmployees = array_merge($verifierEmployees, getVerifiers($vRole));
+        }
+        $approverEmployees = [];
+        foreach (array_unique(array_merge($IncidentPermission['approve'] ?? [], $IncidentPermission['approve_final'] ?? [])) as $aRole) {
+            $approverEmployees = array_merge($approverEmployees, getApprovers($aRole));
+        }
         $data = array(
             'companyList' => $companyList,
             'locationList' => $locationList,
             'unitList' => $unitList,
             'incidenttype' => $incidenttype,
             'incidentStatus' => $incidentStatus,
+            'reviewerEmployees' => $reviewerEmployees,
+            'verifierEmployees' => $verifierEmployees,
+            'approverEmployees' => $approverEmployees,
         );
         return view('admin.incident.investigation.list', $data);
     }
@@ -364,6 +411,12 @@ class Investigation extends Controller
                 __("incident.inc_type"),
                 __("incident.inc_date_time"),
                 __("incident.reported_by"),
+                __("incident.reviewed_by"),
+                __("incident.reviewed_date_time"),
+                __("incident.verified_by"),
+                __("incident.verified_date_time"),
+                __("incident.approved_by"),
+                __("incident.approved_date_time"),
                 __("common.status"),
             ];
 
@@ -374,6 +427,13 @@ class Investigation extends Controller
             foreach ($allData as $data) {
                 $export = [];
                 $eventDateTime = $data->event_date . ' ' . $data->event_time;
+                $revName = !empty($data->log_reviewed_by) ? $data->log_reviewed_by : (!empty($data->reviewed_by) ? getUsername($data->reviewed_by) : '-');
+                $revDate = !empty($data->log_review_datetime) ? Displaydatetimeformat($data->log_review_datetime) : (!empty($data->reviewed_date) ? Displaydatetimeformat($data->reviewed_date) : '-');
+                $verName = !empty($data->log_verified_by) ? $data->log_verified_by : (!empty($data->verified_by) ? getUsername($data->verified_by) : '-');
+                $verDate = !empty($data->log_verifier_datetime) ? Displaydatetimeformat($data->log_verifier_datetime) : (!empty($data->verified_date) ? Displaydatetimeformat($data->verified_date) : '-');
+                $appName = !empty($data->log_approved_by) ? $data->log_approved_by : (!empty($data->approved_by) ? getUsername($data->approved_by) : '-');
+                $appDate = !empty($data->log_approve_datetime) ? Displaydatetimeformat($data->log_approve_datetime) : (!empty($data->approved_date) ? Displaydatetimeformat($data->approved_date) : '-');
+
                 $export[] =  $i;
                 $export[] =  $data->incident_notify_id;
                 $export[] =  $data->unit_name;
@@ -382,6 +442,12 @@ class Investigation extends Controller
                 $export[] =  $data->event_type_names;
                 $export[] =  Displaydatetimeformat($eventDateTime);
                 $export[] =  $data->event_report_name;
+                $export[] =  $revName;
+                $export[] =  $revDate;
+                $export[] =  $verName;
+                $export[] =  $verDate;
+                $export[] =  $appName;
+                $export[] =  $appDate;
                 $export[] = strip_tags($data->inc_form_status_name);
                 if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
@@ -415,6 +481,12 @@ class Investigation extends Controller
                 __("incident.inc_type"),
                 __("incident.inc_date_time"),
                 __("incident.reported_by"),
+                __("incident.reviewed_by"),
+                __("incident.reviewed_date_time"),
+                __("incident.verified_by"),
+                __("incident.verified_date_time"),
+                __("incident.approved_by"),
+                __("incident.approved_date_time"),
                 __("common.status"),
             ];
             $data = array(
@@ -524,6 +596,11 @@ class Investigation extends Controller
             $details['injcontDetails'] = $this->invest_con_det->getempdetails($incident_investigation_id);
             $IncidentPermission = INCPERM;
             $user_type = $user->role;
+            $userRoles = getUserRoleId($user_id);
+
+            $review_data = $this->inc_app_log->getrevdetails($incident_investigation_id);
+            $verified_data = $this->inc_app_log->getverdetails($incident_investigation_id);
+            $approved_data = $this->inc_app_log->getappdetails($incident_investigation_id);
 
             $data = array(
                 'companyList' => $companyList,
@@ -545,7 +622,11 @@ class Investigation extends Controller
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'Empdepthead' => $Empdepthead,
                 'user_type' => $user_type,
+                'userRoles' => $userRoles,
                 'IncidentPermission' => $IncidentPermission,
+                'review_data' => $review_data,
+                'verified_data' => $verified_data,
+                'approved_data' => $approved_data,
             );
             return view('admin.incident.investigation.investigate_approve', $data);
         } catch (Exception $ex) {
@@ -1542,36 +1623,81 @@ class Investigation extends Controller
             $investigation_id = $request->input('incident_investigation_id');
             $incident_Data = $this->inc_notif->find($incident_id);
             $investigation_Data = $this->investigation->find($investigation_id);
+
+            if (!$incident_Data || !$investigation_Data) {
+                Session::flash('error', __('incident.something_wrong_later'));
+                return redirect(admin_url('incident/investigation/list'));
+            }
+
+            if ($request->has('ReviewAcpRej')) {
+                if (!in_array((int)$incident_Data->ins_app_status, [13, 9])) {
+                    Session::flash('info', __('incident.review_action_already_completed'));
+                    return redirect(admin_url('incident/investigation/investigate_approve/' . encryptId($investigation_id)));
+                }
+            } elseif ($request->has('VerifiedAcpRej')) {
+                if (!in_array((int)$incident_Data->ins_app_status, [6, 11])) {
+                    Session::flash('info', __('incident.verification_action_already_completed'));
+                    return redirect(admin_url('incident/investigation/investigate_approve/' . encryptId($investigation_id)));
+                }
+            } elseif ($request->has('ApprovedAcpRej')) {
+                if ((int)$incident_Data->ins_app_status !== 8) {
+                    Session::flash('info', __('incident.approval_action_already_completed'));
+                    return redirect(admin_url('incident/investigation/investigate_approve/' . encryptId($investigation_id)));
+                }
+            } else {
+                return redirect(admin_url('incident/investigation/investigate_approve/' . encryptId($investigation_id)));
+            }
+
+            $IncidentPermission = INCPERM;
+            $investigationUpdate = [];
             if ($request->has('ReviewAcpRej')) {
                 if ($request->input('ReviewAcpRej') === 'R') {
                     $status = '7';
                     $approval_type_id = 2;
+                    $investigationUpdate['reviewed_status'] = 'R';
                 } elseif ($request->input('ReviewAcpRej') === 'A') {
                     $status = '6';
                     $approval_type_id = 1;
+                    $investigationUpdate['reviewed_status'] = 'A';
                 }
+                $investigationUpdate['reviewed_by'] = Auth::id();
+                $investigationUpdate['reviewed_date'] = date('Y-m-d H:i:s');
+                $investigationUpdate['reviewed_remark'] = $request->reviewdBy ?? null;
             }
             if ($request->has('VerifiedAcpRej')) {
                 if ($request->input('VerifiedAcpRej') === 'R') {
                     $status = '9';
                     $approval_type_id = 4;
+                    $investigationUpdate['verified_status'] = 'R';
                 } elseif ($request->input('VerifiedAcpRej') === 'A') {
                     $status = '8';
                     $approval_type_id = 3;
+                    $investigationUpdate['verified_status'] = 'A';
                 }
+                $investigationUpdate['verified_by'] = Auth::id();
+                $investigationUpdate['verified_date'] = date('Y-m-d H:i:s');
+                $investigationUpdate['verified_remark'] = $request->verifiedBy ?? null;
             }
             if ($request->has('ApprovedAcpRej')) {
                 if ($request->input('ApprovedAcpRej') === 'R') {
                     $status = '11';
                     $approval_type_id = 6;
+                    $investigationUpdate['approved_status'] = 'R';
                 } elseif ($request->input('ApprovedAcpRej') === 'A') {
                     $status = '12';
                     $approval_type_id = 5;
+                    $investigationUpdate['approved_status'] = 'A';
                 }
+                $investigationUpdate['approved_by'] = Auth::id();
+                $investigationUpdate['approved_date'] = date('Y-m-d H:i:s');
+                $investigationUpdate['approved_remark'] = $request->approvedBy ?? null;
             }
             $inv_log = $this->inc_app_log->approval($incident_id, $investigation_id, $request, $approval_type_id);
             $status_data['ins_app_status'] = $status;
             $this->inc_notif->where('incident_id', $incident_id)->update($status_data);
+            if (!empty($investigationUpdate)) {
+                $this->investigation->where('incident_investigation_id', $investigation_id)->update($investigationUpdate);
+            }
 
             //notification and mail
             $details = [
@@ -1582,80 +1708,81 @@ class Investigation extends Controller
                 'dept_id' => $incident_Data->dept_id,
                 'event_reported_by' => $incident_Data->event_reported_by,
             ];
+            $sending_ids = [];
             if ($request->has('ReviewAcpRej')) {
                 if ($request->input('ReviewAcpRej') === 'R') {
-                    $Investigation_creater_id = $incident_Data->lead_investigator_id;
-                    $sending_ids = [$Investigation_creater_id];
+                    $Investigation_creater_id = $incident_Data->lead_investigator_id ?: $investigation_Data->created_by;
+                    $sending_ids = array_filter([$Investigation_creater_id]);
                     $details['approval_stage'] = 'reviewer_reject';
-                    $details['approval_content'] = __('messages.reviewer_rejected');
-                    $message = __('messages.investigation_rejected_by_reviewer');
-                    $message_text = __('messages.investigation_review_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
+                    $details['approval_content'] = __('incident.reviewer_rejected');
+                    $message = __('incident.investigation_rejected_by_reviewer');
+                    $message_text = __('incident.investigation_review_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 } elseif ($request->input('ReviewAcpRej') === 'A') {
-                    $verifier_role = ROLE_VERIFIER;
-                    $verifiers_data = getVerifiers($verifier_role);
-                    $verifier_ids = array_map(function ($verifier) {
-                        return is_object($verifier) ? $verifier->user_id : $verifier;
-                    }, $verifiers_data);
-                    // dd($verifier_ids);
-                    $reviewers = array_merge($verifier_ids);
-                    $sending_ids = $reviewers;
+                    $verifier_ids = [];
+                    foreach ($IncidentPermission['verifier'] ?? [] as $vRole) {
+                        foreach (getVerifiers($vRole) as $verifier) {
+                            $verifier_ids[] = is_object($verifier) ? $verifier->user_id : $verifier;
+                        }
+                    }
+                    $sending_ids = array_values(array_unique(array_filter($verifier_ids)));
                     $details['approval_stage'] = 'reviewer_approval';
-                    $details['approval_content'] = __('messages.reviewer_approval');
-                    $message = __('messages.investigation_approved_by_reviewer');
-                    $message_text = __('messages.investigation_review_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
+                    $details['approval_content'] = __('incident.reviewer_approval');
+                    $message = __('incident.investigation_approved_by_reviewer');
+                    $message_text = __('incident.investigation_review_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 }
             }
             if ($request->has('VerifiedAcpRej')) {
                 if ($request->input('VerifiedAcpRej') === 'R') {
-                    $verifier_role = ROLE_REVIEWER;
-                    $verifiers_data = getVerifiers($verifier_role);
-                    $verifier_ids = array_map(function ($verifier) {
-                        return is_object($verifier) ? $verifier->user_id : $verifier;
-                    }, $verifiers_data);
-                    $reviewers = array_merge($verifier_ids);
-                    $sending_ids = $reviewers;
+                    $reviewer_ids = [];
+                    foreach ($IncidentPermission['reviewer'] ?? [] as $rRole) {
+                        foreach (getReviewers($rRole) as $reviewer) {
+                            $reviewer_ids[] = is_object($reviewer) ? $reviewer->user_id : $reviewer;
+                        }
+                    }
+                    $sending_ids = array_values(array_unique(array_filter($reviewer_ids)));
                     $details['approval_stage'] = 'verifier_reject';
-                    $details['approval_content'] = __('messages.verifier_rejected');
-                    $message = __('messages.investigation_rejected_by_verifier');
-                    $message_text = __('messages.investigation_verification_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
+                    $details['approval_content'] = __('incident.verifier_rejected');
+                    $message = __('incident.investigation_rejected_by_verifier');
+                    $message_text = __('incident.investigation_verification_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 } elseif ($request->input('VerifiedAcpRej') === 'A') {
-                    $approval_role = ROLE_APPROVAL;
-                    $approvers_data = getApprovers($approval_role);
-                    $approvar_ids = array_map(function ($approvar) {
-                        return is_object($approvar) ? $approvar->user_id : $approvar;
-                    }, $approvers_data);
-                    $approvers = array_merge($approvar_ids);
-                    $sending_ids = $approvers;
+                    $approver_ids = [];
+                    foreach (array_unique(array_merge($IncidentPermission['approve'] ?? [], $IncidentPermission['approve_final'] ?? [])) as $aRole) {
+                        foreach (getApprovers($aRole) as $approver) {
+                            $approver_ids[] = is_object($approver) ? $approver->user_id : $approver;
+                        }
+                    }
+                    $sending_ids = array_values(array_unique(array_filter($approver_ids)));
                     $details['approval_stage'] = 'verifier_approval';
-                    $details['approval_content'] = __('messages.verifier_approval');
-                    $message = __('messages.investigation_approved_by_verifier');
-                    $message_text = __('messages.investigation_verification_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
+                    $details['approval_content'] = __('incident.verifier_approval');
+                    $message = __('incident.investigation_approved_by_verifier');
+                    $message_text = __('incident.investigation_verification_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 }
             }
             if ($request->has('ApprovedAcpRej')) {
                 if ($request->input('ApprovedAcpRej') === 'R') {
-                    $verifier_role = ROLE_VERIFIER;
-                    $verifiers_data = getVerifiers($verifier_role);
-                    $verifier_ids = array_map(function ($verifier) {
-                        return is_object($verifier) ? $verifier->user_id : $verifier;
-                    }, $verifiers_data);
-                    $reviewers = array_merge($verifier_ids);
-                    $sending_ids = $reviewers;
+                    $verifier_ids = [];
+                    foreach ($IncidentPermission['verifier'] ?? [] as $vRole) {
+                        foreach (getVerifiers($vRole) as $verifier) {
+                            $verifier_ids[] = is_object($verifier) ? $verifier->user_id : $verifier;
+                        }
+                    }
+                    $sending_ids = array_values(array_unique(array_filter($verifier_ids)));
                     $details['approval_stage'] = 'approver_reject';
-                    $details['approval_content'] = __('messages.approver_rejected');
-                    $message = __('messages.investigation_rejected_by_approver');
-                    $message_text = __('messages.investigation_final_approval_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
+                    $details['approval_content'] = __('incident.approver_rejected');
+                    $message = __('incident.investigation_rejected_by_approver');
+                    $message_text = __('incident.investigation_final_approval_rejected_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 } elseif ($request->input('ApprovedAcpRej') === 'A') {
                     $Investigation_creater_id = $investigation_Data->created_by;
                     $Incident_creater_id = $incident_Data->event_reported_by;
-                    $sending_ids = array_unique([
+                    $sending_ids = array_values(array_filter(array_unique([
                         $Investigation_creater_id,
-                        $Incident_creater_id
-                    ]);
+                        $Incident_creater_id,
+                        $incident_Data->lead_investigator_id
+                    ])));
                     $details['approval_stage'] = 'approver_approval';
-                    $details['approval_content'] = __('messages.approver_approval');
-                    $message = __('messages.investigation_approved_by_approver');
-                    $message_text = __('messages.investigation_final_approval_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
+                    $details['approval_content'] = __('incident.approver_approval');
+                    $message = __('incident.investigation_approved_by_approver');
+                    $message_text = __('incident.investigation_final_approval_approved_notification', ['user' => getUsername($inv_log->approver_log_id)]);
                 }
             }
             $dept_head_role = ROLE_DEPT_HEAD;
@@ -1666,9 +1793,11 @@ class Investigation extends Controller
                 return is_object($head) ? $head->user_id : $head;
             }, $heads);
             $dept_heads = array_merge($dept_heads, $head_ids);
-            $allUserIds = array_unique(array_merge($sending_ids, $dept_heads));
-            $officer_email = getUseremail($allUserIds);
-            Mail::to($officer_email)->queue(new InvestigationApprovalsEmail($details));
+            $allUserIds = array_values(array_filter(array_unique(array_merge($sending_ids, $dept_heads))));
+            $officer_email = !empty($allUserIds) ? getUseremail($allUserIds) : [];
+            if (!empty($officer_email)) {
+                Mail::to($officer_email)->queue(new InvestigationApprovalsEmail($details));
+            }
             $investigation_id = $investigation_id;
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
@@ -1687,12 +1816,12 @@ class Investigation extends Controller
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
-            Session::flash('success', __('messages.investigation_report_updated_success'));
+            Session::flash('success', __('incident.investigation_report_updated_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in Investication: ' . $ex->getMessage());
-            Session::flash('error', __('messages.something_wrong_later'));
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/investigation/list'));
         }
     }

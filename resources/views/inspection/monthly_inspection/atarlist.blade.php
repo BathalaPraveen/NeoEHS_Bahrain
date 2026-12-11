@@ -13,34 +13,41 @@
                 text-align: center;
             }
         }
+
         .custom-btn {
             border-radius: 7px;
             background-color: #262b66;
             color: white;
         }
+
         .custom-btn:hover {
             background-color: #262b66;
             color: white;
         }
+
         .custom-btn:focus {
             background-color: #262b66;
             color: white;
         }
+
         .modal-header {
             background-color: #262b66;
             color: white;
             border-bottom: none;
         }
+
         .modal-header .modal-title {
             color: white;
             font-size: 20px;
         }
+
         .modal-header .btn-close {
             filter: invert(1);
         }
     </style>
             <div class="main-content app-content">
     <div class="container-fluid">
+
         {{-- Breadcrumb --}}
         <div class="card page-breadcrumb d-none d-sm-flex p-2 mb-3">
             <nav aria-label="breadcrumb">
@@ -53,9 +60,11 @@
                 </ol>
             </nav>
         </div>
+
         <div class="row">
             <div class="col-12">
                 <div class="card mainCard">
+
                     {{-- Header --}}
                     <div class="card-header">
                         <div class="d-lg-flex align-items-center gap-3">
@@ -65,6 +74,7 @@
                             </div>
                         </div>
                     </div>
+
                      <input type="hidden" class="" name="dashboard_unit" id="dashboard_unit" value="{{ $unit }}">
                     <input type="hidden" class="" name="dashboard_loc" id="dashboard_loc" value="{{ $location }}">
                     <input type="hidden" class="" name="dashboard_comp" id="dashboard_comp" value="{{ $company }}">
@@ -76,6 +86,8 @@
                     <input type="hidden" class="" name="dashboard_is_closed" id="dashboard_is_closed" value="{{ $is_closed }}">
                     <input type="hidden" class="" name="dashboard_insp_supervisor_risk_id" id="dashboard_insp_supervisor_risk_id" value="{{ $dashboard_insp_supervisor_risk_id }}">
                     <input type="hidden" class="" name="dashboard_status" id="dashboard_status" value="{{ $insp_app_status }}">
+
+
                     <div class="card-body">
                         <div id="search" class="collapse">
                             <form action="" id="formsearch">
@@ -120,7 +132,7 @@
                                             <label class="form-label">{{ __('safety_inspection_management.project') }}</label>
                                             <select name="insp_project_id" id="insp_project_id"
                                                 class=" form-control select2" style="width: 100%">
-                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option>
+                                                <option value="">{{ __('safety_inspection_management.select_project') }}</option> 
                                                 @foreach ($projectList as $project)
                                                 <option value="{{ encryptId($project->id) }}">
                                                     {{ $project->project_name }}
@@ -165,6 +177,7 @@
                                                 @endforeach
                                             </select>
                                         </div>
+
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
                                                 <label class="form-label">{{ __('common.start_date') }}</label>
@@ -184,33 +197,53 @@
                                                 <label class="form-label">{{ __('common.status') }}</label>
                                                 <select name="insp_app_status" id="insp_app_status"
                                                     class="form-control select2" style="width: 100%">
-                                                    <option value="">{{ __('safety_inspection_management.select_status') }}</option>
-                                                    <!-- <option value="0" >Drafted</option> -->
-                                                    <option value="1">{{ __('safety_inspection_management.waiting_for_ca_assign') }}</option>
-                                                    <option value="3">{{ __('safety_inspection_management.inspection_closed') }}</option>
-                                                    <option value="4">{{ __('safety_inspection_management.ca_pending') }}</option>
-                                                    <option value="5">{{ __('safety_inspection_management.waiting_for_approval') }}</option>
-                                                    <option value="7">{{ __('safety_inspection_management.ca_rejected') }}</option>
-                                                    <option value="8">{{ __('safety_inspection_management.overdue') }}</option>
-                                                    <!-- <option value="9">PC/OE - HSSE Action Pending</option> -->
-                                                    <!-- <option value="10">PC/OE - HSSE Action Taken</option> -->
+                                                    @foreach ($status_drop as $sid => $sname)
+                                                        <option value="{{ $sid }}">{{ $sname }}</option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                         </div>
                                         <div class="col-md-3 mb-3 form-input">
                                             <div class="form-group form-input">
-                                                <label class="form-label">{{ __('safety_inspection_management.atar_status_label') }}</label>
-                                                <select name="main_status" id="main_status"
-                                                    class="form-control select2" style="width: 100%">
-                                                    <option value="">{{ __('safety_inspection_management.select_atar_status') }}</option>
-                                                    <option value="0">{{ __('safety_inspection_management.open') }}</option>
-                                                    <option value="1">{{ __('safety_inspection_management.closed') }}</option>
+                                                <label class="form-label">{{ __('safety_inspection_management.reviewer') }}</label>
+                                                <select name="reviewer_id" id="reviewer_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('safety_inspection_management.select_reviewer') }}</option>
+                                                    @foreach ($reviewerEmployees as $emp)
+                                                        <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                    @endforeach
                                                 </select>
                                             </div>
                                         </div>
-                                        <div class="col-md-3 mt-3">
-                                            <x-button-search></x-button-search>
-                                            <x-button-reset></x-button-reset>
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('safety_inspection_management.verifier') }}</label>
+                                                <select name="verifier_id" id="verifier_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('safety_inspection_management.select_verifier') }}</option>
+                                                    @foreach ($verifierEmployees as $emp)
+                                                        <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label">{{ __('safety_inspection_management.approver') }}</label>
+                                                <select name="approver_id" id="approver_id" class="form-control select2" style="width: 100%">
+                                                    <option value="">{{ __('safety_inspection_management.select_approver') }}</option>
+                                                    @foreach ($approverEmployees as $emp)
+                                                        <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3 mb-3 form-input">
+                                            <div class="form-group form-input">
+                                                <label class="form-label d-none d-md-block">&nbsp;</label>
+                                                <div class="d-flex gap-2">
+                                                    <x-button-search></x-button-search>
+                                                    <x-button-reset></x-button-reset>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -233,6 +266,12 @@
                                         <th>{{ __('safety_inspection_management.category') }}</th>
                                         <th>{{ __('safety_inspection_management.risk_level') }}</th>
                                         <th>{{ __('safety_inspection_management.reported_date_time_col') }} </th>
+                                        <th>{{ __('safety_inspection_management.reviewed_by') }}</th>
+                                        <th>{{ __('safety_inspection_management.review_datetime') }}</th>
+                                        <th>{{ __('safety_inspection_management.verifier_by') }}</th>
+                                        <th>{{ __('safety_inspection_management.verifier_datetime') }}</th>
+                                        <th>{{ __('safety_inspection_management.approver_by') }}</th>
+                                        <th>{{ __('safety_inspection_management.approver_datetime') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -244,6 +283,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 </div>
 @stop
@@ -392,12 +432,15 @@
                         d.insp_project_id = $('#insp_project_id').val();
                         d.insp_cat_id = $('#insp_cat_id').val();
                         d.insp_risk_id = $('#insp_risk_id').val();
+                        d.reviewer_id = $('#reviewer_id').val();
+                        d.verifier_id = $('#verifier_id').val();
+                        d.approver_id = $('#approver_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.dashboard_start_date = $('#dashboard_start_date').val();
                         d.dashboard_end_date = $('#dashboard_end_date').val();
-                        d.insp_app_status = $('#insp_app_status').val();
-                        d.main_status = $('#main_status').val();
+                        d.insp_app_status = $('#insp_app_status').val() || $('#dashboard_status').val();
+                        d.main_status = '';
                         d.dashboard_comp = $('#dashboard_comp').val();
                         d.dashboard_unit = $('#dashboard_unit').val();
                         d.dashboard_loc = $('#dashboard_loc').val();
@@ -410,7 +453,7 @@
                         d.dashboard_inspstatus = $('#atar_status').val();
                         d.dashboard_is_closed = $('#dashboard_is_closed').val();
                         d.dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
-                        d.insp_app_status = $('#dashboard_status').val();
+                     
                         //dashboard_insp_supervisor_risk_id
                     }
                 },
@@ -453,6 +496,30 @@
                         name: 'insp_report_datetime',
                     },
                     {
+                        data: 'reviewed_by',
+                        name: 'reviewed_by',
+                    },
+                    {
+                        data: 'review_datetime',
+                        name: 'review_datetime',
+                    },
+                    {
+                        data: 'verified_by',
+                        name: 'verified_by',
+                    },
+                    {
+                        data: 'verifier_datetime',
+                        name: 'verifier_datetime',
+                    },
+                    {
+                        data: 'approved_by',
+                        name: 'approved_by',
+                    },
+                    {
+                        data: 'approve_datetime',
+                        name: 'approve_datetime',
+                    },
+                    {
                         data: 'status_text',
                         name: 'status_text',
                     },
@@ -492,10 +559,13 @@
                                     insp_project_id = $('#insp_project_id').val();
                                     insp_cat_id = $('#insp_cat_id').val();
                                     insp_risk_id = $('#insp_risk_id').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
-                                    insp_app_status = $('#insp_app_status').val();
-                                    main_status = $('#main_status').val();
+                                    insp_app_status = $('#insp_app_status').val() || $('#dashboard_status').val();
+                                    main_status = '';
                                     dashboard_comp = $('#dashboard_comp').val();
                                     dashboard_unit = $('#dashboard_unit').val();
                                     dashboard_loc = $('#dashboard_loc').val();
@@ -507,6 +577,8 @@
                                     dashboard_obsstatus = $('#dashboard_obsstatus').val();
                                     dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                                     dashboard_is_closed = $('#dashboard_is_closed').val();
+                               
+
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -519,6 +591,9 @@
                                         '&insp_project_id=' + insp_project_id +
                                         '&insp_cat_id=' + insp_cat_id +
                                         '&insp_risk_id=' + insp_risk_id +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&insp_app_status=' + insp_app_status +
@@ -529,8 +604,8 @@
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
                                         '&dashboard_status=' + dashboard_status +
-                                        '&dashboard_is_closed='+ dashboard_is_closed +
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
+                                        '&dashboard_is_closed='+ dashboard_is_closed + 
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
                                 }
                             },
@@ -547,10 +622,13 @@
                                     insp_project_id = $('#insp_project_id').val();
                                     insp_cat_id = $('#insp_cat_id').val();
                                     insp_risk_id = $('#insp_risk_id').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
-                                    insp_app_status = $('#insp_app_status').val();
-                                    main_status = $('#main_status').val();
+                                    insp_app_status = $('#insp_app_status').val() || $('#dashboard_status').val();
+                                    main_status = '';
                                     dashboard_comp = $('#dashboard_comp').val();
                                     dashboard_unit = $('#dashboard_unit').val();
                                     dashboard_loc = $('#dashboard_loc').val();
@@ -562,6 +640,8 @@
                                     dashboard_obsstatus = $('#dashboard_obsstatus').val();
                                     dashboard_insp_supervisor_risk_id = $('#dashboard_insp_supervisor_risk_id').val();
                                     dashboard_is_closed = $('#dashboard_is_closed').val();
+
+
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -574,6 +654,9 @@
                                         '&insp_project_id=' + insp_project_id +
                                         '&insp_cat_id=' + insp_cat_id +
                                         '&insp_risk_id=' + insp_risk_id +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&insp_app_status=' + insp_app_status +
@@ -583,9 +666,10 @@
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
-                                        '&dashboard_is_closed ='+ dashboard_is_closed +
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
+                                        '&dashboard_is_closed ='+ dashboard_is_closed + 
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
+
                                 }
                             },
                         ]
@@ -595,7 +679,9 @@
                         "text": '{{ __('common.show') }} 10 {{ __('common.records') }}'
                     }
                 ],
+
             });
+
             table.on('length.dt', function(e, settings, len) {
                 var text = '{{ __('common.show') }} ' + len + ' {{ __('common.records') }}';
                 $('.buttons-page-length').find('span').text(text);
@@ -606,6 +692,9 @@
             $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#formsearch .select2').trigger('change');
+                $('#start_date').val('');
+                $('#end_date').val('');
+                $('#dashboard_status').val('');
                 setTimeout(function() {
                     table.draw();
                 }, 150);

@@ -74,6 +74,21 @@ class Atar_Incident_Model extends Model
         $userid = $user->id;
         $IncidentPermission = INCPERM;
         $search = '';
+        $revSub = DB::table(ATAR_APP_ESL . ' as l1')
+            ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_atar_id) as m1'), 'l1.atar_app_auto_id', '=', 'm1.max_id')
+            ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_uh_login_id')
+            ->select('l1.fk_atar_id', 'l1.fk_uh_login_id as rev_user_id', 'l1.fk_uh_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+
+        $verSub = DB::table(ATAR_APP_ESL . ' as l2')
+            ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_atar_id) as m2'), 'l2.atar_app_auto_id', '=', 'm2.max_id')
+            ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_uh_login_id')
+            ->select('l2.fk_atar_id', 'l2.fk_uh_login_id as ver_user_id', 'l2.fk_uh_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+
+        $appSub = DB::table(ATAR_APP_ESL . ' as l3')
+            ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_atar_id) as m3'), 'l3.atar_app_auto_id', '=', 'm3.max_id')
+            ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_uh_login_id')
+            ->select('l3.fk_atar_id', 'l3.fk_uh_login_id as app_user_id', 'l3.fk_uh_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+
         $query = $this->select(
             ATAR_MAIN . '.*',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
@@ -81,12 +96,21 @@ class Atar_Incident_Model extends Model
             DB::raw("CASE WHEN " . UNT . " .status = '0' THEN NULL ELSE " . UNT . " .unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . " .status = '0' THEN NULL ELSE " . DEPT . " .department_name END AS department_name"),
             DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.approved_by',
+            'app_log.approve_datetime',
         );
         $query = $query->leftJoin(MAS_EMP, ATAR_MAIN . '.atar_assign_unit_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoin(COMP, ATAR_MAIN . '.atar_com_id', '=', COMP . '.id');
         $query = $query->leftJoin(LOC, ATAR_MAIN . '.atar_spec_loc_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, ATAR_MAIN . '.atar_dept_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, ATAR_MAIN . '.atar_loc_id', '=', UNT . '.id');
+        $query = $query->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_atar_id', '=', ATAR_MAIN . '.atar_auto_id');
+        $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_atar_id', '=', ATAR_MAIN . '.atar_auto_id');
+        $query = $query->leftJoinSub($appSub, 'app_log', 'app_log.fk_atar_id', '=', ATAR_MAIN . '.atar_auto_id');
 
 
         if ($request->search['value'] != null || $request->search['value'] != '') {
@@ -119,6 +143,15 @@ class Atar_Incident_Model extends Model
         }
         if ($request->has('atar_app_status') && ($request->atar_app_status || $request->atar_app_status == '0')) {
             $query->where(ATAR_MAIN . '.atar_app_status', decryptId($request->atar_app_status));
+        }
+        if ($request->has('reviewer_id') && !empty($request->reviewer_id)) {
+            $query->where('rev_log.rev_user_id', decryptId($request->reviewer_id));
+        }
+        if ($request->has('verifier_id') && !empty($request->verifier_id)) {
+            $query->where('ver_log.ver_user_id', decryptId($request->verifier_id));
+        }
+        if ($request->has('approver_id') && !empty($request->approver_id)) {
+            $query->where('app_log.app_user_id', decryptId($request->approver_id));
         }
         if ($request->has('start_date') && !empty($request->start_date)) {
             $startDate = Carbon::parse($request->start_date)
@@ -229,6 +262,21 @@ class Atar_Incident_Model extends Model
         $user_clid = $user->company_id;
         $search = '';
         $userid =   $user->id;
+        $revSub = DB::table(ATAR_APP_ESL . ' as l1')
+            ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_atar_id) as m1'), 'l1.atar_app_auto_id', '=', 'm1.max_id')
+            ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_uh_login_id')
+            ->select('l1.fk_atar_id', 'l1.fk_uh_login_id as rev_user_id', 'l1.fk_uh_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+
+        $verSub = DB::table(ATAR_APP_ESL . ' as l2')
+            ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_atar_id) as m2'), 'l2.atar_app_auto_id', '=', 'm2.max_id')
+            ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_uh_login_id')
+            ->select('l2.fk_atar_id', 'l2.fk_uh_login_id as ver_user_id', 'l2.fk_uh_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+
+        $appSub = DB::table(ATAR_APP_ESL . ' as l3')
+            ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_atar_id) as m3'), 'l3.atar_app_auto_id', '=', 'm3.max_id')
+            ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_uh_login_id')
+            ->select('l3.fk_atar_id', 'l3.fk_uh_login_id as app_user_id', 'l3.fk_uh_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+
         $query = $this->select(
             ATAR_MAIN . '.*',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
@@ -236,12 +284,21 @@ class Atar_Incident_Model extends Model
             DB::raw("CASE WHEN " . UNT . " .status = '0' THEN NULL ELSE " . UNT . " .unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . " .status = '0' THEN NULL ELSE " . DEPT . " .department_name END AS department_name"),
             DB::raw("CASE WHEN " . MAS_EMP . " .status = '0' THEN NULL ELSE " . MAS_EMP . " .emp_name END AS emp_name"),
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.approved_by',
+            'app_log.approve_datetime',
         );
-        $query = $query->leftJoin(MAS_EMP, ATAR_MAIN . '.atar_assign_hod_id', '=', MAS_EMP . '.id');
+        $query = $query->leftJoin(MAS_EMP, ATAR_MAIN . '.atar_assign_unit_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoin(COMP, ATAR_MAIN . '.atar_com_id', '=', COMP . '.id');
         $query = $query->leftJoin(LOC, ATAR_MAIN . '.atar_spec_loc_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, ATAR_MAIN . '.atar_dept_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, ATAR_MAIN . '.atar_loc_id', '=', UNT . '.id');
+        $query = $query->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_atar_id', '=', ATAR_MAIN . '.atar_auto_id');
+        $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_atar_id', '=', ATAR_MAIN . '.atar_auto_id');
+        $query = $query->leftJoinSub($appSub, 'app_log', 'app_log.fk_atar_id', '=', ATAR_MAIN . '.atar_auto_id');
 
         $search = data_get($request, 'search.value');
 
@@ -268,11 +325,23 @@ class Atar_Incident_Model extends Model
         if ($request->has('cont_dept') && $request->cont_dept) {
             $query = $query->where(ATAR_MAIN . '.atar_dept_id', decryptId($request->cont_dept));
         }
+        if ($request->has('atar_assign_unit_id') && $request->atar_assign_unit_id) {
+            $query = $query->where(ATAR_MAIN . '.atar_assign_unit_id', decryptId($request->atar_assign_unit_id));
+        }
         if ($request->has('atar_assign_hod_id') && $request->atar_assign_hod_id) {
             $query = $query->where(ATAR_MAIN . '.atar_assign_hod_id', decryptId($request->atar_assign_hod_id));
         }
         if ($request->has('atar_app_status') && ($request->atar_app_status || $request->atar_app_status == '0')) {
             $query->where(ATAR_MAIN . '.atar_app_status', decryptId($request->atar_app_status));
+        }
+        if ($request->has('reviewer_id') && !empty($request->reviewer_id)) {
+            $query->where('rev_log.rev_user_id', decryptId($request->reviewer_id));
+        }
+        if ($request->has('verifier_id') && !empty($request->verifier_id)) {
+            $query->where('ver_log.ver_user_id', decryptId($request->verifier_id));
+        }
+        if ($request->has('approver_id') && !empty($request->approver_id)) {
+            $query->where('app_log.app_user_id', decryptId($request->approver_id));
         }
         if ($request->has('start_date') && !empty($request->start_date)) {
             $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
@@ -355,6 +424,48 @@ class Atar_Incident_Model extends Model
             ];
         }
         return $this->where('atar_auto_id', $id)->update($approval_log);
+    }
+
+    public function atarReviewerApprove($id, $request = null)
+    {
+        $request = $request ?? request();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        $update = [
+            'atar_app_status' => $isApprove ? 6 : 7,
+            'updated_by'      => Auth::id(),
+        ];
+        return $this->where('atar_auto_id', $id)->update($update);
+    }
+
+    public function atarVerifierApprove($id, $request = null)
+    {
+        $request = $request ?? request();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        $update = [
+            'atar_app_status' => $isApprove ? 11 : 10,
+            'updated_by'      => Auth::id(),
+        ];
+        return $this->where('atar_auto_id', $id)->update($update);
+    }
+
+    public function atarApproverApprove($id, $request = null)
+    {
+        $request = $request ?? request();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        if ($isApprove) {
+            $update = [
+                'atar_app_status' => 3,
+                'is_closed'       => '1',
+                'closed_date'     => now(),
+                'updated_by'      => Auth::id(),
+            ];
+        } else {
+            $update = [
+                'atar_app_status' => 12,
+                'updated_by'      => Auth::id(),
+            ];
+        }
+        return $this->where('atar_auto_id', $id)->update($update);
     }
 public static function generateAtarNumber(string $module, string $locationCode, int $locationId): string
 {

@@ -453,6 +453,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('reporting/getEmpdetails', [Incident_Reporting::class, 'getEmpdetails']);
                 Route::post('reporting/addInjury', [Incident_Reporting::class, 'addInjury']);
                 Route::post('reporting/empwithtoe/submit', [Incident_Reporting::class, 'empwithtoe']);
+                Route::post('reporting/identify_type/submit', [Incident_Reporting::class, 'identifyIncidentType']);
+                Route::post('reporting/reviewer_action/submit', [Incident_Reporting::class, 'reviewerAction']);
                 Route::get('reporting/pdf/{incident_id}', [Incident_Reporting::class, 'Pdf']);
                 Route::get('reporting/employee/ajax-list', [Incident_Reporting::class, 'getEmployees']);
 
@@ -470,6 +472,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('atar/saveStatus', [Atar_Incident::class, 'saveStatus']);
                 Route::post('atar/saveCADetails', [Atar_Incident::class, 'saveCADetails']);
                 Route::post('atar/saveApproveDetails', [Atar_Incident::class, 'saveApproveDetails']);
+                Route::post('atar/reviewer_approve', [Atar_Incident::class, 'saveAtarReviewerApprove']);
+                Route::post('atar/verifier_approve', [Atar_Incident::class, 'saveAtarVerifierApprove']);
+                Route::post('atar/approver_approve', [Atar_Incident::class, 'saveAtarApproverApprove']);
                 Route::post('atar/delete', [Atar_Incident::class, 'Delete']);
                 Route::get('atar/pdf/{atar_auto_id}', [Atar_Incident::class, 'Pdf']);
 
@@ -561,6 +566,16 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/saveApproveDetails', [Monthly_Controller::class, 'saveApproveDetails']);
                 Route::get('/atar_export/excel', [Monthly_Controller::class, 'atar_exportExcel']);
                 Route::get('/atar_export/pdf', [Monthly_Controller::class, 'atar_exportPdf']);
+
+                // 3-level approval (Reviewer -> Verifier -> Approver): main inspection
+                Route::post('/main/reviewer_approve', [Monthly_Controller::class, 'saveMainReviewerApprove']);
+                Route::post('/main/verifier_approve', [Monthly_Controller::class, 'saveMainVerifierApprove']);
+                Route::post('/main/approver_approve', [Monthly_Controller::class, 'saveMainApproverApprove']);
+
+                // 3-level approval (Reviewer -> Verifier -> Approver): ATAR items
+                Route::post('/atar/reviewer_approve', [Monthly_Controller::class, 'saveAtarReviewerApprove']);
+                Route::post('/atar/verifier_approve', [Monthly_Controller::class, 'saveAtarVerifierApprove']);
+                Route::post('/atar/approver_approve', [Monthly_Controller::class, 'saveAtarApproverApprove']);
             });
             Route::group(['prefix' => 'inspection'], routes: function () {
                 //Dashboard

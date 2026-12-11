@@ -336,5 +336,49 @@
             </tr>
         </table>
 
+        @if (!empty($NotificationDetails->incident_type))
+            <table class="info-table">
+                <tr>
+                    <td colspan="4" class="section-header">{{ __('incident.identify_incident_type') }}</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">{{ __('incident.identify_incident_type') }}</td>
+                    <td class="value-cell">
+                        {{ $NotificationDetails->incident_type === 'critical' ? __('incident.critical') : __('incident.non_critical') }}
+                    </td>
+                    <td class="label-cell">{{ __('common.status') }}</td>
+                    <td class="value-cell">
+                        {{ strip_tags(getIncRepStatus($NotificationDetails->ins_app_status)) }}
+                    </td>
+                </tr>
+            </table>
+        @endif
+
+        @if (isset($ReviewerLogs) && $ReviewerLogs->count() > 0)
+            <table class="info-table">
+                <tr>
+                    <td colspan="5" class="section-header">{{ __('incident.reviewer_action_log') }}</td>
+                </tr>
+                <tr>
+                    <th class="label-cell">{{ __('common.sno') }}</th>
+                    <th class="label-cell">{{ __('incident.reviewed_by_reviewer') }}</th>
+                    <th class="label-cell">{{ __('incident.review_status') }}</th>
+                    <th class="label-cell">{{ __('incident.reviewer_remarks') }}</th>
+                    <th class="label-cell">{{ __('incident.date_and_time') }}</th>
+                </tr>
+                @foreach ($ReviewerLogs as $logIndex => $log)
+                    <tr>
+                        <td class="value-cell">{{ $logIndex + 1 }}</td>
+                        <td class="value-cell">{{ getUsername($log->reviewer_id) ?: '-' }}</td>
+                        <td class="value-cell">
+                            {{ (int) $log->reviewer_status === 1 ? __('incident.approve') : __('incident.reject') }}
+                        </td>
+                        <td class="value-cell">{{ $log->reviewer_remarks }}</td>
+                        <td class="value-cell">{{ $log->reviewed_at ? Displaydatetimeformat($log->reviewed_at) : '-' }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
+
     </div>
 @endsection

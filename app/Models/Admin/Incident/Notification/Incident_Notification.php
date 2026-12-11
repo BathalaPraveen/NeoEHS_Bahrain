@@ -70,6 +70,13 @@ class Incident_Notification extends Model
         'created_at',
         'updated_at',
         'ins_app_status',
+        'incident_type',
+        'incident_type_selected_by',
+        'incident_type_selected_at',
+        'reviewer_status',
+        'reviewer_id',
+        'reviewer_remarks',
+        'reviewed_at',
     ];
     protected $attributes = [
         'status' => '1',
@@ -722,6 +729,17 @@ class Incident_Notification extends Model
             'exact_location' => $request->exactlocation,
             'updated_by' => Auth::id(),
         );
+        $existing = $this->where('incident_id', $incident_id)->first();
+        if ($existing && (int) $existing->ins_app_status === 15 && $request->action_type != 0) {
+            $data['ins_app_status'] = '1';
+            $data['incident_type'] = null;
+            $data['incident_type_selected_by'] = null;
+            $data['incident_type_selected_at'] = null;
+            $data['reviewer_status'] = null;
+            $data['reviewer_id'] = null;
+            $data['reviewer_remarks'] = null;
+            $data['reviewed_at'] = null;
+        }
         $this->where('incident_id', $incident_id)->update($data);
         $incident = $this->where('incident_id', $incident_id)->first();
         return [
@@ -762,6 +780,17 @@ class Incident_Notification extends Model
             'ins_app_status' => '3',
             'updated_by' => Auth::id(),
         );
+        $existing = $this->where('incident_id', $incident_id)->first();
+        if ($existing && (int) $existing->ins_app_status === 15 && $request->action_type != 0) {
+            $data['ins_app_status'] = '1';
+            $data['incident_type'] = null;
+            $data['incident_type_selected_by'] = null;
+            $data['incident_type_selected_at'] = null;
+            $data['reviewer_status'] = null;
+            $data['reviewer_id'] = null;
+            $data['reviewer_remarks'] = null;
+            $data['reviewed_at'] = null;
+        }
         $this->where('incident_id', $incident_id)->update($data);
     }
     public function getinvdetails($id)
