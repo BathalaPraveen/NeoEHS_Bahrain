@@ -448,6 +448,120 @@ class AppServiceProvider extends ServiceProvider
         ];
 
         defined('AUDITPERM') or define('AUDITPERM', $AuditPermission);
+
+        // Audit 3-level approval (Reviewer -> Verifier -> Approver), same flow as Inspection.
+        // Audit Report: audit_plan.audit_plan_app_status, labels in AUD_STAUS (audit_plan_status).
+        $audit_report_status = [
+            'WAITING_REPORT'    => 6,
+            'DRAFTED'           => 7,
+            'WAITING_VERIFIER'  => 8,
+            'WAITING_APPROVER'  => 9,
+            'VERIFIER_REJECTED' => 10,
+            'COMPLETED'         => 11,
+            'APPROVER_REJECTED' => 12,
+            'WAITING_REVIEWER'  => 13,
+            'REVIEWER_REJECTED' => 14, // Back with the auditor / auditee for correction
+        ];
+        defined('AUDIT_REPORT_STATUS') or define('AUDIT_REPORT_STATUS', $audit_report_status);
+
+        // Audit ATAR: audit_ca.audit_app_status, labels in AUD_ATAR_STAUS (atar_main_status).
+        $audit_atar_status = [
+            'CA_PENDING'        => 1,
+            'WAITING_REVIEWER'  => 2,
+            'CA_CLOSED'         => 3,
+            'REVIEWER_REJECTED' => 4, // Back with the CA owner (action_by)
+            'OVERDUE'           => 5,
+            'WAITING_VERIFIER'  => 6,
+            'WAITING_APPROVER'  => 7,
+            'VERIFIER_REJECTED' => 8,
+            'APPROVER_REJECTED' => 9,
+        ];
+        defined('AUDIT_ATAR_STATUS') or define('AUDIT_ATAR_STATUS', $audit_atar_status);
+
+        // approval_type_id written to AUD_REP_ESC_LOG (1-4 kept from the former 2-level flow)
+        $audit_report_log_type = [
+            'VERIFIER_APPROVED' => 1,
+            'VERIFIER_REJECTED' => 2,
+            'APPROVER_APPROVED' => 3,
+            'APPROVER_REJECTED' => 4,
+            'REVIEWER_APPROVED' => 6,
+            'REVIEWER_REJECTED' => 7,
+        ];
+        defined('AUDIT_REPORT_LOG_TYPE') or define('AUDIT_REPORT_LOG_TYPE', $audit_report_log_type);
+
+        // approval_type_id written to AUD_CA_LOG (3-4 kept from the former single-level flow)
+        $audit_atar_log_type = [
+            'APPROVER_APPROVED' => 3,
+            'APPROVER_REJECTED' => 4,
+            'REVIEWER_APPROVED' => 5,
+            'REVIEWER_REJECTED' => 6,
+            'VERIFIER_APPROVED' => 7,
+            'VERIFIER_REJECTED' => 8,
+        ];
+        defined('AUDIT_ATAR_LOG_TYPE') or define('AUDIT_ATAR_LOG_TYPE', $audit_atar_log_type);
+
+        // Values posted by the approve / reject buttons on the approval forms
+        defined('AUDIT_ACTION') or define('AUDIT_ACTION', ['APPROVE' => 'approve', 'REJECT' => 'reject']);
+
+        // Approval stage => PERMIS role key, previous / next stage
+        $audit_stage = [
+            'reviewer' => ['role' => 'reviewer', 'prev' => null,       'next' => 'verifier'],
+            'verifier' => ['role' => 'verifier', 'prev' => 'reviewer', 'next' => 'approver'],
+            'approver' => ['role' => 'approve',  'prev' => 'verifier', 'next' => null],
+        ];
+        defined('AUDIT_STAGE') or define('AUDIT_STAGE', $audit_stage);
+
+        // Per record type: statuses in which a stage can act, the status after approve / reject
+        // and the log types. A rejection by the next stage returns the record to the previous one.
+        $audit_flow = [
+            'report' => [
+                'reviewer' => [
+                    'statuses'    => [$audit_report_status['WAITING_REVIEWER'], $audit_report_status['VERIFIER_REJECTED']],
+                    'approved'    => $audit_report_status['WAITING_VERIFIER'],
+                    'rejected'    => $audit_report_status['REVIEWER_REJECTED'],
+                    'approve_log' => $audit_report_log_type['REVIEWER_APPROVED'],
+                    'reject_log'  => $audit_report_log_type['REVIEWER_REJECTED'],
+                ],
+                'verifier' => [
+                    'statuses'    => [$audit_report_status['WAITING_VERIFIER'], $audit_report_status['APPROVER_REJECTED']],
+                    'approved'    => $audit_report_status['WAITING_APPROVER'],
+                    'rejected'    => $audit_report_status['VERIFIER_REJECTED'],
+                    'approve_log' => $audit_report_log_type['VERIFIER_APPROVED'],
+                    'reject_log'  => $audit_report_log_type['VERIFIER_REJECTED'],
+                ],
+                'approver' => [
+                    'statuses'    => [$audit_report_status['WAITING_APPROVER']],
+                    'approved'    => $audit_report_status['COMPLETED'],
+                    'rejected'    => $audit_report_status['APPROVER_REJECTED'],
+                    'approve_log' => $audit_report_log_type['APPROVER_APPROVED'],
+                    'reject_log'  => $audit_report_log_type['APPROVER_REJECTED'],
+                ],
+            ],
+            'atar' => [
+                'reviewer' => [
+                    'statuses'    => [$audit_atar_status['WAITING_REVIEWER'], $audit_atar_status['VERIFIER_REJECTED']],
+                    'approved'    => $audit_atar_status['WAITING_VERIFIER'],
+                    'rejected'    => $audit_atar_status['REVIEWER_REJECTED'],
+                    'approve_log' => $audit_atar_log_type['REVIEWER_APPROVED'],
+                    'reject_log'  => $audit_atar_log_type['REVIEWER_REJECTED'],
+                ],
+                'verifier' => [
+                    'statuses'    => [$audit_atar_status['WAITING_VERIFIER'], $audit_atar_status['APPROVER_REJECTED']],
+                    'approved'    => $audit_atar_status['WAITING_APPROVER'],
+                    'rejected'    => $audit_atar_status['VERIFIER_REJECTED'],
+                    'approve_log' => $audit_atar_log_type['VERIFIER_APPROVED'],
+                    'reject_log'  => $audit_atar_log_type['VERIFIER_REJECTED'],
+                ],
+                'approver' => [
+                    'statuses'    => [$audit_atar_status['WAITING_APPROVER']],
+                    'approved'    => $audit_atar_status['CA_CLOSED'],
+                    'rejected'    => $audit_atar_status['APPROVER_REJECTED'],
+                    'approve_log' => $audit_atar_log_type['APPROVER_APPROVED'],
+                    'reject_log'  => $audit_atar_log_type['APPROVER_REJECTED'],
+                ],
+            ],
+        ];
+        defined('AUDIT_FLOW') or define('AUDIT_FLOW', $audit_flow);
         $frequency = [
             '1' => 'Monthly',
             '2' => 'Bi-Monthly',

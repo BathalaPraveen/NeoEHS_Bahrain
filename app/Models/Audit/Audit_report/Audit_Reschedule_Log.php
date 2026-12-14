@@ -56,7 +56,7 @@ class Audit_Reschedule_Log extends Model
                     'fk_uh_role_id' => $request->role_id,
                     'fk_uh_des_id' => $request->designation_id,
                     'fk_uh_datetime' => DBdatetimeformat($request->datetime),
-                    'fk_uh_app_desc' => $request->audit_sched_approve_res,
+                    'reason' => $request->audit_sched_approve_res,
                     'created_by' => Auth::id()
                 ];
             }
@@ -70,7 +70,7 @@ class Audit_Reschedule_Log extends Model
                     'fk_uh_role_id' => $request->role_id,
                     'fk_uh_des_id' => $request->designation_id,
                     'fk_uh_datetime' => DBdatetimeformat($request->datetime),
-                    "reason" => $request->audit_plan_approve_res,
+                    "reason" => $request->audit_sched_approve_res,
                     'created_by' => Auth::id()
                 ];
 
@@ -98,7 +98,7 @@ class Audit_Reschedule_Log extends Model
                     'fk_uh_role_id' => $request->role_id,
                     'fk_uh_des_id' => $request->designation_id,
                     'fk_uh_datetime' => DBdateformat($request->datetime),
-                    'reason' => $request->audit_sched_approve_res,
+                    'reason' => $request->sched_approve_res,
                     'updated_by' => Auth::id()
                 ];
 
@@ -113,11 +113,13 @@ class Audit_Reschedule_Log extends Model
                     'fk_uh_role_id' => $request->role_id,
                     'fk_uh_des_id' => $request->designation_id,
                     'fk_uh_datetime' => DBdateformat($request->datetime),
-                    "reason" => $request->audit_plan_approve_res,
+                    "reason" => $request->sched_approve_res,
                     'updated_by' => Auth::id()
                 ];
             }
-            return $this->where('fk_audit_plan_id', $id)->update($approval_log);
+            // Decide the latest reschedule request only; earlier cycles and the auditor acceptance stay as logged.
+            $latest = $this->where('fk_audit_plan_id', $id)->where('audit_type_id', 1)->orderByDesc('audit_reschedule_id')->first();
+            return $latest ? $latest->update($approval_log) : false;
     }
 
 }

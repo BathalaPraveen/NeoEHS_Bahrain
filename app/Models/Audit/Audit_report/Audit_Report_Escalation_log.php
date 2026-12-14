@@ -47,111 +47,42 @@ class Audit_Report_Escalation_log extends Model
         'trash' => 'NO',
     ];
 
-    public function hodapproval($id)
+    /**
+     * Records a Reviewer / Verifier / Approver decision on an audit report.
+     *
+     * @param int         $planId     audit_plan.audit_plan_auto_id
+     * @param int         $typeId     AUDIT_REPORT_LOG_TYPE value
+     * @param int|null    $assigneeId Employee who submitted the audit report
+     */
+    public function addStageLog($planId, $typeId, $remarks, $isApproved, $assigneeId = null)
     {
-        $request = request();
-            if($request->approve == "Approve")
-            {
-                $approval_log = [
-                    "fk_audit_app_id" => $id,
-                    'approval_type_id' => 1,
-                    'fk_assigner_login_id' =>$request->assi_login_id,
-                    'fk_assigner_role_id' => $request->assi_role_id,
-                    'approver_login_id' => $request->user_id,
-                    'approver_role_id' => $request->role_id,
-                    'approver_des_id' => $request->designation_id,
-                    'fk_approver_app_desc' => $request->audit_hod_approve_res,
-                    'approver_report_dt' => DBdateformat($request->datetime) ?? null,
-                    'fk_assigner_datetime' =>DBdatetimeformat($request->datetime) ?? null,
-                    'assigned_target_date' => DBdateformat($request->assi_target_date)?? null,
-                    'created_by' => Auth::id()
-                ];
-            }
-            elseif($request->reject == "Reject")
-            {
-                $approval_log = [
-                    "fk_audit_app_id" => $id,
-                    "approval_type_id" => 2,
-                    'fk_assigner_login_id' =>$request->assi_login_id,
-                    'fk_assigner_role_id' => $request->assi_role_id,
-                    'approver_login_id' => $request->user_id,
-                    'approver_role_id' => $request->role_id,
-                    'approver_des_id' => $request->designation_id,
-                    'fk_approver_rej_desc' => $request->audit_hod_approve_res,
-                    'approver_report_dt' => DBdateformat($request->datetime)??null,
-                    'fk_assigner_datetime' =>DBdatetimeformat($request->datetime)??null,
-                    'created_by' => Auth::id()
-                ];
-
-            }
-
-            return $this->create($approval_log);
-    }
-    public function plantheadapproval($id)
-    {
-        $request = request();
-            if($request->approve == "Approve")
-            {
-                $approval_log = [
-                    "fk_audit_app_id" => $id,
-                    'approval_type_id' => 3,
-                    'fk_assigner_login_id' =>$request->assi_login_id,
-                    'fk_assigner_role_id' => $request->assi_role_id,
-                    'approver_login_id' => $request->user_id,
-                    'approver_role_id' => $request->role_id,
-                    'approver_des_id' => $request->designation_id,
-                    'fk_approver_app_desc' => $request->audit_plant_hd_approve_res,
-                    'approver_report_dt' => DBdateformat($request->datetime)??null,
-                    'fk_assigner_datetime' =>DBdatetimeformat($request->datetime) ??null,
-                    'assigned_target_date' => DBdateformat($request->assi_target_date)??null,
-                    'created_by' => Auth::id()
-                ];
-            }
-            elseif($request->reject == "Reject")
-            {
-                $approval_log = [
-                    "fk_audit_app_id" => $id,
-                    "approval_type_id" => 4,
-                    'fk_assigner_login_id' =>$request->assi_login_id,
-                    'fk_assigner_role_id' => $request->assi_role_id,
-                    'approver_login_id' => $request->user_id,
-                    'approver_role_id' => $request->role_id,
-                    'approver_des_id' => $request->designation_id,
-                    'fk_approver_rej_desc' => $request->audit_plant_hd_approve_res,
-                    'approver_report_dt' => DBdateformat($request->datetime)??null,
-                    'fk_assigner_datetime' =>DBdatetimeformat($request->datetime)??null,
-                    'created_by' => Auth::id()
-                ];
-
-            }
-
-            return $this->create($approval_log);
+        $user = Auth::user();
+        return $this->create([
+            'fk_audit_app_id' => $planId,
+            'approval_type_id' => $typeId,
+            'approver_login_id' => $user->id,
+            'approver_role_id' => $user->role,
+            'approver_des_id' => $user->designation_id,
+            'approver_report_dt' => now(),
+            'fk_assigner_login_id' => $assigneeId,
+            'fk_approver_app_desc' => $isApproved ? $remarks : null,
+            'fk_approver_rej_desc' => $isApproved ? null : $remarks,
+            'created_by' => $user->id,
+        ]);
     }
 
-    public function getdeptapprovdata($audit_plan_auto_id)
+    /**
+     * Reviewer / Verifier / Approver decisions of an audit report, oldest first.
+     */
+    public function getApprovalLogs($audit_plan_auto_id)
     {
-        $data = $this->where([
-                ['audit_app_main_status', '=', 1],
-                ['fk_audit_app_id', '=', $audit_plan_auto_id],
-            ])
-            ->whereIn('approval_type_id', [1, 2])
+        $types = array_values(AUDIT_REPORT_LOG_TYPE);
+        return $this->where('audit_app_main_status', 1)
+            ->where('fk_audit_app_id', $audit_plan_auto_id)
+            ->whereIn('approval_type_id', $types)
+            ->where('trash', 'NO')
             ->orderBy('audit_app_auto_id', 'asc')
             ->get();
-
-        return $data;
-    }
-
-    public function getplantapprovdata($audit_plan_auto_id)
-    {
-        $data = $this->where([
-                ['audit_app_main_status', '=', 1],
-                ['fk_audit_app_id', '=', $audit_plan_auto_id],
-            ])
-            ->whereIn('approval_type_id', [3, 4])
-            ->orderBy('audit_app_auto_id', 'asc')
-            ->get();
-
-        return $data;
     }
 
 public function cronstore($taskDetails, $officer_email)

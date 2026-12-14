@@ -59,6 +59,100 @@ class Audit_CA_Model extends Model
     ];
 
 
+    /**
+     * Latest decision of one approval stage per ATAR item (actor id, name and date/time).
+     */
+    private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
+    {
+        $types = implode(',', array_map('intval', $approvalTypes));
+        return DB::table(AUD_CA_LOG . ' as ' . $alias)
+            ->join(
+                DB::raw('(SELECT fk_audit_id, MAX(audit_app_auto_id) as max_id FROM ' . AUD_CA_LOG . ' WHERE approval_type_id IN (' . $types . ') AND trash = "NO" GROUP BY fk_audit_id) as ' . $alias . '_max'),
+                $alias . '.audit_app_auto_id',
+                '=',
+                $alias . '_max.max_id'
+            )
+            ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.fk_uh_login_id')
+            ->select(
+                $alias . '.fk_audit_id',
+                $alias . '.fk_uh_login_id as ' . $userCol,
+                DB::raw('COALESCE(' . $alias . '.fk_uh_datetime, ' . $alias . '.created_at) as ' . $dateCol),
+                $alias . '_emp.emp_name as ' . $nameCol
+            );
+    }
+
+    /**
+     * Adds the latest Reviewer / Verifier / Approver action of each ATAR item to the list query.
+     */
+    private function withStageLogs($query)
+    {
+        $type = AUDIT_ATAR_LOG_TYPE;
+        $query->addSelect([
+            'rev_log.rev_user_id', 'rev_log.reviewed_by', 'rev_log.review_datetime',
+            'ver_log.ver_user_id', 'ver_log.verified_by', 'ver_log.verifier_datetime',
+            'app_log.app_user_id', 'app_log.approved_by', 'app_log.approve_datetime',
+        ]);
+        $query->leftJoinSub($this->stageLogSub([$type['REVIEWER_APPROVED'], $type['REVIEWER_REJECTED']], 'rl', 'rev_user_id', 'review_datetime', 'reviewed_by'), 'rev_log', 'rev_log.fk_audit_id', '=', AUD_CA . '.nc_id');
+        $query->leftJoinSub($this->stageLogSub([$type['VERIFIER_APPROVED'], $type['VERIFIER_REJECTED']], 'vl', 'ver_user_id', 'verifier_datetime', 'verified_by'), 'ver_log', 'ver_log.fk_audit_id', '=', AUD_CA . '.nc_id');
+        $query->leftJoinSub($this->stageLogSub([$type['APPROVER_APPROVED'], $type['APPROVER_REJECTED']], 'al', 'app_user_id', 'approve_datetime', 'approved_by'), 'app_log', 'app_log.fk_audit_id', '=', AUD_CA . '.nc_id');
+        return $query;
+    }
+
+    /**
+     * Reviewer / Verifier / Approver filters: the employee who acted on that stage.
+     */
+    private function applyStageFilters($query, $request)
+    {
+        $filters = ['reviewer_id' => 'rev_log.rev_user_id', 'verifier_id' => 'ver_log.ver_user_id', 'approver_id' => 'app_log.app_user_id'];
+        foreach ($filters as $param => $column) {
+            if (!empty($request->{$param})) {
+                $query->where($column, decryptId($request->{$param}));
+            }
+        }
+        return $query;
+    }
+
+    /**
+     * Role based visibility: super admin sees all, admin their company, the approval
+     * roles (Reviewer / Verifier / Approver) all items, everyone else their own CA items.
+     */
+    private function applyAccessScope($query)
+    {
+        $user = Auth::user();
+        $user_type = $user->role;
+        $AuditPermission = AUDITPERM;
+        $stageRoles = array_merge($AuditPermission['reviewer'], $AuditPermission['verifier'], $AuditPermission['approve']);
+
+        $query->where(AUD_CA . '.auditplan_status', '1');
+        if (in_array($user_type, $AuditPermission['view_supadmin'])) {
+            return $query;
+        }
+        if (in_array($user_type, $AuditPermission['view_ad'])) {
+            return $query->where(AUD_MAIN_FLOW . '.audit_com_id', $user->company_id);
+        }
+        if (in_array($user_type, $stageRoles)) {
+            return $query;
+        }
+        return $query->where(AUD_CA . '.action_by', $user->id);
+    }
+
+    /**
+     * Status label and Reviewer / Verifier / Approver display values for list / export rows.
+     */
+    private function formatRows($data)
+    {
+        foreach ($data as $row) {
+            $row->status_text = getAuditAtarStatus($row->audit_app_status);
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
+        }
+        return $data;
+    }
+
     public function list()
     {
         $request = request();
@@ -90,22 +184,10 @@ class Audit_CA_Model extends Model
         $query = $query->leftJoin(COMP, AUD_MAIN_FLOW . '.audit_com_id', '=', COMP . '.id');
         $query = $query->leftJoin(UNT, AUD_MAIN_FLOW . '.audit_loc_id', '=', UNT . '.id');
         $query = $query->leftJoin(LOC, AUD_MAIN_FLOW . '.audit_spec_loc_id', '=', LOC . '.id');
-
-
+        $this->withStageLogs($query);
 
         // Permission-based filters
-
-        if (in_array($user_type, $AuditPermission['view_supadmin'])) {
-            $query->where(AUD_CA . '.auditplan_status', '1');
-        } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
-            $query->where(AUD_CA . '.auditplan_status', '1');
-            $query->where(AUD_MAIN_FLOW . '.audit_com_id', $user_clid);
-        } elseif (in_array($user_type, $AuditPermission['approve'])) {
-            $query->where(AUD_CA . '.auditplan_status', '1');
-        } else {
-            $query->where(AUD_CA . '.auditplan_status', '1')
-                ->where(AUD_CA . '.action_by', $userid);
-        }
+        $this->applyAccessScope($query);
 
         // Search
         if ($request->search['value'] != null || $request->search['value'] != '') {
@@ -115,7 +197,10 @@ class Audit_CA_Model extends Model
                     ->orWhere(AUD_CA . '.ca_reference_no', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere('rev_log.reviewed_by', 'LIKE', '%' . $search . '%')
+                    ->orWhere('ver_log.verified_by', 'LIKE', '%' . $search . '%')
+                    ->orWhere('app_log.approved_by', 'LIKE', '%' . $search . '%');
                     if (strtolower($search) == 'critical') {
                         $query->orWhere(AUD_CA . '.nc_type', 0);
                     } elseif (strtolower($search) == 'major') {
@@ -142,6 +227,7 @@ class Audit_CA_Model extends Model
         if ($request->has('atar_status') && ($request->atar_status)) {
             $query->where(AUD_CA . '.audit_app_status', decryptId($request->atar_status));
         }
+        $this->applyStageFilters($query, $request);
         if ($request->has('start_date') && !empty($request->start_date)) {
             $startDate = Carbon::parse($request->start_date)
                 ->startOfDay()
@@ -201,11 +287,7 @@ class Audit_CA_Model extends Model
         if ($request->length != -1) {
             $query->offset($request->start)->limit($request->length);
         }
-        $data = $query->get();
-        foreach ($data as $row) {
-            $row->status_text = getAuditAtarStatus($row->audit_app_status);
-        }
-        // dd($data);
+        $data = $this->formatRows($query->get());
         return [
             'data' => $data,
             'total_records' => $org_total_counts,
@@ -244,19 +326,9 @@ class Audit_CA_Model extends Model
         $query = $query->leftJoin(COMP, AUD_MAIN_FLOW . '.audit_com_id', '=', COMP . '.id');
         $query = $query->leftJoin(UNT, AUD_MAIN_FLOW . '.audit_loc_id', '=', UNT . '.id');
         $query = $query->leftJoin(LOC, AUD_MAIN_FLOW . '.audit_spec_loc_id', '=', LOC . '.id');
+        $this->withStageLogs($query);
 
-        if (in_array($user_type, $AuditPermission['view_supadmin'])) {
-            $query->where(AUD_CA . '.auditplan_status', '1');
-        } elseif (in_array($user_type, $AuditPermission['view_ad'])) {
-            $query->where(AUD_CA . '.auditplan_status', '1');
-             $query->where(AUD_MAIN_FLOW . '.audit_com_id', $user_clid);
-        } elseif (in_array($user_type, $AuditPermission['approve'])) {
-            $query->where(AUD_CA . '.auditplan_status', '1');
-           
-        } else {
-            $query->where(AUD_CA . '.auditplan_status', '1')
-                ->where(AUD_CA . '.action_by', $userid);
-        }
+        $this->applyAccessScope($query);
         if (!empty($request->search)) {
             $search = $request->search;
             $query->where(function ($query) use ($search) {
@@ -264,7 +336,10 @@ class Audit_CA_Model extends Model
                     ->orWhere(AUD_CA . '.ca_reference_no', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
+                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                    ->orWhere('rev_log.reviewed_by', 'LIKE', '%' . $search . '%')
+                    ->orWhere('ver_log.verified_by', 'LIKE', '%' . $search . '%')
+                    ->orWhere('app_log.approved_by', 'LIKE', '%' . $search . '%');
                     if (strtolower($search) == 'critical') {
                         $query->orWhere(AUD_CA . '.nc_type', 0);
                     } elseif (strtolower($search) == 'major') {
@@ -289,6 +364,7 @@ class Audit_CA_Model extends Model
         if ($request->has('atar_status') && ($request->atar_status || $request->atar_status == '0')) {
             $query->where(AUD_CA . '.audit_app_status', decryptId($request->atar_status));
         }
+        $this->applyStageFilters($query, $request);
         if ($request->has('start_date') && !empty($request->start_date)) {
             $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
             $query->where(AUD_CA . '.created_at', '>=', $startDate);
@@ -335,7 +411,7 @@ class Audit_CA_Model extends Model
             $query->where(AUD_CA . '.created_at', '<=', $endDate);
         }
         $query->orderBy(AUD_CA . '.nc_id', 'DESC');
-        return $query->get();
+        return $this->formatRows($query->get());
     }
 
 
@@ -486,7 +562,7 @@ class Audit_CA_Model extends Model
         $request = request();
         $id = $request->ca_id;
         $status_log = [
-            "audit_app_status" => '2',
+            "audit_app_status" => AUDIT_ATAR_STATUS['WAITING_REVIEWER'],
             'nc_ca_desc' => $request->assigner_desc,
             'updated_by' => Auth::id()
         ];
@@ -503,28 +579,41 @@ class Audit_CA_Model extends Model
     }
 
 
-    public function plantheadappr_rejstatus($id)
+    /**
+     * Whether the user can act on the given stage of an ATAR item in this status:
+     * the item must wait on that stage and the user must hold its PERMIS role (or be super admin).
+     */
+    public static function canActOnStage($stage, $status, $userId = null)
     {
-        $request = request();
-        $id = $request->ca_id;
-        if ($request->approve == "Approve") {
-            $approval_log = [
-                "audit_app_status" => '3',
-                'audit_ca_approved_role_by' =>  $request->role_id,
-                'nc_final_appr_description' => $request->atar_plant_hd_approve_res,
-                'audit_ca_appr_rej_date' => DBdatetimeformat($request->datetime),
-                'updated_by' => Auth::id()
-            ];
-        } elseif ($request->reject == "Reject") {
-            $approval_log = [
-                "audit_app_status" => '4',
-                'audit_ca_approved_role_by' =>  $request->role_id,
-                'nc_final_appr_description' => $request->atar_plant_hd_approve_res,
-                'audit_ca_appr_rej_date' => DBdatetimeformat($request->datetime),
-                'updated_by' => Auth::id()
-            ];
+        if (!isset(AUDIT_FLOW['atar'][$stage]) || !in_array((int) $status, AUDIT_FLOW['atar'][$stage]['statuses'], true)) {
+            return false;
         }
-        return $this->where('nc_id', $id)->update($approval_log);
+        $userRoleIds = getUserRoleId($userId ?? Auth::id());
+        $Permission = PERMIS;
+        if (!empty(array_intersect($userRoleIds, $Permission['view_supadmin']))) {
+            return true;
+        }
+        return !empty(array_intersect($userRoleIds, $Permission[AUDIT_STAGE[$stage]['role']] ?? []));
+    }
+    /**
+     * Moves an ATAR item to the next status of the Reviewer -> Verifier -> Approver flow.
+     * The full remarks are kept in the approval log; the item keeps the latest decision.
+     */
+    public function applyApprovalAction($id, $stage, $isApproved, $remarks)
+    {
+        $config = AUDIT_FLOW['atar'][$stage];
+        $user = Auth::user();
+        $update = [
+            'audit_app_status' => $isApproved ? $config['approved'] : $config['rejected'],
+            'audit_ca_approved_role_by' => $user->role,
+            'nc_final_appr_description' => Str::limit((string) $remarks, 250, ''),
+            'audit_ca_appr_rej_date' => now()->format('Y-m-d H:i:s'),
+            'updated_by' => $user->id,
+        ];
+        if ($stage === 'approver' && $isApproved) {
+            $update['nc_approved_by'] = $user->id;
+        }
+        return $this->where('nc_id', $id)->update($update);
     }
     public function overdue_update($request)
     {
@@ -658,28 +747,22 @@ public function getAtarStatusCount(
         ->pluck('total', 'audit_app_status')
         ->toArray();
 
-    return [
-        [
-            'status' => 'CA Pending',
-            'count'  => $results[1] ?? 0
-        ],
-        [
-            'status' => 'Waiting For Approval',
-            'count'  => $results[2] ?? 0
-        ],
-        [
-            'status' => 'CA Closed',
-            'count'  => $results[3] ?? 0
-        ],
-        [
-            'status' => 'CA Rejected',
-            'count'  => $results[4] ?? 0
-        ],
-        [
-            'status' => 'Overdue',
-            'count'  => $results[5] ?? 0
-        ]
+    $statusList = [
+        1 => 'CA Pending',
+        2 => 'Waiting For Reviewer Approval',
+        6 => 'Waiting For Verifier Approval',
+        7 => 'Waiting For Approver Approval',
+        3 => 'CA Closed',
+        4 => 'Reviewer Rejected',
+        8 => 'Verifier Rejected',
+        9 => 'Approver Rejected',
+        5 => 'Overdue',
     ];
+    $counts = [];
+    foreach ($statusList as $statusId => $label) {
+        $counts[] = ['status_id' => $statusId, 'status' => $label, 'count' => $results[$statusId] ?? 0];
+    }
+    return $counts;
 }
 public static function getAuditAtarCardStatus($company_id = null, $location_id = null, $unit_id = null, $department_id = null,$start_date=null,$end_date=null)
     {

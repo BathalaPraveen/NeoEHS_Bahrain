@@ -293,7 +293,7 @@ class Audit_Plan_Controller extends Controller
                     $head_ids = array_map(function ($head) {
                         return is_object($head) ? $head->user_id : $head;
                     }, $heads);
-                    $officer_email = getUseremail($head_ids);
+                    $officer_email = getMultiUseremail($head_ids);
                     Mail::to($officer_email)->queue(new AuditPlanStoreEmail($item));
                     // Merge into main array
                     $dept_heads = array_merge($dept_heads, $head_ids);
@@ -459,7 +459,7 @@ class Audit_Plan_Controller extends Controller
                     $head_ids = array_map(function ($head) {
                         return is_object($head) ? $head->user_id : $head;
                     }, $heads);
-                    $officer_email = getUseremail($head_ids);
+                    $officer_email = getMultiUseremail($head_ids);
                     Mail::to($officer_email)->queue(new AuditPlanUpdateEmail($item));
                     // Merge into main array
                     $dept_heads = array_merge($dept_heads, $head_ids);

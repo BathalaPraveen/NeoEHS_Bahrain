@@ -1148,10 +1148,11 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/approve_rechedule', [Audit_Report_Controller::class, 'approveRechedule']);
                 Route::post('/recheduling_reject', [Audit_Report_Controller::class, 'recheduling_reject']);
                 Route::get('/ca_report/{audit_plan_auto_id}', [Audit_Report_Controller::class, 'CaReport']);
-                Route::post('/add/saveDeptHeadDetails', [Audit_Report_Controller::class, 'saveDeptHeadDetails']);
                 Route::get('/ca_report_edit/{audit_plan_auto_id}', [Audit_Report_Controller::class, 'CaReport_edit']);
                 Route::post('/getAuditreport', [Audit_Report_Controller::class, 'getAuditreport']);
-                Route::post('/add/saveFinalApproveDetails', [Audit_Report_Controller::class, 'savePlantHeadApprove']);
+                Route::post('report/reviewer_approve', [Audit_Report_Controller::class, 'saveReviewerApprove']);
+                Route::post('report/verifier_approve', [Audit_Report_Controller::class, 'saveVerifierApprove']);
+                Route::post('report/approver_approve', [Audit_Report_Controller::class, 'saveApproverApprove']);
                 Route::get('/report/pdf/{audit_plan_auto_id}', [Audit_Report_Controller::class, 'Pdf']);
                 Route::post('/getAuditreport_edit', [Audit_Report_Controller::class, 'getAuditreport_edit']);
                 Route::post('/ca_deleteone', [Audit_Report_Controller::class, 'ca_deleteone']);
@@ -1164,7 +1165,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('atar/report/{nc_id}', [Audit_Atar_Controller::class, 'AtarApprovals']);
                 Route::get('atar/pdf/{nc_id}', [Audit_Atar_Controller::class, 'Pdf']);
                 Route::post('/add/saveCaAProveDetails', [Audit_Atar_Controller::class, 'saveCADetails']);
-                Route::post('/add/Final_Approve', [Audit_Atar_Controller::class, 'savePlantHeadApprove']);
+                Route::post('atar/reviewer_approve', [Audit_Atar_Controller::class, 'saveReviewerApprove']);
+                Route::post('atar/verifier_approve', [Audit_Atar_Controller::class, 'saveVerifierApprove']);
+                Route::post('atar/approver_approve', [Audit_Atar_Controller::class, 'saveApproverApprove']);
                 Route::post('/add/overdue_update', [Audit_Atar_Controller::class, 'overdue_update']);
                 Route::get('dashboard', [Audit_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
                 Route::get('dashboard/AuditPlanMonth', [Audit_Dashboard_Controller::class, 'AuditPlanMonth']);

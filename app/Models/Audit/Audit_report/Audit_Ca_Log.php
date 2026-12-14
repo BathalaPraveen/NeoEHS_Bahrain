@@ -155,43 +155,40 @@ class Audit_Ca_Log extends Model
         return $auditope;
     }
 
-    public function plantheadapproval($id)
+    /**
+     * Records a Reviewer / Verifier / Approver decision on an ATAR corrective action.
+     *
+     * @param object $ca     audit_ca row
+     * @param int    $typeId AUDIT_ATAR_LOG_TYPE value
+     */
+    public function addStageLog($ca, $typeId, $remarks, $isApproved)
     {
-        $request = request();
-            if($request->approve == "Approve")
-            {
-                $approval_log = [
-                    "fk_audit_id" => $request->ca_id,//catableid
-                    "fk_audit_plan_loc_id" =>$request->main_id,//mainid
-                    'fk_audit_plan_id' =>$request->plan_id,//planid
-                    'approval_type_id' => 3,
-                    'fk_audit_form_id' => 2,
-                    'fk_uh_login_id' => $request->user_id,
-                    'fk_uh_role_id' => $request->role_id,
-                    'fk_uh_app_desc' =>$request->atar_plant_hd_approve_res,
-                    'fk_assigner_login_id' => $request->fk_assiner_login_id,
-                    'fk_assigner_role_id' => $request->fk_assiner_login_id,
-                    'fk_uh_datetime' =>DBdatetimeformat ($request->datetime),
-                    'created_by' => Auth::id()
-                ];
-            }
-            elseif($request->reject == "Reject")
-            {
-                $approval_log = [
-                    "fk_audit_id" => $request->ca_id,
-                    "fk_audit_plan_loc_id" =>$request->main_id,//mainid
-                    "fk_audit_plan_id" =>$request->plan_id,//planid
-                    "approval_type_id" => 4,
-                    'fk_audit_form_id' =>2,
-                    'fk_uh_login_id' => $request->user_id,
-                    'fk_uh_role_id' => $request->role_id,
-                    'fk_uh_app_desc' => $request->atar_plant_hd_approve_res,
-                    'fk_assigner_login_id' => $request->fk_assiner_login_id,
-                    'fk_assigner_role_id' => $request->fk_assiner_login_id,
-                    'fk_uh_datetime' => DBdatetimeformat ($request->datetime),
-                    'created_by' => Auth::id()
-                ];
-            }
-            return $this->create($approval_log);
+        $user = Auth::user();
+        return $this->create([
+            'fk_audit_id' => $ca->nc_id,
+            'fk_audit_form_id' => 2,
+            'approval_type_id' => $typeId,
+            'fk_uh_login_id' => $user->id,
+            'fk_uh_role_id' => $user->role,
+            'fk_uh_datetime' => now(),
+            'fk_uh_app_desc' => $isApproved ? $remarks : null,
+            'fk_uh_rej_desc' => $isApproved ? null : $remarks,
+            'fk_assigner_login_id' => (int) $ca->action_by,
+            // Kept as the CA owner, as written by the former single-level approval
+            'fk_assigner_role_id' => (int) $ca->action_by,
+            'created_by' => $user->id,
+        ]);
+    }
+
+    /**
+     * Reviewer / Verifier / Approver decisions of an ATAR corrective action, oldest first.
+     */
+    public function getApprovalLogs($ca_id)
+    {
+        return $this->where('fk_audit_id', $ca_id)
+            ->whereIn('approval_type_id', array_values(AUDIT_ATAR_LOG_TYPE))
+            ->where('trash', 'NO')
+            ->orderBy('audit_app_auto_id', 'asc')
+            ->get();
     }
 }

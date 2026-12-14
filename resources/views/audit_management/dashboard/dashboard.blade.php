@@ -757,11 +757,13 @@
                         'Waiting For Reschedule Approval': "{{ __('audit.waiting_for_reschedule_approval') }}",
                         'Waiting For Audit Report': "{{ __('audit.waiting_for_audit_report') }}",
                         'Audit Report Drafted': "{{ __('audit.audit_report_drafted') }}",
-                        'Waiting For Department Head Approval': "{{ __('audit.waiting_for_department_head_approval') }}",
-                        'Waiting For Plant Head Approval': "{{ __('audit.waiting_for_plant_head_approval') }}",
-                        'Department Head Approval Rejected': "{{ __('audit.department_head_approval_rejected') }}",
-                        'Audit Report Completed': "{{ __('audit.audit_report_completed') }}",
-                        'Plant Head Approval Rejected': "{{ __('audit.plant_head_approval_rejected') }}"
+                        'Waiting For Reviewer Approval': "{{ __('audit.waiting_for_reviewer_approval') }}",
+                        'Reviewer Rejected': "{{ __('audit.reviewer_rejected') }}",
+                        'Waiting For Verifier Approval': "{{ __('audit.waiting_for_verifier_approval') }}",
+                        'Verifier Rejected': "{{ __('audit.verifier_rejected') }}",
+                        'Waiting For Approver Approval': "{{ __('audit.waiting_for_approver_approval') }}",
+                        'Approver Rejected': "{{ __('audit.approver_rejected') }}",
+                        'Audit Report Completed': "{{ __('audit.audit_report_completed') }}"
                     };
                     let labels = data.map(v => reportStatusLabels[v.status] || v.status);
                     let values = data.map(v => Number(v.count));
@@ -773,20 +775,7 @@
                         );
                         return;
                     }
-                    let statusMap = {
-                        "{{ __('audit.waiting_for_audit_plan_approval') }}": 1,
-                        "{{ __('audit.audit_plan_rejected') }}": 2,
-                        "{{ __('audit.auditor_approval_request_reschedule') }}": 3,
-                        "{{ __('audit.waiting_for_reschedule') }}": 4,
-                        "{{ __('audit.waiting_for_reschedule_approval') }}": 5,
-                        "{{ __('audit.waiting_for_audit_report') }}": 6,
-                        "{{ __('audit.audit_report_drafted') }}": 7,
-                        "{{ __('audit.waiting_for_department_head_approval') }}": 8,
-                        "{{ __('audit.waiting_for_plant_head_approval') }}": 9,
-                        "{{ __('audit.department_head_approval_rejected') }}": 10,
-                        "{{ __('audit.audit_report_completed') }}": 11,
-                        "{{ __('audit.plant_head_approval_rejected') }}": 12
-                    };
+                    let statusIds = data.map(v => v.status_id);
                     auditreportstatuschart = new ApexCharts(
                         document.querySelector("#auditreportstatus"), {
                             chart: {
@@ -814,9 +803,7 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        let selectedStatus =
-                                            chartContext.w.globals.labels[config.dataPointIndex];
-                                        let audit_status = statusMap[selectedStatus] ?? '';
+                                        let audit_status = statusIds[config.dataPointIndex] ?? '';
                                         if (!audit_status) return;
                                         let params = new URLSearchParams({
                                             audit_plan_app_status: audit_status,
@@ -1028,11 +1015,16 @@
                     }
                     let atarStatusLabels = {
                         'CA Pending': "{{ __('audit.ca_pending') }}",
-                        'Waiting For Approval': "{{ __('audit.waiting_for_approval') }}",
+                        'Waiting For Reviewer Approval': "{{ __('audit.waiting_for_reviewer_approval') }}",
+                        'Waiting For Verifier Approval': "{{ __('audit.waiting_for_verifier_approval') }}",
+                        'Waiting For Approver Approval': "{{ __('audit.waiting_for_approver_approval') }}",
                         'CA Closed': "{{ __('audit.ca_closed') }}",
-                        'CA Rejected': "{{ __('audit.ca_rejected') }}",
+                        'Reviewer Rejected': "{{ __('audit.reviewer_rejected') }}",
+                        'Verifier Rejected': "{{ __('audit.verifier_rejected') }}",
+                        'Approver Rejected': "{{ __('audit.approver_rejected') }}",
                         'Overdue': "{{ __('audit.overdue') }}"
                     };
+                    let atarStatusIds = data.map(item => item.status_id);
                     let labels = data.map(item => atarStatusLabels[item.status] || item.status);
                     let values = data.map(item => Number(item.count));
                     // ✅ IMPORTANT: Check total count
@@ -1074,16 +1066,7 @@
                                 },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-                                    let selectedStatus =
-                                        chartContext.w.globals.labels[config.dataPointIndex];
-                                    let statusMap = {
-                                        "{{ __('audit.ca_pending') }}": 1,
-                                        "{{ __('audit.waiting_for_approval') }}": 2,
-                                        "{{ __('audit.ca_closed') }}": 3,
-                                        "{{ __('audit.ca_rejected') }}": 4,
-                                        "{{ __('audit.overdue') }}": 5
-                                    };
-                                    let atar_status = statusMap[selectedStatus];
+                                    let atar_status = atarStatusIds[config.dataPointIndex];
                                     // ✅ Important: allow 0 if ever used
                                     if (atar_status === undefined) return;
                                     let params = new URLSearchParams({
@@ -1107,10 +1090,14 @@
                         },
                         colors: [
                             '#f39c12', // CA Pending
-                            '#3498db', // Waiting
+                            '#3498db', // Waiting For Reviewer
+                            '#5dade2', // Waiting For Verifier
+                            '#2874a6', // Waiting For Approver
                             '#2ecc71', // Closed
-                            '#e74c3c', // Rejected
-                            '#c0392b' // Overdue
+                            '#e74c3c', // Reviewer Rejected
+                            '#ec7063', // Verifier Rejected
+                            '#a93226', // Approver Rejected
+                            '#7f8c8d' // Overdue
                         ]
                     });
                     atarstatuschart.render();
