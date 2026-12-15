@@ -311,4 +311,18 @@ return [
     'select_assignee' => 'नियुक्त व्यक्ति चुनें',
     'val_min_one_row' => 'कृपया कम से कम एक पंक्ति जोड़ें',
     'atar_marked_irrelevant' => 'जोखिम ATAR अप्रासंगिक के रूप में चिह्नित',
+    // Approval log labels (same as the other 3-level approval modules)
+    'reviewer_log_details' => 'समीक्षक लॉग विवरण',
+    'verifier_log_details' => 'सत्यापनकर्ता लॉग विवरण',
+    'approver_log_details' => 'अनुमोदक लॉग विवरण',
+    'reviewed' => 'समीक्षा की गई',
+    'verified' => 'सत्यापित',
+    'rev_rej_DT' => 'समीक्षित / अस्वीकृत दिनांक और समय',
+    'rev_rej_by' => 'समीक्षित / अस्वीकृत द्वारा',
+    'rev_res' => 'समीक्षा का कारण',
+    'ver_rej_DT' => 'सत्यापित / अस्वीकृत दिनांक और समय',
+    'ver_rej_by' => 'सत्यापित / अस्वीकृत द्वारा',
+    'ver_res' => 'सत्यापित कारण',
+    'reviewed_by' => 'समीक्षा की गई द्वारा',
+    'verified_by' => 'सत्यापित किया गया',
 ];

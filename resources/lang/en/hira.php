@@ -311,4 +311,18 @@ return [
     'select_assignee' => 'Select Assignee',
     'val_min_one_row' => 'Please add at least one row',
     'atar_marked_irrelevant' => 'Risk ATAR Marked as Irrelevant',
+    // Approval log labels (same as the other 3-level approval modules)
+    'reviewer_log_details' => 'Reviewer Log Details',
+    'verifier_log_details' => 'Verifier Log Details',
+    'approver_log_details' => 'Approver Log Details',
+    'reviewed' => 'Reviewed',
+    'verified' => 'Verified',
+    'rev_rej_DT' => 'Reviewed / Rejected Date & Time',
+    'rev_rej_by' => 'Reviewed / Rejected By',
+    'rev_res' => 'Reviewed Reason',
+    'ver_rej_DT' => 'Verified / Rejected Date & Time',
+    'ver_rej_by' => 'Verified / Rejected By',
+    'ver_res' => 'Verified Reason',
+    'reviewed_by' => 'Reviewed By',
+    'verified_by' => 'Verified By',
 ];

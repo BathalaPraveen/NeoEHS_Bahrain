@@ -311,4 +311,18 @@ return [
     'select_assignee' => 'Pilih Orang Bertanggungjawab',
     'val_min_one_row' => 'Sila tambah sekurang-kurangnya satu baris',
     'atar_marked_irrelevant' => 'ATAR Risiko Ditanda Tidak Berkaitan',
+    // Approval log labels (same as the other 3-level approval modules)
+    'reviewer_log_details' => 'Butiran Log Penyemak',
+    'verifier_log_details' => 'Butiran Log Pengesah',
+    'approver_log_details' => 'Butiran Log Pelulus',
+    'reviewed' => 'Disemak',
+    'verified' => 'Disahkan',
+    'rev_rej_DT' => 'Tarikh & Masa Disemak / Ditolak',
+    'rev_rej_by' => 'Disemak / Ditolak Oleh',
+    'rev_res' => 'Sebab Semakan',
+    'ver_rej_DT' => 'Tarikh & Masa Disahkan / Ditolak',
+    'ver_rej_by' => 'Disahkan / Ditolak Oleh',
+    'ver_res' => 'Sebab Pengesahan',
+    'reviewed_by' => 'Disemak Oleh',
+    'verified_by' => 'Disahkan Oleh',
 ];

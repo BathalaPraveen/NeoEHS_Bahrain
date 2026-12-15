@@ -311,4 +311,18 @@ return [
     'select_assignee' => 'اختر المعين',
     'val_min_one_row' => 'يرجى إضافة صف واحد على الأقل',
     'atar_marked_irrelevant' => 'تم تحديد إجراء المخاطر كغير ذي صلة',
+    // Approval log labels (same as the other 3-level approval modules)
+    'reviewer_log_details' => 'تفاصيل سجل المراجع',
+    'verifier_log_details' => 'تفاصيل سجل المدقق',
+    'approver_log_details' => 'تفاصيل سجل المعتمد',
+    'reviewed' => 'تمت المراجعة',
+    'verified' => 'تم التحقق',
+    'rev_rej_DT' => 'تاريخ ووقت المراجعة / الرفض',
+    'rev_rej_by' => 'تمت المراجعة / الرفض بواسطة',
+    'rev_res' => 'سبب المراجعة',
+    'ver_rej_DT' => 'تاريخ ووقت التحقق / الرفض',
+    'ver_rej_by' => 'تم التحقق / الرفض بواسطة',
+    'ver_res' => 'سبب التحقق',
+    'reviewed_by' => 'تمت المراجعة بواسطة',
+    'verified_by' => 'تم التحقق بواسطة',
 ];

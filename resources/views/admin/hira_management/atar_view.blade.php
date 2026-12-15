@@ -549,7 +549,7 @@
                                                         <div class="card p-3">
                                                         <label for=""
                                                             class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                            id="card-header-box">{{ __('hira.reviewer_approval') }}</label>
+                                                            id="card-header-box">{{ __('hira.reviewer_log_details') }}</label>
                                                             @php
                                                                 $caCompletedUser = (isset($hiracastatus) && $hiracastatus->isNotEmpty() ? $hiracastatus->last()->exec_login_id : null) ?? ($atarData->atar_assign_hod_id ?? $atarData->atar_assign_unit_id);
                                                             @endphp
@@ -563,25 +563,25 @@
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">
                                                                                         @if ($rlog->approval_type_id == 6)
-                                                                                            <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                                            <span class="badge bg-success">{{ __('hira.reviewed') }}</span>
                                                                                         @else
                                                                                             <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_date_time') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.rev_rej_DT') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($rlog->approver_report_dt ?? $rlog->fk_uh_datetime ?? $rlog->exec_report_dt) }}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_by') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.rev_rej_by') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
-                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($rlog->approver_login_id ?? $rlog->fk_uh_login_id) }}</td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($rlog->approver_login_id ?? $rlog->fk_uh_login_id) }} ({{ getUserRoleName($rlog->approver_login_id ?? $rlog->fk_uh_login_id) }})</td>
                                                                                     <td style="width: 20%; text-align: left;"><b>{{ __('common.ca_com_by') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">{{ getUsername($caCompletedUser) ?? '-' }}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $rlog->approval_type_id == 7 ? __('common.rej_for_res') : __('common.app_res') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $rlog->approval_type_id == 7 ? __('common.rej_for_res') : __('hira.rev_res') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td colspan="4" style="text-align: left;">{{ $rlog->approval_type_id == 6 ? ($rlog->fk_approver_app_desc ?? $rlog->fk_uh_app_desc) : ($rlog->fk_approver_rej_desc ?? $rlog->fk_uh_rej_desc) }}</td>
                                                                                 </tr>
@@ -596,7 +596,7 @@
                                                         <div class="card p-3">
                                                         <label for=""
                                                             class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                            id="card-header-box">{{ __('hira.verifier_approval') }}</label>
+                                                            id="card-header-box">{{ __('hira.verifier_log_details') }}</label>
                                                             @php
                                                                 $lastReviewer = isset($reviewerLog) ? ($reviewerLog->where('approval_type_id', 6)->last() ?? $reviewerLog->last()) : null;
                                                             @endphp
@@ -610,25 +610,25 @@
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">
                                                                                         @if ($vlog->approval_type_id == 11)
-                                                                                            <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                                            <span class="badge bg-success">{{ __('hira.verified') }}</span>
                                                                                         @else
                                                                                             <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_date_time') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.ver_rej_DT') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($vlog->approver_report_dt ?? $vlog->fk_uh_datetime ?? $vlog->exec_report_dt) }}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_by') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.ver_rej_by') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
-                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($vlog->approver_login_id ?? $vlog->fk_uh_login_id) }}</td>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.col_reviewed_by') }}</b></td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($vlog->approver_login_id ?? $vlog->fk_uh_login_id) }} ({{ getUserRoleName($vlog->approver_login_id ?? $vlog->fk_uh_login_id) }})</td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.reviewed_by') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">{{ $lastReviewer ? getUsername($lastReviewer->approver_login_id ?? $lastReviewer->fk_uh_login_id) : '-' }}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $vlog->approval_type_id == 10 ? __('common.rej_for_res') : __('common.app_res') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ $vlog->approval_type_id == 10 ? __('common.rej_for_res') : __('hira.ver_res') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td colspan="4" style="text-align: left;">{{ $vlog->approval_type_id == 11 ? ($vlog->fk_approver_app_desc ?? $vlog->fk_uh_app_desc) : ($vlog->fk_approver_rej_desc ?? $vlog->fk_uh_rej_desc) }}</td>
                                                                                 </tr>
@@ -643,7 +643,7 @@
                                                         <div class="card p-3">
                                                         <label for=""
                                                             class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                            id="card-header-box">{{ __('hira.approver_approval') }}</label>
+                                                            id="card-header-box">{{ __('hira.approver_log_details') }}</label>
                                                             @php
                                                                 $lastVerifier = isset($verifierLog) ? ($verifierLog->where('approval_type_id', 11)->last() ?? $verifierLog->last()) : null;
                                                             @endphp
@@ -662,15 +662,15 @@
                                                                                             <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                                         @endif
                                                                                     </td>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_date_time') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_DT') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($alog->approver_report_dt ?? $alog->fk_uh_datetime ?? $alog->exec_report_dt) }}</td>
                                                                                 </tr>
                                                                                 <tr>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.label_approved_rejected_by') }}</b></td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_by') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
-                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($alog->approver_login_id ?? $alog->fk_uh_login_id) }}</td>
-                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.col_verifier_by') }}</b></td>
+                                                                                    <td style="width: 25%; text-align: left;">{{ getUsername($alog->approver_login_id ?? $alog->fk_uh_login_id) }} ({{ getUserRoleName($alog->approver_login_id ?? $alog->fk_uh_login_id) }})</td>
+                                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.verified_by') }}</b></td>
                                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                                     <td style="width: 25%; text-align: left;">{{ $lastVerifier ? getUsername($lastVerifier->approver_login_id ?? $lastVerifier->fk_uh_login_id) : '-' }}</td>
                                                                                 </tr>
@@ -867,9 +867,9 @@
                                                     @endif
                                                     @if ($canAtarReviewer || $canAtarVerifier || $canAtarApprover)
                                                         <div class="card p-3">
-                                                        <label for=""
-                                                            class="fw-bold p-2 btn-primary" style="font-size:18px;"
-                                                            id="card-header-box">{{ $canAtarReviewer ? __('hira.reviewer_approval') : ($canAtarVerifier ? __('hira.verifier_approval') : __('hira.approver_approval')) }}</label>
+                                                            <div class="container-bg p-9">
+                                                                <h5>{{ $canAtarReviewer ? __('hira.reviewer_approval') : ($canAtarVerifier ? __('hira.verifier_approval') : __('hira.approver_approval')) }}</h5>
+                                                            </div>
                                                             <div class="card-body">
                                                                 <div class="row">
                                                                     <div class="col-md-4">

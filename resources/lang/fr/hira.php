@@ -311,4 +311,18 @@ return [
     'select_assignee' => 'Sélectionner le responsable',
     'val_min_one_row' => 'Veuillez ajouter au moins une ligne',
     'atar_marked_irrelevant' => 'ATAR risque marqué comme non pertinent',
+    // Approval log labels (same as the other 3-level approval modules)
+    'reviewer_log_details' => 'Détails du journal du réviseur',
+    'verifier_log_details' => 'Détails du journal du vérificateur',
+    'approver_log_details' => 'Détails du journal de l\'approbateur',
+    'reviewed' => 'Révisé',
+    'verified' => 'Vérifié',
+    'rev_rej_DT' => 'Date et heure de révision / rejet',
+    'rev_rej_by' => 'Révisé / Rejeté par',
+    'rev_res' => 'Motif de révision',
+    'ver_rej_DT' => 'Date et heure de vérification / rejet',
+    'ver_rej_by' => 'Vérifié / Rejeté par',
+    'ver_res' => 'Motif de vérification',
+    'reviewed_by' => 'Révisé par',
+    'verified_by' => 'Vérifié par',
 ];
