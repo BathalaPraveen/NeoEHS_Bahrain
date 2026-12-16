@@ -1000,6 +1000,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/view/{document_auto_id}', [Document_Manage_Controller::class, 'view']);
                 Route::get('/pdf/{document_auto_id}', [Document_Manage_Controller::class, 'Pdf']);
                 Route::post('/add/saveApproveStatus', [Document_Manage_Controller::class, 'saveApproveStatus']);
+                Route::post('/reviewer_approve', [Document_Manage_Controller::class, 'saveReviewerApprove']);
+                Route::post('/verifier_approve', [Document_Manage_Controller::class, 'saveVerifierApprove']);
+                Route::post('/approver_approve', [Document_Manage_Controller::class, 'saveApproverApprove']);
             });
 
             /**
@@ -1459,9 +1462,13 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/schedule/export/excel', [Machinery_Schedule_Controller::class, 'ExportExcel']);
                 Route::post('/schedule/delete',  [Machinery_Schedule_Controller::class, 'delete']);
                 Route::get('/schedule/view/{id}', [Machinery_Schedule_Controller::class, 'view']);
+                Route::get('/schedule/pdf/{id}', [Machinery_Schedule_Controller::class, 'Pdf']);
                 Route::post('/schedule/report/submit', [Machinery_Schedule_Controller::class, 'Report']);
                 Route::post('/schedule/reportupdate', [Machinery_Schedule_Controller::class, 'ReportUpdate']);
                 Route::post('/schedule/approve', [Machinery_Schedule_Controller::class, 'Approve']);
+                Route::post('/schedule/reviewer_approve', [Machinery_Schedule_Controller::class, 'saveReviewerApprove']);
+                Route::post('/schedule/verifier_approve', [Machinery_Schedule_Controller::class, 'saveVerifierApprove']);
+                Route::post('/schedule/approver_approve', [Machinery_Schedule_Controller::class, 'saveApproverApprove']);
                 Route::get('/schedule/edit/{id}', [Machinery_Schedule_Controller::class, 'edit']);
                 Route::post('/schedule/update', [Machinery_Schedule_Controller::class, 'update']);
                 Route::get('/report', [Machinery_Schedule_Controller::class, 'reportlist']);

@@ -325,4 +325,10 @@ return [
     'ver_res' => 'सत्यापित कारण',
     'reviewed_by' => 'समीक्षा की गई द्वारा',
     'verified_by' => 'सत्यापित किया गया',
+    'drafted' => 'ड्राफ्ट',
+    'approver_approved' => 'अनुमोदक द्वारा स्वीकृत',
+    'waiting_for_verifier_approval' => 'सत्यापनकर्ता की स्वीकृति की प्रतीक्षा में',
+    'waiting_for_approver_approval' => 'अनुमोदक की स्वीकृति की प्रतीक्षा में',
+    'verifier_rejected' => 'सत्यापनकर्ता द्वारा अस्वीकृत',
+    'approver_rejected' => 'अनुमोदक द्वारा अस्वीकृत',
 ];

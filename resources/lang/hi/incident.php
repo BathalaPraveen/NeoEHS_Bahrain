@@ -619,6 +619,10 @@ return [
     'waiting_for_approval' => 'अनुमोदन की प्रतीक्षा',
     'overdue' => 'समय सीमा पार',
     'closed' => 'बंद',
+    'waiting_for_reviewer' => 'समीक्षक की प्रतीक्षा में',
+    'waiting_for_verifier' => 'सत्यापनकर्ता की प्रतीक्षा में',
+    'reviewer_approved' => 'समीक्षक द्वारा स्वीकृत',
+    'non_critical_incident' => 'गैर-गंभीर घटना',
 
 
     // Export PDF (Incident Reporting)

@@ -619,6 +619,10 @@ return [
     'waiting_for_approval' => 'அங்கீகாரத்திற்காக காத்திருக்கிறது',
     'overdue' => 'காலம் தாண்டியது',
     'closed' => 'மூடப்பட்டது',
+    'waiting_for_reviewer' => 'மதிப்பாய்வாளருக்காக காத்திருக்கிறது',
+    'waiting_for_verifier' => 'சரிபார்ப்பாளருக்காக காத்திருக்கிறது',
+    'reviewer_approved' => 'மதிப்பாய்வாளரால் அங்கீகரிக்கப்பட்டது',
+    'non_critical_incident' => 'அவசரமற்ற சம்பவம்',
 
 
     // Export PDF (Incident Reporting)

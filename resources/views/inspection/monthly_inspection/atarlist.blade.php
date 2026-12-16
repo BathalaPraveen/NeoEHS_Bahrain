@@ -666,8 +666,8 @@
                                         '&dashboard_loc=' + dashboard_loc +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_month=' + dashboard_month +
-                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id + 
-                                        '&dashboard_is_closed ='+ dashboard_is_closed + 
+                                        '&dashboard_insp_supervisor_risk_id=' + dashboard_insp_supervisor_risk_id +
+                                        '&dashboard_is_closed=' + dashboard_is_closed +
                                         '&dashboard_inspstatus=' + dashboard_inspstatus;
 
                                 }
@@ -695,6 +695,9 @@
                 $('#start_date').val('');
                 $('#end_date').val('');
                 $('#dashboard_status').val('');
+                $('#dashboard_is_closed').val('');
+                $('#dashboard_insp_supervisor_risk_id').val('');
+                $('#dashboard_month').val('');
                 setTimeout(function() {
                     table.draw();
                 }, 150);

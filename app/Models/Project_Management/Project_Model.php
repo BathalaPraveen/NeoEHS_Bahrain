@@ -669,16 +669,19 @@ class Project_Model extends Model
         // ✅ OTHERWISE RETURN STATUS ARRAY
         return [
             [
-                'status' => 'Scheduled',
-                'count'  => $scheduled
+                'status'      => 'Scheduled',
+                'status_code' => 1,
+                'count'       => $scheduled
             ],
             [
-                'status' => 'In Progress',
-                'count'  => $inProgress
+                'status'      => 'In Progress',
+                'status_code' => 2,
+                'count'       => $inProgress
             ],
             [
-                'status' => 'Completed',
-                'count'  => $completed
+                'status'      => 'Completed',
+                'status_code' => 3,
+                'count'       => $completed
             ]
         ];
     }

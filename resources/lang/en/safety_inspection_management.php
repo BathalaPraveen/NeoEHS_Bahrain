@@ -523,4 +523,5 @@ return [
     'ver_rej_by' => 'Verified / Rejected By',
     'ver_res' => 'Verified Reason',
     'verified_by' => 'Verified By',
+    'month' => 'Month',
 ];

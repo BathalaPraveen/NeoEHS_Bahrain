@@ -765,6 +765,22 @@
                         'Approver Rejected': "{{ __('audit.approver_rejected') }}",
                         'Audit Report Completed': "{{ __('audit.audit_report_completed') }}"
                     };
+                    const reportColorMap = {
+                        1: '#f39c12',  // Waiting For Audit Plan Approval
+                        2: '#e74c3c',  // Audit Plan Rejected
+                        3: '#f1c40f',  // Auditor Approval/Request Reschedule
+                        4: '#3498db',  // Waiting For Reschedule
+                        5: '#9b59b6',  // Waiting For Reschedule Approval
+                        6: '#e67e22',  // Waiting For Audit Report
+                        7: '#16a085',  // Audit Report Drafted
+                        13: '#00bcd4', // Waiting For Reviewer Approval
+                        14: '#d35400', // Reviewer Rejected
+                        8: '#17a2b8',  // Waiting For Verifier Approval
+                        10: '#ec7063', // Verifier Rejected
+                        9: '#536bf5',  // Waiting For Approver Approval
+                        12: '#a93226', // Approver Rejected
+                        11: '#27ae60'  // Audit Report Completed
+                    };
                     let labels = data.map(v => reportStatusLabels[v.status] || v.status);
                     let values = data.map(v => Number(v.count));
                     // ✅ IMPORTANT: Check total count
@@ -776,6 +792,7 @@
                         return;
                     }
                     let statusIds = data.map(v => v.status_id);
+                    let reportColors = statusIds.map(id => reportColorMap[id] || '#6c757d');
                     auditreportstatuschart = new ApexCharts(
                         document.querySelector("#auditreportstatus"), {
                             chart: {
@@ -803,8 +820,8 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        let audit_status = statusIds[config.dataPointIndex] ?? '';
-                                        if (!audit_status) return;
+                                        let audit_status = statusIds[config.dataPointIndex];
+                                        if (audit_status === '' || audit_status === undefined) return;
                                         let params = new URLSearchParams({
                                             audit_plan_app_status: audit_status,
                                             company: company_id,
@@ -826,20 +843,7 @@
                                 position: 'bottom',
                                 fontSize: '13px'
                             },
-                            colors: [
-                                '#f39c12',
-                                '#e74c3c',
-                                '#f1c40f',
-                                '#3498db',
-                                '#9b59b6',
-                                '#e67e22',
-                                '#16a085',
-                                '#2ecc71',
-                                '#1abc9c',
-                                '#c0392b',
-                                '#27ae60',
-                                '#8e44ad'
-                            ],
+                            colors: reportColors,
                             tooltip: {
                                 y: {
                                     formatter: val => `${val} {{ __('audit.audit_reports') }}`

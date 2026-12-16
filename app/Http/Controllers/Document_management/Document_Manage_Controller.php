@@ -23,9 +23,14 @@ use Illuminate\Support\Str;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Document_management\StatusMain;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\Document_Management\ManageDocumentEmail;
 use App\Mail\Document_Management\ManagedocApprovemail;
+use App\Mail\Document_Management\ManageDocumentReviewerEmail;
+use App\Mail\Document_Management\ManageDocumentVerifierEmail;
+use App\Mail\Document_Management\ManageDocumentApproverEmail;
+use App\Mail\Document_Management\ManageDocumentRejectEmail;
 use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
@@ -77,20 +82,21 @@ class Document_Manage_Controller extends Controller
                             return $row->status_text;
                         })
                         ->addColumn('action', function ($row) {
-                            $user = Auth::user();
-                            $user_id = Auth::id();
-                            $empId = $user->id;
-                            $role = $user->role;
+                            $userRoleIds = getUserRoleId(Auth::id());
+                            $permission = DOCPERM;
+                            $isSupOrAd = !empty(array_intersect($userRoleIds, array_merge($permission['view_supadmin'] ?? [], $permission['view_ad'] ?? [])));
+                            $isCreator = ((int) $row->document_reporter_id === (int) Auth::id());
+                            $status = (int) $row->document_appr_status;
                             $btn = '';
-                            if (CheckUserPermission('view') && $row->document_appr_status !=3) {
+                            if (CheckUserPermission('view')) {
                                 $btn .= ' <a href="' . admin_url('manage_document/view/' . encryptId($row->document_auto_id)) . '" class="" title="' . __('common.view') . '">
                                 <i class="fa-solid fa-eye"></i>
                                 </a>';
                             }
-                            if (CheckUserPermission('edit') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN) && $row->document_appr_status !=2 && $row->document_appr_status !=1) {
-                                $btn .= '<a href="' . admin_url('manage_document/edit/' . encryptId($row->document_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i> ';
+                            if (CheckUserPermission('edit') && ($isSupOrAd || $isCreator) && in_array($status, [DOC_STATUS['DRAFT'], DOC_STATUS['REVIEWER_REJECTED']], true)) {
+                                $btn .= '<a href="' . admin_url('manage_document/edit/' . encryptId($row->document_auto_id)) . '" class=" " title="' . __('common.edit') . '"><i class="fa-solid fa-pen-to-square text-info"></i></a> ';
                             }
-                            if (CheckUserPermission('delete') && ($role == ROLE_SUPERADMIN || $role == ROLE_ADMIN)){
+                            if (CheckUserPermission('delete') && $isSupOrAd) {
                                 $btn .= '<a href="javascript:void(0);" class="recordDelete1" data-id="' . encryptId($row->document_auto_id) . '" data-login_id="' . encryptId($row->login_id) . '" title="' . __('common.delete') . '">
                                         <i class="fa-solid fa-trash text-danger"></i>
                                      </a>';
@@ -109,36 +115,32 @@ class Document_Manage_Controller extends Controller
                         ->make(true);
                     return $datatables;
                 } catch (Exception $ex) {
-                    dd($ex);
+                    report($ex);
                     return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
                 }
             }
         }
         $companyList  = $this->company->select('id', 'company_name')->where('status', '1')->get();
         $unitList  = $this->unit->select('id', 'unit_name')->where('status', '1')->get();
+        $document_type  = $this->document_type->select('doc_document_id', 'doc_document_type')->where('doc_document_status', '1')->get();
         $DocumentStatus  = $this->StatusMain
             ->select('status_id', 'status_text')
             ->where('status', '1')
+            ->orderBy('status_id')
             ->get()
             ->map(function ($item) {
                 $item->status_text = strip_tags($item->status_text);
                 return $item;
             });
-        $document_type  = $this->document_type->select('doc_document_id', 'doc_document_type')->where('doc_document_status', '1')->get();
-        $DocumentStatus  = $this->StatusMain
-        ->select('status_id', 'status_text')
-        ->where('status', '1')
-        ->get()
-        ->map(function ($item) {
-            $item->status_text = strip_tags($item->status_text);
-            return $item;
-        });
         $data = array(
             'companyList' => $companyList,
             'unitList' => $unitList,
             'DocumentStatus' => $DocumentStatus,
             'StatusMain' => $DocumentStatus,
             'document_type' => $document_type,
+            'reviewerEmployees' => $this->stageEmployees('reviewer'),
+            'verifierEmployees' => $this->stageEmployees('verifier'),
+            'approverEmployees' => $this->stageEmployees('approver'),
             'company' => $request->get('company'),
             'location' => $request->get('location'),
             'unit' => $request->get('unit'),
@@ -225,47 +227,26 @@ class Document_Manage_Controller extends Controller
                     }
                 }
                 $document_type = $this->document_type->find($id->document_doc_type);
-                if ($request->action_type != 0) {
-                    $details = [
-                        'document_id' => $id->document_id,
-                        'document_reporter_id' => $id->document_reporter_id,
-                        'document_reporter_desg_id' => $id->document_reporter_desg_id,
-                        'document_report_datetime' => $id->document_report_datetime,
-                        'document_plant_id' => $id->document_plant_id,
-                        'document_comp_id' => $id->document_comp_id,
-                        'document_spec_loc_id' => $id->document_spec_loc_id,
-                        'document_dept_id' => $id->document_dept_id,
-                        'document_doc_type' => $document_type->doc_document_type,
-                        'created_at' => $document_type->created_at,
-                    ];
-                    $approver = getMulEmpIds($Permission['approve']);
-                    $assignedUser = is_array($approver) ? implode(',', $approver) : $approver;
-                    $officer_email = getUseremail( $approver);
-                    Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
-                    // Notification
-                    $notfid = $id['document_auto_id'];
-                    $message = __('document.new_document_created');
-                    $img = asset('assets/images/notifcation.png');
-                    $notificationData = array(
-                        'notification_type' => 1,
-                        'module_type' => 4,
-                        'notification_message' => $message,
-                        'mobile_notification' => json_encode(value: array(
-                            'title' => $message,
-                            'message' => getUsername($details['document_reporter_id']) . __('document.has_created_new_document') . displaydateformat($details['created_at']) . __('document.and_reported_date_time') . Displaydatetimeformat($details['document_report_datetime']),
-                            'icon' => $img,
-                            'module' => 1,
-                            'style' => 'font-size: 1rem;'
-                        )),
-                        'web_link' => admin_url('manage_document/view/' . encryptId($notfid)),
-                        'assigned_user' => $assignedUser,
-                        'created_by' => Auth::id(),
+                if ((int) $request->action_type !== DOC_STATUS['DRAFT']) {
+                    $documentRecord = $this->manage_document->find($id->document_auto_id);
+                    $details = $this->buildStageMailDetails($documentRecord, 'reviewer', '', $document_type);
+                    $webLink = admin_url('manage_document/view/' . encryptId($id->document_auto_id));
+                    $body = getUsername($id->document_reporter_id)
+                        . __('document.has_created_new_document')
+                        . displaydateformat($document_type->created_at ?? $id->created_at ?? now())
+                        . __('document.and_reported_date_time')
+                        . Displaydatetimeformat($id->document_report_datetime);
+                    $this->sendDocumentNotification(
+                        $this->stageRecipients('reviewer'),
+                        new ManageDocumentReviewerEmail($details),
+                        __('document.notif_waiting_reviewer_approval'),
+                        $body,
+                        $webLink
                     );
-                    notificationSave($notificationData);
                 }
                 Session::flash('success', __('common.created_success_msg'));
             } catch (Exception $ex) {
-                dd($ex);
+                report($ex);
                 Session::flash('error', __('common.something_went_wrong'));
             }
             return redirect(admin_url('manage_document/list'));
@@ -348,49 +329,27 @@ class Document_Manage_Controller extends Controller
                 }
             }
             $observationdata = $this->manage_document->find($id);
-            $document_type = $this->document_type->find($observationdata->document_doc_type);
-            if ($request->action_type != 0) {
-                $details = [
-                    'document_id' => $observationdata->document_id,
-                    'document_reporter_id' => $observationdata->document_reporter_id,
-                    'document_reporter_desg_id' => $observationdata->document_reporter_desg_id,
-                    'document_report_datetime' => $observationdata->document_report_datetime,
-                    'document_plant_id' => $observationdata->document_plant_id,
-                    'document_spec_loc_id' => $observationdata->document_spec_loc_id,
-                    'document_dept_id' => $observationdata->document_dept_id,
-                    'document_doc_type' => $document_type->doc_document_type,
-                    'updated_at' => $observationdata->updated_at,
-                ];
-                $approver = getMulEmpIds($Permission['approve']);
-                $assignedUser = is_array($approver) ? implode(',', $approver) : $approver;
-                $officer_email = getUseremail( $approver);
-                // dd($officer_email);
-                Mail::to($officer_email)->queue(new ManageDocumentEmail($details));
-                $notfid = $id;
-                $message = __('document.document_has_been_updated');
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = array(
-                    'notification_type' => 1,
-                    'module_type' => 4,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode(value: array(
-                        'title' => $message,
-                        'message' => getUsername($details['document_reporter_id']) . __('document.has_created_new_document') . displaydateformat($details['updated_at']) . __('document.and_reported_date_time') . Displaydatetimeformat($details['document_report_datetime']),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    )),
-                    'web_link' => admin_url('manage_document/view/' . encryptId($notfid)),
-                    'assigned_user' =>  $assignedUser,
-                    'created_by' => Auth::id(),
+            $document_type = $observationdata ? $this->document_type->find($observationdata->document_doc_type) : null;
+            if ((int) $request->action_type !== DOC_STATUS['DRAFT'] && $observationdata) {
+                $details = $this->buildStageMailDetails($observationdata, 'reviewer', '', $document_type);
+                $webLink = admin_url('manage_document/view/' . encryptId($id));
+                $body = getUsername($observationdata->document_reporter_id)
+                    . __('document.has_created_new_document')
+                    . displaydateformat($observationdata->updated_at ?? now())
+                    . __('document.and_reported_date_time')
+                    . Displaydatetimeformat($observationdata->document_report_datetime);
+                $this->sendDocumentNotification(
+                    $this->stageRecipients('reviewer'),
+                    new ManageDocumentReviewerEmail($details),
+                    __('document.notif_waiting_reviewer_approval'),
+                    $body,
+                    $webLink
                 );
-                notificationSave($notificationData);
             }
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('manage_document/list'));
         } catch (Exception $ex) {
             report($ex);
-            dd($ex);
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('manage_document/list'));
         }
@@ -400,21 +359,31 @@ class Document_Manage_Controller extends Controller
         try {
             $doc_auto_id = decryptId($request->document_auto_id);
             $documentData = $this->manage_document->find($doc_auto_id);
+            if (!$documentData) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect(admin_url('manage_document/list'));
+            }
             $document_type = $this->document_type->find($documentData->document_doc_type);
             $approvels = $this->manage_document_app->Documentapproval_data($doc_auto_id);
+            [$reviewerLogs, $verifierLogs, $approverLogs] = $this->splitStageLogs($approvels);
             $image = $this->Doc_images->view($doc_auto_id);
             $actionimage = $this->Doc_images->actionimg($doc_auto_id);
             $data = array(
                 'documentData' => $documentData,
                 'approvels' => $approvels,
+                'reviewerLogs' => $reviewerLogs,
+                'verifierLogs' => $verifierLogs,
+                'approverLogs' => $approverLogs,
+                'stageAccess' => $this->stageAccess($documentData->document_appr_status),
                 'document_type' => $document_type,
                 'image' => $image,
                 'actionimage' => $actionimage,
             );
             return view('document_management.manage_document.view', $data);
         } catch (Exception $error) {
-            dd($error);
-            report($error->getMessage());
+            report($error);
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect(admin_url('manage_document/list'));
         }
     }
     public function Delete(Request $request)
@@ -434,28 +403,27 @@ class Document_Manage_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.no_data_found'));
             }
-            $header = [
-                __("common.sno"),
-                __('document.manage_document_id'),
-                __('document.document_type'),
-                __('document.document_name'),
-                __('document.reporter_name'),
-                __('common.reported_date_time'),
-                __('document.document_status'),
-                __("common.created_date"),
-            ];
+            $header = $this->exportHeaders();
+            $exportData = [];
             $i = 1;
             foreach ($allData as $data) {
-                $export = [];
-                $export[] =  $i;
-                $export[] =  $data->document_id;
-                $export[] =  $data->doc_document_type;
-                $export[] =  $data->document_doc_name;
-                $export[] =  $data->emp_name;
-                $export[] =  Displaydatetimeformat($data->document_report_datetime);
-                $export[] =  strip_tags(getDocStatus($data->document_appr_status));
-                $export[] =  Displaydateformat($data->created_at);
-                 if (app()->getLocale() == 'ar') {
+                $export = [
+                    $i,
+                    $data->document_id,
+                    $data->doc_document_type,
+                    $data->document_doc_name,
+                    $data->emp_name,
+                    Displaydatetimeformat($data->document_report_datetime),
+                    $data->reviewed_by,
+                    $data->review_datetime,
+                    $data->verified_by,
+                    $data->verifier_datetime,
+                    $data->approved_by,
+                    $data->approve_datetime,
+                    strip_tags(getDocStatus($data->document_appr_status)),
+                    Displaydateformat($data->created_at),
+                ];
+                if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
                 }
                 $exportData[] = $export;
@@ -477,16 +445,7 @@ class Document_Manage_Controller extends Controller
             if ($allData->isEmpty()) {
                 return redirect()->back()->with('error', __('common.no_data_found'));
             }
-            $header = [
-                __("common.sno"),
-                __('document.manage_document_id'),
-                __('document.document_type'),
-                __('document.document_name'),
-                __('document.reporter_name'),
-                __('common.reported_date_time'),
-                __('document.document_status'),
-                __("common.created_date"),
-            ];
+            $header = $this->exportHeaders();
             $data = array(
                 'header' => $header,
                 'content' => $allData,
@@ -510,100 +469,59 @@ class Document_Manage_Controller extends Controller
             report($ex);
         }
     }
+    public function saveReviewerApprove(Request $request)
+    {
+        return $this->handleStageApproval($request, 'reviewer');
+    }
+
+    public function saveVerifierApprove(Request $request)
+    {
+        return $this->handleStageApproval($request, 'verifier');
+    }
+
+    public function saveApproverApprove(Request $request)
+    {
+        return $this->handleStageApproval($request, 'approver');
+    }
+
     public function saveApproveStatus(Request $request)
     {
-        $Permission = DOCPERM;
-        $id = $request->document_auto_id;
-        try {
-            $rules = [
-                'doc_appr_desc' => 'required',
-                'document_appr_status' => 'required',
-            ];
-            $messages = [
-                'doc_appr_desc.required' => __('administration.description_req'),
-                'document_appr_status.required' => __('common.status_req'),
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            try {
-                $Approvaldata=$this->manage_document_app->ManageDocumentapproval($id);
-                $data = $this->manage_document->ManageDocumentstatus($id);
-                $docdata = $this->manage_document->find($id);
-                $details = [
-                    'document_id' => $docdata->document_id,
-                    'document_reporter_id' => $docdata->document_reporter_id,
-                    'document_reporter_desg_id' => $docdata->document_reporter_desg_id,
-                    'document_report_datetime' => $docdata->document_report_datetime,
-                    'document_comp_id' => $docdata->document_comp_id,
-                    'document_plant_id' => $docdata->document_plant_id,
-                    'document_spec_loc_id' => $docdata->document_spec_loc_id,
-                    'document_dept_id' => $docdata->document_dept_id,
-                    'document_appr_status' => $docdata->document_appr_status,
-                    'approver_log_id' => $Approvaldata->approver_log_id,
-                    'doc_appr_desc' => $Approvaldata->doc_appr_desc,
-                    'approval_type_id' => $Approvaldata->approval_type_id,
-                ];
-                // $planthead = getMulEmpIds($Permission['plant_head']);
-                // $assignedPlanthead = array_unique(
-                //     array_merge($planthead)
-                // );
-                // Notification
-                $notfid = $id;
-                if ($details['document_appr_status'] == 2) {
-                       $assignedUsers = array($details['document_reporter_id']);
-                    $message = __('document.document_approved_closed');
-                       $webLink = admin_url('manage_document/view/' . encryptId($notfid));
-                } else {
-                     $assignedUsers = array($details['document_reporter_id']);
-                    $message = __('document.document_rejected');
-                      $webLink = admin_url('manage_document/edit/' . encryptId($notfid));
+        $doc = $this->manage_document->find($request->document_auto_id);
+        $stage = 'approver';
+        if ($doc) {
+            foreach (DOC_FLOW as $key => $cfg) {
+                if (in_array((int) $doc->document_appr_status, $cfg['statuses'], true)) {
+                    $stage = $key;
+                    break;
                 }
-                $officer_email = getUseremail($assignedUsers);
-                Mail::to($officer_email)->queue(new ManagedocApprovemail($details));
-                $img = asset('assets/images/notifcation.png');
-                $notificationMessage = $message;
-                $notificationData = [
-                    'notification_type' => 1,
-                    'module_type' => 4,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode([
-                        'title' => $message,
-                        'message' => $notificationMessage,
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;',
-                    ]),
-                    'web_link' => $webLink,
-                    'assigned_user' =>implode(',',$assignedUsers),
-                    'updated_by' => Auth::id(),
-                ];
-                notificationSave($notificationData);
-                Session::flash('success', __('common.updated_success_msg'));
-            } catch (Exception $ex) {
-                dd($ex);
-                Session::flash('error', __('common.something_went_wrong'));
             }
-            return redirect(admin_url('manage_document/list'));
-        } catch (Exception $ex) {
-            dd($ex);
-            Session::flash('error', __('common.something_went_wrong'));
-            return redirect(admin_url('manage_document/list'));
         }
+        if ($request->has('document_appr_status') && !$request->has('approve')) {
+            $request->merge(['approve' => $request->document_appr_status]);
+        }
+        return $this->handleStageApproval($request, $stage);
     }
+
     public function Pdf(Request $request)
     {
         try {
             $doc_auto_id = decryptId($request->document_auto_id);
             $documentData = $this->manage_document->find($doc_auto_id);
+            if (!$documentData) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect(admin_url('manage_document/list'));
+            }
             $document_type = $this->document_type->find($documentData->document_doc_type);
             $approvels = $this->manage_document_app->Documentapproval_data($doc_auto_id);
+            [$reviewerLogs, $verifierLogs, $approverLogs] = $this->splitStageLogs($approvels);
             $image = $this->Doc_images->view($doc_auto_id);
             $actionimage = $this->Doc_images->actionimg($doc_auto_id);
             $data = array(
                 'documentData' => $documentData,
                 'approvels' => $approvels,
+                'reviewerLogs' => $reviewerLogs,
+                'verifierLogs' => $verifierLogs,
+                'approverLogs' => $approverLogs,
                 'document_type' => $document_type,
                 'image' => $image,
                 'actionimage' => $actionimage,
@@ -615,7 +533,7 @@ class Document_Manage_Controller extends Controller
             $mpdf->setAutoTopMargin = 'stretch';
             $view = view('document_management.manage_document.docmanage_pdf', $data);
             $html = $view->render();
-             if (app()->getLocale() != 'ar') {
+            if (app()->getLocale() != 'ar') {
                 $mpdf->autoScriptToLang = true;
                 $mpdf->autoLangToFont = true;
             }
@@ -624,7 +542,248 @@ class Document_Manage_Controller extends Controller
             $mpdf->Output($filename, 'D');
         } catch (Exception $ex) {
             report($ex);
-            dd($ex);
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect(admin_url('manage_document/list'));
         }
+    }
+
+    /**
+     * Shared export columns for Excel and PDF list exports.
+     */
+    private function exportHeaders()
+    {
+        return [
+            __("common.sno"),
+            __('document.manage_document_id'),
+            __('document.document_type'),
+            __('document.document_name'),
+            __('document.reporter_name'),
+            __('common.reported_date_time'),
+            __('common.reviewer'),
+            __('document.reviewed_date_time'),
+            __('common.verifier'),
+            __('document.verified_date_time'),
+            __('common.approver'),
+            __('document.approved_date_time'),
+            __('document.document_status'),
+            __("common.created_date"),
+        ];
+    }
+
+    /**
+     * Splits chronological approval logs into Reviewer, Verifier, and Approver stage buckets.
+     */
+    private function splitStageLogs($logs)
+    {
+        $type = DOC_LOG_TYPE;
+        $groups = [
+            [$type['REVIEWER_APPROVED'], $type['REVIEWER_REJECTED']],
+            [$type['VERIFIER_APPROVED'], $type['VERIFIER_REJECTED']],
+            [$type['APPROVER_APPROVED'], $type['APPROVER_REJECTED']],
+        ];
+        return array_map(function ($types) use ($logs) {
+            return $logs->filter(fn ($log) => in_array((int) $log->approval_type_id, $types, true))->values();
+        }, $groups);
+    }
+
+    /**
+     * Stage => whether the logged in user can act on the document right now.
+     */
+    private function stageAccess($status)
+    {
+        $access = [];
+        foreach (array_keys(DOC_FLOW) as $stage) {
+            $access[$stage] = Document_Manage_Model::canActOnStage($stage, $status);
+        }
+        return $access;
+    }
+
+    /**
+     * Active employees holding a stage role in DOCPERM for the list filter dropdowns.
+     */
+    private function stageEmployees($stage)
+    {
+        $roles = (array) (DOCPERM[DOC_STAGE[$stage]['role']] ?? []);
+        return $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get()
+            ->filter(function ($emp) use ($roles) {
+                return !empty(array_intersect(array_map('trim', explode(',', (string) $emp->user_role)), $roles));
+            })->values();
+    }
+
+    /**
+     * Active employee user IDs holding a stage role in DOCPERM.
+     */
+    private function stageRecipients($stage)
+    {
+        return getMulEmpIds((array) (DOCPERM[DOC_STAGE[$stage]['role']] ?? []));
+    }
+
+    /**
+     * Queues stage/decision email and saves web/mobile notifications.
+     */
+    private function sendDocumentNotification(array $userIds, $mailable, $message, $body, $webLink)
+    {
+        $userIds = array_values(array_unique(array_filter(array_map('intval', $userIds))));
+        if (empty($userIds)) {
+            return;
+        }
+        $emails = array_values(array_unique(array_filter(getMultiUseremail($userIds))));
+        if (!empty($emails) && $mailable) {
+            Mail::to($emails)->queue($mailable);
+        }
+        notificationSave([
+            'notification_type' => 1,
+            'module_type' => 4,
+            'notification_message' => $message,
+            'mobile_notification' => json_encode([
+                'title' => $message,
+                'message' => $body,
+                'icon' => asset('assets/images/notifcation.png'),
+                'module' => 1,
+                'style' => 'font-size: 1rem;',
+            ]),
+            'web_link' => $webLink,
+            'assigned_user' => implode(',', $userIds),
+            'created_by' => Auth::id(),
+        ]);
+    }
+
+    /**
+     * Builds consistent payload details for all Document email templates.
+     */
+    private function buildStageMailDetails($docdata, $stage, $remarks = '', $documentType = null)
+    {
+        $documentType = $documentType ?: $this->document_type->find($docdata->document_doc_type);
+        return [
+            'document_id' => $docdata->document_id ?? '',
+            'document_name' => $docdata->document_doc_name ?? '-',
+            'document_reporter_id' => $docdata->document_reporter_id ?? null,
+            'document_reporter_desg_id' => $docdata->document_reporter_desg_id ?? null,
+            'document_report_datetime' => $docdata->document_report_datetime ?? null,
+            'document_comp_id' => $docdata->document_comp_id ?? null,
+            'document_plant_id' => $docdata->document_plant_id ?? null,
+            'document_spec_loc_id' => $docdata->document_spec_loc_id ?? null,
+            'document_dept_id' => $docdata->document_dept_id ?? null,
+            'document_doc_type' => $documentType->doc_document_type ?? '-',
+            'document_type_name' => $documentType->doc_document_type ?? '-',
+            'document_appr_status' => $docdata->document_appr_status ?? DOC_STATUS['WAITING_REVIEWER'],
+            'status_label' => strip_tags(getDocStatus($docdata->document_appr_status ?? null)),
+            'stage_label' => __('common.' . $stage),
+            'action_by' => Auth::id(),
+            'approver_log_id' => Auth::id(),
+            'action_datetime' => now(),
+            'remarks' => $remarks,
+            'doc_appr_desc' => $remarks,
+            'created_at' => $documentType->created_at ?? ($docdata->created_at ?? now()),
+            'updated_at' => $docdata->updated_at ?? now(),
+        ];
+    }
+
+    /**
+     * Unified 3-level stage approval & one-stage rollback handler.
+     */
+    private function handleStageApproval(Request $request, $stage)
+    {
+        $redirect = admin_url('manage_document/list');
+        try {
+            $id = $request->document_auto_id;
+            $docdata = $this->manage_document->find($id);
+            if (!$docdata) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect($redirect);
+            }
+            if (!Document_Manage_Model::canActOnStage($stage, $docdata->document_appr_status)) {
+                Session::flash('error', __('master.unauthorized'));
+                return redirect($redirect);
+            }
+
+            $remarksField = $request->has('doc_' . $stage . '_res') ? ('doc_' . $stage . '_res') : 'doc_appr_desc';
+            $actionValue = strtolower((string) $request->approve);
+            if ($actionValue === '' && strtolower((string) $request->reject) === DOC_ACTION['REJECT']) {
+                $actionValue = DOC_ACTION['REJECT'];
+            }
+            $request->merge(['approve' => $actionValue]);
+
+            $validator = Validator::make(
+                $request->all(),
+                [
+                    'approve' => 'required|in:' . DOC_ACTION['APPROVE'] . ',' . DOC_ACTION['REJECT'],
+                    $remarksField => 'required|string|min:3|max:255',
+                ],
+                [
+                    'approve.required' => __('common.status_req'),
+                    $remarksField . '.required' => __('administration.description_req'),
+                ]
+            );
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+
+            $isApproved = ($actionValue === DOC_ACTION['APPROVE']);
+            $remarks = $request->input($remarksField);
+            $logTypeId = DOC_FLOW[$stage][$isApproved ? 'approve_log' : 'reject_log'];
+
+            DB::transaction(function () use ($id, $stage, $logTypeId, $remarks, $isApproved) {
+                $this->manage_document_app->addStageLog($id, $logTypeId, $remarks);
+                $this->manage_document->applyApprovalAction($id, $stage, $isApproved, $remarks);
+            });
+
+            $this->notifyStageDecision($this->manage_document->find($id), $stage, $isApproved, $remarks, $logTypeId);
+            Session::flash('success', __('common.updated_success_msg'));
+        } catch (Exception $ex) {
+            report($ex);
+            Session::flash('error', __('common.something_went_wrong'));
+        }
+        return redirect($redirect);
+    }
+
+    /**
+     * Dispatches next-stage approval email, final approved email, or rollback rejection email.
+     */
+    private function notifyStageDecision($docdata, $stage, $isApproved, $remarks, $logTypeId)
+    {
+        $next = DOC_STAGE[$stage]['next'];
+        $prev = DOC_STAGE[$stage]['prev'];
+        $details = $this->buildStageMailDetails($docdata, $stage, $remarks);
+        $details['approval_type_id'] = $logTypeId;
+        $viewLink = admin_url('manage_document/view/' . encryptId($docdata->document_auto_id));
+        $editLink = admin_url('manage_document/edit/' . encryptId($docdata->document_auto_id));
+        $statusText = strip_tags(getDocStatus($docdata->document_appr_status));
+        $body = ($docdata->document_id ?? '') . ' - ' . $statusText . ' (' . getUsername(Auth::id()) . ')';
+
+        if ($isApproved && $next) {
+            $mailable = $next === 'verifier'
+                ? new ManageDocumentVerifierEmail($details)
+                : new ManageDocumentApproverEmail($details);
+            $this->sendDocumentNotification(
+                $this->stageRecipients($next),
+                $mailable,
+                __('document.notif_waiting_' . $next . '_approval'),
+                $body,
+                $viewLink
+            );
+            return;
+        }
+
+        if ($isApproved) {
+            $this->sendDocumentNotification(
+                [$docdata->document_reporter_id],
+                new ManagedocApprovemail($details),
+                __('document.document_approved_closed'),
+                $body,
+                $viewLink
+            );
+            return;
+        }
+
+        $recipients = $prev ? $this->stageRecipients($prev) : [$docdata->document_reporter_id];
+        $targetLink = $prev ? $viewLink : $editLink;
+        $this->sendDocumentNotification(
+            $recipients,
+            new ManageDocumentRejectEmail($details),
+            __('document.notif_' . $stage . '_rejected'),
+            $body,
+            $targetLink
+        );
     }
 }

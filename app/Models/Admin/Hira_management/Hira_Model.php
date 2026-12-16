@@ -862,32 +862,34 @@ class Hira_Model extends Model
             ->pluck('total', 'hirarc_flow_status')
             ->toArray();
 
-        return [
-            [
-                'status' => 'Waiting to perform HIRA',
-                'count'  => $results[1] ?? 0
-            ],
-            [
-                'status' => 'Waiting for Reviewer Approval',
-                'count'  => $results[2] ?? 0
-            ],
-            [
-                'status' => 'Reviewer Approved',
-                'count'  => $results[3] ?? 0
-            ],
-            [
-                'status' => 'HIRA Completed',
-                'count'  => $results[4] ?? 0
-            ],
-            [
-                'status' => 'Reviewer Rejected',
-                'count'  => $results[-3] ?? 0
-            ],
-            [
-                'status' => 'HIRA Rejected',
-                'count'  => $results[-4] ?? 0
-            ],
+        $statusList = [
+            0   => __('hira.drafted'),
+            1   => __('hira.waiting_to_perform_hira'),
+            2   => __('hira.waiting_for_reviewer_approval'),
+            6   => __('hira.waiting_for_verifier_approval'),
+            11  => __('hira.waiting_for_approver_approval'),
+            3   => __('hira.approver_approved'),
+            4   => __('hira.hira_completed'),
+            7   => __('hira.reviewer_rejected'),
+            10  => __('hira.verifier_rejected'),
+            12  => __('hira.approver_rejected'),
+            -3  => __('hira.reviewer_rejected'),
+            -4  => __('hira.hira_rejected'),
         ];
+
+        $data = [];
+        foreach ($statusList as $code => $label) {
+            $count = (int) ($results[$code] ?? 0);
+            if ($count > 0) {
+                $data[] = [
+                    'status'      => $label,
+                    'status_code' => $code,
+                    'count'       => $count,
+                ];
+            }
+        }
+
+        return $data;
     }
 
     protected static function booted()

@@ -325,4 +325,10 @@ return [
     'ver_res' => 'سبب التحقق',
     'reviewed_by' => 'تمت المراجعة بواسطة',
     'verified_by' => 'تم التحقق بواسطة',
+    'drafted' => 'مسودة',
+    'approver_approved' => 'وافق المعتمد',
+    'waiting_for_verifier_approval' => 'بانتظار موافقة المدقق',
+    'waiting_for_approver_approval' => 'بانتظار موافقة المعتمد',
+    'verifier_rejected' => 'مرفوض من المدقق',
+    'approver_rejected' => 'مرفوض من المعتمد',
 ];

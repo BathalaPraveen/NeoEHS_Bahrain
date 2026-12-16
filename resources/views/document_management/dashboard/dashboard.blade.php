@@ -356,15 +356,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Document_Monthwise",
-                                            headerCategory: "Month",
-                                            headerValue: "Document"
+                                            filename: "{{ __('document.filename_document_monthwise') }}",
+                                            headerCategory: "{{ __('document.month') }}",
+                                            headerValue: "{{ __('document.document') }}"
                                         },
                                         svg: {
-                                            filename: "Document_Monthwise"
+                                            filename: "{{ __('document.filename_document_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "Document_Monthwise"
+                                            filename: "{{ __('document.filename_document_monthwise') }}"
                                         }
                                     }
                                 },
@@ -417,7 +417,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Document"
+                                    formatter: val => val + " {{ __('document.document') }}"
                                 }
                             }
                         }
@@ -427,7 +427,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#docbarchat').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -485,15 +485,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Document_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            filename: "{{ __('document.filename_document_status') }}",
+                                            headerCategory: "{{ __('common.status') }}",
+                                            headerValue: "{{ __('common.count') }}"
                                         },
                                         svg: {
-                                            filename: "Document_Status"
+                                            filename: "{{ __('document.filename_document_status') }}"
                                         },
                                         png: {
-                                            filename: "Document_Status"
+                                            filename: "{{ __('document.filename_document_status') }}"
                                         }
                                     }
                                 },
@@ -523,14 +523,18 @@
                                 fontSize: '13px'
                             },
                             colors: [
-                                '#f39c12', // Drafted
-                                '#3498db', // New Document
-                                '#2ecc71', // Approved
-                                '#e74c3c' // Rejected
+                                '#6c757d', // Drafted (0)
+                                '#f39c12', // Waiting For Reviewer Approval (1)
+                                '#3498db', // Waiting For Verifier Approval (4)
+                                '#9b59b6', // Waiting For Approver Approval (6)
+                                '#2ecc71', // Document Approved (2)
+                                '#e74c3c', // Reviewer Rejected (3)
+                                '#c0392b', // Verifier Rejected (5)
+                                '#a93226'  // Approver Rejected (7)
                             ],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Document"
+                                    formatter: val => val + " {{ __('document.document') }}"
                                 }
                             }
                         }
@@ -597,15 +601,15 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "AssignDocument_MonthWise",
-                                            headerCategory: "Month",
-                                            headerValue: "Count"
+                                            filename: "{{ __('document.filename_assign_document_monthwise') }}",
+                                            headerCategory: "{{ __('document.month') }}",
+                                            headerValue: "{{ __('common.count') }}"
                                         },
                                         svg: {
-                                            filename: "AssignDocument_MonthWise"
+                                            filename: "{{ __('document.filename_assign_document_monthwise') }}"
                                         },
                                         png: {
-                                            filename: "AssignDocument_MonthWise"
+                                            filename: "{{ __('document.filename_assign_document_monthwise') }}"
                                         }
                                     }
                                 },
@@ -658,7 +662,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "Assign"
+                                    formatter: val => val + " {{ __('document.assign_document') }}"
                                 }
                             }
                         }
@@ -668,7 +672,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#assignMonthChart').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -742,30 +746,29 @@
                                     },
                                     export: {
                                         csv: {
-                                            filename: "Assign_Document_Status",
-                                            headerCategory: "Status",
-                                            headerValue: "Count"
+                                            filename: "{{ __('document.filename_assign_document_status') }}",
+                                            headerCategory: "{{ __('common.status') }}",
+                                            headerValue: "{{ __('common.count') }}"
                                         },
                                         svg: {
-                                            filename: "Assign_Document_Status"
+                                            filename: "{{ __('document.filename_assign_document_status') }}"
                                         },
                                         png: {
-                                            filename: "Assign_Document_Status"
+                                            filename: "{{ __('document.filename_assign_document_status') }}"
                                         }
                                     }
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        // Use the raw backend value from `data`, NOT the translated chart label
-                                        let selectedStatus = data[config.dataPointIndex].status;
-                                        let opertional_status = statusMap[selectedStatus];
+                                        let row = data[config.dataPointIndex];
+                                        let opertional_status = row && row.status_code !== undefined ? row.status_code : statusMap[row ? row.status : ''];
                                         if (opertional_status === undefined) return;
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
-                                            company_id: company_id,
-                                            location_id: location_id,
-                                            unit_id: unit_id,
-                                            department_id: department_id,
+                                            company: company_id,
+                                            location: location_id,
+                                            unit: unit_id,
+                                            department: department_id,
                                             start_date: start_date,
                                             end_date: end_date
                                         });
@@ -788,7 +791,7 @@
                             ],
                             tooltip: {
                                 y: {
-                                    formatter: val => val + " Assign Document"
+                                    formatter: val => val + " {{ __('document.assign_document') }}"
                                 }
                             }
                         }
@@ -811,7 +814,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#location_id').empty().append('<option value="">Select Location</option>');
+                        $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#location_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -823,7 +826,7 @@
                     }
                 });
             } else {
-                $('#location_id').empty().append('<option value="">Select Location</option>');
+                $('#location_id').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#location_id').trigger('change.');
             }
         });
@@ -835,7 +838,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                        $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#unit_id').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -847,7 +850,7 @@
                     }
                 });
             } else {
-                $('#unit_id').empty().append('<option value="">Select Unit</option>');
+                $('#unit_id').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#unit_id').trigger('change.');
             }
         });
@@ -860,7 +863,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#department_id').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(index, department) {
                             $('#department_id').append(
                                 '<option value="' + department.id + '">' + department.name +
@@ -875,7 +878,7 @@
                     },
                 });
             } else {
-                $('#department_id').empty().append('<option value="">Select Department</option>');
+                $('#department_id').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#department_id').trigger('change');
             }
         });

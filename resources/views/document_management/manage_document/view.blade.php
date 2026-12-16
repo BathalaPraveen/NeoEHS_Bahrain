@@ -79,6 +79,17 @@
                                     <div class="card-body ">
                                         @php
                                             $url = 'manage_document/add/saveApproveStatus';
+                                            foreach (array_keys(DOC_FLOW) as $stageKey) {
+                                                if (!empty($stageAccess[$stageKey])) {
+                                                    $url = 'manage_document/' . $stageKey . '_approve';
+                                                    break;
+                                                }
+                                            }
+                                            $rLogs = $reviewerLogs ?? collect();
+                                            $vLogs = $verifierLogs ?? collect();
+                                            $aLogs = $approverLogs ?? collect();
+                                            $user_id = Auth::id();
+                                            $authUser = Auth::user();
                                         @endphp
                                         <form method="POST" id="observationView" action="{{ admin_url($url) }}"
                                             enctype="multipart/form-data">
@@ -261,154 +272,256 @@
                                                             @endif
                                                         </div>
                                                     </div>
-                                                    @if (!empty($approvels) && $approvels->count())
-                                                        <div class="card p-3 mt-2">
-                                                            <div class="container-bg p-9">
-                                                                <b>{{ __('document.approval_details') }}</b>
+                                                    @foreach ([
+                                                        [
+                                                            'logs' => $rLogs,
+                                                            'heading' => __('document.reviewer_log_details'),
+                                                            'approved_type' => DOC_LOG_TYPE['REVIEWER_APPROVED'],
+                                                            'approved_label' => __('document.reviewed'),
+                                                            'dt_label' => __('document.rev_rej_dt'),
+                                                            'by_label' => __('document.rev_rej_by'),
+                                                            'reason_label' => __('document.rev_res'),
+                                                            'prev_label' => null,
+                                                            'prev_name' => null,
+                                                        ],
+                                                        [
+                                                            'logs' => $vLogs,
+                                                            'heading' => __('document.verifier_log_details'),
+                                                            'approved_type' => DOC_LOG_TYPE['VERIFIER_APPROVED'],
+                                                            'approved_label' => __('document.verified'),
+                                                            'dt_label' => __('document.ver_rej_dt'),
+                                                            'by_label' => __('document.ver_rej_by'),
+                                                            'reason_label' => __('document.ver_res'),
+                                                            'prev_label' => __('document.reviewed_by'),
+                                                            'prev_name' => optional($rLogs->where('approval_type_id', DOC_LOG_TYPE['REVIEWER_APPROVED'])->last())->approver_log_id
+                                                                ? getUsername($rLogs->where('approval_type_id', DOC_LOG_TYPE['REVIEWER_APPROVED'])->last()->approver_log_id)
+                                                                : '-',
+                                                        ],
+                                                        [
+                                                            'logs' => $aLogs,
+                                                            'heading' => __('document.approver_log_details'),
+                                                            'approved_type' => DOC_LOG_TYPE['APPROVER_APPROVED'],
+                                                            'approved_label' => __('common.approved'),
+                                                            'dt_label' => __('document.app_rej_dt'),
+                                                            'by_label' => __('document.app_rej_by'),
+                                                            'reason_label' => __('document.app_res'),
+                                                            'prev_label' => __('document.verified_by'),
+                                                            'prev_name' => optional($vLogs->where('approval_type_id', DOC_LOG_TYPE['VERIFIER_APPROVED'])->last())->approver_log_id
+                                                                ? getUsername($vLogs->where('approval_type_id', DOC_LOG_TYPE['VERIFIER_APPROVED'])->last()->approver_log_id)
+                                                                : '-',
+                                                        ],
+                                                    ] as $logGroup)
+                                                        @if ($logGroup['logs']->isNotEmpty())
+                                                            <div class="card p-3 mt-2">
+                                                                <label class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ $logGroup['heading'] }}</label>
+                                                                <div class="card-body p-0">
+                                                                    @foreach ($logGroup['logs'] as $logItem)
+                                                                        @php
+                                                                            $isStageAppr = ((int) $logItem->approval_type_id === $logGroup['approved_type']);
+                                                                        @endphp
+                                                                        <div class="table-responsive table-bordered mt-2">
+                                                                            <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                                <tbody>
+                                                                                    <tr>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;">
+                                                                                            @if ($isStageAppr)
+                                                                                                <span class="badge bg-success">{{ $logGroup['approved_label'] }}</span>
+                                                                                            @else
+                                                                                                <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ $logGroup['dt_label'] }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($logItem->created_at) }}</td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ $logGroup['by_label'] }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;" @if(!$logGroup['prev_label']) colspan="4" @endif>
+                                                                                            {{ getUsername($logItem->approver_log_id) }} ({{ getUserRoleName($logItem->approver_log_id) }})
+                                                                                        </td>
+                                                                                        @if ($logGroup['prev_label'])
+                                                                                            <td style="width: 20%; text-align: left;"><b>{{ $logGroup['prev_label'] }}</b></td>
+                                                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                                                            <td style="width: 25%; text-align: left;">{{ $logGroup['prev_name'] }}</td>
+                                                                                        @endif
+                                                                                    </tr>
+                                                                                    @if (!empty($logItem->doc_appr_desc))
+                                                                                        <tr>
+                                                                                            <td style="width: 20%; text-align: left;"><b>{{ $isStageAppr ? $logGroup['reason_label'] : __('common.rej_for_res') }}</b></td>
+                                                                                            <td style="width: 5%; text-align: center;">:</td>
+                                                                                            <td style="width: 75%; text-align: left;" colspan="4">{{ $logItem->doc_appr_desc }}</td>
+                                                                                        </tr>
+                                                                                    @endif
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    @endforeach
+                                                                </div>
                                                             </div>
-                                                            <div class="table-responsive table-bordered ">
-                                                                @foreach ($approvels as $c)
-                                                                    <table width="100%"
-                                                                        style="border: 1px solid #bcbcc1;"
-                                                                        class="table table-striped mt-2">
-                                                                        <tr>
-                                                                            <td style="width:23%"><b>{{ __('document.approver_name') }}</b></td>
-                                                                            <td style="width:2%">:</td>
-                                                                            <td style="width:25%">
-                                                                                {{ getUsername($c->approver_log_id) }}</td>
-                                                                            <td style="width:23%"><b>{{ __('document.approval_status') }}</b>
-                                                                            </td>
-                                                                            <td style="width:2%">:</td>
-                                                                            <td style="width:25%">
-                                                                                {{ $c->approval_type_id != '3' ? __('common.approved') : __('common.rejected') }}
-                                                                            </td>
-                                                                        </tr>
-                                                                        <tr>
-                                                                            <td><b>{{ __('common.remarks') }}</b></td>
-                                                                            <td>:</td>
-                                                                            <td colspan="4"
-                                                                                style="text-align: left; padding-left: 90px;">
-                                                                                {{ $c->doc_appr_desc }}
-                                                                            </td>
-                                                                        </tr>
-                                                                    </table>
-                                                                @endforeach
-                                                            </div>
-                                                        </div>
-                                                    @endif
-                                                    @php
-                                                        $user_id = Auth::id();
-                                                        $userRoleId = getUserRoleId($user_id);
-                                                    @endphp
-                                                    {{-- @if ($documentData->document_appr_status != 0 && $documentData->document_appr_status != 2) --}}
-                                                    @if (
-                                                        ((in_array($userRoleId, DOCPERM['view_supadmin']) ||
-                                                            in_array($userRoleId, DOCPERM['view_ad']) ||
-                                                            in_array($userRoleId, DOCPERM['approve'])) &&
-                                                            ($documentData->document_appr_status = 1)) ||
-                                                            ($documentData->document_appr_status != 0 && $documentData->document_appr_status != 2))
-                                                        <!-- Status Details -->
-                                                        <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>{{ __('document.approval') }}</b>
-                                                            </div>
-                                                            <div class="card-body">
-                                                                <div class="row">
-                                                                    <input type="hidden" id="document_auto_id"
-                                                                        name="document_auto_id"
-                                                                        value="{{ $documentData->document_auto_id }}">
-                                                                    <input type="hidden" id="document_reporter_id"
-                                                                        name="document_reporter_id"
-                                                                        value="{{ $documentData->document_reporter_id }}">
-                                                                    <div class="col-md-12 mt-2">
-                                                                        <div class="form-group form-input">
-                                                                            <label
-                                                                                class="form-label require">{{ __('common.remarks') }}</label>
-                                                                            <textarea id="doc_appr_desc" class="form-control" name="doc_appr_desc" rows="4" cols="4"></textarea>
-                                                                            <span
-                                                                                class="text-danger other_cert_start_date_error"
-                                                                                style="font-size: 12px;"></span>
+                                                        @endif
+                                                    @endforeach
+
+                                                    <input type="hidden" id="document_auto_id" name="document_auto_id" value="{{ $documentData->document_auto_id }}">
+                                                    <input type="hidden" id="document_reporter_id" name="document_reporter_id" value="{{ $documentData->document_reporter_id }}">
+
+                                                    @foreach ([
+                                                        'reviewer' => __('document.reviewer_approval_details'),
+                                                        'verifier' => __('document.verifier_approval_details'),
+                                                        'approver' => __('document.approver_approval_details'),
+                                                    ] as $stageKey => $stageHeading)
+                                                        @if (!empty($stageAccess[$stageKey]))
+                                                            <div class="card p-3 mt-2">
+                                                                <div class="container-bg p-9">
+                                                                    <b>{{ $stageHeading }}</b>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                    <div class="row">
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label">{{ __('common.name') }}</label>
+                                                                                <input type="text" readonly class="form-control" value="{{ getUsername($user_id) }}">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label">{{ __('common.designation') }}</label>
+                                                                                <input type="text" readonly class="form-control" value="{{ getDesignationname($authUser->designation_id ?? null) }}">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label">{{ __('common.date_and_time') }}</label>
+                                                                                <input type="text" disabled class="form-control" value="{{ Displaydatetimeformat(now()) }}">
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-12 mt-2">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">{{ __('common.remarks') }}</label>
+                                                                                <textarea id="doc_{{ $stageKey }}_res" class="form-control" name="doc_{{ $stageKey }}_res" rows="4" cols="4"></textarea>
+                                                                                <span class="text-danger doc_{{ $stageKey }}_res" style="font-size: 12px;"></span>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <input type="hidden" name="document_appr_status"
-                                                                    value="{{ $documentData->document_appr_status }}" />
-                                                            </div>
-                                                            @if (
-                                                                $documentData->document_appr_status == 1 ||
-                                                                    $documentData->document_appr_status == 3 ||
-                                                                    $documentData->document_appr_status == 1)
-                                                                <div class="form-group m-t-10" style="text-align: center;">
-                                                                    <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                        <button type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve">
+                                                                <div class="form-group m-t-10 text-center">
+                                                                    <div class="d-flex justify-content-center gap-2 submit-button">
+                                                                        <button type="submit" class="btn btn-success submit-buttons" name="approve" value="{{ DOC_ACTION['APPROVE'] }}">
                                                                             {{ __('common.approve') }}
                                                                         </button>
-                                                                        <button type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject">
+                                                                        <button type="submit" class="btn btn-danger submit-buttons" name="approve" value="{{ DOC_ACTION['REJECT'] }}">
                                                                             {{ __('common.reject') }}
                                                                         </button>
                                                                     </div>
                                                                 </div>
-                                                            @endif
-                                                        </div>
-                                                    @endif
+                                                            </div>
+                                                        @endif
+                                                    @endforeach
                                                 </div>
                                             </div>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                 </div>
-                </div>
-                </div>
-                </div>
-                </div>
-            @stop
-            @push('script')
-                <script type="text/javascript">
-                    $(document).ready(function() {
-                        $('#observationView').validate({
-                            ignore: [],
-                             rules: {
-                                doc_appr_desc: {
-                                    required: true,
-                                    minlength:5,
-                                    maxlength:255,
-                                     normalizer: function(value) {
-                                        return $.trim(value); // 🔥 removes spaces
-                                    }
-                                },
-                            },
-                            messages: {
-                                doc_appr_desc: {
-                                    required: "{{ __('document.remarks_required') }}",
-                                    minlength: "{{ __('administration.ckdes_min') }}",
-                                    maxlength: "{{ __('document.max_255_char') }}"
-                                },
-                            },
-                            errorElement: 'span',
-                            errorPlacement: function(error, element) {
-                                error.addClass('invalid-feedback');
-                                element.closest('.form-input').append(error);
-                            },
-                            highlight: function(element, errorClass, validClass) {
-                                if (element.id !== "obs_date") {
-                                    $(element).addClass('is-invalid');
-                                }
-                            },
-                            unhighlight: function(element, errorClass, validClass) {
-                                if (element.id !== "obs_date") {
-                                    $(element).removeClass('is-invalid');
-                                }
-                            },
-                            submitHandler: function(form) {
-                                for (instance in CKEDITOR.instances) {
-                                    CKEDITOR.instances[instance].updateElement();
-                                }
-                                form.submit();
-                            },
-                        });
-                    });
-                </script>
-            @endpush
+            </div>
+        </div>
+    </div>
+@stop
+@push('script')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var submitAction = '';
+            $('.submit-buttons').on('click', function() {
+                submitAction = $(this).val();
+            });
+
+            $('#observationView').validate({
+                ignore: [],
+                rules: {
+                    doc_reviewer_res: {
+                        required: function() {
+                            return $('#doc_reviewer_res').length > 0;
+                        },
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    doc_verifier_res: {
+                        required: function() {
+                            return $('#doc_verifier_res').length > 0;
+                        },
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    doc_approver_res: {
+                        required: function() {
+                            return $('#doc_approver_res').length > 0;
+                        },
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                },
+                messages: {
+                    doc_reviewer_res: {
+                        required: "{{ __('document.remarks_required') }}",
+                        minlength: "{{ __('document.reason_min_length_js') }}",
+                        maxlength: "{{ __('document.max_255_char') }}"
+                    },
+                    doc_verifier_res: {
+                        required: "{{ __('document.remarks_required') }}",
+                        minlength: "{{ __('document.reason_min_length_js') }}",
+                        maxlength: "{{ __('document.max_255_char') }}"
+                    },
+                    doc_approver_res: {
+                        required: "{{ __('document.remarks_required') }}",
+                        minlength: "{{ __('document.reason_min_length_js') }}",
+                        maxlength: "{{ __('document.max_255_char') }}"
+                    },
+                },
+                errorElement: 'span',
+                errorPlacement: function(error, element) {
+                    error.addClass('invalid-feedback');
+                    element.closest('.form-input').append(error);
+                },
+                highlight: function(element, errorClass, validClass) {
+                    if (element.id !== "obs_date") {
+                        $(element).addClass('is-invalid');
+                    }
+                },
+                unhighlight: function(element, errorClass, validClass) {
+                    if (element.id !== "obs_date") {
+                        $(element).removeClass('is-invalid');
+                    }
+                },
+                submitHandler: function(form) {
+                    if (submitAction && !$(form).find('input[type="hidden"][name="approve"]').length) {
+                        $('<input>').attr({
+                            type: 'hidden',
+                            name: 'approve',
+                            value: submitAction
+                        }).appendTo(form);
+                    }
+                    if (typeof CKEDITOR !== 'undefined') {
+                        for (var instance in CKEDITOR.instances) {
+                            CKEDITOR.instances[instance].updateElement();
+                        }
+                    }
+                    form.submit();
+                },
+            });
+        });
+    </script>
+@endpush

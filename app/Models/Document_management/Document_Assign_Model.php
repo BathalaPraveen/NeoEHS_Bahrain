@@ -91,7 +91,7 @@ class Document_Assign_Model extends Model
                 ->whereRaw("FIND_IN_SET(?, " . DOC_MAIN_FLOW . ".doc_assign_emp_id)", [$userid])
                 ->whereDate(DOC_MAIN_FLOW . '.doc_assign_end_date', '>=', $today);
         }
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+        if (!empty($request->search['value'])) {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query
@@ -168,7 +168,7 @@ class Document_Assign_Model extends Model
         if ($request->has('dashboard_department') && $request->dashboard_department) {
             $query = $query->where(DOC_MAIN_FLOW . '.doc_assign_dept_id', decryptId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '') {
+        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '' && !($request->filled('doc_assign_app_status') || $request->doc_assign_app_status === '0')) {
 
             $today = date('Y-m-d');
 
@@ -427,7 +427,7 @@ class Document_Assign_Model extends Model
         if ($request->has('dashboard_department') && $request->dashboard_department) {
             $query = $query->where(DOC_MAIN_FLOW . '.doc_assign_dept_id', decryptId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '') {
+        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '' && !($request->filled('doc_assign_app_status') || $request->doc_assign_app_status === '0')) {
 
             $today = date('Y-m-d');
 
@@ -659,16 +659,19 @@ class Document_Assign_Model extends Model
 
         return [
             [
-                'status' => 'Drafted',
-                'count'  => (int) $result->drafted
+                'status'      => 'Drafted',
+                'status_code' => 0,
+                'count'       => (int) $result->drafted
             ],
             [
-                'status' => 'Submitted',
-                'count'  => (int) $result->submitted
+                'status'      => 'Submitted',
+                'status_code' => 1,
+                'count'       => (int) $result->submitted
             ],
             [
-                'status' => 'Expired',
-                'count'  => (int) $result->expired
+                'status'      => 'Expired',
+                'status_code' => 2,
+                'count'       => (int) $result->expired
             ]
         ];
     }

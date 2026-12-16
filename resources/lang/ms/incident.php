@@ -619,6 +619,10 @@ return [
     'waiting_for_approval' => 'Menunggu Kelulusan',
     'overdue' => 'Tertunggak',
     'closed' => 'Ditutup',
+    'waiting_for_reviewer' => 'Menunggu Penyemak',
+    'waiting_for_verifier' => 'Menunggu Pengesah',
+    'reviewer_approved' => 'Diluluskan oleh Penyemak',
+    'non_critical_incident' => 'Insiden Tidak Kritikal',
 
 
     // Export PDF (Incident Reporting)

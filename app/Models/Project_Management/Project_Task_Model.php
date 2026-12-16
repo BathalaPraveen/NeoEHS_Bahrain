@@ -759,9 +759,10 @@ class Project_Task_Model extends Model
             ->where('status', 1)
             ->count();
 
-        // Pending only if project is completed (date condition)
+        // Closed tasks count (Approved & Closed = 3, Closed = 9)
         $taskPending = (clone $query)
-            ->where('task_status', 3)
+            ->where('status', 1)
+            ->whereIn('task_status', [3, 9])
             ->count();
         return [
             'task_total' => $taskTotal,
@@ -771,7 +772,7 @@ class Project_Task_Model extends Model
     public function getTaskByMonth($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
 
-        $query = DB::table(PRO_TAS)
+        $query = self::query()
             ->where('status', 1);
 
         if ($company_id) {
@@ -816,7 +817,7 @@ class Project_Task_Model extends Model
 
     public function getTaskStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
-        $query = DB::table($this->table)
+        $query = self::query()
             ->where('status', 1);
 
         if ($company_id) {
@@ -850,28 +851,37 @@ class Project_Task_Model extends Model
             $query->where('created_at', '<=', $endDate);
         }
 
+        $counts = (clone $query)
+            ->select('task_status', DB::raw('COUNT(*) as total'))
+            ->groupBy('task_status')
+            ->pluck('total', 'task_status')
+            ->toArray();
+
         $statusList = [
-            1 => 'Pending',
-            2 => 'Irrelevant',
-            3 => 'Approved & Closed',
-            4 => 'CA Pending',
-            5 => 'Waiting for Approval',
-            7 => 'Rejected',
-            8 => 'Overdue',
-            9 => 'Closed',
+            1  => __('project.task_status_pending'),
+            2  => __('project.task_status_irrelevant'),
+            4  => __('project.task_status_ca_pending'),
+            5  => __('project.task_status_waiting_reviewer'),
+            6  => __('project.task_status_waiting_verifier'),
+            11 => __('project.task_status_waiting_approver'),
+            3  => __('project.task_status_approved_closed'),
+            7  => __('project.task_status_reviewer_rejected'),
+            10 => __('project.task_status_verifier_rejected'),
+            12 => __('project.task_status_approver_rejected'),
+            8  => __('project.task_status_overdue'),
+            9  => __('project.task_status_closed'),
         ];
 
         $data = [];
 
         foreach ($statusList as $key => $label) {
-            $count = (clone $query)
-                ->where('task_status', $key)
-                ->count();
+            $count = (int) ($counts[$key] ?? 0);
 
             if ($count > 0) {
                 $data[] = [
-                    'status' => $label,
-                    'count'  => $count
+                    'status'      => $label,
+                    'status_code' => $key,
+                    'count'       => $count,
                 ];
             }
         }

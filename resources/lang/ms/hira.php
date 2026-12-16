@@ -325,4 +325,10 @@ return [
     'ver_res' => 'Sebab Pengesahan',
     'reviewed_by' => 'Disemak Oleh',
     'verified_by' => 'Disahkan Oleh',
+    'drafted' => 'Draf',
+    'approver_approved' => 'Diluluskan oleh Pelulus',
+    'waiting_for_verifier_approval' => 'Menunggu Kelulusan Pengesah',
+    'waiting_for_approver_approval' => 'Menunggu Kelulusan Pelulus',
+    'verifier_rejected' => 'Ditolak oleh Pengesah',
+    'approver_rejected' => 'Ditolak oleh Pelulus',
 ];

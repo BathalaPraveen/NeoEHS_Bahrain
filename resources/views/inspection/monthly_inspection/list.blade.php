@@ -85,7 +85,7 @@
                     <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date" value="{{ $start_date }}">
                     <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date" value="{{ $end_date }}">
                     <input type="hidden" class="" name="dashboard_month" id="dashboard_month" value="{{ $month }}">
-                    <input type="hidden" class="" name="dashboard_app_status" id="dashboard_app_status" value="{{ $app_status }}">
+                    <input type="hidden" class="" name="dashboard_app_status" id="dashboard_app_status" value="{{ ($app_status !== null && $app_status !== '') ? $app_status : ($insp_app_status ?? '') }}">
                     <input type="hidden" class="" name="dashboard_is_closed" id="dashboard_is_closed" value="{{ $is_closed }}">
 
                     <div class="card-body">
@@ -449,7 +449,7 @@
                         d.end_date = $('#end_date').val();
                         d.dashboard_start_date = $('#dashboard_start_date').val();
                         d.dashboard_end_date = $('#dashboard_end_date').val();
-                        d.insp_app_status = $('#insp_app_status').val();
+                        d.insp_app_status = $('#insp_app_status').val() || $('#dashboard_app_status').val();
                         d.main_status = $('#main_status').val();
                         d.dashboard_unit = $('#dashboard_unit').val();
                         d.dashboard_comp = $('#dashboard_comp').val();
@@ -574,7 +574,7 @@
                                     var start_date = nullcheck($('#start_date').val());
                                     var end_date = nullcheck($('#end_date').val());
                                     var main_status = nullcheck($('#main_status').val());
-                                    var notifystatus = nullcheck($('#insp_app_status').val());
+                                    var notifystatus = nullcheck($('#insp_app_status').val() || $('#dashboard_app_status').val());
                                     var searchvalue = $('.dataTables_filter input').val();
 
 
@@ -643,7 +643,7 @@
                                     var start_date = nullcheck($('#start_date').val());
                                     var end_date = nullcheck($('#end_date').val());
                                     var main_status = nullcheck($('#main_status').val());
-                                    var notifystatus = nullcheck($('#insp_app_status').val());
+                                    var notifystatus = nullcheck($('#insp_app_status').val() || $('#dashboard_app_status').val());
                                     var searchvalue = $('.dataTables_filter input').val();
 
                                     //Dashboard
@@ -713,6 +713,9 @@
                 $('#start_date').val('');
                 $('#end_date').val('');
                 $('#dashboard_status').val('');
+                $('#dashboard_app_status').val('');
+                $('#dashboard_is_closed').val('');
+                $('#dashboard_month').val('');
                 $('#dashboard_insstatus').val('');
                 setTimeout(function() {
                     table.draw();

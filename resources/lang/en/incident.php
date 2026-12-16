@@ -631,6 +631,10 @@ return [
     'rejected' => 'Rejected',
     'overdue' => 'Overdue',
     'closed' => 'Closed',
+    'waiting_for_reviewer' => 'Waiting For Reviewer',
+    'waiting_for_verifier' => 'Waiting For Verifier',
+    'reviewer_approved' => 'Reviewer Approved',
+    'non_critical_incident' => 'Non-Critical Incident',
 
 
     // Export PDF (Incident Reporting)

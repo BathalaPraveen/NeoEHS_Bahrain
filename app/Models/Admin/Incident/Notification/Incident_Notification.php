@@ -411,6 +411,7 @@ class Incident_Notification extends Model
                 'ins_app_status',
                 DB::raw('COUNT(*) as count')
             )
+            ->where(MAIN_INS_NOTIF . '.status', 1)
             ->whereNotNull('ins_app_status');
         if ($company) {
             $query->where(MAIN_INS_NOTIF . '.company_id', decryptId($company));

@@ -632,6 +632,10 @@ return [
     'rejected' => 'مرفوض',
     'overdue' => 'متأخر',
     'closed' => 'مغلق',
+    'waiting_for_reviewer' => 'بانتظار المراجع',
+    'waiting_for_verifier' => 'بانتظار المدقق',
+    'reviewer_approved' => 'تمت الموافقة من المراجع',
+    'non_critical_incident' => 'حادث غير حرج',
 
 
     // تصدير PDF (الإبلاغ عن الحادث)

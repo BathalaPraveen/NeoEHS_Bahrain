@@ -619,6 +619,10 @@ return [
     'waiting_for_approval' => "En attente d'approbation",
     'overdue' => 'En retard',
     'closed' => 'Clôturé',
+    'waiting_for_reviewer' => 'En attente du réviseur',
+    'waiting_for_verifier' => 'En attente du vérificateur',
+    'reviewer_approved' => 'Approuvé par le réviseur',
+    'non_critical_incident' => 'Incident non critique',
 
 
     // Export PDF (Incident Reporting)

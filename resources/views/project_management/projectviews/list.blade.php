@@ -44,7 +44,7 @@
                         <input type="hidden" class="" name="dashboard_dept" id="dashboard_dept"
                             value="{{ $department }}">
                         <input type="hidden" class="" name="dashboard_start_date" id="dashboard_start_date"
-                            vlue="{{ $start_date }}">
+                            value="{{ $start_date }}">
                         <input type="hidden" class="" name="dashboard_end_date" id="dashboard_end_date"
                             value="{{ $end_date }}">
                         <input type="hidden" class="" name="project__status" id="project_status"

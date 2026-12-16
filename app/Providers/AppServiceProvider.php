@@ -272,6 +272,65 @@ class AppServiceProvider extends ServiceProvider
         defined('MACH_SCHE_STS') or define('MACH_SCHE_STS', 'mach_sche_main_status');
         defined('MACH_SCHE_LOG') or define('MACH_SCHE_LOG', 'sche_approval_log');
 
+        // Machinery Schedule 3-level approval constants
+        $mach_sche_status = [
+            'SCHEDULED'         => 1,
+            'IN_PROGRESS'       => 2,
+            'WAITING_REVIEWER'  => 3,
+            'COMPLETED'         => 4,
+            'OVERDUE'           => 5,
+            'REVIEWER_REJECTED' => 6,
+            'WAITING_VERIFIER'  => 7,
+            'VERIFIER_REJECTED' => 8,
+            'WAITING_APPROVER'  => 9,
+            'APPROVER_REJECTED' => 10,
+        ];
+        defined('MACH_SCHE_STATUS') or define('MACH_SCHE_STATUS', $mach_sche_status);
+
+        $mach_sche_log_type = [
+            'APPROVER_APPROVED' => 1,
+            'APPROVER_REJECTED' => 2,
+            'OVERDUE_CRON'      => 3,
+            'ALERT_CRON'        => 4,
+            'REVIEWER_APPROVED' => 5,
+            'REVIEWER_REJECTED' => 6,
+            'VERIFIER_APPROVED' => 7,
+            'VERIFIER_REJECTED' => 8,
+        ];
+        defined('MACH_SCHE_LOG_TYPE') or define('MACH_SCHE_LOG_TYPE', $mach_sche_log_type);
+
+        defined('MACH_SCHE_ACTION') or define('MACH_SCHE_ACTION', ['APPROVE' => 'approve', 'REJECT' => 'reject']);
+
+        defined('MACH_SCHE_STAGE') or define('MACH_SCHE_STAGE', [
+            'reviewer' => ['role' => 'reviewer', 'prev' => null,       'next' => 'verifier'],
+            'verifier' => ['role' => 'verifier', 'prev' => 'reviewer', 'next' => 'approver'],
+            'approver' => ['role' => 'approve',  'prev' => 'verifier', 'next' => null],
+        ]);
+
+        defined('MACH_SCHE_FLOW') or define('MACH_SCHE_FLOW', [
+            'reviewer' => [
+                'statuses'    => [$mach_sche_status['WAITING_REVIEWER'], $mach_sche_status['VERIFIER_REJECTED']],
+                'approved'    => $mach_sche_status['WAITING_VERIFIER'],
+                'rejected'    => $mach_sche_status['REVIEWER_REJECTED'],
+                'approve_log' => $mach_sche_log_type['REVIEWER_APPROVED'],
+                'reject_log'  => $mach_sche_log_type['REVIEWER_REJECTED'],
+            ],
+            'verifier' => [
+                'statuses'    => [$mach_sche_status['WAITING_VERIFIER'], $mach_sche_status['APPROVER_REJECTED']],
+                'approved'    => $mach_sche_status['WAITING_APPROVER'],
+                'rejected'    => $mach_sche_status['VERIFIER_REJECTED'],
+                'approve_log' => $mach_sche_log_type['VERIFIER_APPROVED'],
+                'reject_log'  => $mach_sche_log_type['VERIFIER_REJECTED'],
+            ],
+            'approver' => [
+                'statuses'    => [$mach_sche_status['WAITING_APPROVER']],
+                'approved'    => $mach_sche_status['COMPLETED'],
+                'rejected'    => $mach_sche_status['APPROVER_REJECTED'],
+                'approve_log' => $mach_sche_log_type['APPROVER_APPROVED'],
+                'reject_log'  => $mach_sche_log_type['APPROVER_REJECTED'],
+            ],
+        ]);
+
         // Safety Management
         // Master's
         defined('PPE_CAT') or define('PPE_CAT', 'ppe_category_master');
@@ -293,6 +352,61 @@ class AppServiceProvider extends ServiceProvider
         defined('DOC_TYP_MAS') or define('DOC_TYP_MAS', 'doc_document_type_master');
         defined('DOC_MAIN_STUS') or define('DOC_MAIN_STUS', 'document_main_status');
         defined('DOC_ASS_STUS') or define('DOC_ASS_STUS', 'document_assign_status');
+
+        // Manage Document 3-level approval constants
+        $doc_status = [
+            'DRAFT'             => 0,
+            'WAITING_REVIEWER'  => 1,
+            'APPROVED'          => 2,
+            'REVIEWER_REJECTED' => 3,
+            'WAITING_VERIFIER'  => 4,
+            'VERIFIER_REJECTED' => 5,
+            'WAITING_APPROVER'  => 6,
+            'APPROVER_REJECTED' => 7,
+        ];
+        defined('DOC_STATUS') or define('DOC_STATUS', $doc_status);
+
+        $doc_log_type = [
+            'APPROVER_APPROVED' => 2,
+            'APPROVER_REJECTED' => 3,
+            'REVIEWER_APPROVED' => 4,
+            'REVIEWER_REJECTED' => 5,
+            'VERIFIER_APPROVED' => 6,
+            'VERIFIER_REJECTED' => 7,
+        ];
+        defined('DOC_LOG_TYPE') or define('DOC_LOG_TYPE', $doc_log_type);
+
+        defined('DOC_ACTION') or define('DOC_ACTION', ['APPROVE' => 'approve', 'REJECT' => 'reject']);
+
+        defined('DOC_STAGE') or define('DOC_STAGE', [
+            'reviewer' => ['role' => 'reviewer', 'prev' => null,       'next' => 'verifier'],
+            'verifier' => ['role' => 'verifier', 'prev' => 'reviewer', 'next' => 'approver'],
+            'approver' => ['role' => 'approve',  'prev' => 'verifier', 'next' => null],
+        ]);
+
+        defined('DOC_FLOW') or define('DOC_FLOW', [
+            'reviewer' => [
+                'statuses'    => [$doc_status['WAITING_REVIEWER'], $doc_status['VERIFIER_REJECTED']],
+                'approved'    => $doc_status['WAITING_VERIFIER'],
+                'rejected'    => $doc_status['REVIEWER_REJECTED'],
+                'approve_log' => $doc_log_type['REVIEWER_APPROVED'],
+                'reject_log'  => $doc_log_type['REVIEWER_REJECTED'],
+            ],
+            'verifier' => [
+                'statuses'    => [$doc_status['WAITING_VERIFIER'], $doc_status['APPROVER_REJECTED']],
+                'approved'    => $doc_status['WAITING_APPROVER'],
+                'rejected'    => $doc_status['VERIFIER_REJECTED'],
+                'approve_log' => $doc_log_type['VERIFIER_APPROVED'],
+                'reject_log'  => $doc_log_type['VERIFIER_REJECTED'],
+            ],
+            'approver' => [
+                'statuses'    => [$doc_status['WAITING_APPROVER']],
+                'approved'    => $doc_status['APPROVED'],
+                'rejected'    => $doc_status['APPROVER_REJECTED'],
+                'approve_log' => $doc_log_type['APPROVER_APPROVED'],
+                'reject_log'  => $doc_log_type['APPROVER_REJECTED'],
+            ],
+        ]);
 
 
         // chemical Management

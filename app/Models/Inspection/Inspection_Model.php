@@ -303,7 +303,7 @@ class Inspection_Model extends Model
                 ->format('Y-m-d H:i:s');
             $query->where(INS_MON_FLO . '.created_at', '<=', $endDate);
         }
-        if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null) {
+        if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null && $request->dashboard_is_closed !== '') {
             $query->where(INS_MON_FLO . '.is_closed', $request->dashboard_is_closed);
         }
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -312,10 +312,10 @@ class Inspection_Model extends Model
                 (int)$request->dashboard_month
             );
         }
-        if ($request->has('dashboard_inspstatus') && $request->dashboard_inspstatus) {
+        if ($request->has('dashboard_inspstatus') && $request->dashboard_inspstatus !== null && $request->dashboard_inspstatus !== '') {
             $query = $query->where(INS_MON_FLO . '.ins_app_status', $request->dashboard_inspstatus);
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status || $request->dashboard_status == '0') {
+        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '') {
             $query = $query->where(INS_MON_FLO . '.is_closed', $request->dashboard_status);
         }
         $org_total_counts = $query->count();
@@ -620,7 +620,7 @@ class Inspection_Model extends Model
         if ($request->has('dashboard_loc') && $request->dashboard_loc) {
             $query = $query->where(INS_MON_FLO . '.ins_area_id', decryptId($request->dashboard_loc));
         }
-        if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null) {
+        if ($request->has('dashboard_is_closed') && $request->dashboard_is_closed !== null && $request->dashboard_is_closed !== '') {
             $query->where(INS_MON_FLO . '.is_closed', $request->dashboard_is_closed);
         }
         if ($request->has('dashboard_dept') && $request->dashboard_dept) {
@@ -784,7 +784,7 @@ class Inspection_Model extends Model
 
         $query = self::query()
             ->where(INS_MON_FLO . '.trash', 'NO')
-            ->where(INS_MON_FLO . '.ins_status', '!=', 0);
+            ->where(INS_MON_FLO . '.ins_status', 'Y');
 
         // Company Filter
         if (!empty($company_id)) {
@@ -825,23 +825,36 @@ class Inspection_Model extends Model
 
         $results = $query
             ->select(
-                INS_MON_FLO . '.is_closed',
+                INS_MON_FLO . '.ins_app_status',
                 DB::raw('COUNT(*) as total')
             )
-            ->groupBy(INS_MON_FLO . '.is_closed')
-            ->pluck('total', 'is_closed')
+            ->groupBy(INS_MON_FLO . '.ins_app_status')
+            ->pluck('total', 'ins_app_status')
             ->toArray();
 
-        return [
-            [
-                'status' => 'Open',
-                'count'  => $results[0] ?? 0
-            ],
-            [
-                'status' => 'Closed',
-                'count'  => $results[1] ?? 0
-            ]
+        $statuses = [
+            INSP_STATUS['DRAFT']             => __('safety_inspection_management.status_drafted'),
+            INSP_STATUS['SUBMITTED']         => __('safety_inspection_management.status_submitted'),
+            INSP_STATUS['WAITING_REVIEWER']  => __('safety_inspection_management.waiting_for_reviewer_approval'),
+            INSP_STATUS['WAITING_VERIFIER']  => __('safety_inspection_management.waiting_for_verifier_approval'),
+            INSP_STATUS['WAITING_APPROVER']  => __('safety_inspection_management.waiting_for_approver_approval'),
+            INSP_STATUS['REVIEWER_REJECTED'] => __('safety_inspection_management.reviewer_rejected'),
+            INSP_STATUS['VERIFIER_REJECTED'] => __('safety_inspection_management.verifier_rejected'),
+            INSP_STATUS['APPROVER_REJECTED'] => __('safety_inspection_management.approver_rejected'),
+            INSP_STATUS['APPROVED_CLOSED']   => __('safety_inspection_management.approved_closed'),
+            INSP_STATUS['INSPECTION_CLOSED'] => __('safety_inspection_management.inspection_closed'),
         ];
+
+        $data = [];
+        foreach ($statuses as $code => $label) {
+            $data[] = [
+                'status'      => $label,
+                'status_code' => $code,
+                'count'       => (int) ($results[$code] ?? 0),
+            ];
+        }
+
+        return $data;
     }
 
 

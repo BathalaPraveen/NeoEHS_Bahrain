@@ -171,8 +171,9 @@ class Atar_Incident_Model extends Model
 
 
         //dashboard filters
-        if ($request->has('dashboard_company') && $request->dashboard_company) {
-            $query = $query->where(ATAR_MAIN . '.atar_com_id', decryptId($request->dashboard_company));
+        $dashComp = $request->dashboard_comp ?: $request->dashboard_company;
+        if (!empty($dashComp)) {
+            $query = $query->where(ATAR_MAIN . '.atar_com_id', decryptId($dashComp));
         }
         if ($request->has('dashboard_unit') && $request->dashboard_unit) {
             $query = $query->where(ATAR_MAIN . '.atar_loc_id', decryptId($request->dashboard_unit));
@@ -353,8 +354,9 @@ class Atar_Incident_Model extends Model
         }
 
         //dashboard filters
-        if ($request->has('dashboard_company') && $request->dashboard_company) {
-            $query = $query->where(ATAR_MAIN . '.atar_com_id', decryptId($request->dashboard_company));
+        $dashComp = $request->dashboard_comp ?: $request->dashboard_company;
+        if (!empty($dashComp)) {
+            $query = $query->where(ATAR_MAIN . '.atar_com_id', decryptId($dashComp));
         }
         if ($request->has('dashboard_unit') && $request->dashboard_unit) {
             $query = $query->where(ATAR_MAIN . '.atar_loc_id', decryptId($request->dashboard_unit));
@@ -522,9 +524,9 @@ public static function generateAtarNumber(string $module, string $locationCode, 
     public function getInsAppStatusCounts($company = null, $location = null, $unit = null, $department = null,$start_date = null, $end_date = null)
     {
 
-        // dd($request);
         $query = $this->newQuery()
             ->select('atar_app_status', DB::raw('COUNT(*) as count'))
+            ->where(ATAR_MAIN . '.atar_status', 1)
             ->whereNotNull('atar_app_status');
 
 
@@ -560,31 +562,35 @@ public static function generateAtarNumber(string $module, string $locationCode, 
 
             $query->where(ATAR_MAIN . '.created_at', '<=', $endDate);
         }
-         \DB::enableQueryLog();
 
         $results = $query->groupBy('atar_app_status')->pluck('count', 'atar_app_status');
-        // dd(\DB::getQueryLog());
-
 
         $statusLabels = [
-             1 => 'Pending',
-                    2 => 'Irrelevant',
-                    3 => 'Approved & Closed',
-                    4 => 'CA Pending',
-                    5 => 'Waiting for Approval',
-                    7 => 'Rejected',
-                    8 => 'Overdue',
-                    9 => 'Closed',
+            1  => __('incident.pending'),
+            2  => __('incident.irrelevant'),
+            4  => __('incident.ca_pending'),
+            5  => __('incident.waiting_for_reviewer'),
+            6  => __('incident.waiting_for_verifier'),
+            11 => __('incident.waiting_for_approval'),
+            3  => __('incident.approved_closed'),
+            7  => __('incident.reviewer_rejected'),
+            10 => __('incident.verifier_rejected'),
+            12 => __('incident.approver_rejected'),
+            8  => __('incident.overdue'),
+            9  => __('incident.closed'),
         ];
 
         $finalData = [];
 
         foreach ($statusLabels as $status => $label) {
-            $finalData[] = [
-                'status' => $status,
-                'label'  => $label,
-                'count'  => $results->get($status, 0),
-            ];
+            $count = (int) $results->get($status, 0);
+            if ($count > 0) {
+                $finalData[] = [
+                    'status' => $status,
+                    'label'  => $label,
+                    'count'  => $count,
+                ];
+            }
         }
 
         return $finalData;

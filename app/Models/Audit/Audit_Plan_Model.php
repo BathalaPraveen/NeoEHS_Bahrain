@@ -158,8 +158,8 @@ class Audit_Plan_Model extends Model
         if ($request->has('dashboard_loc') && $request->dashboard_loc) {
             $query = $query->where(AUD_MAIN_FLOW .'.audit_spec_loc_id', decryptId($request->dashboard_loc));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(AUD_MAIN_FLOW .'.audit_app_status', $request->dashboard_status);
+        if ($request->has('dashboard_status') && ($request->dashboard_status !== null && $request->dashboard_status !== '')) {
+            $query = $query->where(AUD_MAIN_FLOW . '.audit_app_status', $request->dashboard_status);
         }
 
         if ($request->has('dashboard_month') && $request->dashboard_month) {
@@ -451,8 +451,8 @@ $org_total_counts = $countQuery->distinct(AUD_MAIN_FLOW.'.audit_auto_id')
         if ($request->has('dashboard_loc') && $request->dashboard_loc) {
             $query = $query->where(AUD_MAIN_FLOW .'.audit_spec_loc_id', decryptId($request->dashboard_loc));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(AUD_MAIN_FLOW .'.audit_app_status', $request->dashboard_status);
+        if ($request->has('dashboard_status') && ($request->dashboard_status !== null && $request->dashboard_status !== '')) {
+            $query = $query->where(AUD_MAIN_FLOW . '.audit_app_status', $request->dashboard_status);
         }
 
         if ($request->has('dashboard_month') && $request->dashboard_month) {

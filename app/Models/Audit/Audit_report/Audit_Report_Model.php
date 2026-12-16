@@ -243,7 +243,7 @@ class Audit_Report_Model extends Model
         if ($request->has('dashboard_loc') && $request->dashboard_loc) {
             $query = $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($request->dashboard_loc));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
+        if ($request->has('dashboard_status') && ($request->dashboard_status !== null && $request->dashboard_status !== '')) {
             $query = $query->where(AUD_PLAN . '.audit_plan_app_status', $request->dashboard_status);
         }
 
@@ -657,8 +657,11 @@ class Audit_Report_Model extends Model
 
         $query = DB::table(AUD_PLAN)
             ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->where(AUD_PLAN . '.trash', 'NO')
+            ->where(AUD_MAIN_FLOW . '.trash', 'NO')
             ->whereYear(AUD_PLAN . '.created_at', $currentYear)
             ->where(AUD_PLAN . '.status', 1)
+            ->where(AUD_PLAN . '.audit_plan_app_status', '!=', 0)
             ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
 
         if (!empty($company)) {
@@ -710,7 +713,10 @@ class Audit_Report_Model extends Model
 
         $query = DB::table(AUD_PLAN)
             ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->where(AUD_PLAN . '.trash', 'NO')
+            ->where(AUD_MAIN_FLOW . '.trash', 'NO')
             ->where(AUD_PLAN . '.status', 1)
+            ->where(AUD_PLAN . '.audit_plan_app_status', '!=', 0)
             ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
 
         // Filters
@@ -790,7 +796,10 @@ class Audit_Report_Model extends Model
 
         $query = DB::table(AUD_PLAN)
             ->join(AUD_MAIN_FLOW, AUD_PLAN . '.audit_fk_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->where(AUD_PLAN . '.trash', 'NO')
+            ->where(AUD_MAIN_FLOW . '.trash', 'NO')
             ->where(AUD_PLAN . '.status', 1)
+            ->where(AUD_PLAN . '.audit_plan_app_status', '!=', 0)
             ->where(AUD_MAIN_FLOW . '.auditplan_status', 1);
 
         if (!empty($company_id)) {

@@ -163,6 +163,33 @@
                                                                 </select>
                                                             </div>
                                                         </div>
+                                                        <div class="col-md-3 mb-3 form-input">
+                                                            <label class="form-label">{{ __('common.reviewer') }}</label>
+                                                            <select name="reviewer_id" id="reviewer_id" class="form-control select2" style="width: 100%">
+                                                                <option value="">{{ __('common.select_reviewer') }}</option>
+                                                                @foreach ($reviewerEmployees ?? [] as $emp)
+                                                                    <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-3 mb-3 form-input">
+                                                            <label class="form-label">{{ __('common.verifier') }}</label>
+                                                            <select name="verifier_id" id="verifier_id" class="form-control select2" style="width: 100%">
+                                                                <option value="">{{ __('common.select_verifier') }}</option>
+                                                                @foreach ($verifierEmployees ?? [] as $emp)
+                                                                    <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-3 mb-3 form-input">
+                                                            <label class="form-label">{{ __('common.approver') }}</label>
+                                                            <select name="approver_id" id="approver_id" class="form-control select2" style="width: 100%">
+                                                                <option value="">{{ __('common.select_approver') }}</option>
+                                                                @foreach ($approverEmployees ?? [] as $emp)
+                                                                    <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
                                                         <div class="col-md-3 mt-3">
                                                             <x-button-search></x-button-search>
                                                             <x-button-reset></x-button-reset>
@@ -185,6 +212,12 @@
                                                         <th>{{ __('document.document_name') }}</th>
                                                         <th>{{ __('common.reporter_name') }}</th>
                                                         <th>{{ __('common.reported_date_time') }}</th>
+                                                        <th>{{ __('common.reviewer') }}</th>
+                                                        <th>{{ __('document.reviewed_date_time') }}</th>
+                                                        <th>{{ __('common.verifier') }}</th>
+                                                        <th>{{ __('document.verified_date_time') }}</th>
+                                                        <th>{{ __('common.approver') }}</th>
+                                                        <th>{{ __('document.approved_date_time') }}</th>
                                                         <th>{{ __('common.status') }}</th>
                                                         <th>{{ __('common.action') }}</th>
                                                     </tr>
@@ -200,7 +233,6 @@
                 </div>
             </div>
         </div>
-    </div>
 @stop
 @push('script')
     <script type="text/javascript">
@@ -246,7 +278,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_location').empty().append('<option value="">Select Location</option>');
+                        $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_location').append('<option value="' + value.id + '">' +
                                 value
@@ -259,7 +291,7 @@
                     }
                 });
             } else {
-                $('#cont_location').empty().append('<option value="">Select Location</option>');
+                $('#cont_location').empty().append('<option value="">{{ __('common.select_loc') }}</option>');
                 $('#cont_location').trigger('change.');
             }
         });
@@ -271,7 +303,7 @@
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
-                        $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                        $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_unit').append('<option value="' + value.id + '">' + value
                                 .name + '</option>');
@@ -283,7 +315,7 @@
                     }
                 });
             } else {
-                $('#cont_unit').empty().append('<option value="">Select Unit</option>');
+                $('#cont_unit').empty().append('<option value="">{{ __('common.select_unit') }}</option>');
                 $('#cont_unit').trigger('change.');
             }
         });
@@ -296,7 +328,7 @@
                     dataType: 'json',
                     success: function(data) {
                         $('#cont_dept').empty().append(
-                            '<option value="">Select Department</option>');
+                            '<option value="">{{ __('common.select_dept') }}</option>');
                         $.each(data, function(key, value) {
                             $('#cont_dept').append('<option value="' + value.id + '">' +
                                 value
@@ -309,7 +341,7 @@
                     }
                 });
             } else {
-                $('#cont_dept').empty().append('<option value="">Select Department</option>');
+                $('#cont_dept').empty().append('<option value="">{{ __('common.select_dept') }}</option>');
                 $('#cont_dept').trigger('change.');
             }
         });
@@ -351,6 +383,10 @@
                         d.cont_unit = $('#cont_unit').val();
                         d.cont_dept = $('#cont_dept').val();
                         d.document_doc_type = $('#document_doc_type').val();
+                        d.document_appr_status = $('#document_appr_status').val();
+                        d.reviewer_id = $('#reviewer_id').val();
+                        d.verifier_id = $('#verifier_id').val();
+                        d.approver_id = $('#approver_id').val();
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.dashboard_comp = $('#dashboard_comp').val();
@@ -361,7 +397,6 @@
                         d.dashboard_start_date = $('#dashboard_start_date').val();
                         d.dashboard_end_date = $('#dashboard_end_date').val();
                         d.dashboard_month = $('#dashboard_month').val();
-                        d.dashboard_status = $('#dashboard_status').val();
                     }
                 },
                 columns: [{
@@ -388,6 +423,36 @@
                     {
                         data: 'document_report_datetime',
                         name: 'document_report_datetime',
+                    },
+                    {
+                        data: 'reviewed_by',
+                        name: 'reviewed_by',
+                        orderable: false,
+                    },
+                    {
+                        data: 'review_datetime',
+                        name: 'review_datetime',
+                        orderable: false,
+                    },
+                    {
+                        data: 'verified_by',
+                        name: 'verified_by',
+                        orderable: false,
+                    },
+                    {
+                        data: 'verifier_datetime',
+                        name: 'verifier_datetime',
+                        orderable: false,
+                    },
+                    {
+                        data: 'approved_by',
+                        name: 'approved_by',
+                        orderable: false,
+                    },
+                    {
+                        data: 'approve_datetime',
+                        name: 'approve_datetime',
+                        orderable: false,
                     },
                     {
                         data: 'status_text',
@@ -430,6 +495,9 @@
                                     end_date = $('#end_date').val();
                                     document_doc_type = $('#document_doc_type').val();
                                     document_appr_status = $('#document_appr_status').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     dashboard_comp = $('#dashboard_comp').val();
                                     dashboard_unit = $('#dashboard_unit').val();
                                     dashboard_loc = $('#dashboard_loc').val();
@@ -451,6 +519,9 @@
                                         '&end_date=' + end_date +
                                         '&document_doc_type=' + document_doc_type +
                                         '&document_appr_status=' + document_appr_status +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
@@ -474,6 +545,9 @@
                                     end_date = $('#end_date').val();
                                     document_doc_type = $('#document_doc_type').val();
                                     document_appr_status = $('#document_appr_status').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     dashboard_comp = $('#dashboard_comp').val();
                                     dashboard_unit = $('#dashboard_unit').val();
                                     dashboard_loc = $('#dashboard_loc').val();
@@ -495,6 +569,9 @@
                                         '&end_date=' + end_date +
                                         '&document_doc_type=' + document_doc_type +
                                         '&document_appr_status=' + document_appr_status +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
@@ -525,6 +602,7 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
+                $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_department, #dashboard_month, #dashboard_start_date, #dashboard_end_date, #dashboard_status').val('');
 
                 setTimeout(function() {
                     table.draw();

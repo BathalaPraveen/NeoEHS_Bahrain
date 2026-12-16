@@ -325,4 +325,10 @@ return [
     'ver_res' => 'Verified Reason',
     'reviewed_by' => 'Reviewed By',
     'verified_by' => 'Verified By',
+    'drafted' => 'Drafted',
+    'approver_approved' => 'Approver Approved',
+    'waiting_for_verifier_approval' => 'Waiting for Verifier Approval',
+    'waiting_for_approver_approval' => 'Waiting for Approver Approval',
+    'verifier_rejected' => 'Verifier Rejected',
+    'approver_rejected' => 'Approver Rejected',
 ];

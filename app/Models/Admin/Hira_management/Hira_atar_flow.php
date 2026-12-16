@@ -786,40 +786,34 @@ class Hira_atar_flow extends Model
                 ->pluck('total', 'atar_app_status')
                 ->toArray();
 
-            return [
-                [
-                    'status' => 'Pending',
-                    'count'  => $results[1] ?? 0
-                ],
-                [
-                    'status' => 'Irrelevant',
-                    'count'  => $results[2] ?? 0
-                ],
-                [
-                    'status' => 'Approved & Closed',
-                    'count'  => $results[3] ?? 0
-                ],
-                [
-                    'status' => 'CA Pending',
-                    'count'  => $results[4] ?? 0
-                ],
-                [
-                    'status' => 'Waiting For Approval',
-                    'count'  => $results[5] ?? 0
-                ],
-                [
-                    'status' => 'Rejected',
-                    'count'  => $results[7] ?? 0
-                ],
-                [
-                    'status' => 'Overdue',
-                    'count'  => $results[8] ?? 0
-                ],
-                [
-                    'status' => 'Closed',
-                    'count'  => $results[9] ?? 0
-                ],
+            $statusList = [
+                1  => __('hira.pending'),
+                2  => __('hira.irrelevant'),
+                4  => __('hira.ca_pending'),
+                5  => __('hira.waiting_for_reviewer_approval'),
+                6  => __('hira.waiting_for_verifier_approval'),
+                11 => __('hira.waiting_for_approver_approval'),
+                3  => __('hira.approved_closed'),
+                7  => __('hira.reviewer_rejected'),
+                10 => __('hira.verifier_rejected'),
+                12 => __('hira.approver_rejected'),
+                8  => __('hira.overdue'),
+                9  => __('hira.closed'),
             ];
+
+            $data = [];
+            foreach ($statusList as $code => $label) {
+                $count = (int) ($results[$code] ?? 0);
+                if ($count > 0) {
+                    $data[] = [
+                        'status'      => $label,
+                        'status_code' => $code,
+                        'count'       => $count,
+                    ];
+                }
+            }
+
+            return $data;
         }
 
 

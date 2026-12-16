@@ -259,11 +259,11 @@ class Monthly_items_model extends Model
             $month = date('m', strtotime($request->dashboard_month));
             $query->whereMonth(INS_MON_ITEMS . '.created_at', $month);
         }
-       if ($request->has('dashboard_is_closed') && !is_null($request->dashboard_is_closed)) {
+       if ($request->has('dashboard_is_closed') && !is_null($request->dashboard_is_closed) && $request->dashboard_is_closed !== '') {
             $query->where(INS_MON_ITEMS . '.is_closed', $request->dashboard_is_closed);
         }
 
-        if ($request->has('dashboard_insp_supervisor_risk_id') && !is_null($request->dashboard_insp_supervisor_risk_id)) {
+        if ($request->has('dashboard_insp_supervisor_risk_id') && !is_null($request->dashboard_insp_supervisor_risk_id) && $request->dashboard_insp_supervisor_risk_id !== '') {
             $query->where(INS_MON_ITEMS . '.insp_supervisor_risk_id', $request->dashboard_insp_supervisor_risk_id);
         }
 
@@ -627,7 +627,11 @@ class Monthly_items_model extends Model
         return $insp_status;
     }
 
-    public function inspectionataropenclosedStatusCount(
+    /**
+     * Base query for Inspection ATAR dashboard charts matching ATAR list visibility rules
+     * and applying all common dashboard filters.
+     */
+    private function atarDashboardQuery(
         $company_id = null,
         $location_id = null,
         $unit_id = null,
@@ -635,86 +639,28 @@ class Monthly_items_model extends Model
         $start_date = null,
         $end_date = null
     ) {
-
-            $query = self::query()
-                ->where(INS_MON_ITEMS . '.trash', 'NO')
-                ->where(INS_MON_ITEMS . '.insp_status', '1') // match list()
-                ->where(INS_MON_ITEMS . '.insp_app_status', '!=', '0') // ADD THIS
-                ->where(INS_MON_ITEMS . '.send_to_atar', '1'); // ADD THIS
-
-            // Company Filter
-            if (!empty($company_id)) {
-                $query->where(INS_MON_ITEMS . '.insp_comp_id', decryptId($company_id));
-            }
-
-            // Department Filter
-            if (!empty($department_id)) {
-                $query->where(INS_MON_ITEMS . '.insp_dept_id', decryptId($department_id));
-            }
-
-            // Date Filters
-            if (!empty($start_date)) {
-                $query->where(
-                    INS_MON_ITEMS . '.created_at',
-                    '>=',
-                    Carbon::parse($start_date)->startOfDay()
-                );
-            }
-
-            if (!empty($end_date)) {
-                $query->where(
-                    INS_MON_ITEMS . '.created_at',
-                    '<=',
-                    Carbon::parse($end_date)->endOfDay()
-                );
-            }
-
-            $results = $query
-                ->select(
-                    INS_MON_ITEMS . '.is_closed',
-                    DB::raw('COUNT(*) as total')
-                )
-                ->groupBy(INS_MON_ITEMS . '.is_closed')
-                ->pluck('total', 'is_closed')
-                ->toArray();
-
-            return [
-                [
-                    'status' => 'Open',
-                    'count'  => $results['0'] ?? 0
-                ],
-                [
-                    'status' => 'Closed',
-                    'count'  => $results['1'] ?? 0
-                ]
-            ];
-        }
-
-
-    public function inspectionriskratingStatusCount(
-        $company_id = null,
-        $location_id = null,
-        $unit_id = null,
-        $department_id = null,
-        $start_date = null,
-        $end_date = null
-    ) {
-
         $query = self::query()
             ->where(INS_MON_ITEMS . '.trash', 'NO')
-            ->where(INS_MON_ITEMS . '.insp_status', '!=', 0);
+            ->where(INS_MON_ITEMS . '.insp_status', '1')
+            ->where(INS_MON_ITEMS . '.insp_app_status', '!=', INSP_STATUS['DRAFT'])
+            ->where(INS_MON_ITEMS . '.send_to_atar', '1');
 
-        // Company Filter
         if (!empty($company_id)) {
             $query->where(INS_MON_ITEMS . '.insp_comp_id', decryptId($company_id));
         }
 
-        // Department Filter
+        if (!empty($location_id)) {
+            $query->where(INS_MON_ITEMS . '.insp_area_id', decryptId($location_id));
+        }
+
+        if (!empty($unit_id)) {
+            $query->where(INS_MON_ITEMS . '.insp_building_id', decryptId($unit_id));
+        }
+
         if (!empty($department_id)) {
             $query->where(INS_MON_ITEMS . '.insp_dept_id', decryptId($department_id));
         }
 
-        // Date Filters
         if (!empty($start_date)) {
             $query->where(
                 INS_MON_ITEMS . '.created_at',
@@ -731,6 +677,53 @@ class Monthly_items_model extends Model
             );
         }
 
+        return $query;
+    }
+
+    public function inspectionataropenclosedStatusCount(
+        $company_id = null,
+        $location_id = null,
+        $unit_id = null,
+        $department_id = null,
+        $start_date = null,
+        $end_date = null
+    ) {
+            $query = $this->atarDashboardQuery($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
+
+            $results = $query
+                ->select(
+                    INS_MON_ITEMS . '.is_closed',
+                    DB::raw('COUNT(*) as total')
+                )
+                ->groupBy(INS_MON_ITEMS . '.is_closed')
+                ->pluck('total', 'is_closed')
+                ->toArray();
+
+            return [
+                [
+                    'status'      => __('safety_inspection_management.open'),
+                    'status_code' => 0,
+                    'count'       => (int) ($results['0'] ?? $results[0] ?? 0),
+                ],
+                [
+                    'status'      => __('safety_inspection_management.closed'),
+                    'status_code' => 1,
+                    'count'       => (int) ($results['1'] ?? $results[1] ?? 0),
+                ]
+            ];
+        }
+
+
+    public function inspectionriskratingStatusCount(
+        $company_id = null,
+        $location_id = null,
+        $unit_id = null,
+        $department_id = null,
+        $start_date = null,
+        $end_date = null
+    ) {
+        $query = $this->atarDashboardQuery($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
+
         $results = $query
             ->select(
                 INS_MON_ITEMS . '.insp_supervisor_risk_id',
@@ -742,16 +735,19 @@ class Monthly_items_model extends Model
 
         return [
             [
-                'status' => 'Low',
-                'count'  => $results[1] ?? 0
+                'status'      => __('safety_inspection_management.risk_low'),
+                'status_code' => 1,
+                'count'       => (int) ($results[1] ?? 0),
             ],
             [
-                'status' => 'Medium',
-                'count'  => $results[2] ?? 0
+                'status'      => __('safety_inspection_management.risk_medium'),
+                'status_code' => 2,
+                'count'       => (int) ($results[2] ?? 0),
             ],
             [
-                'status' => 'High',
-                'count'  => $results[3] ?? 0
+                'status'      => __('safety_inspection_management.risk_high'),
+                'status_code' => 3,
+                'count'       => (int) ($results[3] ?? 0),
             ]
         ];
     }
@@ -765,37 +761,7 @@ class Monthly_items_model extends Model
     $start_date = null,
     $end_date = null
 ) {
-
-    $query = self::query()
-        ->where(INS_MON_ITEMS . '.trash', 'NO')
-        ->where(INS_MON_ITEMS . '.insp_status', '!=', 0);
-
-    // Company Filter
-    if (!empty($company_id)) {
-        $query->where(INS_MON_ITEMS . '.insp_comp_id', decryptId($company_id));
-    }
-
-    // Department Filter
-    if (!empty($department_id)) {
-        $query->where(INS_MON_ITEMS . '.insp_dept_id', decryptId($department_id));
-    }
-
-    // Date Filters
-    if (!empty($start_date)) {
-        $query->where(
-            INS_MON_ITEMS . '.created_at',
-            '>=',
-            Carbon::parse($start_date)->startOfDay()
-        );
-    }
-
-    if (!empty($end_date)) {
-        $query->where(
-            INS_MON_ITEMS . '.created_at',
-            '<=',
-            Carbon::parse($end_date)->endOfDay()
-        );
-    }
+    $query = $this->atarDashboardQuery($company_id, $location_id, $unit_id, $department_id, $start_date, $end_date);
 
     $results = $query
         ->select(
@@ -806,32 +772,29 @@ class Monthly_items_model extends Model
         ->pluck('total', 'insp_app_status')
         ->toArray();
 
-    return [
-        [
-            'status' => 'Waiting for CA Assign',
-            'count'  => $results[1] ?? 0
-        ],
-        [
-            'status' => 'Inspection Closed',
-            'count'  => $results[3] ?? 0
-        ],
-        [
-            'status' => 'CA Pending',
-            'count'  => $results[4] ?? 0
-        ],
-        [
-            'status' => 'Waiting for Approval',
-            'count'  => $results[5] ?? 0
-        ],
-        [
-            'status' => 'CA Rejected',
-            'count'  => $results[7] ?? 0
-        ],
-        [
-            'status' => 'Overdue',
-            'count'  => $results[8] ?? 0
-        ]
+    $statuses = [
+        INSP_STATUS['WAITING_CA_ASSIGN'] => __('safety_inspection_management.waiting_for_ca_assign'),
+        INSP_STATUS['CA_PENDING']        => __('safety_inspection_management.ca_pending'),
+        INSP_STATUS['WAITING_REVIEWER']  => __('safety_inspection_management.waiting_for_reviewer_approval'),
+        INSP_STATUS['WAITING_VERIFIER']  => __('safety_inspection_management.waiting_for_verifier_approval'),
+        INSP_STATUS['WAITING_APPROVER']  => __('safety_inspection_management.waiting_for_approver_approval'),
+        INSP_STATUS['REVIEWER_REJECTED'] => __('safety_inspection_management.reviewer_rejected'),
+        INSP_STATUS['VERIFIER_REJECTED'] => __('safety_inspection_management.verifier_rejected'),
+        INSP_STATUS['APPROVER_REJECTED'] => __('safety_inspection_management.approver_rejected'),
+        INSP_STATUS['APPROVED_CLOSED']   => __('safety_inspection_management.approved_closed'),
+        INSP_STATUS['OVERDUE']           => __('safety_inspection_management.overdue'),
     ];
+
+    $data = [];
+    foreach ($statuses as $code => $label) {
+        $data[] = [
+            'status'      => $label,
+            'status_code' => $code,
+            'count'       => (int) ($results[$code] ?? 0),
+        ];
+    }
+
+    return $data;
 }
 
 

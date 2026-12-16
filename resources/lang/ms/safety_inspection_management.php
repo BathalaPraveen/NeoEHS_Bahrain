@@ -523,4 +523,5 @@ return [
     'ver_rej_by' => 'Disahkan / Ditolak Oleh',
     'ver_res' => 'Sebab Pengesahan',
     'verified_by' => 'Disahkan Oleh',
+    'month' => 'Bulan',
 ];

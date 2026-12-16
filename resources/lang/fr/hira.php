@@ -325,4 +325,10 @@ return [
     'ver_res' => 'Motif de vérification',
     'reviewed_by' => 'Révisé par',
     'verified_by' => 'Vérifié par',
+    'drafted' => 'Brouillon',
+    'approver_approved' => "Approuvé par l'approbateur",
+    'waiting_for_verifier_approval' => "En attente de l'approbation du vérificateur",
+    'waiting_for_approver_approval' => "En attente de l'approbation de l'approbateur",
+    'verifier_rejected' => 'Rejeté par le vérificateur',
+    'approver_rejected' => "Rejeté par l'approbateur",
 ];

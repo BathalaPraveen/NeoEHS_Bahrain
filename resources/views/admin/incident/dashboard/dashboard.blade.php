@@ -1120,28 +1120,31 @@
                 },
                 dataType: 'json',
                 success: function(formattedData) {
-                    if (!formattedData || !formattedData.series || formattedData.series.every(v => v === 0)) {
+                    if (!formattedData || !formattedData.series || formattedData.series.length === 0 || formattedData.series.every(v => v === 0)) {
                         $('#inspStatus_atar').html(`
                         <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                            No Data Found
+                            {{ __('common.no_data_found') }}
                         </div>
                     `);
                         return;
                     } else {
-                        console.log(formattedData);
-                        const statusLabels = {
-                            'Pending': "{{ __('incident.pending') }}",
-                            'Irrelevant': "{{ __('incident.irrelevant') }}",
-                            'Approved & Closed': "{{ __('incident.approved_closed') }}",
-                            'CA Pending': "{{ __('incident.ca_pending') }}",
-                            'Waiting for Approval': "{{ __('incident.waiting_for_approval') }}",
-                            'Rejected': "{{ __('incident.rejected') }}",
-                            'Overdue': "{{ __('incident.overdue') }}",
-                            'Closed': "{{ __('incident.closed') }}"
+                        const atarColorMap = {
+                            1: '#f39c12',  // Pending
+                            2: '#9b59b6',  // Irrelevant
+                            4: '#e67e22',  // CA Pending
+                            5: '#3498db',  // Waiting For Reviewer
+                            6: '#17a2b8',  // Waiting For Verifier
+                            11: '#536bf5', // Waiting For Approval
+                            3: '#2ecc71',  // Approved & Closed
+                            7: '#e74c3c',  // Reviewer Rejected
+                            10: '#d35400', // Verifier Rejected
+                            12: '#a93226', // Approver Rejected
+                            8: '#c0392b',  // Overdue
+                            9: '#27ae60',  // Closed
                         };
-                        let labels = formattedData.labels.map(label =>
-                            statusLabels[label] || label
-                        );
+                        let labels = formattedData.labels || [];
+                        let statusArray = formattedData.status || [];
+                        let chartColors = statusArray.map(s => atarColorMap[s] || '#6c757d');
 
                         incidentAtarStatusChart = new ApexCharts(
                             document.querySelector("#inspStatus_atar"), {
@@ -1172,7 +1175,6 @@
                                             var index = config.dataPointIndex;
                                             if (index < 0) return;
 
-                                            var statusArray = formattedData.status || [];
                                             var seriesArray = formattedData.series || [];
 
                                             if (!statusArray[index] || seriesArray[index] === 0) return;
@@ -1206,13 +1208,9 @@
                                         }
                                     }
                                 },
-                                // labels: formattedData.labels,
                                 labels: labels,
                                 series: formattedData.series,
-                                colors: [
-                                    '#e70c0cff', '#15c01aff', '#17cac4ff', '#d3a20dff', '#1269ccff',
-                                    '#c70670ff', '#386127ff', '#d37373ff', '#066675ff', '#d81515ff'
-                                ],
+                                colors: chartColors,
                                 legend: {
                                     position: 'bottom',
                                     horizontalAlign: 'center',
@@ -1328,9 +1326,10 @@
 
                                         if (!months[monthIndex] || value === 0) return;
 
+                                        let statusCode = formattedData.series[seriesIndex]?.status_code || (seriesIndex + 1);
                                         let params = new URLSearchParams({
                                             dashboard_month: months[monthIndex],
-                                            dashboard_status: seriesIndex + 1,
+                                            dashboard_status: statusCode,
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
@@ -1360,8 +1359,11 @@
                                 position: 'bottom',
                                 horizontalAlign: 'center'
                             },
-                            colors: ['hsl(273, 88%, 38%)', '#7dbb7f', '#53c1be', '#ffd966', '#4a90e2',
-                                '#eb2f96', '#b6d7a8', '#f4cccc', '#a2c4c9', '#e06666'
+                            colors: [
+                                '#6f42c1', '#6c757d', '#53c1be', '#ffd966', '#4a90e2',
+                                '#17a2b8', '#e74c3c', '#536bf5', '#d35400', '#2ecc71',
+                                '#a93226', '#27ae60', '#f39c12', '#3498db', '#c0392b',
+                                '#20c997', '#7952b3'
                             ],
                             dataLabels: {
                                 enabled: false

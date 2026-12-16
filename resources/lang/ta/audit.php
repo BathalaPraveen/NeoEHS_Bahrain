@@ -313,4 +313,13 @@ return [
     'waiting_for_approver_approval' => 'ஒப்புதல் வழங்குபவர் ஒப்புதலுக்காகக் காத்திருக்கிறது',
     'approver_rejected' => 'ஒப்புதல் வழங்குபவரால் நிராகரிக்கப்பட்டது',
     'max_1000_characters' => 'அதிகபட்சம் 1000 எழுத்துகள் அனுமதிக்கப்படும்',
+    'audit_plan_status_csv_file' => 'ஒட்டுமொத்த தணிக்கை நிலை',
+    'audit_plan_status_svg_file' => 'ஒட்டுமொத்த தணிக்கை நிலை',
+    'audit_plan_status_png_file' => 'ஒட்டுமொத்த தணிக்கை நிலை',
+    'audit_report_status_csv_file' => 'நிலையின் அடிப்படையில் தணிக்கை அறிக்கை',
+    'audit_report_status_svg_file' => 'நிலையின் அடிப்படையில் தணிக்கை அறிக்கை',
+    'audit_report_status_png_file' => 'நிலையின் அடிப்படையில் தணிக்கை அறிக்கை',
+    'atar_status_csv_file' => 'ATAR நிலை',
+    'atar_status_svg_file' => 'ATAR நிலை',
+    'atar_status_png_file' => 'ATAR நிலை',
 ];

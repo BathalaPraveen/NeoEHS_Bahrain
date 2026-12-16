@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 class Mach_Schedule_Approval_Log extends Model
 {
     protected $table = MACH_SCHE_LOG;
-    protected $primaryKey = 'sche_approval_log';
+    protected $primaryKey = 'sche_app_auto_id';
     protected $fillable = [
         'fk_schemain_id',
         'approval_type_id',
@@ -33,28 +33,43 @@ class Mach_Schedule_Approval_Log extends Model
         'trash' => 'NO',
     ];
 
-public function approve()
-{
-    $request = request();
-    $isApprove = ($request->approve === 'Approve');
-    $insert_array = [
-        'fk_schemain_id'   => $request->sche_main_id,
-        'approval_type_id'=> $isApprove ? 1 : 2,   // 1-approve, 2-reject
-        'fk_uh_login_id'  => $request->reported_by,
-        'fk_uh_role_id'   => $request->role,
-        'fk_uh_des_id'    => $request->desg_id,
-        'fk_uh_datetime'  => DBdatetimeformat($request->datetime),
-        'created_by'      => Auth::id(),
-    ];
+    /**
+     * Records one approval or rejection entry in sche_approval_log for a workflow stage.
+     */
+    public function addStageLog($scheduleId, $approvalTypeId, $remarks)
+    {
+        $user = Auth::user();
+        $isApproved = in_array((int) $approvalTypeId, [
+            MACH_SCHE_LOG_TYPE['REVIEWER_APPROVED'],
+            MACH_SCHE_LOG_TYPE['VERIFIER_APPROVED'],
+            MACH_SCHE_LOG_TYPE['APPROVER_APPROVED'],
+        ], true);
 
-    if ($isApprove) {
-        $insert_array['fk_uh_app_desc'] = $request->approve_des;
-    } else {
-        $insert_array['fk_uh_rej_desc'] = $request->approve_des;
+        $insert_array = [
+            'fk_schemain_id'  => $scheduleId,
+            'approval_type_id'=> $approvalTypeId,
+            'fk_uh_login_id'  => Auth::id(),
+            'fk_uh_role_id'   => $user->role ?? null,
+            'fk_uh_des_id'    => $user->designation_id ?? null,
+            'fk_uh_datetime'  => now(),
+            'fk_uh_app_desc'  => $isApproved ? $remarks : null,
+            'fk_uh_rej_desc'  => $isApproved ? null : $remarks,
+            'created_by'      => Auth::id(),
+        ];
+
+        return $this->create($insert_array);
     }
 
-    return $this->create($insert_array);
-}
+    public function approve()
+    {
+        $request = request();
+        $isApprove = ($request->approve === 'Approve' || strtolower((string) $request->approve) === MACH_SCHE_ACTION['APPROVE']);
+        return $this->addStageLog(
+            $request->sche_main_id,
+            $isApprove ? MACH_SCHE_LOG_TYPE['APPROVER_APPROVED'] : MACH_SCHE_LOG_TYPE['APPROVER_REJECTED'],
+            $request->approve_des
+        );
+    }
 
 
 
@@ -91,10 +106,10 @@ public function AlertCron($task, $engineerEmail)
 }
 public function approvelogdata($id)
     {
-        $supdata = $this->where(column: [
-            ['fk_schemain_id', '=', $id],
-        ])->get();
-        return $supdata ;
+        return $this->where('fk_schemain_id', $id)
+            ->where('trash', 'NO')
+            ->orderBy('sche_app_auto_id', 'asc')
+            ->get();
     }
 
 }
