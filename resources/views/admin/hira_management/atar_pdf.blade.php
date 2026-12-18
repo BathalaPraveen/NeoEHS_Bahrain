@@ -106,13 +106,13 @@
             <td class="label-cell">{{ __('hira.assignee_name') }}</td>
             <td class="value-cell">{{ getUsername($status->fk_atar_assigner_login_id) }}</td>
             <td class="label-cell">{{ __('hira.assignee_role') }}</td>
-            <td class="value-cell">{{ getUserRoleName($status->fk_atar_assigner_role_id) }}</td>
+            <td class="value-cell">{{ !empty($status->fk_atar_assigner_role_id) ? getUserrole($status->fk_atar_assigner_role_id) : (!empty($status->fk_atar_assigner_login_id) ? getUserRoleName($status->fk_atar_assigner_login_id) : '-') }}</td>
         </tr>
         <tr>
             <td class="label-cell">{{ __('hira.submitted_date') }}</td>
             <td class="value-cell">{{ Displaydateformat($status->fk_atar_ca_datetime) }}</td>
             <td class="label-cell">{{ __('common.unit_name') }}</td>
-            <td class="value-cell">{{ getDepartment($atarData->atar_dept_id ?? '-') }}</td>
+            <td class="value-cell">{{ getDepartment($atarData->atar_department_id ?? '-') }}</td>
         </tr>
         <tr>
             <td class="label-cell">{{ __('common.description') }}</td>

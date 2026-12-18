@@ -65,6 +65,7 @@ class Audit_CA_Model extends Model
     private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
     {
         $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
         return DB::table(AUD_CA_LOG . ' as ' . $alias)
             ->join(
                 DB::raw('(SELECT fk_audit_id, MAX(audit_app_auto_id) as max_id FROM ' . AUD_CA_LOG . ' WHERE approval_type_id IN (' . $types . ') AND trash = "NO" GROUP BY fk_audit_id) as ' . $alias . '_max'),
@@ -75,9 +76,9 @@ class Audit_CA_Model extends Model
             ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.fk_uh_login_id')
             ->select(
                 $alias . '.fk_audit_id',
-                $alias . '.fk_uh_login_id as ' . $userCol,
-                DB::raw('COALESCE(' . $alias . '.fk_uh_datetime, ' . $alias . '.created_at) as ' . $dateCol),
-                $alias . '_emp.emp_name as ' . $nameCol
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.fk_uh_login_id ELSE NULL END as ' . $userCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN COALESCE(' . $alias . '.fk_uh_datetime, ' . $alias . '.created_at) ELSE NULL END as ' . $dateCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '_emp.emp_name ELSE NULL END as ' . $nameCol)
             );
     }
 
@@ -284,8 +285,8 @@ class Audit_CA_Model extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(AUD_CA . '.nc_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $this->formatRows($query->get());
         return [
@@ -358,8 +359,8 @@ class Audit_CA_Model extends Model
         if ($request->has('cont_location') && $request->cont_location) {
             $query->where(AUD_MAIN_FLOW . '.audit_spec_loc_id', decryptId($request->cont_location));
         }
-        if ($request->has('audit_type') && $request->conformity_type) {
-            $query->where(AUD_MAIN_FLOW . '.audit_type', decryptId($request->conformity_type));
+        if ($request->has('conformity_type') && ($request->conformity_type || $request->conformity_type == '0')) {
+            $query->where(AUD_CA . '.nc_type', $request->conformity_type);
         }
         if ($request->has('atar_status') && ($request->atar_status || $request->atar_status == '0')) {
             $query->where(AUD_CA . '.audit_app_status', decryptId($request->atar_status));

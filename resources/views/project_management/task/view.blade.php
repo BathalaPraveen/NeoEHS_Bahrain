@@ -974,7 +974,7 @@
                     task_plant_hd_approve_res: {
                         required: "{{ __('common.res_req') }}",
                         minlength: "{{ __('common.minchar') }}",
-                        maxlength: "common.maxchar",
+                        maxlength: "{{ __('common.maxchar') }}",
                     },
                 },
                 errorElement: 'span',

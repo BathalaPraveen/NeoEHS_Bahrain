@@ -312,8 +312,7 @@
                                                         id="report_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="report_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -462,8 +461,7 @@
                                                         {{ isset($masterLink[8]['count']) ? $masterLink[8]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="auditplancard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="auditplancard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="auditplan_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -560,8 +558,7 @@
                                                         {{ isset($masterLink[14]['count']) ? $masterLink[14]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="wastecard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="waste_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -588,8 +585,7 @@
                                                         {{ isset($masterLink[15]['count']) ? $masterLink[15]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="machsche_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -615,8 +611,7 @@
                                                         {{ isset($masterLink[17]['count']) ? $masterLink[17]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="managedoccard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="managedoc_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -1137,7 +1132,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
-                $('#projectMonth').html(
+                $('#auditplanmonth').html(
                     "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
@@ -1396,7 +1391,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
-                $('#projectMonth').html(
+                $('#auditplanmonth').html(
                     "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
@@ -1773,10 +1768,10 @@
 
                                     let params = new URLSearchParams({
                                         month: months[index],
-                                        company_id: company_id,
-                                        location_id: location_id,
-                                        unit_id: unit_id,
-                                        department_id: department_id,
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
                                         start_date: start_date,
                                         end_date: end_date,
                                     });
@@ -1981,7 +1976,7 @@
         "", end_date =
         "") {
         var url = "{{ admin_url('machinary/dashboard/MachineMonthBarchat') }}";
-        $('#auditplanmonth').html('');
+        $('#machinebarchat').html('');
         if (MachineMonthchart) {
             MachineMonthchart.destroy();
             MachineMonthchart = null;
@@ -2051,7 +2046,7 @@
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,
-                                        department_id: department_id,
+                                        department: department_id,
                                         start_date: start_date,
                                         end_date: end_date
                                     });
@@ -2564,13 +2559,13 @@
         AdminDisplayDashboardCards(company_id, location_id, unit_id, department_id, start_date, end_date);
         ProjectDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayProjectMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayhiraMonthwiseCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayhiraMonthwiseCount(company_id, location_id, unit_id, department_id, "", start_date, end_date);
         DisplayAuditPlanMonthCount(company_id, location_id, unit_id, start_date, end_date);
         DisplayInspectionMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayStockMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         loadChemicalStockMonthChart(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayWasteStokeMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayMachineMonthCount(company_id, location_id, unit_id, start_date, end_date);
+        DisplayMachineMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayDocMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayIncidentMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayTrainingCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);

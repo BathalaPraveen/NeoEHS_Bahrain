@@ -143,7 +143,10 @@ class NotificationController extends Controller
             $notification->update();
             NotificationLog::create($notify_array);
         }
-        $redirectUrl = ($notification->web_link);
+        $redirectUrl = (string) ($notification->web_link ?? '');
+        if ($redirectUrl !== '' && !preg_match('/^(https?:\/\/|\/)/i', $redirectUrl)) {
+            $redirectUrl = admin_url(ltrim($redirectUrl, '/'));
+        }
         return redirect($redirectUrl);
     }
 }

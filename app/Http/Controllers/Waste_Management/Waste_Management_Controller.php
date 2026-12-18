@@ -569,4 +569,15 @@ class Waste_Management_Controller extends Controller
             report($ex);
         }
     }
+
+    public function delete(Request $request)
+    {
+        try {
+            $id = decryptId($request->id);
+            $this->waste_management->deleterecord($id);
+            return response()->json(['status' => 'success', 'msg' => __('common.deleted_success_msg')], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
+        }
+    }
 }

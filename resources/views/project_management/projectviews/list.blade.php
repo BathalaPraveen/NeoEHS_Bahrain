@@ -515,24 +515,13 @@
                 $(document).on('click', '#resetform', function() {
                     $('#formsearch .select2').val('');
                     $('#formsearch .select2').trigger('change');
+                    $('#start_date').val('');
+                    $('#end_date').val('');
+                    $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_dept, #project_status, #dashboard_month, #calendar_date, #dashboard_start_date, #dashboard_end_date').val('');
                     setTimeout(function() {
                         table.draw();
                     }, 150);
                 });
-            });
-
-            $(document).on('click', '#searchform', function() {
-                $('.datatable-list').DataTable().draw();
-            });
-
-            $(document).on('click', '#resetform', function() {
-                $('#formsearch .select2').val('');
-                $('#start_date').val('');
-                $('#end_date').val('');
-                $('#formsearch .select2').trigger('change');
-                setTimeout(function() {
-                    table.draw();
-                }, 150);
             });
 
             $(document).ready(function() {

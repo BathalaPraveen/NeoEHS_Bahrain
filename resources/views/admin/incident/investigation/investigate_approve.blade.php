@@ -662,7 +662,7 @@
                                                             $summary = $details['incidentTeamSummary']->first();
                                                         @endphp
 
-                                                        @if ($summary->investigation_team_summary)
+                                                        @if (!empty($summary?->investigation_team_summary))
                                                             <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
                                                                             {!! $summary->investigation_team_summary !!}
                                                                         </textarea>

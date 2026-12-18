@@ -343,4 +343,8 @@ return [
     'waiting_for_approver_approval' => 'Waiting For Approver Approval',
     'approver_rejected' => 'Approver Rejected',
     'max_1000_characters' => 'Maximum 1000 characters allowed',
+    'target_date_required' => 'Target Date is required',
+    'action_details' => 'Action Details',
+    'approved_date_and_time' => 'Approved Date & Time',
+    'audit_plant_head_approval_details' => 'Plant Head Approval Details',
 ];

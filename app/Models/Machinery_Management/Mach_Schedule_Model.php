@@ -63,6 +63,7 @@ class Mach_Schedule_Model extends Model
     private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
     {
         $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
         return DB::table(MACH_SCHE_LOG . ' as ' . $alias)
             ->join(
                 DB::raw('(SELECT fk_schemain_id, MAX(sche_app_auto_id) as max_id FROM ' . MACH_SCHE_LOG . ' WHERE CAST(approval_type_id AS UNSIGNED) IN (' . $types . ') AND trash = "NO" GROUP BY fk_schemain_id) as ' . $alias . '_max'),
@@ -73,9 +74,9 @@ class Mach_Schedule_Model extends Model
             ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.fk_uh_login_id')
             ->select(
                 $alias . '.fk_schemain_id',
-                $alias . '.fk_uh_login_id as ' . $userCol,
-                $alias . '.fk_uh_datetime as ' . $dateCol,
-                $alias . '_emp.emp_name as ' . $nameCol
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.fk_uh_login_id ELSE NULL END as ' . $userCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.fk_uh_datetime ELSE NULL END as ' . $dateCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '_emp.emp_name ELSE NULL END as ' . $nameCol)
             );
     }
 
@@ -258,8 +259,8 @@ class Mach_Schedule_Model extends Model
 
         $org_total_counts = $query->count();
         $query->orderBy(MACH_SCHE . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $this->formatListRows($query->get());
         return [
@@ -278,7 +279,7 @@ class Mach_Schedule_Model extends Model
             'reported_by' => $request->reported_by,
             'machine_name' => decryptId($request->machine_name),
             'maintenance_type' => decryptId($request->maintenance_type),
-            'maintenance_date' => DBdateformat($request->maintenance_date),
+            'maintenance_date' => !empty($request->maintenance_date) ? DBdateformat($request->maintenance_date) : todayDbdate(),
             'engineer_name' => decryptId($request->engineer_name),
             'alert_before' => $request->alert_before,
             'alert_before_type' => $request->alert_before_type,
@@ -299,7 +300,7 @@ class Mach_Schedule_Model extends Model
             'reported_by' => $request->reported_by,
             'machine_name' => decryptId($request->machine_name),
             'maintenance_type' => decryptId($request->maintenance_type),
-            'maintenance_date' => DBdateformat($request->maintenance_date),
+            'maintenance_date' => !empty($request->maintenance_date) ? DBdateformat($request->maintenance_date) : todayDbdate(),
             'engineer_name' => decryptId($request->engineer_name),
             'alert_before' => $request->alert_before,
             'alert_before_type' => $request->alert_before_type,
@@ -461,9 +462,9 @@ class Mach_Schedule_Model extends Model
         $countQuery = clone $query;
         $org_total_counts = $countQuery->count();
 
-        if ($request->length != -1) {
-            $query->offset($request->start)
-                ->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)
+                ->limit((int)$request->length);
         }
 
         return [

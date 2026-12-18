@@ -161,8 +161,8 @@ public function list()
         $org_total_counts = $query->count();
 
         $query->orderBy(MACH_MACHINE . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         // foreach ($data as $row) {

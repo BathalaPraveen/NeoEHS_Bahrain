@@ -345,7 +345,10 @@
                                         </div>
                                     </div>
                                 @endif
-                                @if ($insAtarData->insp_app_status == 1 || $insAtarData->insp_app_status == 8)
+                                @if (
+                                    ($insAtarData->insp_app_status == 1 || $insAtarData->insp_app_status == 8) &&
+                                    !empty(array_intersect(getUserRoleId(Auth::id()), array_merge($Permission['view_ad'] ?? [], $Permission['view_supadmin'] ?? [])))
+                                )
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_inspection_management.status_details') }}</h5>

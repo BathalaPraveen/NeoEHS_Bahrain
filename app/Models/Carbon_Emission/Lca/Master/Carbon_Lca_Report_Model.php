@@ -60,8 +60,8 @@ class Carbon_Lca_Report_Model extends Model
         }
         $org_total_counts = $query->count();
         $query->orderBy(CAR_LCA_REP . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if (isset($request->length) && $request->length != -1) {
+            $query->offset($request->start ?? 0)->limit($request->length);
         }
         $data = $query->get();
         return [
@@ -80,7 +80,7 @@ class Carbon_Lca_Report_Model extends Model
             'revision' =>$request->revision,
             'footprint' =>$request->footprint,
             'year' =>$request->year,
-            'date' =>DBdatetimeformat($request->reported_date),
+            'date' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'reported' =>$request->reported_id,
             'created_by' => Auth::id()
         );
@@ -96,7 +96,7 @@ class Carbon_Lca_Report_Model extends Model
             'revision' =>$request->revision,
             'footprint' =>$request->footprint,
             'year' =>$request->year,
-            'date' =>DBdatetimeformat($request->reported_date),
+            'date' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'reported' =>$request->reported_id,
             'updated_by' => Auth::id()
         );

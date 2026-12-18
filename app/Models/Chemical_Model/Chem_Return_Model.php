@@ -169,8 +169,8 @@ class Chem_Return_Model extends Model
             $query->where(CHE_RETURN_DETAILS.'.created_at', '<=', $endDate);
         }
         $query->orderBy('latest_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         $count = $data->count();
@@ -208,7 +208,7 @@ class Chem_Return_Model extends Model
                         "fk_department_id" => decryptId($request->cont_dept),
                         "returned_by" => $request->return_reporter_id,
                         "isusable" => $is_usable,
-                        "returned_date" => DBdatetimeformat($request->reported_date),
+                        "returned_date" => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
                     ];
                     $this->create($insert_array);
                     $stockItem['processed_return_quantity'] = $return_quantity;
@@ -504,8 +504,8 @@ class Chem_Return_Model extends Model
         }
 
         $query->orderBy('latest_created', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         $count = $data->count();

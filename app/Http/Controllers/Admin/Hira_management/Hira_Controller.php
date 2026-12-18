@@ -363,7 +363,7 @@ class Hira_Controller extends Controller
                                 if (!empty($assignedUser)) {
                                     $officer_email = getUseremail($assignedUser);
                                     if (!empty($officer_email)) {
-                                        Mail::to($officer_email)->queue(new HiraAtarEmail($officer_email));
+                                        Mail::to($officer_email)->queue(new HiraAtarEmail(['atar_id' => $atar_uni_id]));
                                     }
                                 }
                                 $notificationData = [
@@ -635,7 +635,7 @@ class Hira_Controller extends Controller
                         if (!empty($assignedUser)) {
                             $officer_email = getUseremail($assignedUser);
                             if (!empty($officer_email)) {
-                                Mail::to($officer_email)->queue(new HiraAtarEmail($officer_email));
+                                Mail::to($officer_email)->queue(new HiraAtarEmail(['atar_id' => $atar_uni_id]));
                             }
                         }
                         $notificationData = [
@@ -1310,6 +1310,16 @@ class Hira_Controller extends Controller
                 Session::flash('error', __('common.data_not_found'));
                 return redirect()->back();
             }
+            if (!in_array((int) $hira->hirarc_flow_status, [1, 2, 10], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira/list'));
+            }
+            $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+            $isReject  = strtolower((string)($request->reject ?? '')) === 'reject' || strtolower((string)($request->approve ?? '')) === 'reject';
+            if (!$isApprove && !$isReject) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect()->back()->withInput();
+            }
             $rules = [
                 'main_reviewer_res' => 'required',
             ];
@@ -1406,6 +1416,16 @@ class Hira_Controller extends Controller
             if (!$hira) {
                 Session::flash('error', __('common.data_not_found'));
                 return redirect()->back();
+            }
+            if (!in_array((int) $hira->hirarc_flow_status, [6, 12], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira/list'));
+            }
+            $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+            $isReject  = strtolower((string)($request->reject ?? '')) === 'reject' || strtolower((string)($request->approve ?? '')) === 'reject';
+            if (!$isApprove && !$isReject) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect()->back()->withInput();
             }
             $rules = [
                 'main_verifier_res' => 'required',
@@ -1507,6 +1527,16 @@ class Hira_Controller extends Controller
             if (!$hira) {
                 Session::flash('error', __('common.data_not_found'));
                 return redirect()->back();
+            }
+            if ((int) $hira->hirarc_flow_status !== 11) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira/list'));
+            }
+            $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+            $isReject  = strtolower((string)($request->reject ?? '')) === 'reject' || strtolower((string)($request->approve ?? '')) === 'reject';
+            if (!$isApprove && !$isReject) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect()->back()->withInput();
             }
             $rules = [
                 'main_approver_res' => 'required',

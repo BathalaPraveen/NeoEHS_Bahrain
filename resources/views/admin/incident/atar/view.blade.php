@@ -290,14 +290,19 @@
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 @php
                                                                                     $statusLabels = [
-                                                                                        4 => 'Accept',
-                                                                                        5 => 'Accept',
-                                                                                        3 => 'Accept',
-                                                                                        9 => 'Close',
-                                                                                        2 => 'Irrelevant',
+                                                                                        3 => __('incident.accept'),
+                                                                                        4 => __('incident.accept'),
+                                                                                        5 => __('incident.accept'),
+                                                                                        6 => __('incident.accept'),
+                                                                                        7 => __('incident.accept'),
+                                                                                        10 => __('incident.accept'),
+                                                                                        11 => __('incident.accept'),
+                                                                                        12 => __('incident.accept'),
+                                                                                        9 => __('incident.close'),
+                                                                                        2 => __('incident.irrelevant'),
                                                                                     ];
                                                                                 @endphp
-                                                                                {{ $statusLabels[$AtarIncdata->atar_app_status] ?? 'N/A' }}
+                                                                                {{ $statusLabels[$AtarIncdata->atar_app_status] ?? __('incident.na') }}
                                                                             </td>
 
                                                                         </tr>
@@ -686,11 +691,10 @@
                                             @endif
                                             {{-- @dd( $AtarIncdata); --}}
                                             @if (
-                                                ((in_array((int) $user_type, $atarPermission['view_ad']) ||
+                                                (in_array((int) $user_type, $atarPermission['view_ad']) ||
                                                     in_array((int) $user_type, $atarPermission['view_supadmin']) ||
                                                     (int) $user_id === (int) $AtarIncdata->atar_assign_hod_id) &&
-                                                    $AtarIncdata->atar_app_status == 7) ||
-                                                    $AtarIncdata->atar_app_status == 4)
+                                                    in_array((int) $AtarIncdata->atar_app_status, [4, 7], true))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>{{ __('incident.action_taken') }}</h5>

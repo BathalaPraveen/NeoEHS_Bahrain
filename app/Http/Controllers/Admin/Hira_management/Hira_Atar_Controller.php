@@ -385,6 +385,11 @@ class Hira_Atar_Controller extends Controller
     {
         $id = $request->atar_auto_id;
         try {
+            $atarItem = $this->Hira_atar_flow->find($id);
+            if (!$atarItem || !in_array((int) $atarItem->atar_app_status, [1, 8], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira_atar/list'));
+            }
             $rules = [
                 'assigner_desc' => 'required|string|max:255',
             ];
@@ -483,6 +488,11 @@ class Hira_Atar_Controller extends Controller
         $Permission = PERMIS;
         $id = $request->atar_auto_id;
         try {
+            $atarItem = $this->Hira_atar_flow->find($id);
+            if (!$atarItem || !in_array((int) $atarItem->atar_app_status, [4, 7], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira_atar/list'));
+            }
             $rules = [
                 'atar_assigner_desc' => 'required',
             ];
@@ -515,28 +525,32 @@ class Hira_Atar_Controller extends Controller
             }
             $hiradata = $this->Hira_atar_flow->find($id);
             $details = [
-                'atar_id' => $hiradata->atar_id,
-                'atar_reporter_id' => $hiradata->atar_reporter_id,
-                'atar_reporter_desig_id' => $hiradata->atar_reporter_desig_id,
-                'atar_hsse_id' => $hiradata->atar_hsse_id,
-                'atar_report_datetime' => $hiradata->atar_report_datetime,
-                'atar_assign_unit_id' => $hiradata->atar_assign_unit_id,
-                'atar_hsse_desc' => $hiradata->atar_hsse_desc,
-                'atar_assign_target_date' => $hiradata->atar_hsse_date,
-                'atar_company_id' => $hiradata->atar_company_id,
-                'atar_location_id' => $hiradata->atar_location_id,
-                'atar_unit_id' => $hiradata->atar_unit_id,
-                'atar_department_id' => $hiradata->atar_department_id,
+                'atar_id'                  => $hiradata->atar_id,
+                'atar_reporter_id'         => $hiradata->atar_reporter_id,
+                'atar_reporter_desig_id'   => $hiradata->atar_reporter_desig_id,
+                'atar_hsse_id'             => $hiradata->atar_hsse_id,
+                'atar_report_datetime'     => $hiradata->atar_report_datetime,
+                'atar_assign_unit_id'      => $hiradata->atar_assign_unit_id,
+                'atar_hsse_desc'           => $hiradata->atar_hsse_desc,
+                'atar_assign_target_date'  => $hiradata->atar_hsse_date,
+                'atar_final_tar_date_time' => $hiradata->atar_final_tar_date_time ?? $hiradata->atar_hsse_date,
+                'atar_assign_hod_desc'     => $hiradata->atar_assign_hod_desc,
+                'atar_company_id'          => $hiradata->atar_company_id,
+                'atar_location_id'         => $hiradata->atar_location_id,
+                'atar_unit_id'             => $hiradata->atar_unit_id,
+                'atar_department_id'       => $hiradata->atar_department_id,
             ];
             $notfid = $id;
-            $employeeId = $this->getHiraVerifier($details['atar_company_id']);
-            $assignedUsers = is_array($employeeId)
-                ? implode(',', array_filter(array_map('strval', $employeeId)))
-                : (string) $employeeId;
-            $officer_email = getUseremail($assignedUsers);
-            Mail::to($officer_email)->queue(new AtarCaEmail($details));
+            $HiraPermission = HIRA_PER;
+            $employeeId = getMulEmpIds($HiraPermission['review']);
+            $assignedUsersArray = array_values(array_unique(array_filter(array_map('strval', (array) $employeeId))));
+            $assignedUsers = implode(',', $assignedUsersArray);
+            $officer_email = !empty($assignedUsersArray) ? getMultiUseremail($assignedUsersArray) : [];
+            if (!empty($officer_email)) {
+                Mail::to($officer_email)->queue(new AtarCaEmail($details));
+            }
             // Notification
-            $message = __('hira.approved_waiting_verifier');
+            $message = __('hira.waiting_for_reviewer_approval');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -544,7 +558,7 @@ class Hira_Atar_Controller extends Controller
                 'notification_message' => $message,
                 'mobile_notification' => json_encode(array(
                     'title' => $message,
-                    'message' => __('hira.verifier_waiting_message', [
+                    'message' => __('hira.reviewer_waiting_message', [
                         'assigner' => getUsername($details['atar_hsse_id']),
                         'assignee' => getUsername($details['atar_assign_unit_id']),
                         'date' => Displaydatetimeformat($details['atar_assign_target_date']),
@@ -704,6 +718,16 @@ class Hira_Atar_Controller extends Controller
                 Session::flash('error', __('common.data_not_found'));
                 return redirect()->back();
             }
+            if (!in_array((int) $item->atar_app_status, [2, 5, 10], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira_atar/list'));
+            }
+            $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+            $isReject  = strtolower((string)($request->reject ?? '')) === 'reject' || strtolower((string)($request->approve ?? '')) === 'reject';
+            if (!$isApprove && !$isReject) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect()->back()->withInput();
+            }
             $rules = [
                 'atar_reviewer_res' => 'required',
             ];
@@ -799,6 +823,16 @@ class Hira_Atar_Controller extends Controller
             if (!$item) {
                 Session::flash('error', __('common.data_not_found'));
                 return redirect()->back();
+            }
+            if (!in_array((int) $item->atar_app_status, [6, 12], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira_atar/list'));
+            }
+            $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+            $isReject  = strtolower((string)($request->reject ?? '')) === 'reject' || strtolower((string)($request->approve ?? '')) === 'reject';
+            if (!$isApprove && !$isReject) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect()->back()->withInput();
             }
             $rules = [
                 'atar_verifier_res' => 'required',
@@ -899,6 +933,16 @@ class Hira_Atar_Controller extends Controller
             if (!$item) {
                 Session::flash('error', __('common.data_not_found'));
                 return redirect()->back();
+            }
+            if ((int) $item->atar_app_status !== 11) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('hira_atar/list'));
+            }
+            $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+            $isReject  = strtolower((string)($request->reject ?? '')) === 'reject' || strtolower((string)($request->approve ?? '')) === 'reject';
+            if (!$isApprove && !$isReject) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect()->back()->withInput();
             }
             $rules = [
                 'atar_approver_res' => 'required',

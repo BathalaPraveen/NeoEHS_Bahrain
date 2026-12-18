@@ -146,4 +146,7 @@ return [
     'select_reviewer' => 'समीक्षक चुनें',
     'select_verifier' => 'सत्यापनकर्ता चुनें',
     'select_approver' => 'अनुमोदक चुनें',
+    'des_req' => 'विवरण आवश्यक है',
+    'month' => 'महीना',
+    'total' => 'कुल',
 ];

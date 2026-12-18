@@ -121,7 +121,7 @@ class Incident_Dashboard extends Controller
             return response()->json(['Incident_status' => $IncidentStatus]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -157,7 +157,7 @@ class Incident_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => __('admin_dashboard.incident'),
+                        'name' => __('incident.incident'),
                         'data' => $data
                     ]
                 ],
@@ -165,7 +165,7 @@ class Incident_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -193,7 +193,7 @@ class Incident_Dashboard extends Controller
         } catch (Exception $ex) {
             dd($ex);
             // report($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -275,7 +275,7 @@ class Incident_Dashboard extends Controller
         } catch (\Exception $ex) {
             report($ex);
             // dd($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -342,7 +342,7 @@ class Incident_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 }

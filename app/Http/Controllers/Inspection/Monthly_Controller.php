@@ -513,7 +513,7 @@ class Monthly_Controller extends Controller
                     notificationSave($notificationData);
                 }
 
-                $updated =  $this->monthly_items->where('insp_item_auto_id', $notfid)->update([
+                $updated =  $this->monthly_items->where('insp_item_auto_id', $item->insp_item_auto_id)->update([
                     'send_notify' => 1,
                 ]);
             }
@@ -776,7 +776,7 @@ class Monthly_Controller extends Controller
                     );
                     notificationSave($notificationData);
                 }
-                $updated =  $this->monthly_items->where('insp_item_auto_id', $notfid)->update([
+                $updated =  $this->monthly_items->where('insp_item_auto_id', $item->insp_item_auto_id)->update([
                     'send_notify' => 1,
                 ]);
             }
@@ -800,6 +800,10 @@ class Monthly_Controller extends Controller
 
     public function saveStatus(Request $request)
     {
+        if (!$this->isSuperOrAdmin()) {
+            Session::flash('error', __('master.unauthorized'));
+            return redirect()->back();
+        }
         $id = $request->insp_item_auto_id;
         try {
             $rules = [
@@ -840,7 +844,7 @@ class Monthly_Controller extends Controller
                     'insp_building_id' => $inspectiondata->insp_building_id,
                     'insp_dept_id' => $inspectiondata->insp_dept_id,
                     'insp_project_id' => $inspectiondata->insp_project_id,
-                    'insp_cat_id' => $inspection_category->category,
+                    'insp_cat_id' => $inspection_category->category ?? '',
                     'insp_risk_id' => $insp_risk_id,
                     'insp_final_tar_date_time' => $inspectiondata->insp_final_tar_date_time,
                     'insp_assigner_id' => $inspectiondata->insp_assigner_id,
@@ -955,7 +959,7 @@ class Monthly_Controller extends Controller
             }
             // Notification
             $notfid = $id;
-            $message = __('safety_inspection_management.notif_waiting_approval');
+            $message = __('safety_inspection_management.notif_waiting_reviewer_approval');
             $img = asset('assets/images/notifcation.png');
             $notificationData = array(
                 'notification_type' => 1,
@@ -1038,7 +1042,7 @@ class Monthly_Controller extends Controller
                     'insp_building_id' => $inspectiondata->insp_building_id,
                     'insp_dept_id' => $inspectiondata->insp_dept_id,
                     'insp_project_id' => $inspectiondata->insp_project_id,
-                    'insp_cat_id' => $inspection_category->category,
+                    'insp_cat_id' => $inspection_category->category ?? '',
                     'insp_risk_id' => $insp_risk_id,
                     'insp_final_tar_date_time' => $inspectiondata->insp_final_tar_date_time,
                     'insp_assigner_id' => $inspectiondata->insp_assigner_id,

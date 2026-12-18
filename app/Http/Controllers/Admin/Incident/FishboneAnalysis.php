@@ -64,7 +64,7 @@ class FishboneAnalysis extends Controller
                 } catch (Exception $ex) {
                     dd($ex);
 
-                    return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
                 }
             }
         }
@@ -89,16 +89,16 @@ class FishboneAnalysis extends Controller
             // }
             try {
                 $data = $this->fishbone->store( $request);
-                Session::flash('success', __('messages.created_success'));
+                Session::flash('success', __('incident.created_success'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', __('messages.something_wrong'));
+                Session::flash('error', __('incident.something_wrong'));
             }
             return redirect(admin_url('incident/fishbone'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', __('messages.something_wrong'));
+            Session::flash('error', __('incident.something_wrong'));
             return redirect(admin_url('incident/fishbone'));
         }
     }

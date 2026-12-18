@@ -862,6 +862,22 @@ if (!function_exists('getUseremail')) {
 
     function getUseremail($userid)
     {
+        if (empty($userid)) {
+            return is_array($userid) ? [] : '';
+        }
+        if (is_array($userid) || str_contains((string) $userid, ',')) {
+            $ids = is_array($userid) ? $userid : explode(',', (string) $userid);
+            $ids = array_values(array_unique(array_filter(array_map('trim', array_map('strval', $ids)))));
+            if (empty($ids)) {
+                return [];
+            }
+            return DB::table('users')
+                ->whereIn('id', $ids)
+                ->where('trash', 'NO')
+                ->whereNotNull('email')
+                ->pluck('email')
+                ->toArray();
+        }
 
         $user = DB::table('users')->select('email')->where('id', $userid)->where('trash', 'NO')->first();
 
@@ -1303,8 +1319,10 @@ if (!function_exists('getUserRoleName')) {
 
     function getUserRoleName($userid)
     {
-        $user =  User::find($userid);
-        // dd($user);
+        $user = User::find($userid);
+        if (empty($user)) {
+            return '';
+        }
 
         $userroleid = string_to_array($user->role);
         $roleName = array_to_string(UserRole::whereIn('id', $userroleid)->pluck('role_name')->toArray(), ", ");
@@ -5937,6 +5955,16 @@ if (!function_exists('getFinancialYear')) {
         $endYear = substr($startYear + 1, -2);
 
         return 'FY ' . $startYear . '-' . $endYear;
+    }
+}
+if (!function_exists('streamSimpleXlsxDownload')) {
+    function streamSimpleXlsxDownload(array $rows, string $filename)
+    {
+        $safeFilename = str_replace(["\0", "\r", "\n", "\t", '"'], '', $filename);
+        return response((string) \Shuchkin\SimpleXLSXGen::fromArray($rows), 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => 'attachment; filename="' . $safeFilename . '"',
+        ]);
     }
 }
 }

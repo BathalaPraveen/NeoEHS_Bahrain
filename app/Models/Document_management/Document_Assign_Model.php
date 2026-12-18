@@ -216,8 +216,8 @@ class Document_Assign_Model extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy('doc_assign_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         // dd($query->toSql($data));
@@ -264,7 +264,7 @@ class Document_Assign_Model extends Model
             'doc_assign_reporter_id' => $request->user_id,
             'doc_assign_reporter_type_id' => $request->doc_assign_reporter_type_id,
             'doc_assign_reporter_desg_id' => $request->designation_id,
-            'doc_assign_report_datetime' => DBdatetimeformat($request->reported_date),
+            'doc_assign_report_datetime' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'doc_assign_comp_id' => decryptId($request->cont_company),
             'doc_assign_plant_id' => decryptId($request->cont_unit),
             'doc_assign_spec_loc_id' => decryptId($request->cont_location),

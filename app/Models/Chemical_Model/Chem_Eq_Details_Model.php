@@ -139,8 +139,8 @@ class Chem_Eq_Details_Model extends Model
         // Dashboard Filters
         $org_total_counts = $query->count();
         $query->orderBy('id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {
@@ -251,8 +251,8 @@ class Chem_Eq_Details_Model extends Model
 
         $org_total_counts = $query->count();
         $query->orderBy(CHE_DETAILS .'.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {

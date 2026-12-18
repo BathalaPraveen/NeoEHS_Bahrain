@@ -65,17 +65,32 @@ class Project_Task_Model extends Model
         $revSub = DB::table(TASK_CA_ACT_LOG . ' as l1')
             ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (3, 4) AND trash = "NO" GROUP BY fk_task_id) as m1'), 'l1.task_log_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_task_assigner_login_id')
-            ->select('l1.fk_task_id', 'l1.fk_task_assigner_login_id as rev_user_id', 'l1.task_ca_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_task_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 3 THEN l1.fk_task_assigner_login_id ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 3 THEN l1.task_ca_datetime ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 3 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(TASK_CA_ACT_LOG . ' as l2')
             ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (5, 6) AND trash = "NO" GROUP BY fk_task_id) as m2'), 'l2.task_log_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_task_assigner_login_id')
-            ->select('l2.fk_task_id', 'l2.fk_task_assigner_login_id as ver_user_id', 'l2.task_ca_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_task_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 6 THEN l2.fk_task_assigner_login_id ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 6 THEN l2.task_ca_datetime ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 6 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(TASK_CA_ACT_LOG . ' as l3')
             ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (7, 8) AND trash = "NO" GROUP BY fk_task_id) as m3'), 'l3.task_log_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_task_assigner_login_id')
-            ->select('l3.fk_task_id', 'l3.fk_task_assigner_login_id as app_user_id', 'l3.task_ca_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_task_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 8 THEN l3.fk_task_assigner_login_id ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 8 THEN l3.task_ca_datetime ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 8 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = DB::table(PRO_TAS . ' as s')
             ->leftJoin(COMP, 's.task_com_id', '=', COMP . '.id')
@@ -108,18 +123,19 @@ class Project_Task_Model extends Model
         );
 
         $userRoleIds = getUserRoleId($userid);
-        if (!empty(array_intersect($userRoleIds, $TaskPermission['view_supadmin']))) {
+        if (
+            !empty(array_intersect($userRoleIds, $TaskPermission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['approve'] ?? []))
+        ) {
             $query->where('s.status', '1');
         } elseif (
             !empty(array_intersect($userRoleIds, $TaskPermission['view_ad'])) ||
-            !empty(array_intersect($userRoleIds, $TaskPermission['reviewer'])) ||
-            !empty(array_intersect($userRoleIds, $TaskPermission['verifier']))
+            !empty(array_intersect($userRoleIds, $TaskPermission['dept_head'] ?? []))
         ) {
             $query->where('s.status', '1');
             $query->where('s.task_com_id', $user_clid);
-        } elseif (!empty(array_intersect($userRoleIds, $TaskPermission['approve']))) {
-            $query->where('s.status', '1');
-            $query->where('s.task_loc_id', $user_unit);
         } else {
             $query->where('s.status', '1');
             $query->where('s.assigned_to', $userid);
@@ -207,8 +223,8 @@ class Project_Task_Model extends Model
         }
         $org_total_counts = $query->count();
         $query->orderBy('s.task_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) ($request->start ?? 0))->limit((int) $request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {
@@ -428,14 +444,14 @@ class Project_Task_Model extends Model
     public function reviewerapprove($id)
     {
         $request = request();
-        $id = $request->task_id;
+        $id = $id ?: $request->task_id;
         if ($request->approve == "Approve") {
             $approval_log = [
                 "task_status" => '6',
                 'task_assign_approve_desc' => $request->task_plant_hd_approve_res,
                 'updated_by' => Auth::id()
             ];
-        } elseif ($request->reject == "Reject") {
+        } else {
             $approval_log = [
                 "task_status" => '7',
                 'task_assign_reject_desc' => $request->task_plant_hd_approve_res,
@@ -448,14 +464,14 @@ class Project_Task_Model extends Model
     public function verifierapprove($id)
     {
         $request = request();
-        $id = $request->task_id;
+        $id = $id ?: $request->task_id;
         if ($request->approve == "Approve") {
             $approval_log = [
                 "task_status" => '11',
                 'task_assign_approve_desc' => $request->task_plant_hd_approve_res,
                 'updated_by' => Auth::id()
             ];
-        } elseif ($request->reject == "Reject") {
+        } else {
             $approval_log = [
                 "task_status" => '10',
                 'task_assign_reject_desc' => $request->task_plant_hd_approve_res,
@@ -468,14 +484,14 @@ class Project_Task_Model extends Model
     public function approverapprove($id)
     {
         $request = request();
-        $id = $request->task_id;
+        $id = $id ?: $request->task_id;
         if ($request->approve == "Approve") {
             $approval_log = [
                 "task_status" => '3',
                 'task_assign_approve_desc' => $request->task_plant_hd_approve_res,
                 'updated_by' => Auth::id()
             ];
-        } elseif ($request->reject == "Reject") {
+        } else {
             $approval_log = [
                 "task_status" => '12',
                 'task_assign_reject_desc' => $request->task_plant_hd_approve_res,
@@ -520,17 +536,32 @@ class Project_Task_Model extends Model
         $revSub = DB::table(TASK_CA_ACT_LOG . ' as l1')
             ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (3, 4) AND trash = "NO" GROUP BY fk_task_id) as m1'), 'l1.task_log_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_task_assigner_login_id')
-            ->select('l1.fk_task_id', 'l1.fk_task_assigner_login_id as rev_user_id', 'l1.task_ca_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_task_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 3 THEN l1.fk_task_assigner_login_id ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 3 THEN l1.task_ca_datetime ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 3 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(TASK_CA_ACT_LOG . ' as l2')
             ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (5, 6) AND trash = "NO" GROUP BY fk_task_id) as m2'), 'l2.task_log_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_task_assigner_login_id')
-            ->select('l2.fk_task_id', 'l2.fk_task_assigner_login_id as ver_user_id', 'l2.task_ca_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_task_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 6 THEN l2.fk_task_assigner_login_id ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 6 THEN l2.task_ca_datetime ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 6 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(TASK_CA_ACT_LOG . ' as l3')
             ->join(DB::raw('(SELECT fk_task_id, MAX(task_log_id) as max_id FROM ' . TASK_CA_ACT_LOG . ' WHERE approval_type_id IN (7, 8) AND trash = "NO" GROUP BY fk_task_id) as m3'), 'l3.task_log_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_task_assigner_login_id')
-            ->select('l3.fk_task_id', 'l3.fk_task_assigner_login_id as app_user_id', 'l3.task_ca_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_task_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 8 THEN l3.fk_task_assigner_login_id ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 8 THEN l3.task_ca_datetime ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 8 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = DB::table(PRO_TAS . ' as s')
             ->leftJoin(COMP, 's.task_com_id', '=', COMP . '.id')
@@ -563,18 +594,19 @@ class Project_Task_Model extends Model
         );
 
         $userRoleIds = getUserRoleId($userid);
-        if (!empty(array_intersect($userRoleIds, $TaskPermission['view_supadmin']))) {
+        if (
+            !empty(array_intersect($userRoleIds, $TaskPermission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $TaskPermission['approve'] ?? []))
+        ) {
             $query->where('s.status', '1');
         } elseif (
             !empty(array_intersect($userRoleIds, $TaskPermission['view_ad'])) ||
-            !empty(array_intersect($userRoleIds, $TaskPermission['reviewer'])) ||
-            !empty(array_intersect($userRoleIds, $TaskPermission['verifier']))
+            !empty(array_intersect($userRoleIds, $TaskPermission['dept_head'] ?? []))
         ) {
             $query->where('s.status', '1');
             $query->where('s.task_com_id', $user_clid);
-        } elseif (!empty(array_intersect($userRoleIds, $TaskPermission['approve']))) {
-            $query->where('s.status', '1');
-            $query->where('s.task_loc_id', $user_unit);
         } else {
             $query->where('s.status', '1');
             $query->where('s.assigned_to', $userid);

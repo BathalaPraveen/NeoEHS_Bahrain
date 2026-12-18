@@ -190,7 +190,7 @@ class EmissionScope3 extends Controller
                 round($reportData['intensity'], 2)
             ];
             $filename = __('carbon.scope3_emission_intensity_report') . ".xlsx";
-            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+            return streamSimpleXlsxDownload($excelData, $filename);
         } catch (\Exception $e) {
             return response()->json([
                 'error' => $e->getMessage()

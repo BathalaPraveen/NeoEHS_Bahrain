@@ -246,7 +246,7 @@
             var login_id = $(this).data('login_id');
             Swal.fire({
                 title: "{{ __('common.are_you_sure') }}",
-                text: "{{ __('common.swal_delete_confirm_text') ?? 'You want to delete' }}",
+                text: "{{ __('training.swal_delete_confirm_text') }}",
                 icon: "warning",
                 showCancelButton: true,
                 confirmButtonText: "{{ __('common.delete') }}",

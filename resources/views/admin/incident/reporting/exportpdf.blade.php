@@ -254,7 +254,7 @@
                 </tr>
 
                 <tr>
-                    <td class="label-cell">{{ __('investigate.contractor_name') }}</td>
+                    <td class="label-cell">{{ __('incident.contractor_name') }}</td>
                     <td class="value-cell">{{ $condata->con_name ?? '-' }}</td>
                     <td class="label-cell">{{ __('common.des') }}</td>
                     <td class="value-cell">{{ $condata->job_title ?? '-' }}</td>

@@ -101,8 +101,8 @@ class Vendor_Master_Model extends Model
             $data_count = $query;
             $total_records = $data_count->count();
             $query->orderBy('vendor_auto_id', 'DESC');
-            if ($request->length != -1) {
-                $query->offset($request->start)->limit($request->length);
+            if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+                $query->offset((int)$request->start)->limit((int)$request->length);
             }
             $data = $query->get();
             $datas = array(

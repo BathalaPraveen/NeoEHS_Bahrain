@@ -438,8 +438,8 @@
                                     export: {
                                         csv: {
                                             filename: "{{ __('project.project_month_csv_file') }}",
-                                            headerCategory: "Status",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerCategory: "{{ __('project.month') }}",
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.project_month_svg_file') }}"
@@ -566,7 +566,7 @@
                                         csv: {
                                             filename: "{{ __('project.project_status_csv_file') }}",
                                             headerCategory:  "{{ __('common.status') }}",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.project_status_svg_file') }}"
@@ -671,8 +671,8 @@
                                     export: {
                                         csv: {
                                             filename: "{{ __('project.task_month_csv_file') }}",
-                                            headerCategory:  "{{ __('common.month') }}",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerCategory:  "{{ __('project.month') }}",
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.task_month_svg_file') }}"
@@ -805,7 +805,7 @@
                                         csv: {
                                             filename:  "{{ __('project.task_status_csv_file') }}",
                                             headerCategory: "{{ __('common.status') }}",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.task_status_svg_file') }}"

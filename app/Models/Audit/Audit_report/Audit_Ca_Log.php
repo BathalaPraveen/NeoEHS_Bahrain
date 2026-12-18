@@ -131,8 +131,8 @@ class Audit_Ca_Log extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(AUD_MAIN_FLOW . '.audit_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {

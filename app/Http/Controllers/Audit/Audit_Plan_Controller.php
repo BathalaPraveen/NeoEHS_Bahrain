@@ -162,7 +162,7 @@ class Audit_Plan_Controller extends Controller
         try {
             $id = decryptId($request->id);
             $this->audit_plan->deleterecord($id);
-            $this->audit_report->deleterecord($id);
+            $this->audit_report->deletereport($id);
             return response()->json(['status' => 'success', 'msg' => __('audit.audit_plan_deleted_success')], 200);
         } catch (Exception $ex) {
             dd($ex);

@@ -73,8 +73,8 @@ class UserRole extends Model
         $total_records = $data_count->count();
 
 
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if (isset($request->length) && $request->length != -1) {
+            $query->offset($request->start ?? 0)->limit($request->length);
         }
 
         $data = $query->get();

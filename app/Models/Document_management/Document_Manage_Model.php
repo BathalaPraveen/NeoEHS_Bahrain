@@ -70,6 +70,7 @@ class Document_Manage_Model extends Model
     private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
     {
         $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
         return DB::table(DOC_APPR_LOG . ' as ' . $alias)
             ->join(
                 DB::raw('(SELECT doc_app_fk_id, MAX(doc_app_id) as max_id FROM ' . DOC_APPR_LOG . ' WHERE approval_type_id IN (' . $types . ') AND (trash = "NO" OR trash IS NULL) GROUP BY doc_app_fk_id) as ' . $alias . '_max'),
@@ -80,9 +81,9 @@ class Document_Manage_Model extends Model
             ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.approver_log_id')
             ->select(
                 $alias . '.doc_app_fk_id',
-                $alias . '.approver_log_id as ' . $userCol,
-                $alias . '.created_at as ' . $dateCol,
-                $alias . '_emp.emp_name as ' . $nameCol
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.approver_log_id ELSE NULL END as ' . $userCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.created_at ELSE NULL END as ' . $dateCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '_emp.emp_name ELSE NULL END as ' . $nameCol)
             );
     }
 
@@ -278,8 +279,8 @@ class Document_Manage_Model extends Model
 
         $org_total_counts = $query->count();
         $query->orderBy('document_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $this->formatListRows($query->get());
         return [
@@ -313,7 +314,7 @@ class Document_Manage_Model extends Model
             'document_reporter_id' => $request->user_id,
             'document_reporter_type_id' => $request->obs_reporter_role_id,
             'document_reporter_desg_id' => $request->designation_id,
-            'document_report_datetime' => DBdatetimeformat($request->reported_date),
+            'document_report_datetime' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'document_comp_id' => decryptId($request->cont_company),
             'document_plant_id' => decryptId($request->cont_unit),
             'document_spec_loc_id' => decryptId($request->cont_location),
@@ -335,7 +336,7 @@ class Document_Manage_Model extends Model
             'document_reporter_id' => $request->user_id,
             'document_reporter_type_id' => $request->obs_reporter_role_id,
             'document_reporter_desg_id' => $request->designation_id,
-            'document_report_datetime' => DBdatetimeformat($request->reported_date),
+            'document_report_datetime' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'document_comp_id' => decryptId($request->cont_company),
             'document_plant_id' => decryptId($request->cont_unit),
             'document_spec_loc_id' => decryptId($request->cont_location),

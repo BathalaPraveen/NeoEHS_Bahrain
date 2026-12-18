@@ -161,5 +161,6 @@ return [
     'chem_issue' => 'Distribution de produits chimiques',
     'chem_return' => 'Retour de produits chimiques',
     'chem_unusable' => 'Produits chimiques inutilisables',
-    
+    'confirm_delete_stock' => 'Voulez-vous supprimer ce stock chimique ?',
+    'unable_delete_chem' => 'Impossible de supprimer le produit chimique.',
 ];

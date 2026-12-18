@@ -77,17 +77,32 @@ class Atar_Incident_Model extends Model
         $revSub = DB::table(ATAR_APP_ESL . ' as l1')
             ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_atar_id) as m1'), 'l1.atar_app_auto_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_uh_login_id')
-            ->select('l1.fk_atar_id', 'l1.fk_uh_login_id as rev_user_id', 'l1.fk_uh_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_atar_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN l1.fk_uh_login_id ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN l1.fk_uh_datetime ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(ATAR_APP_ESL . ' as l2')
             ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_atar_id) as m2'), 'l2.atar_app_auto_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_uh_login_id')
-            ->select('l2.fk_atar_id', 'l2.fk_uh_login_id as ver_user_id', 'l2.fk_uh_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_atar_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN l2.fk_uh_login_id ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN l2.fk_uh_datetime ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(ATAR_APP_ESL . ' as l3')
             ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_atar_id) as m3'), 'l3.atar_app_auto_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_uh_login_id')
-            ->select('l3.fk_atar_id', 'l3.fk_uh_login_id as app_user_id', 'l3.fk_uh_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_atar_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN l3.fk_uh_login_id ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN l3.fk_uh_datetime ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             ATAR_MAIN . '.*',
@@ -205,8 +220,8 @@ class Atar_Incident_Model extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy('atar_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {
@@ -224,32 +239,32 @@ class Atar_Incident_Model extends Model
     {
         $request = request();
         $user = Auth::user();
-        $givenDate = null;
-        if (!empty($request->atar_hsse_date)) {
-            $givenDate = DBdateformat($request->atar_hsse_date);
-        }
+        $givenDate = !empty($request->atar_hsse_date) ? DBdateformat($request->atar_hsse_date) : null;
 
         $currenttime = currenttime();
         $currentdate = todayDbdate();
         $dept_head_role = ROLE_DEPT_HEAD;
-        $timestamp1 = strtotime($givenDate);
-        $timestamp2 = strtotime($currentdate);
-        if ($timestamp1 === $timestamp2) {
-            $finalTargetDateTime = $givenDate . " 23:59:00";
-        } else {
-            $finalTargetDateTime = $givenDate . " " . $currenttime;
+        $finalTargetDateTime = null;
+        if (!empty($givenDate)) {
+            $timestamp1 = strtotime($givenDate);
+            $timestamp2 = strtotime($currentdate);
+            if ($timestamp1 === $timestamp2) {
+                $finalTargetDateTime = $givenDate . " 23:59:00";
+            } else {
+                $finalTargetDateTime = $givenDate . " " . $currenttime;
+            }
         }
-        $cronDate = todayDbdate();
+        $assignUnitId = !empty($request->atar_assign_unit_id) ? decryptId($request->atar_assign_unit_id) : null;
         $update_array = array(
             'atar_hsse_type_id' =>  Auth::id(),
             'atar_hsse_id' => $user->id,
             'atar_hsse_descr' => $request->atar_hsse_descr,
             'atar_hsse_date' => $givenDate,
-            'atar_assign_hod_type_id' => $dept_head_role,
-            'atar_assign_hod_id' => decryptId(encrypted: $request->atar_assign_unit_id),
-            'atar_assign_unit_id' => decryptId(encrypted: $request->atar_assign_unit_id),
+            'atar_assign_hod_type_id' => $assignUnitId ? $dept_head_role : null,
+            'atar_assign_hod_id' => $assignUnitId,
+            'atar_assign_unit_id' => $assignUnitId,
             'atar_app_status' => $request->atar_app_statusS,
-            "atar_final_tar_date_time" => DBdatetimeformat($finalTargetDateTime),
+            "atar_final_tar_date_time" => !empty($finalTargetDateTime) ? DBdatetimeformat($finalTargetDateTime) : null,
             'updated_by' => Auth::id()
         );
         // dd($update_array);
@@ -266,17 +281,32 @@ class Atar_Incident_Model extends Model
         $revSub = DB::table(ATAR_APP_ESL . ' as l1')
             ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_atar_id) as m1'), 'l1.atar_app_auto_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.fk_uh_login_id')
-            ->select('l1.fk_atar_id', 'l1.fk_uh_login_id as rev_user_id', 'l1.fk_uh_datetime as review_datetime', 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_atar_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN l1.fk_uh_login_id ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN l1.fk_uh_datetime ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(ATAR_APP_ESL . ' as l2')
             ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_atar_id) as m2'), 'l2.atar_app_auto_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.fk_uh_login_id')
-            ->select('l2.fk_atar_id', 'l2.fk_uh_login_id as ver_user_id', 'l2.fk_uh_datetime as verifier_datetime', 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_atar_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN l2.fk_uh_login_id ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN l2.fk_uh_datetime ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(ATAR_APP_ESL . ' as l3')
             ->join(DB::raw('(SELECT fk_atar_id, MAX(atar_app_auto_id) as max_id FROM ' . ATAR_APP_ESL . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_atar_id) as m3'), 'l3.atar_app_auto_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.fk_uh_login_id')
-            ->select('l3.fk_atar_id', 'l3.fk_uh_login_id as app_user_id', 'l3.fk_uh_datetime as approve_datetime', 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_atar_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN l3.fk_uh_login_id ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN l3.fk_uh_datetime ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             ATAR_MAIN . '.*',

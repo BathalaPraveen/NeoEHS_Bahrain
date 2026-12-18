@@ -343,4 +343,8 @@ return [
     'waiting_for_approver_approval' => 'अनुमोदक अनुमोदन की प्रतीक्षा',
     'approver_rejected' => 'अनुमोदक द्वारा अस्वीकृत',
     'max_1000_characters' => 'अधिकतम 1000 अक्षर अनुमत हैं',
+    'target_date_required' => 'लक्ष्य तिथि आवश्यक है',
+    'action_details' => 'कार्रवाई विवरण',
+    'approved_date_and_time' => 'अनुमोदन दिनांक एवं समय',
+    'audit_plant_head_approval_details' => 'प्लांट हेड अनुमोदन विवरण',
 ];

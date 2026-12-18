@@ -41,7 +41,11 @@ class Audit_Reschedule_Log extends Model
     {
         // dd($id);
         $request = request();
-            // dd($request);
+        $user = Auth::user();
+        $loginId = $request->user_id ?? Auth::id();
+        $roleId = $request->role_id ?? ($user->role ?? null);
+        $desigId = $request->designation_id ?? ($user->designation_id ?? null);
+        $dt = !empty($request->datetime) ? DBdatetimeformat($request->datetime) : now();
             $approveAction = $request->input('audit.approve');
             $rescheduleAction = $request->input('audit.reschedule');
 
@@ -52,10 +56,10 @@ class Audit_Reschedule_Log extends Model
                     "fk_audit_id" => $request-> audit_fk_id,
                     'approval_type_id' => 1,//approve
                     'audit_type_id' => 2, //audit report auditor approval
-                    'fk_uh_login_id' =>$request->user_id,
-                    'fk_uh_role_id' => $request->role_id,
-                    'fk_uh_des_id' => $request->designation_id,
-                    'fk_uh_datetime' => DBdatetimeformat($request->datetime),
+                    'fk_uh_login_id' => $loginId,
+                    'fk_uh_role_id' => $roleId,
+                    'fk_uh_des_id' => $desigId,
+                    'fk_uh_datetime' => $dt,
                     'reason' => $request->audit_sched_approve_res,
                     'created_by' => Auth::id()
                 ];
@@ -66,10 +70,10 @@ class Audit_Reschedule_Log extends Model
                     "fk_audit_plan_id" => $id,
                     "audit_type_id" => 1, //audit report
                     'reschedule_info' => $request->audit_plan_id . ' has been Requested for Rescheduling.',
-                    'fk_uh_login_id' =>$request->user_id,
-                    'fk_uh_role_id' => $request->role_id,
-                    'fk_uh_des_id' => $request->designation_id,
-                    'fk_uh_datetime' => DBdatetimeformat($request->datetime),
+                    'fk_uh_login_id' => $loginId,
+                    'fk_uh_role_id' => $roleId,
+                    'fk_uh_des_id' => $desigId,
+                    'fk_uh_datetime' => $dt,
                     "reason" => $request->audit_sched_approve_res,
                     'created_by' => Auth::id()
                 ];
@@ -84,7 +88,11 @@ class Audit_Reschedule_Log extends Model
     {
         // dd($id);
         $request = request();
-            // dd($request);
+        $user = Auth::user();
+        $loginId = $request->user_id ?? Auth::id();
+        $roleId = $request->role_id ?? ($user->role ?? null);
+        $desigId = $request->designation_id ?? ($user->designation_id ?? null);
+        $dtDate = !empty($request->datetime) ? DBdateformat($request->datetime) : todayDbdate();
             $approveAction = $request->input('audit.reject');
             $rescheduleAction = $request->input('audit.reschedule');
 
@@ -94,10 +102,10 @@ class Audit_Reschedule_Log extends Model
                     "fk_audit_plan_id" => $id,
                     'audit_type_id' => 1, //audit report
                     'reschedule_info' => $request->audit_plan_id . 'has been Rejected for Rescheduling.',
-                    'fk_uh_login_id' =>$request->user_id,
-                    'fk_uh_role_id' => $request->role_id,
-                    'fk_uh_des_id' => $request->designation_id,
-                    'fk_uh_datetime' => DBdateformat($request->datetime),
+                    'fk_uh_login_id' => $loginId,
+                    'fk_uh_role_id' => $roleId,
+                    'fk_uh_des_id' => $desigId,
+                    'fk_uh_datetime' => $dtDate,
                     'reason' => $request->sched_approve_res,
                     'updated_by' => Auth::id()
                 ];
@@ -109,10 +117,10 @@ class Audit_Reschedule_Log extends Model
                     "fk_audit_plan_id" => $id,
                     "audit_type_id" => 1, //audit report
                     'reschedule_info' => $request->audit_plan_id . ' has been rescheduled from start date ' . $request->pre_start_date . ' to ' . $request->start_date . ' and end date ' .  $request->pre_end_date  .  ' to ' .  $request->end_date ,
-                    'fk_uh_login_id' =>$request->user_id,
-                    'fk_uh_role_id' => $request->role_id,
-                    'fk_uh_des_id' => $request->designation_id,
-                    'fk_uh_datetime' => DBdateformat($request->datetime),
+                    'fk_uh_login_id' => $loginId,
+                    'fk_uh_role_id' => $roleId,
+                    'fk_uh_des_id' => $desigId,
+                    'fk_uh_datetime' => $dtDate,
                     "reason" => $request->sched_approve_res,
                     'updated_by' => Auth::id()
                 ];

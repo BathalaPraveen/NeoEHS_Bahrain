@@ -45,10 +45,10 @@ class Investigation_App_Log extends Model
             'investigation_id'    => $investigation_id,
             'approval_type_id'    => $approval_type_id,
             'approver_log_id'    => Auth::id(),
-            'approver_role_id'    => $user->role,
+            'approver_role_id'    => $user->role ?? null,
             'approver_des_id'    => $request->RevuserDes_id,
             'app_description' => $request->reviewdBy ?? $request->verifiedBy ?? $request->approvedBy,
-            'approval_date_time'    => DBdatetimeformat($request->RevCurrentDate),
+            'approval_date_time'    => !empty($request->RevCurrentDate) ? DBdatetimeformat($request->RevCurrentDate) : now(),
             'created_by'    => Auth::id(),
         ];
         return $this->create($data);

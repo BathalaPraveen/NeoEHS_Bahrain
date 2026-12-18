@@ -67,9 +67,9 @@ class HiraEscalation_log extends Model
        $insert_array = [
             "fk_atar_auto_main_id"              => $request->atar_auto_id ?? null,
             "fk_atar_main_stat"                 => $prevStatus ?? null,
-            "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? null,
+            "fk_atar_hsse_assigner_login_id"    => $request->atar_reporter_id ?? $assigned_user_id,
             "fk_atar_hsse_assigned_login_id"    => $assigned_user_id ?? null,
-            "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? null,
+            "fk_atar_hsse_assigner_role_id"     => $request->reporter_role_id ?? (Auth::user()?->role),
             "fk_atar_hsse_assigner_des_id"      => $designation_id ?? null,
             "fk_atar_hsse_assigner_desc"        => $request->assigner_desc ?? null,
             "fk_new_assign_hod_id"              => $unitDatasId ?? null,

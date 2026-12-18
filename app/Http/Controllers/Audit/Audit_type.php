@@ -58,15 +58,16 @@ class Audit_type extends Controller
     public function Store(Request $request)
     {
         try {
-            $rules = [
-                'audit_type' => 'required',
-            ];
-            $messages = [
+            $validator = Validator::make($request->all(), [
+                'audit_type' => 'required|string|max:255',
+            ], [
                 'audit_type.required' => __('audit.audit_type_name_required'),
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
+            ]);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
+            }
+            if ($this->audit_type->UniqueCheck(trim((string) $request->audit_type))->count()) {
+                return redirect()->back()->withErrors(['audit_type' => __('validation.unique', ['attribute' => __('audit.audit_type')])])->withInput();
             }
             try {
                 $designation = $this->audit_type->store();
@@ -98,15 +99,16 @@ class Audit_type extends Controller
     {
         try {
             $id = decryptId($request->audit_id);
-            $rules = [
-                'audit_type' => 'required',
-            ];
-            $messages = [
+            $validator = Validator::make($request->all(), [
+                'audit_type' => 'required|string|max:255',
+            ], [
                 'audit_type.required' => __('audit.audit_type_name_required'),
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
+            ]);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
+            }
+            if ($this->audit_type->ExistuniqueCheck(trim((string) $request->audit_type), $id)->count()) {
+                return redirect()->back()->withErrors(['audit_type' => __('validation.unique', ['attribute' => __('audit.audit_type')])])->withInput();
             }
             $this->audit_type->updates($id);
             Session::flash('success', __('common.updated_success_msg'));

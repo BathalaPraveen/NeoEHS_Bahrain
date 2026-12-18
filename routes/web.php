@@ -188,10 +188,6 @@ Route::middleware(['securityheader'])->group(function () {
                     Route::post('delete',  [UserRoleController::class, 'delete']);
                     Route::get('export/excel', [UserRoleController::class, 'exportExcel']);
                     Route::get('export/pdf', [UserRoleController::class, 'exportPdf']);
-                    Route::get('import', [UserRoleController::class, 'import']);
-                    Route::post('import/submit', [UserRoleController::class, 'importSubmit']);
-                    Route::get('list/{companyId}', [UserRoleController::class, 'list']);
-                    Route::get('sampledownload', [UserRoleController::class, 'DownloadSample']);
                 });
                 Route::post('admin_settings/security/update/submit/', [AdminSettingsController::class, 'updateSecurity']);
                 Route::post('admin_settings/update/submit', [AdminSettingsController::class, 'updateAdminSettings']);
@@ -292,14 +288,14 @@ Route::middleware(['securityheader'])->group(function () {
             /**
              * Location Master
              */
-            Route::get('location/list', [LocationController::class, 'index'])->middleware('role:location,view');
-            Route::post('location/list', [LocationController::class, 'index'])->middleware('role:location,view');
-            Route::get('location/add', [LocationController::class, 'add'])->middleware('role:location,add');
+            Route::get('location/list', [LocationController::class, 'index'])->middleware('role:location_master,view');
+            Route::post('location/list', [LocationController::class, 'index'])->middleware('role:location_master,view');
+            Route::get('location/add', [LocationController::class, 'add'])->middleware('role:location_master,add');
             Route::post('location/add/submit',  [LocationController::class, 'store']);
-            Route::get('location/edit/{id}',  [LocationController::class, 'edit'])->middleware('role:location,edit');
+            Route::get('location/edit/{id}',  [LocationController::class, 'edit'])->middleware('role:location_master,edit');
             Route::post('location/edit/submit', [LocationController::class, 'update']);
             Route::post('location/unique', [LocationController::class, 'uniqueCheck']);
-            Route::post('location/delete',  [LocationController::class, 'delete'])->middleware('role:location,delete');
+            Route::post('location/delete',  [LocationController::class, 'delete'])->middleware('role:location_master,delete');
             Route::get('location/export/excel', [LocationController::class, 'exportExcel']);
             Route::get('location/export/pdf', [LocationController::class, 'exportPdf']);
             Route::get('location/import', [LocationController::class, 'import']);
@@ -313,13 +309,13 @@ Route::middleware(['securityheader'])->group(function () {
              * unit master
              */
             Route::group(['prefix' => 'unit'], function () {
-                Route::get('/list', [UnitController::class, 'index'])->middleware('role:unit,view');
-                Route::post('/list', [UnitController::class, 'index'])->middleware('role:unit,view');
-                Route::get('/add', [UnitController::class, 'add'])->middleware('role:unit,add');
+                Route::get('/list', [UnitController::class, 'index'])->middleware('role:unit_master,view');
+                Route::post('/list', [UnitController::class, 'index'])->middleware('role:unit_master,view');
+                Route::get('/add', [UnitController::class, 'add'])->middleware('role:unit_master,add');
                 Route::post('/add/submit', [UnitController::class, 'store']);
-                Route::get('/edit/{id}', [UnitController::class, 'edit'])->middleware('role:unit,edit');
+                Route::get('/edit/{id}', [UnitController::class, 'edit'])->middleware('role:unit_master,edit');
                 Route::post('/edit/submit', [UnitController::class, 'update']);
-                Route::post('/delete', [UnitController::class, 'delete'])->middleware('role:unit,delete');
+                Route::post('/delete', [UnitController::class, 'delete'])->middleware('role:unit_master,delete');
                 Route::get('/export/excel', [UnitController::class, 'exportExcel']);
                 Route::get('/export/pdf', [UnitController::class, 'exportPdf']);
                 Route::get('/sampledownload', [UnitController::class, 'DownloadSample']);
@@ -337,11 +333,11 @@ Route::middleware(['securityheader'])->group(function () {
             Route::group(['prefix' => 'department'], function () {
                 Route::get('/list', [DepartmentController::class, 'index']);
                 Route::post('/list', [DepartmentController::class, 'index']);
-                Route::get('/add', [DepartmentController::class, 'add'])->middleware('role:department,add');
+                Route::get('/add', [DepartmentController::class, 'add'])->middleware('role:department_master,add');
                 Route::post('/add/submit', [DepartmentController::class, 'store']);
-                Route::get('/edit/{id}', [DepartmentController::class, 'edit'])->middleware('role:department,edit');
+                Route::get('/edit/{id}', [DepartmentController::class, 'edit'])->middleware('role:department_master,edit');
                 Route::post('/edit/submit', [DepartmentController::class, 'update']);
-                Route::post('/delete', [DepartmentController::class, 'delete'])->middleware('role:department,delete');
+                Route::post('/delete', [DepartmentController::class, 'delete'])->middleware('role:department_master,delete');
                 Route::get('/export/excel', [DepartmentController::class, 'exportExcel']);
                 Route::get('/export/pdf', [DepartmentController::class, 'exportPdf']);
                 Route::get('/sampledownload', [DepartmentController::class, 'DownloadSample']);
@@ -357,11 +353,11 @@ Route::middleware(['securityheader'])->group(function () {
             Route::group(['prefix' => 'project'], function () {
                 Route::get('/list', [ProjectController::class, 'index']);
                 Route::post('/list', [ProjectController::class, 'index']);
-                Route::get('/add', [ProjectController::class, 'add'])->middleware('role:project,add');
+                Route::get('/add', [ProjectController::class, 'add'])->middleware('role:project_master,add');
                 Route::post('/add/submit', [ProjectController::class, 'store']);
-                Route::get('/edit/{id}', [ProjectController::class, 'edit'])->middleware('role:project,edit');
+                Route::get('/edit/{id}', [ProjectController::class, 'edit'])->middleware('role:project_master,edit');
                 Route::post('/edit/submit', [ProjectController::class, 'update']);
-                Route::post('/delete', [ProjectController::class, 'delete'])->middleware('role:project,delete');
+                Route::post('/delete', [ProjectController::class, 'delete'])->middleware('role:project_master,delete');
                 Route::get('/import', [ProjectController::class, 'import']);
                 Route::get('/export/excel', [ProjectController::class, 'exportExcel']);
                 Route::get('/export/pdf', [ProjectController::class, 'exportPdf']);
@@ -1586,12 +1582,12 @@ Route::middleware(['securityheader'])->group(function () {
 
                 Route::get('/lca/product/list', [ProductController::class, 'index']);
                 Route::post('/lca/product/list', [ProductController::class, 'index']);
-                Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:location,add');
+                Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:carbon_lca_product,add');
                 Route::post('/lca/product/add/submit',  [ProductController::class, 'store']);
-                Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:location,edit');
+                Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:carbon_lca_product,edit');
                 Route::post('/lca/product/edit/submit', [ProductController::class, 'update']);
                 Route::post('/lca/product/unique', [ProductController::class, 'uniqueCheck']);
-                Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:location,delete');
+                Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:carbon_lca_product,delete');
                 Route::get('/lca/product/export/excel', [ProductController::class, 'exportExcel']);
                 Route::get('/lca/product/export/pdf', [ProductController::class, 'exportPdf']);
                 Route::get('/lca/product/ajax-list/{uomId}/{id}', [ProductController::class, 'list']);

@@ -331,4 +331,5 @@ return [
     'view_pdf' => 'Voir le PDF',
     'new_contractor_added_subject' => 'Un nouveau sous-traitant a été ajouté. Les détails sont les suivants :',
     'received' => 'Reçu',
+    'user_role' => 'Rôle utilisateur',
 ];

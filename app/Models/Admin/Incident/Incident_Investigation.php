@@ -78,17 +78,32 @@ class Incident_Investigation extends Model
         $revSub = DB::table(INV_APP_LOG . ' as l1')
             ->join(DB::raw('(SELECT investigation_id, MAX(inv_app_main_id) as max_id FROM ' . INV_APP_LOG . ' WHERE approval_type_id IN (1, 2) AND trash = "NO" GROUP BY investigation_id) as m1'), 'l1.inv_app_main_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.approver_log_id')
-            ->select('l1.investigation_id', 'l1.approver_log_id as rev_user_id', 'l1.approval_date_time as review_datetime', 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.investigation_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 1 THEN l1.approver_log_id ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 1 THEN l1.approval_date_time ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 1 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(INV_APP_LOG . ' as l2')
             ->join(DB::raw('(SELECT investigation_id, MAX(inv_app_main_id) as max_id FROM ' . INV_APP_LOG . ' WHERE approval_type_id IN (3, 4) AND trash = "NO" GROUP BY investigation_id) as m2'), 'l2.inv_app_main_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.approver_log_id')
-            ->select('l2.investigation_id', 'l2.approver_log_id as ver_user_id', 'l2.approval_date_time as verifier_datetime', 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.investigation_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 3 THEN l2.approver_log_id ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 3 THEN l2.approval_date_time ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 3 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(INV_APP_LOG . ' as l3')
             ->join(DB::raw('(SELECT investigation_id, MAX(inv_app_main_id) as max_id FROM ' . INV_APP_LOG . ' WHERE approval_type_id IN (5, 6) AND trash = "NO" GROUP BY investigation_id) as m3'), 'l3.inv_app_main_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.approver_log_id')
-            ->select('l3.investigation_id', 'l3.approver_log_id as app_user_id', 'l3.approval_date_time as approve_datetime', 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.investigation_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 5 THEN l3.approver_log_id ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 5 THEN l3.approval_date_time ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 5 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             INS_INVESTIGATION . '.*',
@@ -147,7 +162,12 @@ class Incident_Investigation extends Model
                       $query->orWhere(INS_INVESTIGATION . '.verified_by', $userid);
                   });
         }
-        elseif (!empty(array_intersect($userRoles, $IncidentPermission['reviewer']))) {
+        elseif (
+            !empty(array_intersect($userRoles, $IncidentPermission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoles, $IncidentPermission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoles, $IncidentPermission['approve'] ?? [])) ||
+            !empty(array_intersect($userRoles, $IncidentPermission['approve_final'] ?? []))
+        ) {
             $query->where(INS_INVESTIGATION . '.status', '1');
         }
         else {
@@ -235,8 +255,8 @@ class Incident_Investigation extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(INS_INVESTIGATION .'.incident_investigation_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {
@@ -263,17 +283,32 @@ class Incident_Investigation extends Model
         $revSub = DB::table(INV_APP_LOG . ' as l1')
             ->join(DB::raw('(SELECT investigation_id, MAX(inv_app_main_id) as max_id FROM ' . INV_APP_LOG . ' WHERE approval_type_id IN (1, 2) AND trash = "NO" GROUP BY investigation_id) as m1'), 'l1.inv_app_main_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', 'l1.approver_log_id')
-            ->select('l1.investigation_id', 'l1.approver_log_id as rev_user_id', 'l1.approval_date_time as review_datetime', 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.investigation_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 1 THEN l1.approver_log_id ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 1 THEN l1.approval_date_time ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 1 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(INV_APP_LOG . ' as l2')
             ->join(DB::raw('(SELECT investigation_id, MAX(inv_app_main_id) as max_id FROM ' . INV_APP_LOG . ' WHERE approval_type_id IN (3, 4) AND trash = "NO" GROUP BY investigation_id) as m2'), 'l2.inv_app_main_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', 'l2.approver_log_id')
-            ->select('l2.investigation_id', 'l2.approver_log_id as ver_user_id', 'l2.approval_date_time as verifier_datetime', 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.investigation_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 3 THEN l2.approver_log_id ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 3 THEN l2.approval_date_time ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 3 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(INV_APP_LOG . ' as l3')
             ->join(DB::raw('(SELECT investigation_id, MAX(inv_app_main_id) as max_id FROM ' . INV_APP_LOG . ' WHERE approval_type_id IN (5, 6) AND trash = "NO" GROUP BY investigation_id) as m3'), 'l3.inv_app_main_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', 'l3.approver_log_id')
-            ->select('l3.investigation_id', 'l3.approver_log_id as app_user_id', 'l3.approval_date_time as approve_datetime', 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.investigation_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 5 THEN l3.approver_log_id ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 5 THEN l3.approval_date_time ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 5 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             INS_INVESTIGATION . '.*',
@@ -315,13 +350,16 @@ class Incident_Investigation extends Model
         $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.investigation_id', '=', INS_INVESTIGATION . '.incident_investigation_id');
         $query = $query->leftJoinSub($appSub, 'app_log', 'app_log.investigation_id', '=', INS_INVESTIGATION . '.incident_investigation_id');
         if (!empty($request->search)) {
-            $search = $request->search;
-            $query->where(function ($query) use ($search) {
-                $query->orWhere(INS_INVESTIGATION . '.incident_notify_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.cont_unit', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
-
-            });
+            $search = is_array($request->search) ? ($request->search['value'] ?? '') : $request->search;
+            if (!empty($search)) {
+                $query->where(function ($query) use ($search) {
+                    $query->orWhere(MAIN_INS_NOTIF . '.incident_notify_id', 'LIKE', '%' . $search . '%')
+                        ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+                });
+            }
         }
 
 
@@ -342,7 +380,12 @@ class Incident_Investigation extends Model
                       $query->orWhere(INS_INVESTIGATION . '.verified_by', $userid);
                   });
         }
-        elseif (!empty(array_intersect($userRoles, $IncidentPermission['reviewer']))) {
+        elseif (
+            !empty(array_intersect($userRoles, $IncidentPermission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoles, $IncidentPermission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoles, $IncidentPermission['approve'] ?? [])) ||
+            !empty(array_intersect($userRoles, $IncidentPermission['approve_final'] ?? []))
+        ) {
             $query->where(INS_INVESTIGATION . '.status', '1');
         }
         else {

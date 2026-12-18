@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\Incident\IncReportEmail;
 use App\Models\Admin\Master\Location;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Mail\Incident\IncReportUpdateEmail;
@@ -223,6 +224,30 @@ class Incident_Reporting extends Controller
 }
     public function store(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'eventDate' => 'required',
+            'eventTime' => 'required',
+            'cont_company' => 'required',
+            'cont_unit' => 'required',
+            'cont_location' => 'required',
+            'cont_dept' => 'required',
+            'eventType' => 'required|array|min:1',
+            'eventRelatedTo' => 'required|array|min:1',
+            'description' => 'required|string|max:255',
+        ], [
+            'eventDate.required' => __('incident.event_date_required'),
+            'eventTime.required' => __('incident.event_time_required'),
+            'cont_company.required' => __('incident.company_required'),
+            'cont_unit.required' => __('incident.unit_required'),
+            'cont_location.required' => __('incident.location_required'),
+            'cont_dept.required' => __('incident.department_required'),
+            'eventType.required' => __('incident.event_type_required'),
+            'eventRelatedTo.required' => __('incident.event_related_to_required'),
+            'description.required' => __('incident.description_required'),
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
         try {
             $incdata = $this->inc_notif->store($request);
             $employee = $this->inc_notf_person->store($request,$incdata);
@@ -340,6 +365,30 @@ class Incident_Reporting extends Controller
     }
     public function update(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'eventDate' => 'required',
+            'eventTime' => 'required',
+            'cont_company' => 'required',
+            'cont_unit' => 'required',
+            'cont_location' => 'required',
+            'cont_dept' => 'required',
+            'eventType' => 'required|array|min:1',
+            'eventRelatedTo' => 'required|array|min:1',
+            'description' => 'required|string|max:255',
+        ], [
+            'eventDate.required' => __('incident.event_date_required'),
+            'eventTime.required' => __('incident.event_time_required'),
+            'cont_company.required' => __('incident.company_required'),
+            'cont_unit.required' => __('incident.unit_required'),
+            'cont_location.required' => __('incident.location_required'),
+            'cont_dept.required' => __('incident.department_required'),
+            'eventType.required' => __('incident.event_type_required'),
+            'eventRelatedTo.required' => __('incident.event_related_to_required'),
+            'description.required' => __('incident.description_required'),
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
         try {
             $incdata = $this->inc_notif->ins_rep_update($request);
             $employee = $this->inc_notf_person->inc_emp_update($request,$incdata);
@@ -658,11 +707,14 @@ class Incident_Reporting extends Controller
      */
     public function identifyIncidentType(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'incident_id' => 'required',
+            'identify_incident_type' => 'required|in:critical,non_critical',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
         try {
-            $request->validate([
-                'incident_id' => 'required',
-                'identify_incident_type' => 'required|in:critical,non_critical',
-            ]);
 
             $incidentId = decryptId($request->incident_id);
             $incident = $this->inc_notif->find($incidentId);
@@ -771,12 +823,17 @@ class Incident_Reporting extends Controller
      */
     public function reviewerAction(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'incident_id' => 'required',
+            'reviewer_action' => 'required|in:approve,reject',
+            'reviewer_remarks' => 'required|string',
+        ], [
+            'reviewer_remarks.required' => __('incident.reviewer_remarks_required'),
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
         try {
-            $request->validate([
-                'incident_id' => 'required',
-                'reviewer_action' => 'required|in:approve,reject',
-                'reviewer_remarks' => 'required|string',
-            ]);
 
             $incidentId = decryptId($request->incident_id);
             $incident = $this->inc_notif->find($incidentId);

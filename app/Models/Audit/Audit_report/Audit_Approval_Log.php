@@ -43,7 +43,11 @@ public function reportapproval($id)
 {
     // dd($id);
         $request = request();
-        // dd($request);
+        $user = Auth::user();
+        $loginId = $request->user_id ?? Auth::id();
+        $roleId = $request->role_id ?? ($user->role ?? null);
+        $desigId = $request->designation_id ?? ($user->designation_id ?? null);
+        $dt = !empty($request->datetime) ? DBdatetimeformat($request->datetime) : now();
         if($request->approve == "Approve")
         {
             $approval_log = [
@@ -51,10 +55,10 @@ public function reportapproval($id)
                 "fk_audit_plan_id" => $id,
                 'approval_type_id' => 1,//approve
                 'audit_type_id' => 1, //audit plan approval
-                'fk_uh_login_id' =>$request->user_id,
-                'fk_uh_role_id' => $request->role_id,
-                'fk_uh_des_id' => $request->designation_id,
-                'fk_uh_datetime' => DBdatetimeformat($request->datetime),
+                'fk_uh_login_id' => $loginId,
+                'fk_uh_role_id' => $roleId,
+                'fk_uh_des_id' => $desigId,
+                'fk_uh_datetime' => $dt,
                 'fk_uh_app_desc' => $request->audit_plan_approve_res,
                 'created_by' => Auth::id()
             ];
@@ -66,10 +70,10 @@ public function reportapproval($id)
                 "fk_audit_plan_id" => $id,
                 "approval_type_id" => 2, //reject
                 "audit_type_id" => 1, //audit plan approval
-                'fk_uh_login_id' =>$request->user_id,
-                'fk_uh_role_id' => $request->role_id,
-                'fk_uh_des_id' => $request->designation_id,
-                'fk_uh_datetime' => DBdatetimeformat($request->datetime),
+                'fk_uh_login_id' => $loginId,
+                'fk_uh_role_id' => $roleId,
+                'fk_uh_des_id' => $desigId,
+                'fk_uh_datetime' => $dt,
                 'fk_uh_rej_desc' => $request->audit_plan_approve_res,
                 'created_by' => Auth::id()
             ];

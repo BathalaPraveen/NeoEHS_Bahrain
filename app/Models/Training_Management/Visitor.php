@@ -218,8 +218,8 @@ class Visitor extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_VISITOR_FLOW_SEE . '.vst_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {
@@ -258,7 +258,7 @@ class Visitor extends Model
             'vst_uni_id'       => $uniqueObsNumber,
             'vst_reporter_type_id'  => $request->vst_reporter_role_id,
             'vst_reporter_desg_id'  => $request->user_desgination_id,
-            'vst_report_datetime'   => DBdatetimeformat($request->vst_report_datetime),
+            'vst_report_datetime'   => !empty($request->vst_report_datetime) ? DBdatetimeformat($request->vst_report_datetime) : now(),
             'vst_comp_id'           => decryptId($request->cont_company),
             'vst_area_id'           => decryptId($request->cont_location),
             'vst_unit_id'       => decryptId($request->cont_unit),

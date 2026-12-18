@@ -224,8 +224,8 @@ class HSEInduction extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_EMP_FLOW_SEE . '.tr_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         $data = $query->get();
@@ -267,7 +267,7 @@ class HSEInduction extends Model
             'tr_uni_id'       => $uniqueObsNumber,
             'tr_reporter_type_id'  => $request->tr_reporter_role_id,
             'tr_reporter_desg_id'  => $request->user_desgination_id,
-            'tr_report_datetime'   => DBdatetimeformat($request->tr_report_datetime),
+            'tr_report_datetime'   => !empty($request->tr_report_datetime) ? DBdatetimeformat($request->tr_report_datetime) : now(),
             'tr_comp_id'           => decryptId($request->cont_company),
             'tr_area_id'           => decryptId($request->cont_location),
             'tr_unit_id'       => decryptId($request->cont_unit),
@@ -307,7 +307,7 @@ class HSEInduction extends Model
             'tr_reporter_id'       => $request->tr_reporter_id,
             'tr_reporter_type_id'  => $request->tr_reporter_role_id,
             'tr_reporter_desg_id'  => $request->user_desgination_id,
-            'tr_report_datetime'   => DBdatetimeformat($request->tr_report_datetime),
+            'tr_report_datetime'   => !empty($request->tr_report_datetime) ? DBdatetimeformat($request->tr_report_datetime) : now(),
             'tr_comp_id'           => decryptId($request->cont_company),
             'tr_title'           => decryptId($request->tr_title),
             'tr_area_id'           => decryptId($request->cont_location),

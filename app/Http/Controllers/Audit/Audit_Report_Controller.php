@@ -170,7 +170,7 @@ class Audit_Report_Controller extends Controller
     {
         try {
             $id = decryptId($request->id);
-            $this->audit_report->deletereport($id);
+            $this->audit_report->deleterecord($id);
             return response()->json(['status' => 'success', 'msg' => __('audit.audit_report_deleted_success')], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => 'error', 'msg' => __('common.tryafter')], 406);
@@ -484,9 +484,9 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-                foreach ($actionItems as $item) {
+                foreach ($actionItems as $key => $item) {
                     $actionby_id = $item['action_by'] ?? null;
-                    $actiontakenby = decryptId($actionby_id);
+                    $actiontakenby = $actionby_id;
                     $target_date = $item['target_date'] ?? null;
                     $nc_id = $ca_ids[$key] ?? null;
                     if (!$actionby_id || !$target_date) {
@@ -594,9 +594,9 @@ class Audit_Report_Controller extends Controller
                     'report_form_submited_role' => $user_role,
                     'updated_by' => Auth::id(),
                 ];
-                foreach ($actionItems as $item) {
+                foreach ($actionItems as $key => $item) {
                     $actionby_id = $item['action_by'] ?? null;
-                    $actiontakenby = decryptId($actionby_id);
+                    $actiontakenby = $actionby_id;
                     $target_date = $item['target_date'] ?? null;
                     $nc_id = $nc_ids[$key] ?? ($item['nc_id'] ?? null);
                     if (!$actionby_id || !$target_date) {

@@ -163,13 +163,13 @@
                                                                     <tr>
                                                                         <th
                                                                             style="text-align: center;border:solid 1px #ccc">
-                                                                            {{ __('chemical.cat_name') }}</th>
+                                                                            {{ __('chemical.cat') }}</th>
                                                                         <th
                                                                             style="text-align: center;border:solid 1px #ccc">
-                                                                            {{ __('chemical.subcat_name') }}</th>
+                                                                            {{ __('chemical.subcat') }}</th>
                                                                         <th
                                                                             style="text-align: center;border:solid 1px #ccc">
-                                                                            {{ __('chemical.chem_name') }}</th>
+                                                                            {{ __('chemical.chemical') }}</th>
                                                                         <th
                                                                             style="text-align: center;border:solid 1px #ccc">
                                                                             {{ __('chemical.total_quantity') }}</th>
@@ -233,6 +233,5 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
 @stop

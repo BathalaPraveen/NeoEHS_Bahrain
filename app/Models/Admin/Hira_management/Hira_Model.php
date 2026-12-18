@@ -77,17 +77,32 @@ class Hira_Model extends Model
         $revSub = DB::table(HIRA_MAIN_LOG . ' as l1')
             ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_hir_main_id) as m1'), 'l1.hir_app_auto_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', DB::raw('COALESCE(l1.approver_login_id, l1.exec_login_id)'))
-            ->select('l1.fk_hir_main_id', DB::raw('COALESCE(l1.approver_login_id, l1.exec_login_id) as rev_user_id'), DB::raw('COALESCE(l1.action_datetime, l1.exec_report_dt) as review_datetime'), 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_hir_main_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_login_id, l1.exec_login_id) ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.action_datetime, l1.exec_report_dt) ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(HIRA_MAIN_LOG . ' as l2')
             ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_hir_main_id) as m2'), 'l2.hir_app_auto_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', DB::raw('COALESCE(l2.approver_login_id, l2.exec_login_id)'))
-            ->select('l2.fk_hir_main_id', DB::raw('COALESCE(l2.approver_login_id, l2.exec_login_id) as ver_user_id'), DB::raw('COALESCE(l2.action_datetime, l2.exec_report_dt) as verifier_datetime'), 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_hir_main_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_login_id, l2.exec_login_id) ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.action_datetime, l2.exec_report_dt) ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(HIRA_MAIN_LOG . ' as l3')
             ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_hir_main_id) as m3'), 'l3.hir_app_auto_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', DB::raw('COALESCE(l3.approver_login_id, l3.exec_login_id)'))
-            ->select('l3.fk_hir_main_id', DB::raw('COALESCE(l3.approver_login_id, l3.exec_login_id) as app_user_id'), DB::raw('COALESCE(l3.action_datetime, l3.exec_report_dt) as approve_datetime'), 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_hir_main_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_login_id, l3.exec_login_id) ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.action_datetime, l3.exec_report_dt) ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             HIRA_MAIN . '.*',
@@ -124,14 +139,14 @@ class Hira_Model extends Model
 
         // Permission-based filters
         $userRoleIds = getUserRoleId($userid);
-        if (!empty(array_intersect($userRoleIds, $Permission['view_supadmin']))) {
-            $query->where(HIRA_MAIN . '.hirarc_status', '1');
-        } elseif (
-            !empty(array_intersect($userRoleIds, $Permission['view_ad'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['reviewer'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['verifier'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['approve']))
+        if (
+            !empty(array_intersect($userRoleIds, $Permission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $Permission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['approve'] ?? []))
         ) {
+            $query->where(HIRA_MAIN . '.hirarc_status', '1');
+        } elseif (!empty(array_intersect($userRoleIds, $Permission['view_ad']))) {
             $query->where(HIRA_MAIN . '.hirarc_status', '1');
             $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
         } else {
@@ -245,8 +260,8 @@ class Hira_Model extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(HIRA_MAIN . '.main_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) ($request->start ?? 0))->limit((int) $request->length);
         }
 
         $data = $query->get();
@@ -363,17 +378,32 @@ class Hira_Model extends Model
         $revSub = DB::table(HIRA_MAIN_LOG . ' as l1')
             ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_hir_main_id) as m1'), 'l1.hir_app_auto_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', DB::raw('COALESCE(l1.approver_login_id, l1.exec_login_id)'))
-            ->select('l1.fk_hir_main_id', DB::raw('COALESCE(l1.approver_login_id, l1.exec_login_id) as rev_user_id'), DB::raw('COALESCE(l1.action_datetime, l1.exec_report_dt) as review_datetime'), 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_hir_main_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_login_id, l1.exec_login_id) ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.action_datetime, l1.exec_report_dt) ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(HIRA_MAIN_LOG . ' as l2')
             ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_hir_main_id) as m2'), 'l2.hir_app_auto_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', DB::raw('COALESCE(l2.approver_login_id, l2.exec_login_id)'))
-            ->select('l2.fk_hir_main_id', DB::raw('COALESCE(l2.approver_login_id, l2.exec_login_id) as ver_user_id'), DB::raw('COALESCE(l2.action_datetime, l2.exec_report_dt) as verifier_datetime'), 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_hir_main_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_login_id, l2.exec_login_id) ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.action_datetime, l2.exec_report_dt) ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(HIRA_MAIN_LOG . ' as l3')
             ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_hir_main_id) as m3'), 'l3.hir_app_auto_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', DB::raw('COALESCE(l3.approver_login_id, l3.exec_login_id)'))
-            ->select('l3.fk_hir_main_id', DB::raw('COALESCE(l3.approver_login_id, l3.exec_login_id) as app_user_id'), DB::raw('COALESCE(l3.action_datetime, l3.exec_report_dt) as approve_datetime'), 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_hir_main_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_login_id, l3.exec_login_id) ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.action_datetime, l3.exec_report_dt) ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             HIRA_MAIN . '.*',
@@ -410,14 +440,14 @@ class Hira_Model extends Model
 
         // Permission-based filters
         $userRoleIds = getUserRoleId($userid);
-        if (!empty(array_intersect($userRoleIds, $Permission['view_supadmin']))) {
-            $query->where(HIRA_MAIN . '.hirarc_status', '1');
-        } elseif (
-            !empty(array_intersect($userRoleIds, $Permission['view_ad'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['reviewer'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['verifier'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['approve']))
+        if (
+            !empty(array_intersect($userRoleIds, $Permission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $Permission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['approve'] ?? []))
         ) {
+            $query->where(HIRA_MAIN . '.hirarc_status', '1');
+        } elseif (!empty(array_intersect($userRoleIds, $Permission['view_ad']))) {
             $query->where(HIRA_MAIN . '.hirarc_status', '1');
             $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
         } else {

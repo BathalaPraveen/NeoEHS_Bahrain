@@ -53,6 +53,7 @@ class Inspection_Model extends Model
     private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
     {
         $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
         return DB::table(INS_MON_MAIN_APP_LOG . ' as ' . $alias)
             ->join(
                 DB::raw('(SELECT fk_ins_auto_id, MAX(id) as max_id FROM ' . INS_MON_MAIN_APP_LOG . ' WHERE approval_type_id IN (' . $types . ') AND trash = "NO" GROUP BY fk_ins_auto_id) as ' . $alias . '_max'),
@@ -63,9 +64,9 @@ class Inspection_Model extends Model
             ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.approver_login_id')
             ->select(
                 $alias . '.fk_ins_auto_id',
-                $alias . '.approver_login_id as ' . $userCol,
-                $alias . '.action_datetime as ' . $dateCol,
-                $alias . '_emp.emp_name as ' . $nameCol
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.approver_login_id ELSE NULL END as ' . $userCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.action_datetime ELSE NULL END as ' . $dateCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '_emp.emp_name ELSE NULL END as ' . $nameCol)
             );
     }
 
@@ -124,15 +125,18 @@ class Inspection_Model extends Model
         };
 
         $query->where(INS_MON_FLO . '.ins_status', 'Y');
-        if ($hasRole('view_supadmin')) {
+        if (
+            $hasRole('view_supadmin') ||
+            $hasRole(INSP_STAGE_ROLE['reviewer']) ||
+            $hasRole(INSP_STAGE_ROLE['verifier']) ||
+            $hasRole(INSP_STAGE_ROLE['approver'])
+        ) {
             return $query;
         }
 
         return $query->where(function ($q) use ($user, $userid, $hasRole) {
-            if ($hasRole('view_ad') || $hasRole(INSP_STAGE_ROLE['reviewer']) || $hasRole(INSP_STAGE_ROLE['verifier'])) {
+            if ($hasRole('view_ad')) {
                 $q->where(INS_MON_FLO . '.ins_comp_id', $user->company_id);
-            } elseif ($hasRole(INSP_STAGE_ROLE['approver'])) {
-                $q->where(INS_MON_FLO . '.ins_building_id', $user->unit_id);
             } else {
                 $q->where(INS_MON_FLO . '.ins_reporter_id', $userid);
             }
@@ -382,7 +386,7 @@ class Inspection_Model extends Model
             'ins_reporter_id' => $request->ins_reporter_id,
             'ins_reporter_type_id' => $request->ins_reporter_role_id,
             'ins_reporter_desg_id' => $request->user_desgination_id,
-            'ins_report_datetime' =>  DBdatetimeformat($request->ins_report_datetime),
+            'ins_report_datetime' => !empty($request->ins_report_datetime) ? DBdatetimeformat($request->ins_report_datetime) : now(),
             'ins_date' => !empty($request->ins_date) ? DBdateformat($request->ins_date) : null,
             'ins_comp_id' => decryptId($request->cont_company) ?? null,
             'ins_area_id' => decryptId($request->cont_location) ?? null,
@@ -526,7 +530,7 @@ class Inspection_Model extends Model
         $update_array = array(
             'ins_reporter_id' => $request->ins_reporter_id,
             'ins_reporter_desg_id' => $request->ins_reporter_desg_id,
-            'ins_report_datetime' => DBdatetimeformat($request->ins_report_datetime),
+            'ins_report_datetime' => !empty($request->ins_report_datetime) ? DBdatetimeformat($request->ins_report_datetime) : now(),
             'ins_date' => !empty($request->ins_date) ? DBdateformat($request->ins_date) : null,
             'ins_app_status' => $this->submittedStatus($request, $startApproval),
         );

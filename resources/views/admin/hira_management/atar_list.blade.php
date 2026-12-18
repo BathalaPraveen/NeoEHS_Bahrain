@@ -559,6 +559,7 @@
             $('#formsearch .select2').val('');
             $('#formsearch .start_date').val('');
             $('#formsearch .end_date').val('');
+            $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_department, #dashboard_project, #dashboard_status, #dashboard_month, #dashboard_start_date, #dashboard_end_date').val('');
             $('#formsearch .select2').trigger('change');
             setTimeout(function() {
                 table.draw();

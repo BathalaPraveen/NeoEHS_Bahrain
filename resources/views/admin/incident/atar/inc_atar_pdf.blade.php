@@ -175,6 +175,11 @@
                                     3 => __('incident.accept'),
                                     4 => __('incident.accept'),
                                     5 => __('incident.accept'),
+                                    6 => __('incident.accept'),
+                                    7 => __('incident.accept'),
+                                    10 => __('incident.accept'),
+                                    11 => __('incident.accept'),
+                                    12 => __('incident.accept'),
                                     9 => __('incident.close'),
                                     2 => __('incident.irrelevant'),
                                 ];

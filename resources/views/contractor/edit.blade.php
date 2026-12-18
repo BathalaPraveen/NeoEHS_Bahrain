@@ -613,7 +613,6 @@
             </div>
         </div>
     </div>
-    </div>
     <!-- End::app-content -->
 @endsection
 @push('script')

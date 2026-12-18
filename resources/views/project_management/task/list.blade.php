@@ -525,6 +525,7 @@
                                     dashboard_taskstatus = $('#task_status').val();
                                     dashboard_start_date = $('#dashboard_start_date').val();
                                     dashboard_end_date = $('#dashboard_end_date').val();
+                                    dashboard_month = $('#dashboard_month').val();
 
                                     dashboard_month = $('#dashboard_month').val();
                                     $(".dt-button").removeClass('processing');
@@ -580,6 +581,7 @@
                                     dashboard_taskstatus = $('#task_status').val();
                                     dashboard_start_date = $('#dashboard_start_date').val();
                                     dashboard_end_date = $('#dashboard_end_date').val();
+                                    dashboard_month = $('#dashboard_month').val();
                                     $(".dt-button").removeClass('processing');
                                     $('body').click();
                                     window.location.href =
@@ -628,6 +630,7 @@
                 $('#formsearch .select2').val('');
                 $('#start_date').val('');
                 $('#end_date').val('');
+                $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_dept, #dashboard_start_date, #dashboard_end_date, #task_status, #dashboard_month').val('');
                 $('#formsearch .select2').trigger('change');
                 setTimeout(function() {
                     table.draw();

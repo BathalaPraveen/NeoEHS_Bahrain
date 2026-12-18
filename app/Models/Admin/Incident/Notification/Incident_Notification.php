@@ -235,8 +235,8 @@ class Incident_Notification extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(MAIN_INS_NOTIF . '.incident_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         // \DB::enableQueryLog();
 
@@ -463,6 +463,8 @@ class Incident_Notification extends Model
             ->leftJoin(MAS_EVN_TYP . ' as mas', function ($join) {
                 $join->on(DB::raw("FIND_IN_SET(mas.event_type_id, notif.event_type_ids)"), '!=', DB::raw('0'));
             })
+            ->where('notif.trash', 'NO')
+            ->where('notif.status', 1)
             ->where('notif.ins_app_status', '!=', 0);
 
         // 🔹 Filters
@@ -540,36 +542,44 @@ class Incident_Notification extends Model
         $query = $query->leftJoin(UNT, MAIN_INS_NOTIF . '.location_id', '=', UNT . '.id');
         $query = $query->leftJoin(LOC, MAIN_INS_NOTIF . '.specific_location_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, MAIN_INS_NOTIF . '.dept_id', '=', DEPT . '.id');
-        $query = $query->leftJoin(INS_NOTIF_STA, MAIN_INS_NOTIF . '.status', '=', INS_NOTIF_STA . '.inc_notify_status_id');
+        $query = $query->leftJoin(INS_NOTIF_STA, MAIN_INS_NOTIF . '.ins_app_status', '=', INS_NOTIF_STA . '.inc_notify_status_id');
         if (!empty($request->search)) {
-            $search = $request->search;
-            $query->where(function ($query) use ($search) {
-                $query->orWhere(MAIN_INS_NOTIF . '.incident_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.cont_unit', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%');
-            });
+            $search = is_array($request->search) ? ($request->search['value'] ?? '') : $request->search;
+            if (!empty($search)) {
+                $query->where(function ($query) use ($search) {
+                    $query->orWhere(MAIN_INS_NOTIF . '.incident_notify_id', 'LIKE', '%' . $search . '%')
+                        ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
+                        ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%');
+                });
+            }
         }
         // Permission-based filters
+        $userRoles = getUserRoleId($user->id);
 
-        if (in_array($user_type, $IncidentPermission['view_supadmin'])) {
+        if (!empty(array_intersect($userRoles, $IncidentPermission['view_supadmin']))) {
             $query->where(MAIN_INS_NOTIF . '.status', '1');
-        } elseif (in_array($user_type, $IncidentPermission['view_ad'])) {
+        } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_ad']))) {
             $query->where(MAIN_INS_NOTIF . '.status', '1');
-        } elseif (in_array($user_type, $IncidentPermission['dept_head'])) {
+        } elseif (!empty(array_intersect($userRoles, $IncidentPermission['dept_head']))) {
             $query->where(MAIN_INS_NOTIF . '.status', '1');
             $query->where(MAIN_INS_NOTIF . '.dept_id', $user_clid);
-        } elseif (in_array($user_type, $IncidentPermission['view_assigner'])) {
+        } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_assigner']))) {
             $query->where(MAIN_INS_NOTIF . '.status', '1');
-        } elseif (in_array($user_type, $IncidentPermission['listadd'])) {
+        } elseif (!empty(array_intersect($userRoles, $IncidentPermission['listadd']))) {
             $query->where(MAIN_INS_NOTIF . '.status', '1');
-        } elseif (in_array($user_type, $IncidentPermission['view_filter'])) {
+        } elseif (!empty(array_intersect($userRoles, $IncidentPermission['view_filter']))) {
             $query->where(MAIN_INS_NOTIF . '.status', '1')
                 ->where(function ($query) use ($userid) {
                     $query->orWhere(MAIN_INS_NOTIF . '.event_reported_by', $userid);
                 });
         } else {
             $query->where(MAIN_INS_NOTIF . '.status', '1')
-                ->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid);
+                ->where(function ($q) use ($userid) {
+                    $q->where(MAIN_INS_NOTIF . '.lead_investigator_id', $userid)
+                        ->orWhere(MAIN_INS_NOTIF . '.created_by', $userid);
+                });
         }
         if ($request->has('cont_company') && $request->cont_company) {
             $query->where(MAIN_INS_NOTIF . '.company_id', decryptId($request->cont_company));
@@ -686,7 +696,7 @@ class Incident_Notification extends Model
             'phone_no' => $request->reported_phoneno,
             'notify_status' => 'Y',
             'status' => '1',
-            'prepared_date' => $request->obs_report_datetime,
+            'prepared_date' => !empty($request->obs_report_datetime) ? DBdatetimeformat($request->obs_report_datetime) : now(),
             'prepared_by' => $request->obs_reporter_id,
             'exact_location' => $request->exactlocation,
             'created_by' => Auth::id(),
@@ -725,7 +735,7 @@ class Incident_Notification extends Model
             'phone_no' => $request->reported_phoneno,
             'notify_status' => 'Y',
             'status' => '1',
-            'prepared_date' => $request->obs_report_datetime,
+            'prepared_date' => !empty($request->obs_report_datetime) ? DBdatetimeformat($request->obs_report_datetime) : now(),
             'prepared_by' => $request->obs_reporter_id,
             'exact_location' => $request->exactlocation,
             'updated_by' => Auth::id(),

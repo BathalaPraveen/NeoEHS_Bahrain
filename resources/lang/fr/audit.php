@@ -343,4 +343,8 @@ return [
     'waiting_for_approver_approval' => 'En attente de l’approbation de l’approbateur',
     'approver_rejected' => 'Rejeté par l’approbateur',
     'max_1000_characters' => '1000 caractères maximum autorisés',
+    'target_date_required' => 'La date cible est requise',
+    'action_details' => 'Détails de l’action',
+    'approved_date_and_time' => 'Date et heure d’approbation',
+    'audit_plant_head_approval_details' => 'Détails d’approbation du chef d’usine',
 ];

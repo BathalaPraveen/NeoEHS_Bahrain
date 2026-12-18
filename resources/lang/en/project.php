@@ -143,4 +143,7 @@ return [
     'select_reviewer' => 'Select Reviewer',
     'select_verifier' => 'Select Verifier',
     'select_approver' => 'Select Approver',
+    'des_req' => 'Description is required',
+    'month' => 'Month',
+    'total' => 'Total',
 ];

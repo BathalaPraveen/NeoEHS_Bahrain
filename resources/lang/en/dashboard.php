@@ -3,7 +3,7 @@
 return [
 
     // Page / breadcrumb / heading
-    'admin_dashboard_title' => 'Admin Dasboard',
+    'admin_dashboard_title' => 'Admin Dashboard',
     'admin_breadcrumb' => 'Admin',
     'admin_dashboard_heading' => 'Admin Dashboard',
 
@@ -32,7 +32,7 @@ return [
     'project_card_label' => 'Project',
     'hira_card_label' => 'Risk',
     'incident_card_label' => 'Incident',
-    'hse_induction_card_label' => 'Total HSE Induction Total',
+    'hse_induction_card_label' => 'Total HSE Induction',
     'visitor_induction_card_label' => 'Total Visitor Induction',
     'hse_training_card_label' => 'Total HSE Training',
     'toolbox_talk_card_label' => 'Total Toolbox Talk Meeting',
@@ -48,7 +48,7 @@ return [
     'inspection_report_month_title' => 'Inspection Report - Based on Months',
     'general_permit_report_month_title' => 'General Permit - Based on Months',
     'policy_report_month_title' => 'Policy Report - Based on Months',
-    'ppe_stock_report_month_title' => 'PPE Stock Report - Based on Month',
+    'ppe_stock_report_month_title' => 'Equipment Stock Report - Based on Month',
     'chemical_stock_report_month_title' => 'Chemical Stock Report - Based on Month',
     'waste_stoke_report_month_title' => 'Waste Stoke Report - Based on Months',
     'safety_meeting_report_month_title' => 'Safety Meeting - Based on Months',

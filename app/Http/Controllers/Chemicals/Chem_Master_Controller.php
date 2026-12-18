@@ -296,7 +296,9 @@ class Chem_Master_Controller extends Controller
     {
         try {
             $rules = [
-                'cat_id' => 'required',
+                'cat_id'    => 'required',
+                'sub_cat'   => 'required|array|min:1',
+                'sub_cat.*' => 'required|string|max:255',
             ];
             $messages = [
                 'cat_id' => __('chemical.please_enter_cat'),
@@ -362,7 +364,9 @@ class Chem_Master_Controller extends Controller
     {
         try {
             $rules = [
-                'cat_id' => 'required',
+                'cat_id'    => 'required',
+                'sub_cat'   => 'required|array|min:1',
+                'sub_cat.*' => 'required|string|max:255',
             ];
             $messages = [
                 'cat_id.required' => __('chemical.please_enter_cat'),
@@ -588,6 +592,21 @@ class Chem_Master_Controller extends Controller
     public function chemical_store(Request $request)
     {
         try {
+            $rules = [
+                'cat_id'     => 'required',
+                'subcat_id'  => 'required',
+                'chemical'   => 'required|array|min:1',
+                'chemical.*' => 'required|string|max:255',
+            ];
+            $messages = [
+                'cat_id.required'    => __('chemical.please_enter_cat'),
+                'subcat_id.required' => __('chemical.subcatreq'),
+                'chemical.*.required' => __('chemical.chem_req'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
             $files = $request->file('useeafterfix');
             $cat_id = decryptId($request->cat_id);
             $subcat_id = $request->subcat_id;

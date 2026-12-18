@@ -332,5 +332,6 @@
         'new_contractor_added_subject' => 'New Contractor Added, details are as follows :',
 
         'received' => 'Received',
+        'user_role' => 'User Role',
 
     ];

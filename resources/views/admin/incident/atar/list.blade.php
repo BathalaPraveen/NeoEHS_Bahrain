@@ -481,7 +481,7 @@
                                         '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
-                                        '&dashboard_unit=' + dashboard_dept +
+                                        '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
@@ -530,7 +530,7 @@
                                         '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
-                                        '&dashboard_unit=' + dashboard_dept +
+                                        '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +

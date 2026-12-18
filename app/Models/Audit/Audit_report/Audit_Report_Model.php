@@ -60,6 +60,7 @@ class Audit_Report_Model extends Model
     private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
     {
         $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
         return DB::table(AUD_REP_ESC_LOG . ' as ' . $alias)
             ->join(
                 DB::raw('(SELECT fk_audit_app_id, MAX(audit_app_auto_id) as max_id FROM ' . AUD_REP_ESC_LOG . ' WHERE approval_type_id IN (' . $types . ') AND trash = "NO" GROUP BY fk_audit_app_id) as ' . $alias . '_max'),
@@ -70,9 +71,9 @@ class Audit_Report_Model extends Model
             ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.approver_login_id')
             ->select(
                 $alias . '.fk_audit_app_id',
-                $alias . '.approver_login_id as ' . $userCol,
-                DB::raw('COALESCE(' . $alias . '.approver_report_dt, ' . $alias . '.created_at) as ' . $dateCol),
-                $alias . '_emp.emp_name as ' . $nameCol
+                DB::raw("CASE WHEN CAST({$alias}.approval_type_id AS UNSIGNED) = {$approvedType} THEN {$alias}.approver_login_id ELSE NULL END as {$userCol}"),
+                DB::raw("CASE WHEN CAST({$alias}.approval_type_id AS UNSIGNED) = {$approvedType} THEN COALESCE({$alias}.approver_report_dt, {$alias}.created_at) ELSE NULL END as {$dateCol}"),
+                DB::raw("CASE WHEN CAST({$alias}.approval_type_id AS UNSIGNED) = {$approvedType} THEN {$alias}_emp.emp_name ELSE NULL END as {$nameCol}")
             );
     }
 
@@ -273,8 +274,8 @@ class Audit_Report_Model extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(AUD_PLAN . '.audit_plan_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $this->formatRows($query->get());
         return [

@@ -459,6 +459,9 @@ class EmployeeController extends Controller
             ->where('id', decryptId($request->id))
             ->where('trash', 'NO')
             ->first();
+        if (!$employeeList) {
+            return response()->json(null, 404);
+        }
         $employeeType = getEmployeetype($employeeList->employee_type);
         $employeeDesignation = getUserdesignation($employeeList->designation);
         $employeeList->employee_type  = $employeeType;
@@ -481,7 +484,7 @@ class EmployeeController extends Controller
     {
         // dd('hi');
         $employeeList = $this->employee
-            ->where('user_role', '15')
+            ->where('user_role', ROLE_REVIEWER)
             ->where('company', decryptId($request->id))
             ->where('status', '2')
             ->where('trash', 'NO')

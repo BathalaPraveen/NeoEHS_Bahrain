@@ -146,4 +146,7 @@ return [
     'select_reviewer' => 'اختر المراجع',
     'select_verifier' => 'اختر المدقق',
     'select_approver' => 'اختر الموافق',
+    'des_req' => 'الوصف مطلوب',
+    'month' => 'الشهر',
+    'total' => 'المجموع',
 ];

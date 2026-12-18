@@ -69,9 +69,10 @@ class Monthly_items_model extends Model
     /**
      * Latest ATAR approval action of one stage per item (actor id, name and date/time).
      */
-    private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
+    private function stageLogSub(array $approvalTypes, array $approvedTypes, $alias, $userCol, $dateCol, $nameCol)
     {
         $types = implode(',', array_map('intval', $approvalTypes));
+        $appTypes = implode(',', array_map('intval', $approvedTypes));
         return DB::table(INS_MON_APP_LOG . ' as ' . $alias)
             ->join(
                 DB::raw('(SELECT fk_insp_app_id, MAX(insp_app_auto_id) as max_id FROM ' . INS_MON_APP_LOG . ' WHERE approval_type_id IN (' . $types . ') AND trash = "NO" GROUP BY fk_insp_app_id) as ' . $alias . '_max'),
@@ -82,9 +83,9 @@ class Monthly_items_model extends Model
             ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.approver_login_id')
             ->select(
                 $alias . '.fk_insp_app_id',
-                $alias . '.approver_login_id as ' . $userCol,
-                $alias . '.approver_report_dt as ' . $dateCol,
-                $alias . '_emp.emp_name as ' . $nameCol
+                DB::raw("CASE WHEN {$alias}.approval_type_id IN ({$appTypes}) THEN {$alias}.approver_login_id ELSE NULL END as {$userCol}"),
+                DB::raw("CASE WHEN {$alias}.approval_type_id IN ({$appTypes}) THEN {$alias}.approver_report_dt ELSE NULL END as {$dateCol}"),
+                DB::raw("CASE WHEN {$alias}.approval_type_id IN ({$appTypes}) THEN {$alias}_emp.emp_name ELSE NULL END as {$nameCol}")
             );
     }
 
@@ -95,9 +96,21 @@ class Monthly_items_model extends Model
     private function listBaseQuery($categoryInactive, $projectKey)
     {
         $logType = INSP_LOG_TYPE;
-        $revSub = $this->stageLogSub([$logType['REVIEWER_APPROVED'], $logType['REVIEWER_REJECTED']], 'rl', 'rev_user_id', 'review_datetime', 'reviewed_by');
-        $verSub = $this->stageLogSub([$logType['VERIFIER_APPROVED'], $logType['VERIFIER_REJECTED']], 'vl', 'ver_user_id', 'verifier_datetime', 'verified_by');
-        $appSub = $this->stageLogSub([$logType['APPROVER_APPROVED'], $logType['APPROVER_REJECTED'], $logType['LEGACY_APPROVED'], $logType['LEGACY_REJECTED']], 'al', 'app_user_id', 'approve_datetime', 'approved_by');
+        $revSub = $this->stageLogSub(
+            [$logType['REVIEWER_APPROVED'], $logType['REVIEWER_REJECTED']],
+            [$logType['REVIEWER_APPROVED']],
+            'rl', 'rev_user_id', 'review_datetime', 'reviewed_by'
+        );
+        $verSub = $this->stageLogSub(
+            [$logType['VERIFIER_APPROVED'], $logType['VERIFIER_REJECTED']],
+            [$logType['VERIFIER_APPROVED']],
+            'vl', 'ver_user_id', 'verifier_datetime', 'verified_by'
+        );
+        $appSub = $this->stageLogSub(
+            [$logType['APPROVER_APPROVED'], $logType['APPROVER_REJECTED'], $logType['LEGACY_APPROVED'], $logType['LEGACY_REJECTED']],
+            [$logType['APPROVER_APPROVED'], $logType['LEGACY_APPROVED']],
+            'al', 'app_user_id', 'approve_datetime', 'approved_by'
+        );
 
         return $this->select(
             INS_MON_ITEMS . '.*',
@@ -149,16 +162,15 @@ class Monthly_items_model extends Model
         if ($hasRole('view_supadmin')) {
             return $query;
         }
-        if (!$hasRole('view_ad') && ($hasRole('view_assigner') || $hasRole('approve') || $hasRole('approve_final'))) {
+        if (!$hasRole('view_ad') && ($hasRole('view_assigner') || $hasRole(INSP_STAGE_ROLE['reviewer']) || $hasRole(INSP_STAGE_ROLE['verifier']) || $hasRole('approve') || $hasRole('approve_final'))) {
             return $query;
         }
 
         return $query->where(function ($q) use ($user, $userid, $hasRole) {
-            if ($hasRole('view_ad') || $hasRole(INSP_STAGE_ROLE['reviewer']) || $hasRole(INSP_STAGE_ROLE['verifier'])) {
-                $q->where(INS_MON_ITEMS . '.insp_comp_id', $user->company_id);
-            } else {
-                $q->where(INS_MON_ITEMS . '.insp_reporter_id', $userid)
-                    ->orWhere(INS_MON_ITEMS . '.insp_assigner_id', $userid);
+            $q->where(INS_MON_ITEMS . '.insp_reporter_id', $userid)
+                ->orWhere(INS_MON_ITEMS . '.insp_assigner_id', $userid);
+            if ($hasRole('view_ad')) {
+                $q->orWhere(INS_MON_ITEMS . '.insp_comp_id', $user->company_id);
             }
         });
     }

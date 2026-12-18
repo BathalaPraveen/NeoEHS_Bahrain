@@ -52,7 +52,7 @@ class Event_Relate extends Controller
                 } catch (Exception $ex) {
                     dd($ex);
 
-                    return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
                 }
             }
         }
@@ -69,24 +69,27 @@ class Event_Relate extends Controller
                 'event_name' => 'required',
             ];
             $messages = [
-                'event_name.required' => __('messages.event_name_required'),
+                'event_name.required' => __('incident.event_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
+            if ($this->event_related->checkUnique(trim((string) $request->event_name))) {
+                return redirect()->back()->withErrors(['event_name' => __('validation.unique', ['attribute' => __('incident.event_name')])])->withInput();
+            }
             try {
                 $eventdata = $this->event_related->store();
-                Session::flash('success', __('messages.created_success'));
+                Session::flash('success', __('incident.created_success'));
             } catch (Exception $ex) {
                 dd($ex);
                 report($ex);
-                Session::flash('error', __('messages.something_wrong'));
+                Session::flash('error', __('incident.something_wrong'));
             }
             return redirect(admin_url('incident/event_relate/list'));
         } catch (Exception $ex) {
             dd($ex);
-            Session::flash('error', __('messages.something_wrong'));
+            Session::flash('error', __('incident.something_wrong'));
             return redirect(admin_url('incident/event_relate/list'));
         }
     }
@@ -98,7 +101,7 @@ class Event_Relate extends Controller
             $encrypted_id = encryptId($data->incident_event_id);
             return response()->json(['success' => true, 'data' => $data, 'encrypted_id' => $encrypted_id]);
         } else {
-            return response()->json(['success' => false, 'message' => __('messages.data_not_found')]);
+            return response()->json(['success' => false, 'message' => __('incident.data_not_found')]);
         }
     }
     public function update(Request $request)
@@ -109,18 +112,21 @@ class Event_Relate extends Controller
                 'event_name' => 'required',
             ];
             $messages = [
-                'event_name.required' => __('messages.event_name_required'),
+                'event_name.required' => __('incident.event_name_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
+            if ($this->event_related->checkUnique(trim((string) $request->event_name), $id)) {
+                return redirect()->back()->withErrors(['event_name' => __('validation.unique', ['attribute' => __('incident.event_name')])])->withInput();
+            }
             $this->event_related->updates($id);
-            Session::flash('success', __('messages.updated_success'));
+            Session::flash('success', __('incident.updated_success'));
             return redirect(admin_url('incident/event_relate/list'));
         } catch (Exception $ex) {
             report($ex);
-            Session::flash('error', __('messages.something_wrong'));
+            Session::flash('error', __('incident.something_wrong'));
             return redirect(admin_url('incident/event_relate/list'));
         }
     }
@@ -129,9 +135,9 @@ class Event_Relate extends Controller
         try {
             $id = decryptId($request->id);
             $this->event_related->deleterecord($id);
-            return response()->json(['status' => 'success', 'msg' => __('messages.event_name_deleted')], 200);
+            return response()->json(['status' => 'success', 'msg' => __('incident.event_name_deleted')], 200);
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
     public function ExportExcel(Request $request)
@@ -139,7 +145,7 @@ class Event_Relate extends Controller
         try {
             $allData = $this->event_related->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('messages.no_data_found'));
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
             $header = [
                 __("common.sno"),
@@ -176,7 +182,7 @@ class Event_Relate extends Controller
         try {
             $allData = $this->event_related->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('messages.no_data_found'));
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
             $header = [
                 __("common.sno"),

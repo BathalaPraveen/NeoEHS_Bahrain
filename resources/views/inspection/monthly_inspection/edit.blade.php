@@ -373,6 +373,7 @@
                                                 </tbody>
                                             </table>
                                         </div>
+                                        </div>
                                         <div class="row card-bottom d-flex">
                                             <div class="col-12 mt-2 mb-3 text-center">
                                                 <hr>
@@ -1183,7 +1184,7 @@
                             success: function(resp) {
                                 if (resp.status) {
                                     Swal.fire(
-                                        "{{ __('common.deleted') }}",
+                                        "{{ __('common.deleted_success_msg') }}",
                                         resp.msgs,
                                         'success'
                                     ).then(() => {
@@ -1208,7 +1209,7 @@
                         });
                     } else {
                         Swal.fire(
-                            "{{ __('common.deleted') }}",
+                            "{{ __('common.deleted_success_msg') }}",
                             "{{ __('safety_inspection_management.evidence_deleted') }}",
                             'success'
                         ).then(() => {

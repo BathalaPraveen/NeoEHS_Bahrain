@@ -50,9 +50,9 @@
                             <li class="breadcrumb-item">
                                 <a href="{{ admin_url('home') }}"><i class="bx bx-home-alt"></i></a>
                             </li>
-                            <li class="breadcrumb-item">{{ __('common.machinery_management') }}</li>
+                            <li class="breadcrumb-item">{{ __('machinery.machinery_management') }}</li>
                             <li class="breadcrumb-item"><a href="{{ admin_url('machinary/machine') }}"
-                                    class="">{{ __('common.machine') }}</a></li>
+                                    class="">{{ __('machinery.machine') }}</a></li>
                             <li class="breadcrumb-item active" aria-current="page">{{ __('machinery.machine_view') }}</li>
                         </ol>
                     </nav>
@@ -210,7 +210,7 @@
                                                     </div>
                                                     @if ($image->isNotEmpty())
                                                         <div class="mt-4">
-                                                            <label class="form-label">{{ __('common.uploaded_images') }}</label>
+                                                            <label class="form-label">{{ __('machinery.uploaded_images') }}</label>
                                                             <div class="row g-3">
                                                                 @foreach ($image as $images)
                                                                     @php
@@ -230,13 +230,13 @@
                                                                                     <img src="{{ $fileFullpath }}"
                                                                                         class="img-fluid"
                                                                                         style="max-height:150px; object-fit:contain;"
-                                                                                        alt="{{ __('common.machine_image') }}">
+                                                                                        alt="{{ __('machinery.machine_image') }}">
                                                                                 </a>
                                                                             @else
                                                                                 <img src="{{ asset('assets/images/photo.png') }}"
                                                                                     class="img-fluid"
                                                                                     style="max-height:150px;"
-                                                                                    alt="{{ __('common.no_image') }}">
+                                                                                    alt="{{ __('machinery.no_image') }}">
                                                                             @endif
                                                                         </div>
                                                                     </div>

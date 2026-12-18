@@ -135,30 +135,36 @@ class Investigation extends Controller
                             if (!empty($row->log_reviewed_by)) {
                                 return $row->log_reviewed_by;
                             }
-                            return !empty($row->reviewed_by) ? getUsername($row->reviewed_by) : '-';
+                            return ($row->reviewed_status ?? '') === 'A' && !empty($row->reviewed_by) ? getUsername($row->reviewed_by) : '-';
                         })
                         ->addColumn('reviewed_date', function ($row) {
-                            $dt = !empty($row->log_review_datetime) ? $row->log_review_datetime : $row->reviewed_date;
+                            $dt = !empty($row->log_review_datetime)
+                                ? $row->log_review_datetime
+                                : (($row->reviewed_status ?? '') === 'A' ? $row->reviewed_date : null);
                             return !empty($dt) ? Displaydatetimeformat($dt) : '-';
                         })
                         ->addColumn('verified_by', function ($row) {
                             if (!empty($row->log_verified_by)) {
                                 return $row->log_verified_by;
                             }
-                            return !empty($row->verified_by) ? getUsername($row->verified_by) : '-';
+                            return ($row->verified_status ?? '') === 'A' && !empty($row->verified_by) ? getUsername($row->verified_by) : '-';
                         })
                         ->addColumn('verified_date', function ($row) {
-                            $dt = !empty($row->log_verifier_datetime) ? $row->log_verifier_datetime : $row->verified_date;
+                            $dt = !empty($row->log_verifier_datetime)
+                                ? $row->log_verifier_datetime
+                                : (($row->verified_status ?? '') === 'A' ? $row->verified_date : null);
                             return !empty($dt) ? Displaydatetimeformat($dt) : '-';
                         })
                         ->addColumn('approved_by', function ($row) {
                             if (!empty($row->log_approved_by)) {
                                 return $row->log_approved_by;
                             }
-                            return !empty($row->approved_by) ? getUsername($row->approved_by) : '-';
+                            return ($row->approved_status ?? '') === 'A' && !empty($row->approved_by) ? getUsername($row->approved_by) : '-';
                         })
                         ->addColumn('approved_date', function ($row) {
-                            $dt = !empty($row->log_approve_datetime) ? $row->log_approve_datetime : $row->approved_date;
+                            $dt = !empty($row->log_approve_datetime)
+                                ? $row->log_approve_datetime
+                                : (($row->approved_status ?? '') === 'A' ? $row->approved_date : null);
                             return !empty($dt) ? Displaydatetimeformat($dt) : '-';
                         })
                         ->editColumn('status_text', function ($row) {
@@ -215,7 +221,7 @@ class Investigation extends Controller
                     return $datatables;
                 } catch (Exception $ex) {
                     dd($ex);
-                    return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
+                    return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
                 }
             }
         }
@@ -400,7 +406,7 @@ class Investigation extends Controller
             $allData = $this->investigation->exportdata();
             // dd($allData);
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('messages.no_data_found'));
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
             $header = [
                 __("common.sno"),
@@ -427,12 +433,12 @@ class Investigation extends Controller
             foreach ($allData as $data) {
                 $export = [];
                 $eventDateTime = $data->event_date . ' ' . $data->event_time;
-                $revName = !empty($data->log_reviewed_by) ? $data->log_reviewed_by : (!empty($data->reviewed_by) ? getUsername($data->reviewed_by) : '-');
-                $revDate = !empty($data->log_review_datetime) ? Displaydatetimeformat($data->log_review_datetime) : (!empty($data->reviewed_date) ? Displaydatetimeformat($data->reviewed_date) : '-');
-                $verName = !empty($data->log_verified_by) ? $data->log_verified_by : (!empty($data->verified_by) ? getUsername($data->verified_by) : '-');
-                $verDate = !empty($data->log_verifier_datetime) ? Displaydatetimeformat($data->log_verifier_datetime) : (!empty($data->verified_date) ? Displaydatetimeformat($data->verified_date) : '-');
-                $appName = !empty($data->log_approved_by) ? $data->log_approved_by : (!empty($data->approved_by) ? getUsername($data->approved_by) : '-');
-                $appDate = !empty($data->log_approve_datetime) ? Displaydatetimeformat($data->log_approve_datetime) : (!empty($data->approved_date) ? Displaydatetimeformat($data->approved_date) : '-');
+                $revName = !empty($data->log_reviewed_by) ? $data->log_reviewed_by : (($data->reviewed_status ?? '') === 'A' && !empty($data->reviewed_by) ? getUsername($data->reviewed_by) : '-');
+                $revDate = !empty($data->log_review_datetime) ? Displaydatetimeformat($data->log_review_datetime) : (($data->reviewed_status ?? '') === 'A' && !empty($data->reviewed_date) ? Displaydatetimeformat($data->reviewed_date) : '-');
+                $verName = !empty($data->log_verified_by) ? $data->log_verified_by : (($data->verified_status ?? '') === 'A' && !empty($data->verified_by) ? getUsername($data->verified_by) : '-');
+                $verDate = !empty($data->log_verifier_datetime) ? Displaydatetimeformat($data->log_verifier_datetime) : (($data->verified_status ?? '') === 'A' && !empty($data->verified_date) ? Displaydatetimeformat($data->verified_date) : '-');
+                $appName = !empty($data->log_approved_by) ? $data->log_approved_by : (($data->approved_status ?? '') === 'A' && !empty($data->approved_by) ? getUsername($data->approved_by) : '-');
+                $appDate = !empty($data->log_approve_datetime) ? Displaydatetimeformat($data->log_approve_datetime) : (($data->approved_status ?? '') === 'A' && !empty($data->approved_date) ? Displaydatetimeformat($data->approved_date) : '-');
 
                 $export[] =  $i;
                 $export[] =  $data->incident_notify_id;
@@ -470,7 +476,7 @@ class Investigation extends Controller
         try {
             $allData = $this->investigation->exportdata();
             if ($allData->isEmpty()) {
-                return redirect()->back()->with('error', __('messages.no_data_found'));
+                return redirect()->back()->with('error', __('incident.no_data_found'));
             }
             $header = [
                 __("common.sno"),
@@ -1063,7 +1069,7 @@ class Investigation extends Controller
                 $officer_email = getUseremail($allUserIds);
                 Mail::to($officer_email)->queue(new InvestigationStoreEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
-                $message = __('messages.investigation_done_waiting_review');
+                $message = __('incident.investigation_done_waiting_review');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -1071,7 +1077,7 @@ class Investigation extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => __('messages.new_investigation_created_notification', ['user' => getUsername($details['event_reported_by'])]),
+                        'message' => __('incident.new_investigation_created_notification', ['user' => getUsername($details['event_reported_by'])]),
                         'icon' => $img,
                         'module' => 8,
                         'style' => 'font-size: 1rem;'
@@ -1127,12 +1133,12 @@ class Investigation extends Controller
                 //     }
                 // }
             }
-            Session::flash('success', __('messages.investigation_report_updated_success'));
+            Session::flash('success', __('incident.investigation_report_updated_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in Investication: ' . $ex->getMessage());
-            Session::flash('error', __('messages.something_wrong_later'));
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/investigation/list'));
         }
     }
@@ -1588,7 +1594,7 @@ class Investigation extends Controller
                 // dd($officer_email);
                 Mail::to($officer_email)->queue(new InvestigationUpdateEmail($details));
                 $investigation_id = $notifyDetail->incident_investigation_id;
-                $message = __('messages.investigation_updated_waiting_review');
+                $message = __('incident.investigation_updated_waiting_review');
                 $img = asset('assets/images/notifcation.png');
                 $notificationData = array(
                     'notification_type' => 1,
@@ -1596,7 +1602,7 @@ class Investigation extends Controller
                     'notification_message' => $message,
                     'mobile_notification' => json_encode(value: array(
                         'title' => $message,
-                        'message' => __('messages.investigation_updated_notification', ['user' => getUsername($details['event_reported_by'])]),
+                        'message' => __('incident.investigation_updated_notification', ['user' => getUsername($details['event_reported_by'])]),
                         'icon' => $img,
                         'module' => 8,
                         'style' => 'font-size: 1rem;'
@@ -1607,12 +1613,12 @@ class Investigation extends Controller
                 );
                 notificationSave($notificationData);
             }
-            Session::flash('success', __('messages.investigation_report_updated_success'));
+            Session::flash('success', __('incident.investigation_report_updated_success'));
             return redirect(admin_url('incident/investigation/list'));
         } catch (Exception $ex) {
             dd($ex);
             Log::error('Error in Investication: ' . $ex->getMessage());
-            Session::flash('error', __('messages.something_wrong_later'));
+            Session::flash('error', __('incident.something_wrong_later'));
             return redirect(admin_url('incident/investigation/list'));
         }
     }
@@ -1649,13 +1655,28 @@ class Investigation extends Controller
             }
 
             $IncidentPermission = INCPERM;
+            $userRoles = getUserRoleId(Auth::id());
+            $isSupAdmin = !empty(array_intersect($userRoles, $IncidentPermission['view_supadmin'] ?? []));
             $investigationUpdate = [];
             if ($request->has('ReviewAcpRej')) {
+                if (!$isSupAdmin && empty(array_intersect($userRoles, $IncidentPermission['reviewer'] ?? []))) {
+                    Session::flash('error', __('incident.something_wrong_later'));
+                    return redirect(admin_url('incident/investigation/list'));
+                }
+                $validator = Validator::make($request->all(), [
+                    'ReviewAcpRej' => 'required|in:A,R',
+                    'reviewdBy' => 'required|string',
+                ], [
+                    'reviewdBy.required' => __('incident.reviewer_remarks_required'),
+                ]);
+                if ($validator->fails()) {
+                    return redirect()->back()->withErrors($validator)->withInput();
+                }
                 if ($request->input('ReviewAcpRej') === 'R') {
                     $status = '7';
                     $approval_type_id = 2;
                     $investigationUpdate['reviewed_status'] = 'R';
-                } elseif ($request->input('ReviewAcpRej') === 'A') {
+                } else {
                     $status = '6';
                     $approval_type_id = 1;
                     $investigationUpdate['reviewed_status'] = 'A';
@@ -1665,11 +1686,24 @@ class Investigation extends Controller
                 $investigationUpdate['reviewed_remark'] = $request->reviewdBy ?? null;
             }
             if ($request->has('VerifiedAcpRej')) {
+                if (!$isSupAdmin && empty(array_intersect($userRoles, $IncidentPermission['verifier'] ?? []))) {
+                    Session::flash('error', __('incident.something_wrong_later'));
+                    return redirect(admin_url('incident/investigation/list'));
+                }
+                $validator = Validator::make($request->all(), [
+                    'VerifiedAcpRej' => 'required|in:A,R',
+                    'verifiedBy' => 'required|string',
+                ], [
+                    'verifiedBy.required' => __('incident.remarks_required'),
+                ]);
+                if ($validator->fails()) {
+                    return redirect()->back()->withErrors($validator)->withInput();
+                }
                 if ($request->input('VerifiedAcpRej') === 'R') {
                     $status = '9';
                     $approval_type_id = 4;
                     $investigationUpdate['verified_status'] = 'R';
-                } elseif ($request->input('VerifiedAcpRej') === 'A') {
+                } else {
                     $status = '8';
                     $approval_type_id = 3;
                     $investigationUpdate['verified_status'] = 'A';
@@ -1679,11 +1713,24 @@ class Investigation extends Controller
                 $investigationUpdate['verified_remark'] = $request->verifiedBy ?? null;
             }
             if ($request->has('ApprovedAcpRej')) {
+                if (!$isSupAdmin && empty(array_intersect($userRoles, array_merge($IncidentPermission['approve'] ?? [], $IncidentPermission['approve_final'] ?? [])))) {
+                    Session::flash('error', __('incident.something_wrong_later'));
+                    return redirect(admin_url('incident/investigation/list'));
+                }
+                $validator = Validator::make($request->all(), [
+                    'ApprovedAcpRej' => 'required|in:A,R',
+                    'approvedBy' => 'required|string',
+                ], [
+                    'approvedBy.required' => __('incident.remarks_required'),
+                ]);
+                if ($validator->fails()) {
+                    return redirect()->back()->withErrors($validator)->withInput();
+                }
                 if ($request->input('ApprovedAcpRej') === 'R') {
                     $status = '11';
                     $approval_type_id = 6;
                     $investigationUpdate['approved_status'] = 'R';
-                } elseif ($request->input('ApprovedAcpRej') === 'A') {
+                } else {
                     $status = '12';
                     $approval_type_id = 5;
                     $investigationUpdate['approved_status'] = 'A';
@@ -1831,12 +1878,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_sup->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function inv_deleteone(Request $request)
@@ -1845,12 +1892,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->inv_tem->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function ass_deleteone(Request $request)
@@ -1859,12 +1906,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_ass->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function per_emp_deleteone(Request $request)
@@ -1873,12 +1920,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_int->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function per_con_deleteone(Request $request)
@@ -1887,12 +1934,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_int_co->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function cir_deleteone(Request $request)
@@ -1901,12 +1948,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_cir->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function act_deleteone(Request $request)
@@ -1915,12 +1962,12 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_act_pla->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
     public function attach_deleteone(Request $request)
@@ -1929,13 +1976,13 @@ class Investigation extends Controller
             $id = $request->input('id');
             if ($id) {
                 $this->ins_att->deleteonerecord($id);
-                return response()->json(['status' => 'success', 'msg' => __('messages.contractor_deleted')], 200);
+                return response()->json(['status' => 'success', 'msg' => __('incident.contractor_deleted')], 200);
             } else {
-                return response()->json(['status' => 'error', 'msg' => __('messages.contractor_not_found')], 404);
+                return response()->json(['status' => 'error', 'msg' => __('incident.contractor_not_found')], 404);
             }
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => __('messages.error_occurred_try_later')], 500);
+            return response()->json(['status' => 'error', 'msg' => __('incident.error_occurred_try_later')], 500);
         }
     }
 
@@ -1946,7 +1993,7 @@ class Investigation extends Controller
             return $addInjury;
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
 
@@ -1957,7 +2004,7 @@ class Investigation extends Controller
             return $getEmpdetails;
         } catch (Exception $ex) {
             dd($ex);
-            return response()->json(['status' => 'error', 'msg' => __('messages.try_after_some_time')], 406);
+            return response()->json(['status' => 'error', 'msg' => __('incident.try_after_some_time')], 406);
         }
     }
 }

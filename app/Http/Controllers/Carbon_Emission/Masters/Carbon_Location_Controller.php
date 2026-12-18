@@ -97,9 +97,11 @@ class Carbon_Location_Controller extends Controller
         try {
             $rules = [
                 'country' => 'required',
+                'location' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.country_required'),
+                'country.required' => __('carbon.country_required'),
+                'location.required' => __('carbon.location_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -140,9 +142,11 @@ class Carbon_Location_Controller extends Controller
         try {
             $rules = [
                 'country' => 'required',
+                'location' => 'required',
             ];
             $messages = [
-                'country' => __('carbon.country_required'),
+                'country.required' => __('carbon.country_required'),
+                'location.required' => __('carbon.location_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {

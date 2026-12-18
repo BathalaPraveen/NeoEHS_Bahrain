@@ -53,8 +53,8 @@ class Carbon_Location_Model extends Model
 
         $total_records = $query->count();
 
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if (isset($request->length) && $request->length != -1) {
+            $query->offset($request->start ?? 0)->limit($request->length);
         }
 
         $data = $query->get();

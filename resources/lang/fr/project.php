@@ -146,4 +146,7 @@ return [
     'select_reviewer' => 'Sélectionner le réviseur',
     'select_verifier' => 'Sélectionner le vérificateur',
     'select_approver' => 'Sélectionner l\'approbateur',
+    'des_req' => 'La description est requise',
+    'month' => 'Mois',
+    'total' => 'Total',
 ];

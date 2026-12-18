@@ -331,4 +331,5 @@ return [
     'view_pdf' => 'PDF देखें',
     'new_contractor_added_subject' => 'नया ठेकेदार जोड़ा गया है, विवरण निम्नानुसार हैं:',
     'received' => 'प्राप्त हुआ',
+    'user_role' => 'उपयोगकर्ता भूमिका',
 ];

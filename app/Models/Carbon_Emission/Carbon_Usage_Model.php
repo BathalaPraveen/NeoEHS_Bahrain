@@ -119,8 +119,8 @@ class Carbon_Usage_Model extends Model
 
         $org_total_counts = $query->count();
         $query->orderBy(CAR_USA_MAIN . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if (isset($request->length) && $request->length != -1) {
+            $query->offset($request->start ?? 0)->limit($request->length);
         }
         $data = $query->get();
         return [
@@ -141,8 +141,7 @@ class Carbon_Usage_Model extends Model
         $to_date = $date->copy()->endOfMonth()->format('d-m-Y');
         $from_to = $from_date . ' to ' . $to_date;
         $insert_array = [
-            'date'   => DBdatetimeformat($request->reported_date),
-            'reported' => $request->reported_id,
+            'date'   => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'reported' => $request->reported_id,
             'category_id' => $request->category,
             'subcategory_id' => $request->subcategory,
@@ -182,8 +181,7 @@ class Carbon_Usage_Model extends Model
         $from_to = $from_date . ' to ' . $to_date;
         $id = decryptId($request->id);
         $update_array = [
-           'date'   => DBdatetimeformat($request->reported_date),
-            'reported' => $request->reported_id,
+           'date'   => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'reported' => $request->reported_id,
             'category_id' =>decryptId( $request->category),
             'subcategory_id' => $request->subcategory,

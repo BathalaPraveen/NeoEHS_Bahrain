@@ -343,4 +343,8 @@ return [
     'waiting_for_approver_approval' => 'Menunggu Kelulusan Pelulus',
     'approver_rejected' => 'Ditolak oleh Pelulus',
     'max_1000_characters' => 'Maksimum 1000 aksara dibenarkan',
+    'target_date_required' => 'Tarikh Sasaran diperlukan',
+    'action_details' => 'Butiran Tindakan',
+    'approved_date_and_time' => 'Tarikh & Masa Diluluskan',
+    'audit_plant_head_approval_details' => 'Butiran Kelulusan Ketua Loji',
 ];

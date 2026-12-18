@@ -325,7 +325,9 @@ class Safety_Ppe_Master_Controller extends Controller
     {
         try {
             $rules = [
-                'cat_id' => 'required',
+                'cat_id'    => 'required',
+                'sub_cat'   => 'required|array|min:1',
+                'sub_cat.*' => 'required|string|max:255',
             ];
             $messages = [
                 'cat_id' => __('safety_ppe.please_enter_the_category'),
@@ -393,7 +395,9 @@ class Safety_Ppe_Master_Controller extends Controller
     {
         try {
             $rules = [
-                'cat_id' => 'required',
+                'cat_id'    => 'required',
+                'sub_cat'   => 'required|array|min:1',
+                'sub_cat.*' => 'required|string|max:255',
             ];
             $messages = [
                 'cat_id.required' => __('safety_ppe.enter_the_category'),
@@ -554,6 +558,21 @@ class Safety_Ppe_Master_Controller extends Controller
     public function equipment_store(Request $request)
     {
         try {
+            $rules = [
+                'cat_id'      => 'required',
+                'subcat_id'   => 'required',
+                'equipment'   => 'required|array|min:1',
+                'equipment.*' => 'required|string|max:255',
+            ];
+            $messages = [
+                'cat_id.required'      => __('safety_ppe.category_required'),
+                'subcat_id.required'   => __('safety_ppe.subcategory_required'),
+                'equipment.*.required' => __('safety_ppe.equipment_required'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
             $files = $request->file('useeafterfix');
             $cat_id = decryptId($request->cat_id);
             $subcat_id = $request->subcat_id;

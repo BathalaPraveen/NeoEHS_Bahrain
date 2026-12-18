@@ -743,7 +743,7 @@
                                                                                 <tr>
                                                                                     <td
                                                                                         style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('common.approved_by') }}</b></td>
+                                                                                        <b>{{ __('audit.approved_by') }}</b></td>
                                                                                     <td
                                                                                         style="width: 5%; text-align: center;">
                                                                                         :</td>

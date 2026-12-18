@@ -182,8 +182,8 @@ class Chem_Issue_Model extends Model
 
 
         $query->orderBy('latest_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         $count = $data->count();
@@ -232,7 +232,7 @@ class Chem_Issue_Model extends Model
                             "location" => decryptId($request->cont_location),
                             "department" => decryptId($request->cont_dept),
                             "reported_by" => $request->user_id,
-                            "reported_at" => DBdateformat( $request->reported_date),
+                            "reported_at" => !empty($request->reported_date) ? DBdateformat($request->reported_date) : todayDbdate(),
                             'created_by'=>Auth::id()
                         ];
                         $this->create($insert_array);

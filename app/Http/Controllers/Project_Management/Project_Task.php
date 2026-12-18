@@ -234,6 +234,11 @@ class Project_Task extends Controller
     public function saveCADetails(Request $request)
     {
         try {
+            $task = $this->pro_task->find($request->task_id);
+            if (!$task || !in_array((int) $task->task_status, [4, 7], true)) {
+                Session::flash('error', __('common.something_went_wrong'));
+                return redirect(admin_url('project_management/task/list'));
+            }
             $rules = [
                 'assigner_desc' => 'required',
             ];
@@ -347,6 +352,15 @@ class Project_Task extends Controller
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project_management/task/list'));
         }
+        $existingTask = $this->pro_task->find($id);
+        if (!$existingTask || !in_array((int) $existingTask->task_status, [5, 10], true)) {
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect(admin_url('project_management/task/list'));
+        }
+        if ($request->approve !== 'Approve' && $request->reject !== 'Reject' && $request->approve !== 'Reject') {
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect()->back()->withInput();
+        }
         try {
             $rules = [
                 'task_plant_hd_approve_res' => 'required|string|max:255',
@@ -363,17 +377,18 @@ class Project_Task extends Controller
                 $this->pro_task->reviewerapprove($id);
                 $getCaData = $this->pro_task->find($id);
                 $notid = $id;
+                $actorId = $request->input('user_id') ?: Auth::id();
                 if ($request->approve == "Approve") {
                     $message = __('project.waiting_verifier_approval');
                     $assignedUsers = getMulEmpIds($atarPermission['verifier']);
                     if (empty($assignedUsers)) {
                         $assignedUsers = [$getCaData['assigned_to']];
                     }
-                    $notificationMessage = getUsername($request['user_id']) . ' Was ' . __('project.reviewer_approved_msg');
+                    $notificationMessage = getUsername($actorId) . ' Was ' . __('project.reviewer_approved_msg');
                 } else {
                     $message = __('project.task_ca_rej_det_mess');
                     $assignedUsers = [$getCaData['assigned_to']];
-                    $notificationMessage = getUsername($request['user_id']) . ' Was ' . __('project.task_ca_rej');
+                    $notificationMessage = getUsername($actorId) . ' Was ' . __('project.task_ca_rej');
                 }
                 $assignedUsers = array_unique(array_filter($assignedUsers));
                 $assigned_user = implode(',', $assignedUsers);
@@ -393,7 +408,7 @@ class Project_Task extends Controller
                     'target_date' => $getCaData['target_date'],
                     'assigned_to' => $getCaData['assigned_to'],
                     'status' => $getCaData['task_status'],
-                    'action_by_id' => $request['user_id'] ?? Auth::id(),
+                    'action_by_id' => $actorId,
                     'action_datetime' => now(),
                     'remarks' => $request->task_plant_hd_approve_res,
                 ];
@@ -446,6 +461,15 @@ class Project_Task extends Controller
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project_management/task/list'));
         }
+        $existingTask = $this->pro_task->find($id);
+        if (!$existingTask || !in_array((int) $existingTask->task_status, [6, 12], true)) {
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect(admin_url('project_management/task/list'));
+        }
+        if ($request->approve !== 'Approve' && $request->reject !== 'Reject' && $request->approve !== 'Reject') {
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect()->back()->withInput();
+        }
         try {
             $rules = [
                 'task_plant_hd_approve_res' => 'required|string|max:255',
@@ -462,20 +486,21 @@ class Project_Task extends Controller
                 $this->pro_task->verifierapprove($id);
                 $getCaData = $this->pro_task->find($id);
                 $notid = $id;
+                $actorId = $request->input('user_id') ?: Auth::id();
                 if ($request->approve == "Approve") {
                     $message = __('project.waiting_approver_approval');
                     $assignedUsers = getMulEmpIds($atarPermission['approve']);
                     if (empty($assignedUsers)) {
                         $assignedUsers = [$getCaData['assigned_to']];
                     }
-                    $notificationMessage = getUsername($request['user_id']) . ' Was ' . __('project.verifier_approved_msg');
+                    $notificationMessage = getUsername($actorId) . ' Was ' . __('project.verifier_approved_msg');
                 } else {
                     $message = __('project.task_ca_rej_det_mess');
                     $assignedUsers = getMulEmpIds($atarPermission['reviewer']);
                     if (empty($assignedUsers)) {
                         $assignedUsers = [$getCaData['assigned_to']];
                     }
-                    $notificationMessage = getUsername($request['user_id']) . ' Was ' . __('project.task_ca_rej');
+                    $notificationMessage = getUsername($actorId) . ' Was ' . __('project.task_ca_rej');
                 }
                 $assignedUsers = array_unique(array_filter($assignedUsers));
                 $assigned_user = implode(',', $assignedUsers);
@@ -495,7 +520,7 @@ class Project_Task extends Controller
                     'target_date' => $getCaData['target_date'],
                     'assigned_to' => $getCaData['assigned_to'],
                     'status' => $getCaData['task_status'],
-                    'action_by_id' => $request['user_id'] ?? Auth::id(),
+                    'action_by_id' => $actorId,
                     'action_datetime' => now(),
                     'remarks' => $request->task_plant_hd_approve_res,
                 ];
@@ -548,6 +573,15 @@ class Project_Task extends Controller
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('project_management/task/list'));
         }
+        $existingTask = $this->pro_task->find($id);
+        if (!$existingTask || (int) $existingTask->task_status !== 11) {
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect(admin_url('project_management/task/list'));
+        }
+        if ($request->approve !== 'Approve' && $request->reject !== 'Reject' && $request->approve !== 'Reject') {
+            Session::flash('error', __('common.something_went_wrong'));
+            return redirect()->back()->withInput();
+        }
         try {
             $rules = [
                 'task_plant_hd_approve_res' => 'required|string|max:255',
@@ -564,17 +598,18 @@ class Project_Task extends Controller
                 $this->pro_task->approverapprove($id);
                 $getCaData = $this->pro_task->find($id);
                 $notid = $id;
+                $actorId = $request->input('user_id') ?: Auth::id();
                 if ($request->approve == "Approve") {
                     $message = __('project.task_ca_app_det_mess');
                     $assignedUsers = [$getCaData['assigned_to']];
-                    $notificationMessage = getUsername($request['user_id']) . ' Was ' . __('project.task_ca_closed');
+                    $notificationMessage = getUsername($actorId) . ' Was ' . __('project.task_ca_closed');
                 } else {
                     $message = __('project.task_ca_rej_det_mess');
                     $assignedUsers = getMulEmpIds($atarPermission['verifier']);
                     if (empty($assignedUsers)) {
                         $assignedUsers = [$getCaData['assigned_to']];
                     }
-                    $notificationMessage = getUsername($request['user_id']) . ' Was ' . __('project.task_ca_rej');
+                    $notificationMessage = getUsername($actorId) . ' Was ' . __('project.task_ca_rej');
                 }
                 $assignedUsers = array_unique(array_filter($assignedUsers));
                 $assigned_user = implode(',', $assignedUsers);
@@ -594,7 +629,7 @@ class Project_Task extends Controller
                     'target_date' => $getCaData['target_date'],
                     'assigned_to' => $getCaData['assigned_to'],
                     'status' => $getCaData['task_status'],
-                    'action_by_id' => $request['user_id'] ?? Auth::id(),
+                    'action_by_id' => $actorId,
                     'action_datetime' => now(),
                     'remarks' => $request->task_plant_hd_approve_res,
                 ];
@@ -869,11 +904,11 @@ class Project_Task extends Controller
             $userRoleId = getUserRoleId($user_id);
             $username = getUserRoleName($user_id);
             $Designation = getUserdesignation($user_id);
-            $selectedEmployee = explode(',', $Project_data->team_members);
+            $selectedEmployee = array_filter(explode(',', (string) $Project_data->team_members));
             $employeelist2 = $this->employee
-                ->select('emp_id', 'emp_name')
+                ->select('emp_id', 'emp_name', 'user_id')
                 ->where('status', 2)
-                ->whereIn('emp_id', $selectedEmployee)
+                ->whereIn('user_id', $selectedEmployee)
                 ->get();
             $data = array(
                 'Task_data' => $Task_data,
@@ -974,10 +1009,11 @@ class Project_Task extends Controller
                         'target_date' => $task->target_date,
                         'assigned_to' => $task->assigned_to,
                     ];
-                    // $officer_email = getsingleUseremail($taskDetails['task_reporter_id']);
-                    $officer_email = getsingleUseremail($Permission['view_supadmin']);
+                    $officer_email = array_unique(array_filter(array_map('trim', (array) getMultiUseremail((array) $Permission['view_supadmin']))));
                     // Send email
-                    Mail::to($officer_email)->queue(new CronProjectTaskEmail($taskDetails));
+                    if (!empty($officer_email)) {
+                        Mail::to($officer_email)->queue(new CronProjectTaskEmail($taskDetails));
+                    }
                     // Send notification
                     $message = __('project.task_over_due_mess');
                     $img = asset('assets/images/notifcation.png');
@@ -997,13 +1033,13 @@ class Project_Task extends Controller
                             'style' => 'font-size: 1rem;'
                         ]),
                         'web_link' => admin_url('project_management/task/view/' . encryptId($task->task_id)),
-                        'assigned_user' => $Permission['view_supadmin'],
+                        'assigned_user' => implode(',', (array) $Permission['view_supadmin']),
                         'created_by' => Auth::id(),
                     ];
                     notificationSave($notificationData);
                     $this->Task_log->cronstore(
                         $taskDetails,
-                        $officer_email,
+                        implode(',', $officer_email),
                     );
                     $taskdataupdate = $this->pro_task->cronststus($taskDetails);
                 }
@@ -1013,6 +1049,6 @@ class Project_Task extends Controller
             report($ex);
             Session::flash('error', __('common.tryafter'));
         }
-        return redirect(admin_url('meeting/list'));
+        return redirect(admin_url('project_management/task/list'));
     }
 }

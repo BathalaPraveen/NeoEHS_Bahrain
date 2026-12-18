@@ -110,7 +110,7 @@ class Project_Controller extends Controller
                                 ($user_role == ROLE_SUPERADMIN || $user_role == ROLE_ADMIN) &&
                                 !(($theoryStart < $currentDate && $theoryEnd < $currentDate) && $attendanceStatus === null)
                             ) {
-                                $btn .= ' <a href="' . admin_url('project_management/assigntask/' . encryptId($row->project_id)) . '" title="' . __('project.assign_task') . '"<i class="fas fa-tasks"></i></a>';
+                                $btn .= ' <a href="' . admin_url('project_management/assigntask/' . encryptId($row->project_id)) . '" title="' . __('project.assign_task') . '"><i class="fas fa-tasks"></i></a>';
                             }
 
                             return $btn;
@@ -121,11 +121,11 @@ class Project_Controller extends Controller
                             $TRA_TH_START_DATE_TIME = $row->sdate;
                             $TRA_TH_END_DATE_TIME = $row->edate;
                             if (($currentDate >= $TRA_TH_START_DATE_TIME) && ($currentDate <= $TRA_TH_END_DATE_TIME)) {
-                                return '<label class="btn btn-xs btn-warning">In Progress</label>';
+                                return '<label class="btn btn-xs btn-warning">' . __('project.project_status_in_progress') . '</label>';
                             } else if ($TRA_TH_START_DATE_TIME > $currentDate) {
-                                return '<label class="btn btn-xs btn-warning">Scheduled</label>';
+                                return '<label class="btn btn-xs btn-warning">' . __('project.project_status_scheduled') . '</label>';
                             } else if ($TRA_TH_START_DATE_TIME < $currentDate && $TRA_TH_END_DATE_TIME < $currentDate) {
-                                return '<label class="btn btn-xs btn-success">Completed</label>';
+                                return '<label class="btn btn-xs btn-success">' . __('project.project_status_completed') . '</label>';
                             }
                             return '';
                         })
@@ -218,13 +218,13 @@ class Project_Controller extends Controller
             ];
 
             $messages = [
-                'cont_company.required' => "{{ __('administration.compname_req') }}",
-                'cont_unit.required' => "{{ __('administration.unitname_req') }}",
-                'cont_location.required' => "{{ __('administration.location_name_req') }}",
-                'cont_dept.required' => "{{ __('administration.department_name_req') }}",
-                'start_date.required' => "{{ __('administration.startdate_req') }}",
-                'end_date.required' => "{{ __('administration.enddate_req') }}",
-
+                'cont_company.required' => __('administration.compname_req'),
+                'cont_unit.required' => __('administration.unitname_req'),
+                'cont_location.required' => __('administration.location_name_req'),
+                'cont_dept.required' => __('administration.department_name_req'),
+                'project_title.required' => __('project.select_project'),
+                'start_date.required' => __('administration.startdate_req'),
+                'end_date.required' => __('administration.enddate_req'),
             ];
 
             $validator = Validator::make($request->all(), $rules, $messages);
@@ -548,16 +548,16 @@ class Project_Controller extends Controller
                     $currentDate >= $TRA_TH_START_DATE_TIME &&
                     $currentDate <= $TRA_TH_END_DATE_TIME
                 ) {
-                    $titileStat1 = 'In Progress';
+                    $titileStat1 = __('project.project_status_in_progress');
                 } elseif ($TRA_TH_START_DATE_TIME > $currentDate) {
-                    $titileStat1 = 'Scheduled';
+                    $titileStat1 = __('project.project_status_scheduled');
                 } elseif (
                     $TRA_TH_START_DATE_TIME < $currentDate &&
                     $TRA_TH_END_DATE_TIME < $currentDate
                 ) {
-                    $titileStat1 = 'Completed';
+                    $titileStat1 = __('project.project_status_completed');
                 } else {
-                    $titileStat1 = 'Unknown';
+                    $titileStat1 = '-';
                 }
                 $export = [];
                 $export[] =  $i;
@@ -605,7 +605,7 @@ class Project_Controller extends Controller
         try {
             $id = decryptId($request->project_id);
             $ProjectData = $this->project->find($id);
-            $taskData = $this->task_project->select('*')->where('status', [1, 8])->where('fk_project_id', $id)->get();
+            $taskData = $this->task_project->select('*')->where('status', 1)->where('fk_project_id', $id)->get();
             $allemployee = $this->employee->select('user_id', 'emp_name')->whereIn('user_id', explode(',', $ProjectData->team_members))->where('status', 2)->get();
             $data = [
                 'ProjectData' => $ProjectData,

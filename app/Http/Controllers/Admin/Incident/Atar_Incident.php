@@ -143,6 +143,8 @@ class Atar_Incident extends Controller
             ->select('status_id', 'status_text')
             ->where('status', '1')
             ->get()
+            ->unique('status_id')
+            ->values()
             ->map(function ($item) {
                 $item->status_text = strip_tags($item->status_text);
                 return $item;
@@ -290,21 +292,40 @@ class Atar_Incident extends Controller
     {
         $id = $request->atar_auto_id;
         try {
+            $item = $this->atar_incident->find($id);
+            if (!$item || !in_array((int)$item->atar_app_status, [1, 8], true)) {
+                Session::flash('info', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
+            $IncidentPermission = INCPERM;
+            $userRoles = getUserRoleId(Auth::id());
+            $isAuthorized = (int)Auth::id() === (int)$item->atar_reporter_id
+                || !empty(array_intersect($userRoles, array_merge($IncidentPermission['view_ad'] ?? [], $IncidentPermission['view_supadmin'] ?? [])));
+            if (!$isAuthorized) {
+                Session::flash('error', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
             $rules = [
-                    'atar_hsse_descr' => 'required|string|max:255',
-                ];
-                $messages = [
-                    'atar_hsse_descr.required' => __('incident.remarks_required'),
-                ];
-                $validator = Validator::make($request->all(), $rules, $messages);
-                if ($validator->fails()) {
-                    return redirect()->back()->withErrors($validator)->withInput();
-                }
-                $data = $this->atar_incident->AtarStatus($id);
-                $log_data = $this->atar_inc_esc_log->AtarEscLogstatus($id);
-                $AtarIncdata = $this->atar_incident->find($id);
+                'atar_app_statusS' => 'required|in:2,4,9',
+                'atar_hsse_descr' => 'required|string|max:255',
+            ];
+            if ((int)$request->atar_app_statusS === 4) {
+                $rules['atar_assign_unit_id'] = 'required';
+                $rules['atar_hsse_date'] = 'required';
+            }
+            $messages = [
+                'atar_hsse_descr.required' => __('incident.remarks_required'),
+            ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
+            $data = $this->atar_incident->AtarStatus($id);
+            $log_data = $this->atar_inc_esc_log->AtarEscLogstatus($id);
+            $AtarIncdata = $this->atar_incident->find($id);
 
-                $assign_unit_id = decryptId($request->atar_assign_unit_id);
+            $assign_unit_id = !empty($request->atar_assign_unit_id) ? decryptId($request->atar_assign_unit_id) : null;
+            if (!empty($assign_unit_id)) {
                 $details = [
                     'atar_id' => $AtarIncdata->atar_id,
                     'atar_assign_unit_id' => $assign_unit_id,
@@ -319,7 +340,6 @@ class Atar_Incident extends Controller
                     'atar_com_id' => $AtarIncdata->atar_com_id,
 
                 ];
-                // dd([$details['atar_reporter_id']]);
                 $officer_email = getUseremail([$details['atar_reporter_id'],  $assign_unit_id]);
                 Mail::to($officer_email)->queue(new ATARAssignEmail($details));
                 $message = __('incident.atar_dept_head_assigned');
@@ -340,6 +360,7 @@ class Atar_Incident extends Controller
                     'created_by' => Auth::id(),
                 ];
                 notificationSave($notificationData);
+            }
             Session::flash('success', __('incident.updated_success'));
             return redirect(admin_url('incident/atar/list'));
         } catch (Exception $ex) {
@@ -354,6 +375,19 @@ class Atar_Incident extends Controller
         $id = $request->atar_auto_id;
         $Permission = PERMIS;
         try {
+            $item = $this->atar_incident->find($id);
+            if (!$item || !in_array((int)$item->atar_app_status, [4, 7], true)) {
+                Session::flash('info', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
+            $IncidentPermission = INCPERM;
+            $userRoles = getUserRoleId(Auth::id());
+            $isAuthorized = (int)Auth::id() === (int)$item->atar_assign_hod_id
+                || !empty(array_intersect($userRoles, array_merge($IncidentPermission['view_ad'] ?? [], $IncidentPermission['view_supadmin'] ?? [])));
+            if (!$isAuthorized) {
+                Session::flash('error', __('incident.something_wrong'));
+                return redirect(admin_url('incident/atar/list'));
+            }
             $rules = [
                 'assigner_desc' => 'required',
             ];

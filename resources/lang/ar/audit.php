@@ -343,4 +343,8 @@ return [
     'waiting_for_approver_approval' => 'بانتظار موافقة المعتمد',
     'approver_rejected' => 'رفض المعتمد',
     'max_1000_characters' => 'الحد الأقصى 1000 حرف',
+    'target_date_required' => 'تاريخ الاستحقاق مطلوب',
+    'action_details' => 'تفاصيل الإجراء',
+    'approved_date_and_time' => 'تاريخ ووقت الاعتماد',
+    'audit_plant_head_approval_details' => 'تفاصيل اعتماد رئيس المصنع',
 ];

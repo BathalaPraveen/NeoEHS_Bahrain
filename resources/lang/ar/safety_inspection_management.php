@@ -185,13 +185,10 @@ return [
     'overdue'                       => 'متأخر',
     'open'                          => 'مفتوح',
     'closed'                        => 'مغلق',
-    'status_pending'                => 'قيد الانتظار',
-    'status_unknown'                => 'غير معروف',
     // Risk Rating options
     'risk_low'                      => 'منخفض',
     'risk_medium'                   => 'متوسط',
     'risk_high'                     => 'مرتفع',
-    'risk_others'                   => 'أخرى',
     /*
     |--------------------------------------------------------------------------
     | ATAR View
@@ -425,23 +422,6 @@ return [
     'notif_overdue_body'            => 'تم تجاوز الموعد المحدد لحادث ATAR الذي أبلغ عنه {reporter} والمُعيَّن إلى {assigner}. كان التاريخ المستهدف السابق هو {date}. يرجى تحديث التاريخ المستهدف وإعادة تعيين الموظف.',
     /*
     |--------------------------------------------------------------------------
-    | Month Names (chart labels)
-    |--------------------------------------------------------------------------
-    */
-    'month_january'                 => 'يناير',
-    'month_february'                => 'فبراير',
-    'month_march'                   => 'مارس',
-    'month_april'                   => 'أبريل',
-    'month_may'                     => 'مايو',
-    'month_june'                    => 'يونيو',
-    'month_july'                    => 'يوليو',
-    'month_august'                  => 'أغسطس',
-    'month_september'               => 'سبتمبر',
-    'month_october'                 => 'أكتوبر',
-    'month_november'                => 'نوفمبر',
-    'month_december'                => 'ديسمبر',
-    /*
-    |--------------------------------------------------------------------------
     | Cron Inspection ATAR Email
     |--------------------------------------------------------------------------
     */
@@ -527,8 +507,9 @@ return [
     'verifier_rejected' => 'رفض المدقق',
     'approver_rejected' => 'رفض المعتمد',
     'approved_closed' => 'معتمد ومغلق',
-    'inspection_created_waiting_reviewer_approval' => 'تم إنشاء تفتيش السلامة وهو بانتظار اعتماد المراجع.',
-    'inspection_created_waiting_reviewer_approval_body' => 'تم الإبلاغ عن تفتيش سلامة بواسطة {name} بتاريخ {date}. التفتيش بانتظار مراجعتك واعتمادك.',
+    'inspection_created_waiting_reviewer_approval' => 'تم إنشاء التفتيش وهو بانتظار اعتماد المراجع.',
+    'inspection_created_waiting_reviewer_approval_body' => 'تم الإبلاغ عن تفتيش بواسطة {name} بتاريخ {date}. التفتيش بانتظار مراجعتك واعتمادك.',
+    'notif_waiting_reviewer_approval' => 'بانتظار اعتماد المراجع',
     'notif_waiting_verifier_approval' => 'بانتظار اعتماد المدقق',
     'notif_waiting_approver_approval' => 'بانتظار اعتماد المعتمد',
     'notif_reviewer_rejected' => 'رفض المراجع',

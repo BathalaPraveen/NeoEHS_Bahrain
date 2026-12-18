@@ -146,4 +146,7 @@ return [
     'select_reviewer' => 'Pilih Penyemak',
     'select_verifier' => 'Pilih Pengesah',
     'select_approver' => 'Pilih Pelulus',
+    'des_req' => 'Penerangan diperlukan',
+    'month' => 'Bulan',
+    'total' => 'Jumlah',
 ];

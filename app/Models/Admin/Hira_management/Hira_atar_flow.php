@@ -76,17 +76,32 @@ class Hira_atar_flow extends Model
         $revSub = DB::table(HIRA_APP_ESC_LOG . ' as l1')
             ->join(DB::raw('(SELECT fk_atar_app_id, MAX(atar_app_auto_id) as max_id FROM ' . HIRA_APP_ESC_LOG . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_atar_app_id) as m1'), 'l1.atar_app_auto_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', DB::raw('COALESCE(l1.approver_login_id, l1.fk_uh_login_id, l1.exec_login_id)'))
-            ->select('l1.fk_atar_app_id', DB::raw('COALESCE(l1.approver_login_id, l1.fk_uh_login_id, l1.exec_login_id) as rev_user_id'), DB::raw('COALESCE(l1.approver_report_dt, l1.fk_uh_datetime, l1.exec_report_dt) as review_datetime'), 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_atar_app_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_login_id, l1.fk_uh_login_id, l1.exec_login_id) ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_report_dt, l1.fk_uh_datetime, l1.exec_report_dt) ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(HIRA_APP_ESC_LOG . ' as l2')
             ->join(DB::raw('(SELECT fk_atar_app_id, MAX(atar_app_auto_id) as max_id FROM ' . HIRA_APP_ESC_LOG . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_atar_app_id) as m2'), 'l2.atar_app_auto_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', DB::raw('COALESCE(l2.approver_login_id, l2.fk_uh_login_id, l2.exec_login_id)'))
-            ->select('l2.fk_atar_app_id', DB::raw('COALESCE(l2.approver_login_id, l2.fk_uh_login_id, l2.exec_login_id) as ver_user_id'), DB::raw('COALESCE(l2.approver_report_dt, l2.fk_uh_datetime, l2.exec_report_dt) as verifier_datetime'), 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_atar_app_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_login_id, l2.fk_uh_login_id, l2.exec_login_id) ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_report_dt, l2.fk_uh_datetime, l2.exec_report_dt) ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(HIRA_APP_ESC_LOG . ' as l3')
             ->join(DB::raw('(SELECT fk_atar_app_id, MAX(atar_app_auto_id) as max_id FROM ' . HIRA_APP_ESC_LOG . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_atar_app_id) as m3'), 'l3.atar_app_auto_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', DB::raw('COALESCE(l3.approver_login_id, l3.fk_uh_login_id, l3.exec_login_id)'))
-            ->select('l3.fk_atar_app_id', DB::raw('COALESCE(l3.approver_login_id, l3.fk_uh_login_id, l3.exec_login_id) as app_user_id'), DB::raw('COALESCE(l3.approver_report_dt, l3.fk_uh_datetime, l3.exec_report_dt) as approve_datetime'), 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_atar_app_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_login_id, l3.fk_uh_login_id, l3.exec_login_id) ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_report_dt, l3.fk_uh_datetime, l3.exec_report_dt) ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             ATAR_FLOW_HIRA . '.atar_auto_id',
@@ -117,6 +132,7 @@ class Hira_atar_flow extends Model
         $query = $query->leftJoin(LOC, ATAR_FLOW_HIRA . '.atar_location_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, ATAR_FLOW_HIRA . '.atar_department_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, ATAR_FLOW_HIRA . '.atar_unit_id', '=', UNT . '.id');
+        $query = $query->leftJoin(HIRA_MAIN, ATAR_FLOW_HIRA . '.atar_main_hira_id', '=', HIRA_MAIN . '.main_auto_id');
         $query = $query->leftJoin(MAS_EMP, ATAR_FLOW_HIRA . '.atar_assign_hod_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_atar_app_id', '=', ATAR_FLOW_HIRA . '.atar_auto_id');
         $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_atar_app_id', '=', ATAR_FLOW_HIRA . '.atar_auto_id');
@@ -125,14 +141,14 @@ class Hira_atar_flow extends Model
 
         // Permission-based filters
         $userRoleIds = getUserRoleId($userid);
-        if (!empty(array_intersect($userRoleIds, $Permission['view_supadmin']))) {
-            $query->where(ATAR_FLOW_HIRA . '.atar_status', '1');
-        } elseif (
-            !empty(array_intersect($userRoleIds, $Permission['view_ad'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['reviewer'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['verifier'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['approve']))
+        if (
+            !empty(array_intersect($userRoleIds, $Permission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $Permission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['approve'] ?? []))
         ) {
+            $query->where(ATAR_FLOW_HIRA . '.atar_status', '1');
+        } elseif (!empty(array_intersect($userRoleIds, $Permission['view_ad']))) {
             $query->where(ATAR_FLOW_HIRA . '.atar_status', '1');
             $query->where(ATAR_FLOW_HIRA . '.atar_company_id', $user_clid);
         } else {
@@ -181,8 +197,9 @@ class Hira_atar_flow extends Model
             $query->where(ATAR_FLOW_HIRA . '.atar_department_id', decryptId($deptFilter));
         }
 
-        if ($request->has('fk_project_id') && $request->fk_project_id) {
-            $query->where(ATAR_FLOW_HIRA . '.fk_project_id', decryptId($request->fk_project_id));
+        $projFilter = !empty($request->fk_project_id) ? $request->fk_project_id : (!empty($request->dashboard_project) ? $request->dashboard_project : null);
+        if (!empty($projFilter)) {
+            $query->where(HIRA_MAIN . '.fk_project_id', decryptId($projFilter));
         }
         if ($request->has('hira_assigner_id') && $request->hira_assigner_id) {
             $query->where(ATAR_FLOW_HIRA . '.atar_assign_hod_id', decryptId($request->hira_assigner_id));
@@ -242,8 +259,8 @@ class Hira_atar_flow extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy(ATAR_FLOW_HIRA . '.atar_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) ($request->start ?? 0))->limit((int) $request->length);
         }
 
         $data = $query->get();
@@ -281,17 +298,32 @@ class Hira_atar_flow extends Model
         $revSub = DB::table(HIRA_APP_ESC_LOG . ' as l1')
             ->join(DB::raw('(SELECT fk_atar_app_id, MAX(atar_app_auto_id) as max_id FROM ' . HIRA_APP_ESC_LOG . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_atar_app_id) as m1'), 'l1.atar_app_auto_id', '=', 'm1.max_id')
             ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', DB::raw('COALESCE(l1.approver_login_id, l1.fk_uh_login_id, l1.exec_login_id)'))
-            ->select('l1.fk_atar_app_id', DB::raw('COALESCE(l1.approver_login_id, l1.fk_uh_login_id, l1.exec_login_id) as rev_user_id'), DB::raw('COALESCE(l1.approver_report_dt, l1.fk_uh_datetime, l1.exec_report_dt) as review_datetime'), 'emp1.emp_name as reviewed_by');
+            ->select(
+                'l1.fk_atar_app_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_login_id, l1.fk_uh_login_id, l1.exec_login_id) ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_report_dt, l1.fk_uh_datetime, l1.exec_report_dt) ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
 
         $verSub = DB::table(HIRA_APP_ESC_LOG . ' as l2')
             ->join(DB::raw('(SELECT fk_atar_app_id, MAX(atar_app_auto_id) as max_id FROM ' . HIRA_APP_ESC_LOG . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_atar_app_id) as m2'), 'l2.atar_app_auto_id', '=', 'm2.max_id')
             ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', DB::raw('COALESCE(l2.approver_login_id, l2.fk_uh_login_id, l2.exec_login_id)'))
-            ->select('l2.fk_atar_app_id', DB::raw('COALESCE(l2.approver_login_id, l2.fk_uh_login_id, l2.exec_login_id) as ver_user_id'), DB::raw('COALESCE(l2.approver_report_dt, l2.fk_uh_datetime, l2.exec_report_dt) as verifier_datetime'), 'emp2.emp_name as verified_by');
+            ->select(
+                'l2.fk_atar_app_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_login_id, l2.fk_uh_login_id, l2.exec_login_id) ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_report_dt, l2.fk_uh_datetime, l2.exec_report_dt) ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
 
         $appSub = DB::table(HIRA_APP_ESC_LOG . ' as l3')
             ->join(DB::raw('(SELECT fk_atar_app_id, MAX(atar_app_auto_id) as max_id FROM ' . HIRA_APP_ESC_LOG . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_atar_app_id) as m3'), 'l3.atar_app_auto_id', '=', 'm3.max_id')
             ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', DB::raw('COALESCE(l3.approver_login_id, l3.fk_uh_login_id, l3.exec_login_id)'))
-            ->select('l3.fk_atar_app_id', DB::raw('COALESCE(l3.approver_login_id, l3.fk_uh_login_id, l3.exec_login_id) as app_user_id'), DB::raw('COALESCE(l3.approver_report_dt, l3.fk_uh_datetime, l3.exec_report_dt) as approve_datetime'), 'emp3.emp_name as approved_by');
+            ->select(
+                'l3.fk_atar_app_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_login_id, l3.fk_uh_login_id, l3.exec_login_id) ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_report_dt, l3.fk_uh_datetime, l3.exec_report_dt) ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
 
         $query = $this->select(
             ATAR_FLOW_HIRA . '.atar_auto_id',
@@ -322,6 +354,7 @@ class Hira_atar_flow extends Model
         $query = $query->leftJoin(LOC, ATAR_FLOW_HIRA . '.atar_location_id', '=', LOC . '.id');
         $query = $query->leftJoin(DEPT, ATAR_FLOW_HIRA . '.atar_department_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, ATAR_FLOW_HIRA . '.atar_unit_id', '=', UNT . '.id');
+        $query = $query->leftJoin(HIRA_MAIN, ATAR_FLOW_HIRA . '.atar_main_hira_id', '=', HIRA_MAIN . '.main_auto_id');
         $query = $query->leftJoin(MAS_EMP, ATAR_FLOW_HIRA . '.atar_assign_hod_id', '=', MAS_EMP . '.user_id');
         $query = $query->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_atar_app_id', '=', ATAR_FLOW_HIRA . '.atar_auto_id');
         $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_atar_app_id', '=', ATAR_FLOW_HIRA . '.atar_auto_id');
@@ -330,14 +363,14 @@ class Hira_atar_flow extends Model
 
         // Permission-based filters
         $userRoleIds = getUserRoleId($userid);
-        if (!empty(array_intersect($userRoleIds, $Permission['view_supadmin']))) {
-            $query->where(ATAR_FLOW_HIRA . '.atar_status', '1');
-        } elseif (
-            !empty(array_intersect($userRoleIds, $Permission['view_ad'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['reviewer'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['verifier'])) ||
-            !empty(array_intersect($userRoleIds, $Permission['approve']))
+        if (
+            !empty(array_intersect($userRoleIds, $Permission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $Permission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['approve'] ?? []))
         ) {
+            $query->where(ATAR_FLOW_HIRA . '.atar_status', '1');
+        } elseif (!empty(array_intersect($userRoleIds, $Permission['view_ad']))) {
             $query->where(ATAR_FLOW_HIRA . '.atar_status', '1');
             $query->where(ATAR_FLOW_HIRA . '.atar_company_id', $user_clid);
         } else {

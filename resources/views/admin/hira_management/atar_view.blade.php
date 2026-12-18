@@ -362,7 +362,7 @@
                                                                                         :</td>
                                                                                     <td
                                                                                         style="width: 25%; text-align: left;">
-                                                                                        {{ getUserRoleName($status->fk_atar_assigner_role_id) }}
+                                                                                        {{ !empty($status->fk_atar_assigner_role_id) ? getUserrole($status->fk_atar_assigner_role_id) : (!empty($status->fk_atar_assigner_login_id) ? getUserRoleName($status->fk_atar_assigner_login_id) : '-') }}
                                                                                     </td>
                                                                                 </tr>
                                                                                 <tr>
@@ -738,10 +738,10 @@
                                                                                 Accept</option>
                                                                             <option value="9"
                                                                                 {{ $atar_app_status_data == '9' ? 'selected' : '' }}>
-                                                                                Close</option>
+                                                                                {{ __('common.close') }}</option>
                                                                             <option value="2"
                                                                                 {{ $atar_app_status_data == '2' ? 'selected' : '' }}>
-                                                                                Irrelevant</option>
+                                                                                {{ __('hira.irrelevant') }}</option>
                                                                         </select>
                                                                     </div>
                                                                     @if ($atarData->atar_app_status == 8)
@@ -945,7 +945,6 @@
                 </div>
             </div>
         </div>
-    </div>
     </div>
 @stop
 @push('script')

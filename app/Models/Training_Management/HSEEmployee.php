@@ -246,8 +246,8 @@ class HSEEmployee extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_IND_EMP_DETAILS . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // \DB::enableQueryLog();
@@ -405,8 +405,8 @@ class HSEEmployee extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_IND_EMP_DETAILS . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // \DB::enableQueryLog();
