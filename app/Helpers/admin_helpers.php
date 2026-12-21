@@ -17,15 +17,6 @@ use App\Models\Chemical_Model\Chem_Return_Model;
 
 
 
-use App\Models\safety_meeting\Meeting_Model;
-use App\Models\safety_meeting\Meeting_Task_Model;
-use App\Models\Legal_Compliance\Legal_Compliance_Model;
-use App\Models\Ptw\Permit\Ptw_General_Permit;
-use App\Models\Ptw\Permit\Ptw_Hot_Permit_Modal;
-use App\Models\Ptw\Permit\Ptw_Height_Permit_Modal;
-use App\Models\Ptw\Permit\Ptw_Lifting_Permit_Modal;
-use App\Models\Ptw\Permit\Ptw_Night_Permit_Modal;
-use App\Models\Ptw\Permit\Ptw_Excavation_Permit_Modal;
 use App\Models\Inspection\Inspection_Model;
 
 use App\Models\Document_management\Document_Manage_Model;
@@ -84,7 +75,6 @@ use App\Models\Admin\IncidentManagement\master\OperationalIncident;
 use App\Models\Admin\LegalRegister\LegalRegister;
 use App\Models\Admin\LegalRegister\LegalRegisterAct;
 use App\Models\Admin\Master\OtherFacilities;
-use App\Models\Admin\Observation\Observation_Model;
 use App\Models\Waste_Management\Main_Category_Master_Model;
 use App\Models\Waste_Management\Waste_Management_Model;
 use App\Models\Waste_Management\Waste_Type_Master_Model;
@@ -96,8 +86,6 @@ use App\Models\Chemical_Model\Chem_Supplier_Model;
 use App\Models\Machinery_Management\Mach_Supplier_Model;
 use App\Models\Machinery_Management\Mach_Machinery_Model;
 use App\Models\Machinery_Management\Mach_Schedule_Model;
-use App\Models\Policy_Management\Policy\Policy_Main_Model;
-use App\Models\Policy_Management\Policy\Policy_Assign_Model;
 use App\Models\Audit\Audit_Plan_Model;
 use App\Models\Audit\Audit_report\Audit_Report_Model;
 use App\Models\Audit\Audit_CA_Model;
@@ -536,16 +524,6 @@ if (!function_exists('getsequence')) {
                 $count = $count + 1;
                 $sequence = 'PRO-' . getautogen($count);
                 break;
-            case 'meeting':
-                $count = Meeting_Model::withoutGlobalScopes()->count();
-                $count = $count + 1;
-                $sequence = 'MEET-' . getautogen($count);
-                break;
-            case 'task':
-                $count = Meeting_Task_Model::withoutGlobalScopes()->count();
-                $count = $count + 1;
-                $sequence = 'TASK-' . getautogen($count);
-                break;
             case 'projects':
                 $count = Project_Model::withoutGlobalScopes()->count();
                 $count = $count + 1;
@@ -636,11 +614,6 @@ if (!function_exists('getsequence')) {
                 $count = $count + 1;
                 $sequence = 'SCH-' . getautogen($count);
                 break;
-            case 'policy':
-                $count = Policy_Main_Model::withoutGlobalScopes()->count();
-                $count = $count + 1;
-                $sequence = 'POLI-' . getautogen($count);
-                break;
             case 'incidentatar':
                 $count = Atar_Incident_Model::withoutGlobalScopes()->count();
                 $count = $count + 1;
@@ -694,9 +667,6 @@ if (!function_exists('gettotalCount')) {
             case 'designation':
                 $count = Designation::count();
                 break;
-            case 'observation':
-                $count = Observation_Model::count();
-                break;
             case 'audit_plan':
                 $count = Audit_Plan_Model::count();
                 break;
@@ -709,51 +679,17 @@ if (!function_exists('gettotalCount')) {
             case 'inspection':
                 $count = Inspection_Model::count();
                 break;
-            case 'general':
-                $count = Ptw_General_Permit::count();
-                break;
             case 'machine':
                 $count = Mach_Machinery_Model::count();
                 break;
             case 'schedule':
                 $count = Mach_Schedule_Model::count();
                 break;
-            case 'hot':
-                $count = Ptw_Hot_Permit_Modal::count();
-                break;
-            case 'height':
-                $count = Ptw_Height_Permit_Modal::count();
-                break;
-            case 'lifting':
-                $count = Ptw_Lifting_Permit_Modal::count();
-                break;
-            case 'night':
-                $count = Ptw_Night_Permit_Modal::count();
-                break;
-            case 'excavation':
-                $count = Ptw_Excavation_Permit_Modal::count();
-                break;
-            case 'policy':
-                $count = Policy_Main_Model::count();
-                break;
             case 'hira':
                 $count = Hira_Model::count();
                 break;
             case 'hira_atar':
                 $count = Hira_atar_flow::count();
-                break;
-
-            case 'assignpolicy':
-                $count = Policy_Assign_Model::count();
-                break;
-            case 'legal':
-                $count = Legal_Compliance_Model::count();
-                break;
-            case 'meeting':
-                $count = Meeting_Model::count();
-                break;
-            case 'meeting_task':
-                $count = Meeting_Task_Model::count();
                 break;
             case 'safety_issue':
                 $count = Safety_Ppe_Issue_Model::sum('quantity_issued');

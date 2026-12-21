@@ -312,40 +312,13 @@
                                                         id="report_total">
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="report_closure">0.00</span>%
                                                 </p>
                                             </div>
                                             <div class="maindash-widgets-icons text-white"
                                                 style="background-color:#FFEDBF;"><i
                                                     class="dashboardmetriciconfas fas fa-clipboard-list mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col col-md-4 observation_total" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[6]['name']) ? $masterLink[6]['name'] : '' }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="observation_total">
-                                                        {{ isset($masterLink[6]['count']) ? $masterLink[6]['count'] : 0 }}
-                                                    </h4>
-                                                </div>
-                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
-                                                        class="text-success font-14" id="observation_closer">0.00</span>%
-                                                </p>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-users mr-1"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -373,31 +346,6 @@
                                             <div class="maindash-widgets-icons text-white"
                                                 style="background-color:#FFEDBF;"><i
                                                     class="dashboardmetriciconfas fas fa-exclamation-triangle mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                             <div class="col col-md-4 safetymeetingcard" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[7]['name']) ? $masterLink[7]['name'] : '' }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="meeting_total">
-                                                        {{ isset($masterLink[7]['count']) ? $masterLink[7]['count'] : 0 }}
-                                                    </h4>
-                                                </div>
-                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
-                                                        class="text-success font-14" id="meeting_closer">0.00</span>%
-                                                </p>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-users mr-1"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -513,8 +461,7 @@
                                                         {{ isset($masterLink[8]['count']) ? $masterLink[8]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="auditplancard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="auditplancard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="auditplan_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -546,58 +493,6 @@
                                             <div class="maindash-widgets-icons text-white"
                                                 style="background-color:#FFEDBF;"><i
                                                     class="dashboardmetriciconfas fas fa-clipboard-check mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col col-md-4 generalptwcard" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[10]['name']) ? $masterLink[10]['name'] : '' }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black" id="general_total">
-                                                        {{ isset($masterLink[10]['count']) ? $masterLink[10]['count'] : 0 }}
-                                                    </h4>
-                                                </div>
-                                                <p class="text-success mt-1 mb-0 font-13">{{ __('common.cls_perc') }} <span
-                                                        class="text-success font-14" id="general_closer">0.00</span>%
-                                                </p>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-file-signature mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col col-md-4 policycard" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[11]['name']) ? $masterLink[11]['name'] : '' }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
-                                                        id="policy_total">
-                                                        {{ isset($masterLink[11]['count']) ? $masterLink[11]['count'] : 0 }}
-                                                    </h4>
-                                                </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
-                                                        id="policy_closure">0.00</span>%
-                                                </p>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-file-contract mr-1"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -663,8 +558,7 @@
                                                         {{ isset($masterLink[14]['count']) ? $masterLink[14]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="wastecard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="waste_closure">0.00</span>%
                                                 </p>
                                             </div>
@@ -691,41 +585,13 @@
                                                         {{ isset($masterLink[15]['count']) ? $masterLink[15]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="machsche_closure">0.00</span>%
                                                 </p>
                                             </div>
                                             <div class="maindash-widgets-icons text-white"
                                                 style="background-color:#FFEDBF;"><i
                                                     class="dashboardmetriciconfas fas fa-industry mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col col-md-4 legalcard" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ isset($masterLink[16]['name']) ? $masterLink[16]['name'] : '' }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold my-0 mb-0 text-black countclass"
-                                                        id="legal_total">
-                                                        {{ isset($masterLink[16]['count']) ? $masterLink[16]['count'] : 0 }}
-                                                    </h4>
-                                                </div>
-                                                <p class="text-success mt-1 mb-0 font-13">Closure
-                                                    Percentage <span class="text-success font-14"
-                                                        id="legal_closure">0.00</span>%
-                                                </p>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-balance-scale mr-1"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -745,36 +611,13 @@
                                                         {{ isset($masterLink[17]['count']) ? $masterLink[17]['count'] : 0 }}
                                                     </h4>
                                                 </div>
-                                                <p class="text-success mt-1 mb-0 font-13" id="machinecard">Closure
-                                                    Percentage <span class="text-success font-14"
+                                                <p class="text-success mt-1 mb-0 font-13" id="managedoccard">{{ __('common.cls_perc') }} <span class="text-success font-14"
                                                         id="managedoc_closure">0.00</span>%
                                                 </p>
                                             </div>
                                             <div class="maindash-widgets-icons text-white"
                                                 style="background-color:#FFEDBF;"><i
                                                     class="dashboardmetriciconfas fas fa-file-alt mr-1"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col col-md-4 emergency_total" style="cursor: pointer;">
-                                <div class="card card-dashbaord " style="border-radius: 10px;">
-                                    <div class="card-body">
-                                        <div class="d-flex align-items-center">
-                                            <div class="flex-grow-1">
-                                                <div class="media-body m-0" style="flex: 1; text-align: left;">
-                                                    <p class="dashboard_metric_name mb-0" style="font-weight: bold;">
-                                                        {{ __('dashboard.emergency_card_label') }}
-                                                    </p>
-                                                    <h4 class="font-weight: bold countclass my-0 mb-0 text-black"
-                                                        id="emergency_total">
-                                                    </h4>
-                                                </div>
-                                            </div>
-                                            <div class="maindash-widgets-icons text-white"
-                                                style="background-color:#FFEDBF;"><i
-                                                    class="dashboardmetriciconfas fas fa-exclamation-triangle mr-1"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -802,16 +645,6 @@
                         <h5 class="card-title">{{ __('dashboard.hira_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="hiraMonthwise"></div>
-                </div>
-            </div>
-        </div>
-        <div class="row align-items-stretch">
-            <div class="col-md-12 mb-3">
-                <div class="card radius-10 card-8-gradient">
-                    <div class="card-header">
-                        <h5 class="card-title">{{ __('dashboard.observation_report_month_title') }}</h5>
-                    </div>
-                    <div class="card-body" id="observation_month"></div>
                 </div>
             </div>
         </div>
@@ -859,26 +692,6 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">{{ __('dashboard.general_permit_report_month_title') }}</h5>
-                    </div>
-                    <div class="card-body" id="general_permit_month"></div>
-                </div>
-            </div>
-        </div>
-        <div class="row align-items-stretch">
-            <div class="col-md-12 mb-3">
-                <div class="card radius-10 card-8-gradient">
-                    <div class="card-header">
-                        <h5 class="card-title">{{ __('dashboard.policy_report_month_title') }}</h5>
-                    </div>
-                    <div class="card-body" id="policybarchat"></div>
-                </div>
-            </div>
-        </div>
-        <div class="row align-items-stretch">
-            <div class="col-md-12 mb-3">
-                <div class="card radius-10 card-8-gradient">
-                    <div class="card-header">
                         <h5 class="card-title">{{ __('dashboard.ppe_stock_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="stock_month"></div>
@@ -909,16 +722,6 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">{{ __('dashboard.safety_meeting_report_month_title') }}</h5>
-                    </div>
-                    <div class="card-body" id="meeting_month"></div>
-                </div>
-            </div>
-        </div>
-        <div class="row align-items-stretch">
-            <div class="col-md-12 mb-3">
-                <div class="card radius-10 card-8-gradient">
-                    <div class="card-header">
                         <h5 class="card-title">{{ __('dashboard.machinery_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="machinebarchat"></div>
@@ -929,27 +732,9 @@
             <div class="col-md-12 mb-3">
                 <div class="card radius-10 card-8-gradient">
                     <div class="card-header">
-                        <h5 class="card-title">{{ __('dashboard.legal_compliance_report_month_title') }}</h5>
-                    </div>
-                    <div class="card-body" id="legalbarchat"></div>
-                </div>
-            </div>
-            <div class="col-md-12 mb-3">
-                <div class="card radius-10 card-8-gradient">
-                    <div class="card-header">
                         <h5 class="card-title">{{ __('dashboard.document_report_month_title') }}</h5>
                     </div>
                     <div class="card-body" id="docbarchat"></div>
-                </div>
-            </div>
-        </div>
-        <div class="row align-items-stretch">
-            <div class="col-md-12 mb-3">
-                <div class="card radius-10 card-8-gradient">
-                    <div class="card-header">
-                        <h5 class="card-title">{{ __('dashboard.emergency_report_month_title') }}</h5>
-                    </div>
-                    <div class="card-body" id="emergencyMonth"></div>
                 </div>
             </div>
         </div>
@@ -976,20 +761,14 @@
         DisplayhiraMonthwiseCount();
         DisplayAuditPlanMonthCount();
         DisplayInspectionMonthCount();
-        DisplayGeneralPermitMonthCount();
-        DisplayPolicyMonthCount();
         DisplayStockMonthCount();
         loadChemicalStockMonthChart();
         DisplayWasteStokeMonthCount();
-        DisplayMeetingMonthCount();
         DisplayMachineMonthCount();
-        DisplayLegalMonthCount();
         DisplayDocMonthCount();
         ProjectDisplayDashboardCount();
-        DisplayObservationMonthCount();
         DisplayIncidentMonthCount();
         DisplayTrainingCalendar();
-        DisplayEmergencyMonthCount();
     });
 
     function AdminDisplayDashboardCards(company_id = "", location_id = "", unit_id = "", department_id = "",
@@ -1060,25 +839,6 @@
                     $('#inspection_total').html(inspection_total);
                     $('#inspection_closer').html(closingPercentage.toFixed(2));
                 }
-                if (response.GeneralStatus) {
-
-                    let ps = response.GeneralStatus;
-
-                    let general_total = parseInt(ps.general_total) || 0;
-                    let closingPercentage = parseFloat(ps.general_closing_percentage) || 0;
-
-                    $('#general_total').html(general_total);
-                    $('#general_closer').html(closingPercentage.toFixed(2));
-                }
-                if (response.PolicyCard) {
-                    let rs = response.PolicyCard;
-
-                    let policy_total = parseInt(rs.policy_total) || 0;
-                    let policy_closure = parseFloat(rs.policy_closing_percentage) || 0;
-
-                    $('#policy_total').html(policy_total);
-                    $('#policy_closure').html(policy_closure.toFixed(2));
-                }
                 if (response.StockStatus) {
                     let ps = response.StockStatus;
                     let stock_total = parseInt(ps.stock_total) || 0;
@@ -1099,30 +859,11 @@
                     $('#waste_total').html(waste_total);
                     $('#waste_closure').html(waste_closure.toFixed(2));
                 }
-                if (response.MeetingStatus) {
-
-                    let ps = response.MeetingStatus;
-
-                    let meeting_total = parseInt(ps.meeting_total) || 0;
-                    let closingPercentage = parseFloat(ps.meeting_closing_percentage) || 0;
-
-                    $('#meeting_total').html(meeting_total);
-                    $('#meeting_closer').html(closingPercentage.toFixed(2));
-                }
                 if (response.MachineCard) {
                     let ms = response.MachineCard;
                     let machine_total = parseInt(ms.machine_total) || 0;
                     $('#machsche_total').html(machine_total);
                     $('#machsche_closure').html('0.00');
-                }
-                if (response.LegalCard) {
-                    let rs = response.LegalCard;
-
-                    let legal_total = parseInt(rs.legal_total) || 0;
-                    let legal_closure = parseFloat(rs.legal_closing_percentage) || 0;
-
-                    $('#legal_total').html(legal_total);
-                    $('#legal_closure').html(legal_closure.toFixed(2));
                 }
                 if (response.MangeDocCard) {
                     let rs = response.MangeDocCard;
@@ -1130,16 +871,6 @@
                     let managedoc_closure = parseFloat(rs.managedoc_closing_percentage) || 0;
                     $('#managedoc_total').html(managedoc_total);
                     $('#managedoc_closure').html(managedoc_closure.toFixed(2));
-                }
-                if (response.ObservationStatus) {
-
-                    let ps = response.ObservationStatus;
-
-                    let observation_total = parseInt(ps.observation_total) || 0;
-                    let closingPercentage = parseFloat(ps.observation_closing_percentage) || 0;
-
-                    $('#observation_total').html(observation_total);
-                    $('#observation_closer').html(closingPercentage.toFixed(2));
                 }
                 if (response.Incident_status) {
                     var StatusData = response.Incident_status;
@@ -1191,13 +922,6 @@
 
                     $('#tool_total').html(total);
                     $('#tool_closer').html(percentage.toFixed(2));
-                }
-                if (response.EmergencyStatus) {
-                    let ps = response.EmergencyStatus;
-
-                    let emergencyTotal = parseInt(ps.emergency_total) || 0;
-
-                    $('#emergency_total').html(emergencyTotal);
                 }
             },
             error: function(xhr, status, error) {
@@ -1408,149 +1132,13 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
-                $('#projectMonth').html(
+                $('#auditplanmonth').html(
                     "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
         });
     }
 
-
-    var ObservationMonthchart = null;
-
-    function DisplayObservationMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-        var url = "{{ admin_url('observation/dashboard/ObservationMonthCount') }}";
-        $('observation_month').html('');
-        if (ObservationMonthchart) {
-            ObservationMonthchart.destroy();
-            ObservationMonthchart = null;
-        }
-        $.ajax({
-            type: 'GET',
-            url: url,
-            data: {
-                company_id: company_id,
-                location_id: location_id,
-                unit_id: unit_id,
-                department_id: department_id,
-                start_date: start_date,
-                end_date: end_date,
-            },
-            dataType: 'json',
-            success: function(formattedData) {
-                let maxValue = Math.max(...formattedData.series[0].data);
-                $('#observation_month').html('');
-                if (
-                    !formattedData ||
-                    !formattedData.series ||
-                    formattedData.series[0].data.every(v => v === 0)
-                ) {
-                    $('#observation_month').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                {{ __('common.no_data_found') }}
-                            </div>
-                        `);
-                    return;
-                }
-                let chartData = prepareMonthChartData(formattedData);
-
-                ObservationMonthchart = new ApexCharts(
-                    document.querySelector("#observation_month"), {
-                        chart: {
-                            type: 'bar',
-                            height: 320,
-                            ...getApexLocaleConfig(),
-                            toolbar: {
-                                show: true,
-                                tools: {
-                                    download: true
-                                },
-                                export: {
-                                    csv: {
-                                        filename: "{{ __('dashboard.observation_monthwise_filename') }}",
-                                        headerCategory: "{{ __('dashboard.month') }}",
-                                        headerValue: "{{ __('dashboard.observation_count_label') }}"
-                                    },
-                                    svg: {
-                                        filename: "{{ __('dashboard.observation_monthwise_filename') }}"
-                                    },
-                                    png: {
-                                        filename: "{{ __('dashboard.observation_monthwise_filename') }}"
-                                    }
-                                }
-                            },
-                            events: {
-                                dataPointSelection: function(event, chartContext, config) {
-                                    let index = config.dataPointIndex;
-                                    if (index < 0) return;
-                                    let months = chartData.months || [];
-                                    let count = chartData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
-                                    let params = new URLSearchParams({
-                                        dashboard_month: months[index],
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date,
-                                    });
-                                    window.location.href =
-                                        "{{ admin_url('observation/list') }}?" +
-                                        params.toString();
-                                }
-                            }
-                        },
-                        series: chartData.series,
-                        xaxis: {
-                            categories: chartData.categories,
-                            labels: {
-                                rotate: -45,
-                                hideOverlappingLabels: false
-                            }
-                        },
-                        yaxis: {
-                            min: 0,
-                            tickAmount: maxValue <= 5 ? maxValue : 6,
-                            forceNiceScale: true,
-                            opposite: window.isRtl,
-                            labels: {
-                                formatter: function(val) {
-                                    return Number.isInteger(val) ? val : '';
-                                }
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                borderRadius: 4,
-                                horizontal: false
-                            }
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        colors: ['#536bf5'],
-                        dataLabels: {
-                            enabled: false
-                        },
-                        tooltip: {
-                            y: {
-                                formatter: val => val + "{{ __('dashboard.observation_suffix') }}"
-                            }
-                        }
-                    }
-                );
-
-                ObservationMonthchart.render();
-            },
-            error: function(xhr) {
-                console.error("AJAX error:", xhr.responseText);
-                $('#observation_month').html(
-                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
-                );
-            }
-        });
-    }
 
     let incidentMonthChart = null;
 
@@ -1803,7 +1391,7 @@
             },
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
-                $('#projectMonth').html(
+                $('#auditplanmonth').html(
                     "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
@@ -1962,278 +1550,6 @@
             error: function(xhr) {
                 console.error("AJAX error:", xhr.responseText);
                 $('#insection_month_chart').html(
-                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
-                );
-            }
-        });
-    }
-
-    //ptw general bar chat
-    var generalMonthchart = null;
-
-    function DisplayGeneralPermitMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-        var url = "{{ admin_url('ptw/dashboard/GeneralPermitMonth') }}";
-        $('#general_permit_month').html('');
-        if (generalMonthchart) {
-            generalMonthchart.destroy();
-            generalMonthchart = null;
-        }
-        $.ajax({
-            type: 'GET',
-            url: url,
-            data: {
-                company_id: company_id,
-                location_id: location_id,
-                unit_id: unit_id,
-                department_id: department_id,
-                start_date: start_date,
-                end_date: end_date,
-            },
-            dataType: 'json',
-            success: function(formattedData) {
-                let maxValue = Math.max(...formattedData.series[0].data);
-                if (
-                    !formattedData ||
-                    !formattedData.series ||
-                    formattedData.series[0].data.every(v => v === 0)
-                ) {
-                    $('#general_permit_month').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                {{ __('common.no_data_found') }}
-                            </div>
-                        `);
-                    return;
-                }
-                let chartData = prepareMonthChartData(formattedData);
-
-                generalMonthchart = new ApexCharts(
-                    document.querySelector("#general_permit_month"), {
-                        chart: {
-                            type: 'bar',
-                            height: 320,
-                            ...getApexLocaleConfig(),
-                            toolbar: {
-                                show: true,
-                                tools: {
-                                    download: true
-                                },
-                                export: {
-                                    csv: {
-                                        filename: "{{ __('dashboard.general_permit_monthwise_filename') }}",
-                                        headerCategory: "{{ __('dashboard.month') }}",
-                                        headerValue: "{{ __('dashboard.general_permit_count_label') }}"
-                                    },
-                                    svg: {
-                                        filename: "{{ __('dashboard.general_permit_monthwise_filename') }}"
-                                    },
-                                    png: {
-                                        filename: "{{ __('dashboard.general_permit_monthwise_filename') }}"
-                                    }
-                                }
-                            },
-                            events: {
-                                dataPointSelection: function(event, chartContext, config) {
-                                    let index = config.dataPointIndex;
-                                    if (index < 0) return;
-                                    let months = chartData.months || [];
-                                    let count = chartData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
-                                    let params = new URLSearchParams({
-                                        month: months[index],
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date,
-                                    });
-                                    window.location.href =
-                                        "{{ admin_url('ptw/general_work_permit_list') }}?" +
-                                        params.toString();
-                                }
-                            }
-                        },
-                        series: chartData.series,
-                        xaxis: {
-                            categories: chartData.categories,
-                            labels: {
-                                rotate: -45,
-                                hideOverlappingLabels: false
-                            }
-                        },
-                        yaxis: {
-                            min: 0,
-                            tickAmount: maxValue <= 5 ? maxValue : 6,
-                            forceNiceScale: true,
-                            opposite: window.isRtl,
-                            labels: {
-                                formatter: function(val) {
-                                    return Number.isInteger(val) ? val : '';
-                                }
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                borderRadius: 4,
-                                horizontal: false
-                            }
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        colors: ['#f43f5e'],
-                        dataLabels: {
-                            enabled: false
-                        },
-                        tooltip: {
-                            y: {
-                                formatter: val => val + "{{ __('dashboard.general_permit_suffix') }}"
-                            }
-                        }
-                    }
-                );
-
-                generalMonthchart.render();
-            },
-            error: function(xhr) {
-                console.error("AJAX error:", xhr.responseText);
-                $('#general_permit_month').html(
-                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
-                );
-            }
-        });
-    }
-
-    //Policy  barchat
-    var PolicyMonthChart = null;
-
-    function DisplayPolicyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
-        "", end_date = "") {
-        var url = "{{ admin_url('policy/dashboard/PolicyMonthBarchat') }}";
-        $('#policybarchat').html('');
-        if (PolicyMonthChart) {
-            PolicyMonthChart.destroy();
-            PolicyMonthChart = null;
-        }
-        $.ajax({
-            type: 'GET',
-            url: url,
-            data: {
-                company_id: company_id,
-                location_id: location_id,
-                unit_id: unit_id,
-                department_id: department_id,
-                start_date: start_date,
-                end_date: end_date
-            },
-            dataType: 'json',
-            success: function(formattedData) {
-                let maxValue = Math.max(...formattedData.series[0].data);
-                if (
-                    !formattedData ||
-                    !formattedData.series ||
-                    formattedData.series[0].data.every(v => v === 0)
-                ) {
-                    $('#policybarchat').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                {{ __('common.no_data_found') }}
-                            </div>
-                        `);
-                    return;
-                }
-                let chartData = prepareMonthChartData(formattedData);
-
-                PolicyMonthChart = new ApexCharts(
-                    document.querySelector("#policybarchat"), {
-                        chart: {
-                            type: 'bar',
-                            height: 320,
-                            ...getApexLocaleConfig(),
-                            toolbar: {
-                                show: true,
-                                tools: {
-                                    download: true
-                                },
-                                export: {
-                                    csv: {
-                                        filename: "{{ __('dashboard.policy_monthwise_filename') }}",
-                                        headerCategory: "{{ __('dashboard.month') }}",
-                                        headerValue: "{{ __('dashboard.policy_count_label') }}"
-                                    },
-                                    svg: {
-                                        filename: "{{ __('dashboard.policy_monthwise_filename') }}"
-                                    },
-                                    png: {
-                                        filename: "{{ __('dashboard.policy_monthwise_filename') }}"
-                                    }
-                                }
-                            },
-                            events: {
-                                dataPointSelection: function(event, chartContext, config) {
-                                    let index = config.dataPointIndex;
-                                    if (index < 0) return;
-                                    let months = chartData.months || [];
-                                    let count = chartData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
-                                    let params = new URLSearchParams({
-                                        month: months[index],
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date
-                                    });
-                                    window.location.href =
-                                        "{{ admin_url('policy/policylist') }}?" +
-                                        params.toString();
-                                }
-                            }
-                        },
-                        series: chartData.series,
-                        xaxis: {
-                            categories: chartData.categories,
-                            labels: {
-                                rotate: -45,
-                                hideOverlappingLabels: false
-                            }
-                        },
-                        yaxis: {
-                            min: 0,
-                            tickAmount: maxValue <= 5 ? maxValue : 6,
-                            forceNiceScale: true,
-                            opposite: window.isRtl,
-                            labels: {
-                                formatter: function(val) {
-                                    return Number.isInteger(val) ? val : '';
-                                }
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                borderRadius: 4,
-                                horizontal: false
-                            }
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        colors: ['#dc3545'],
-                        dataLabels: {
-                            enabled: false
-                        },
-                        tooltip: {
-                            y: {
-                                formatter: val => val + "{{ __('dashboard.policy_suffix') }}"
-                            }
-                        }
-                    }
-                );
-                PolicyMonthChart.render();
-            },
-            error: function(xhr) {
-                console.error("AJAX error:", xhr.responseText);
-                $('#policybarchat').html(
                     "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                 );
             }
@@ -2452,10 +1768,10 @@
 
                                     let params = new URLSearchParams({
                                         month: months[index],
-                                        company_id: company_id,
-                                        location_id: location_id,
-                                        unit_id: unit_id,
-                                        department_id: department_id,
+                                        company: company_id,
+                                        location: location_id,
+                                        unit: unit_id,
+                                        department: department_id,
                                         start_date: start_date,
                                         end_date: end_date,
                                     });
@@ -2653,141 +1969,6 @@
             }
         });
     }
-    //safety meeting barchat
-    var meetingMonthchart = null;
-
-    function DisplayMeetingMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date = "", end_date = "") {
-        var url = "{{ admin_url('meeting/dashboard/MeetingMonthCount') }}";
-        $('#meeting_month').html('');
-        if (meetingMonthchart) {
-            meetingMonthchart.destroy();
-            meetingMonthchart = null;
-        }
-        $.ajax({
-            type: 'GET',
-            url: url,
-            data: {
-                company_id: company_id,
-                location_id: location_id,
-                unit_id: unit_id,
-                department_id: department_id,
-                start_date: start_date,
-                end_date: end_date,
-            },
-            dataType: 'json',
-            success: function(formattedData) {
-                let maxValue = Math.max(...formattedData.series[0].data);
-                if (
-                    !formattedData ||
-                    !formattedData.series ||
-                    formattedData.series[0].data.every(v => v === 0)
-                ) {
-                    $('#meeting_month').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                {{ __('common.no_data_found') }}
-                            </div>
-                        `);
-                    return;
-                }
-                let chartData = prepareMonthChartData(formattedData);
-
-                meetingMonthchart = new ApexCharts(
-                    document.querySelector("#meeting_month"), {
-                        chart: {
-                            type: 'bar',
-                            height: 320,
-                            ...getApexLocaleConfig(),
-                            toolbar: {
-                                show: true,
-                                tools: {
-                                    download: true
-                                },
-                                export: {
-                                    csv: {
-                                        filename: "{{ __('dashboard.meeting_monthwise_filename') }}",
-                                        headerCategory: "{{ __('dashboard.month') }}",
-                                        headerValue: "{{ __('dashboard.meeting_count_label') }}"
-                                    },
-                                    svg: {
-                                        filename: "{{ __('dashboard.meeting_monthwise_filename') }}"
-                                    },
-                                    png: {
-                                        filename: "{{ __('dashboard.meeting_monthwise_filename') }}"
-                                    }
-                                }
-                            },
-                            events: {
-                                dataPointSelection: function(event, chartContext, config) {
-                                    let index = config.dataPointIndex;
-                                    if (index < 0) return;
-                                    let months = chartData.months || [];
-                                    let count = chartData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
-                                    let params = new URLSearchParams({
-                                        month: months[index],
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date,
-                                    });
-                                    window.location.href =
-                                        "{{ admin_url('meeting/list') }}?" +
-                                        params.toString();
-                                }
-                            }
-                        },
-                        series: chartData.series,
-                        xaxis: {
-                            categories: chartData.categories,
-                            labels: {
-                                rotate: -45,
-                                hideOverlappingLabels: false
-                            }
-                        },
-                        yaxis: {
-                            min: 0,
-                            tickAmount: maxValue <= 5 ? maxValue : 6,
-                            forceNiceScale: true,
-                            opposite: window.isRtl,
-                            labels: {
-                                formatter: function(val) {
-                                    return Number.isInteger(val) ? val : '';
-                                }
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                borderRadius: 4,
-                                horizontal: false
-                            }
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        colors: ['#22c55e'],
-                        dataLabels: {
-                            enabled: false
-                        },
-                        tooltip: {
-                            y: {
-                                formatter: val => val + "{{ __('dashboard.meeting_suffix') }}"
-                            }
-                        }
-                    }
-                );
-
-                meetingMonthchart.render();
-            },
-            error: function(xhr) {
-                console.error("AJAX error:", xhr.responseText);
-                $('#meeting_month').html(
-                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
-                );
-            }
-        });
-    }
     //Machine  barchat
     var MachineMonthchart = null;
 
@@ -2795,7 +1976,7 @@
         "", end_date =
         "") {
         var url = "{{ admin_url('machinary/dashboard/MachineMonthBarchat') }}";
-        $('#auditplanmonth').html('');
+        $('#machinebarchat').html('');
         if (MachineMonthchart) {
             MachineMonthchart.destroy();
             MachineMonthchart = null;
@@ -2865,7 +2046,7 @@
                                         company: company_id,
                                         location: location_id,
                                         unit: unit_id,
-                                        department_id: department_id,
+                                        department: department_id,
                                         start_date: start_date,
                                         end_date: end_date
                                     });
@@ -3066,141 +2247,6 @@
     }
 
 
-    //Legal  barchat
-    var LegalMonthChart = null;
-
-    function DisplayLegalMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "", start_date =
-        "", end_date = "") {
-        var url = "{{ admin_url('legal/dashboard/LegalMonthBarchat') }}";
-        $('#legalbarchat').html('');
-        if (LegalMonthChart) {
-            LegalMonthChart.destroy();
-            LegalMonthChart = null;
-        }
-        $.ajax({
-            type: 'GET',
-            url: url,
-            data: {
-                company_id: company_id,
-                location_id: location_id,
-                unit_id: unit_id,
-                department_id: department_id,
-                start_date: start_date,
-                end_date: end_date
-            },
-            dataType: 'json',
-            success: function(formattedData) {
-                let maxValue = Math.max(...formattedData.series[0].data);
-                if (
-                    !formattedData ||
-                    !formattedData.series ||
-                    formattedData.series[0].data.every(v => v === 0)
-                ) {
-                    $('#legalbarchat').html(`
-                            <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                                {{ __('common.no_data_found') }}
-                            </div>
-                        `);
-                    return;
-                }
-                let chartData = prepareMonthChartData(formattedData);
-
-                LegalMonthChart = new ApexCharts(
-                    document.querySelector("#legalbarchat"), {
-                        chart: {
-                            type: 'bar',
-                            height: 320,
-                            ...getApexLocaleConfig(),
-                            toolbar: {
-                                show: true,
-                                tools: {
-                                    download: true
-                                },
-                                export: {
-                                    csv: {
-                                        filename: "{{ __('dashboard.legal_monthwise_filename') }}",
-                                        headerCategory: "{{ __('dashboard.month') }}",
-                                        headerValue: "{{ __('dashboard.legal_label') }}"
-                                    },
-                                    svg: {
-                                        filename: "{{ __('dashboard.legal_monthwise_filename') }}"
-                                    },
-                                    png: {
-                                        filename: "{{ __('dashboard.legal_monthwise_filename') }}"
-                                    }
-                                }
-                            },
-                            events: {
-                                dataPointSelection: function(event, chartContext, config) {
-                                    let index = config.dataPointIndex;
-                                    if (index < 0) return;
-                                    let months = chartData.months || [];
-                                    let count = chartData.series[0].data[index];
-                                    if (!months[index] || count === 0) return;
-                                    let params = new URLSearchParams({
-                                        month: months[index],
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date
-                                    });
-                                    window.location.href =
-                                        "{{ admin_url('legal_compliance/list') }}?" +
-                                        params.toString();
-                                }
-                            }
-                        },
-                        series: chartData.series,
-                        xaxis: {
-                            categories: chartData.categories,
-                            labels: {
-                                rotate: -45,
-                                hideOverlappingLabels: false
-                            }
-                        },
-                        yaxis: {
-                            min: 0,
-                            tickAmount: maxValue <= 5 ? maxValue : 6,
-                            forceNiceScale: true,
-                            opposite: window.isRtl,
-                            labels: {
-                                formatter: function(val) {
-                                    return Number.isInteger(val) ? val : '';
-                                }
-                            }
-                        },
-                        plotOptions: {
-                            bar: {
-                                borderRadius: 4,
-                                horizontal: false
-                            }
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        colors: ['#17a2b8'],
-                        dataLabels: {
-                            enabled: false
-                        },
-                        tooltip: {
-                            y: {
-                                formatter: val => val + "{{ __('dashboard.legal_suffix') }}"
-                            }
-                        }
-                    }
-                );
-                LegalMonthChart.render();
-            },
-            error: function(xhr) {
-                console.error("AJAX error:", xhr.responseText);
-                $('#legalbarchat').html(
-                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
-                );
-            }
-        });
-    }
     //Document  barchat
     var DocumentMonthChart = null;
 
@@ -3425,142 +2471,6 @@
         });
     }
 
-    var emergencyMonthChart = null;
-    function DisplayEmergencyMonthCount(company_id = "", location_id = "", unit_id = "", department_id = "",
-        start_date = "", end_date = "") {
-
-        var url = "{{ admin_url('emergency/dashboard/EmergencyMonthCount') }}";
-
-        // Clear container
-        $('#emergencyMonth').html('');
-
-        // Destroy old chart if exists
-        if (emergencyMonthChart) {
-            emergencyMonthChart.destroy();
-            emergencyMonthChart = null;
-        }
-
-        $.ajax({
-            type: 'GET',
-            url: url,
-            data: {
-                company_id: company_id,
-                location_id: location_id,
-                unit_id: unit_id,
-                department_id: department_id,
-                start_date: start_date,
-                end_date: end_date,
-            },
-            dataType: 'json',
-            success: function(formattedData) {
-
-                // No data case
-                if (
-                    !formattedData ||
-                    !formattedData.series ||
-                    formattedData.series[0].data.every(v => v === 0)
-                ) {
-                    $('#emergencyMonth').html(`
-                    <div class="d-flex justify-content-center align-items-center h-100 text-danger fw-bold">
-                        {{ __('common.no_data_found') }}
-                    </div>
-                `);
-                    return;
-                }
-
-                let chartData = prepareMonthChartData(formattedData);
-
-                emergencyMonthChart = new ApexCharts(
-                    document.querySelector("#emergencyMonth"), {
-                        chart: {
-                            type: 'bar',
-                            height: 320,
-                            ...getApexLocaleConfig(),
-                            toolbar: {
-                                show: true,
-                                tools: {
-                                    download: true
-                                },
-                                export: {
-                                    csv: {
-                                        filename: "{{ __('dashboard.emergency_report_filename') }}",
-                                        headerCategory: "{{ __('common.status') }}",
-                                        headerValue: "{{ __('common.count') }}"
-                                    },
-                                    svg: {
-                                        filename: "{{ __('dashboard.emergency_report_filename') }}"
-                                    },
-                                    png: {
-                                        filename: "{{ __('dashboard.emergency_report_filename') }}"
-                                    }
-                                },
-                            },
-                            events: {
-                                dataPointSelection: function(event, chartContext, config) {
-                                    let index = config.dataPointIndex;
-                                    if (index < 0) return;
-
-                                    let months = chartData.months || [];
-                                    let count = chartData.series[0].data[index];
-
-                                    if (!months[index] || count === 0) return;
-
-                                    let params = new URLSearchParams({
-                                        dashboard_month: months[index],
-                                        company: company_id,
-                                        location: location_id,
-                                        unit: unit_id,
-                                        department: department_id,
-                                        start_date: start_date,
-                                        end_date: end_date,
-                                    });
-
-                                    window.location.href =
-                                        "{{ admin_url('emergency/alert') }}?" +
-                                        params.toString();
-                                }
-                            }
-                        },
-                        series: chartData.series,
-                        xaxis: {
-                            categories: chartData.categories
-                        },
-                        yaxis: {
-                            opposite: window.isRtl
-                        },
-                        plotOptions: {
-                            bar: {
-                                borderRadius: 4,
-                                horizontal: false
-                            }
-                        },
-                        legend: {
-                            position: 'bottom'
-                        },
-                        colors: ['#536bf5'],
-                        dataLabels: {
-                            enabled: false
-                        },
-                        tooltip: {
-                            y: {
-                                formatter: val => val + "{{ __('dashboard.emergency_suffix') }}"
-                            }
-                        }
-                    }
-                );
-
-                emergencyMonthChart.render();
-            },
-            error: function(xhr) {
-                console.error("AJAX error:", xhr.responseText);
-                $('#emergencyMonth').html(
-                    "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
-                );
-            }
-        });
-    }
-
-
     $(document).on('change', '#company_id', function() {
         var companyId = $(this).val();
         if (companyId) {
@@ -3649,22 +2559,16 @@
         AdminDisplayDashboardCards(company_id, location_id, unit_id, department_id, start_date, end_date);
         ProjectDisplayDashboardCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayProjectMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayhiraMonthwiseCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayhiraMonthwiseCount(company_id, location_id, unit_id, department_id, "", start_date, end_date);
         DisplayAuditPlanMonthCount(company_id, location_id, unit_id, start_date, end_date);
         DisplayInspectionMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayGeneralPermitMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayPolicyMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayStockMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         loadChemicalStockMonthChart(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayWasteStokeMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayMeetingMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayMachineMonthCount(company_id, location_id, unit_id, start_date, end_date);
-        DisplayLegalMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
+        DisplayMachineMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayDocMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayObservationMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayIncidentMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         DisplayTrainingCalendar(company_id, location_id, unit_id, department_id, start_date, end_date);
-        DisplayEmergencyMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
 
     }
     $('#formsearch').submit(function(e) {
@@ -3773,9 +2677,6 @@
     $('.inspectioncard').on('click', function() {
         cardRedirectUrl("{{ admin_url('monthly_inspection/list') }}");
     });
-    $('.policycard').on('click', function() {
-        cardRedirectUrl("{{ admin_url('policy/policylist') }}");
-    });
     $('.stockcard').on('click', function() {
         cardRedirectUrl("{{ admin_url('safety/ppe/stock') }}");
     });
@@ -3785,26 +2686,11 @@
     $('.wastecard').on('click', function() {
         cardRedirectUrl("{{ admin_url('waste_management/disposal') }}");
     });
-    $('.safetymeetingcard').on('click', function() {
-        cardRedirectUrl("{{ admin_url('meeting/list') }}");
-    });
     $('.machinerycard').on('click', function() {
         cardRedirectUrl("{{ admin_url('machinary/machine') }}");
     });
-    $('.legalcard').on('click', function() {
-        cardRedirectUrl("{{ admin_url('legal_compliance/list') }}");
-    });
-    $('.legalcard').on('click', function() {
-        cardRedirectUrl("{{ admin_url('legal_compliance/list') }}");
-    });
     $('.hiracard').on('click', function() {
         cardRedirectUrl("{{ admin_url('hira/list') }}");
-    });
-    $('.generalptwcard').on('click', function() {
-        cardRedirectUrl("{{ admin_url('ptw/general_work_permit_list') }}");
-    });
-    $('.observation_total').on('click', function() {
-        cardRedirectUrl("{{ admin_url('observation/list') }}");
     });
     $('.incident_status').on('click', function() {
         var url = "{{ admin_url('incident/reporting/list') }}";

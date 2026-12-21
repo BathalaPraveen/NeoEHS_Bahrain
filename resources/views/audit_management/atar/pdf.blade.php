@@ -59,6 +59,9 @@
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ Displaydatetimeformat($value->created_at) }}
                 </td>
+                @foreach (['reviewed_by', 'review_datetime', 'verified_by', 'verifier_datetime', 'approved_by', 'approve_datetime'] as $stageCol)
+                    <td style='padding: 7px;border: 0.5px solid'>{{ $value->{$stageCol} }}</td>
+                @endforeach
                 <td style='padding: 7px;border: 0.5px solid'>
                     {{ strip_tags(getAuditAtarStatus($value->audit_app_status)) }}
                 </td>

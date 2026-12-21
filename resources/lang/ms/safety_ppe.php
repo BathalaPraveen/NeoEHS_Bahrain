@@ -3,10 +3,10 @@
 return [
 
     // Dashboard master links
-    'safety_equipment_stock' => 'Stok Peralatan Keselamatan',
-    'safety_equipment_issue' => 'Pengeluaran Peralatan Keselamatan',
-    'safety_equipment_return' => 'Pemulangan Peralatan Keselamatan',
-    'safety_equipment_unusable' => 'Peralatan Keselamatan Tidak Boleh Digunakan',
+    'safety_equipment_stock' => 'Stok Peralatan',
+    'safety_equipment_issue' => 'Pengeluaran Peralatan',
+    'safety_equipment_return' => 'Pemulangan Peralatan',
+    'safety_equipment_unusable' => 'Peralatan Tidak Boleh Digunakan',
     'equipment_stock_chart_series' => 'Stok Peralatan',
 
     // Category
@@ -64,10 +64,10 @@ return [
     'expiry_date' => 'Tarikh Luput',
     'expiry_date_required' => 'Tarikh luput diperlukan.',
     'total_quantity' => 'Jumlah Kuantiti',
-    'safety_equipment_deleted_success' => 'Peralatan Keselamatan berjaya dipadam',
-    'stock_excel_filename' => 'Safety Equipment.xlsx',
-    'equipment_report_pdf_title' => 'Laporan Peralatan Safety/PPE',
-    'equipment_report_pdf_filename' => 'Safety-PPE Equipment.pdf',
+    'safety_equipment_deleted_success' => 'Peralatan berjaya dipadam',
+    'stock_excel_filename' => 'Equipment.xlsx',
+    'equipment_report_pdf_title' => 'Laporan Peralatan',
+    'equipment_report_pdf_filename' => 'Equipment.pdf',
 
     // Issue
     'issue_excel_filename' => 'Equipment Issue Details.xlsx',
@@ -93,8 +93,8 @@ return [
     'something_went_wrong_try_again' => 'Sesuatu tidak kena, sila cuba lagi kemudian!',
 
     // Root / shared breadcrumbs
-    'safety_ppe_root' => 'Peralatan Safety / PPE',
-    'safety_equipments_dashboard' => 'Papan Pemuka Peralatan Keselamatan',
+    'safety_ppe_root' => 'Pengurusan Peralatan',
+    'safety_equipments_dashboard' => 'Papan Pemuka Peralatan',
 
     // Category
     'category_list' => 'Senarai Kategori',
@@ -142,8 +142,8 @@ return [
     'unusable_label' => 'Tidak Boleh Digunakan',
 
     // Issue
-    'issue_title' => 'Pengeluaran Peralatan Keselamatan',
-    'issue_list_title' => 'Senarai Pengeluaran Peralatan Keselamatan',
+    'issue_title' => 'Pengeluaran Peralatan',
+    'issue_list_title' => 'Senarai Pengeluaran Peralatan',
     'add_issue_equipment' => 'Tambah Peralatan untuk Dikeluarkan',
     'view_issued_equipment' => 'Lihat Peralatan Dikeluarkan',
     'issue_export_pdf_title' => 'PDF Butiran Pengeluaran Peralatan',
@@ -156,8 +156,8 @@ return [
     'please_enter_value_lte_balance' => 'Sila masukkan nilai kurang daripada atau sama dengan Baki Kuantiti',
 
     // Return
-    'return_title' => 'Pemulangan Peralatan Keselamatan',
-    'return_list_title' => 'Senarai Pemulangan Peralatan Keselamatan',
+    'return_title' => 'Pemulangan Peralatan',
+    'return_list_title' => 'Senarai Pemulangan Peralatan',
     'add_return_equipment' => 'Tambah Peralatan untuk Dipulangkan',
     'view_return_equipment' => 'Lihat Peralatan Dipulangkan',
     'return_export_pdf_title' => 'PDF Butiran Pemulangan Peralatan',
@@ -171,23 +171,23 @@ return [
     'please_enter_value_lt_issued' => 'Sila masukkan nilai kurang daripada Kuantiti Dikeluarkan',
 
     // Unusable
-    'unusable_list_title' => 'Senarai Peralatan Keselamatan Tidak Boleh Digunakan',
+    'unusable_list_title' => 'Senarai Peralatan Tidak Boleh Digunakan',
     'unusable_pdf_title' => 'PDF Peralatan Tidak Boleh Digunakan',
     'view_unusable_equipment' => 'Lihat Peralatan Tidak Boleh Digunakan',
     'unusable_export_pdf_title' => 'PDF Butiran Peralatan Tidak Boleh Digunakan',
 
     // Stock
-    'stock_add_title' => 'Tambah Peralatan Keselamatan',
-    'stock_edit_title' => 'Edit Peralatan Keselamatan',
-    'add_safety_equipment_breadcrumb' => 'Tambah Peralatan Keselamatan',
-    'edit_safety_equipment_breadcrumb' => 'Edit Peralatan Keselamatan',
-    'safety_equipment' => 'Peralatan Keselamatan',
-    'safety_equipment_list' => 'Senarai Peralatan Keselamatan',
-    'stock_list_title' => 'Senarai Stok Peralatan Keselamatan',
-    'stock_pdf_title' => 'PDF Peralatan Keselamatan',
+    'stock_add_title' => 'Tambah Peralatan',
+    'stock_edit_title' => 'Edit Peralatan',
+    'add_safety_equipment_breadcrumb' => 'Tambah Peralatan',
+    'edit_safety_equipment_breadcrumb' => 'Edit Peralatan',
+    'safety_equipment' => 'Peralatan',
+    'safety_equipment_list' => 'Senarai Peralatan',
+    'stock_list_title' => 'Senarai Stok Peralatan',
+    'stock_pdf_title' => 'PDF Peralatan',
     'stock_report_title' => 'Laporan Stok Peralatan',
-    'view_safety_equipment_stock' => 'Lihat Stok Peralatan Keselamatan',
-    'safety_equipment_stock_header' => 'Stok Peralatan Keselamatan',
+    'view_safety_equipment_stock' => 'Lihat Stok Peralatan',
+    'safety_equipment_stock_header' => 'Stok Peralatan',
     'stock_id_label' => 'ID Stok',
     'stock_reported_by' => 'Stok Dilaporkan Oleh',
     'stock_reported_date' => 'Tarikh Stok Dilaporkan',

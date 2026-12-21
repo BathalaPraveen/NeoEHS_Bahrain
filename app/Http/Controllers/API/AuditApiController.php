@@ -625,21 +625,13 @@ public function storereport(Request $request)
         ]);
         if ($request->action_type == '2') {
             $auditNcFormUpdateData = [
-                'audit_plan_app_status' => 8,
+                'audit_plan_app_status' => AUDIT_REPORT_STATUS['WAITING_REVIEWER'],
                 'report_form_submited_by' => $user_id,
                 'report_form_submited_role' => $user_role,
                 'updated_by' => $user_id,
             ];
-            $verifierrole =$Permission['verifier'];
-            $verifiers = getVerifiers($verifierrole);
-            $verifier_ids = array_map(
-                function ($verifier) {
-                    return is_object($verifier)
-                        ? $verifier->user_id
-                        : $verifier;
-                },
-                $verifiers
-            );
+            // 3-level approval: a submitted report waits on the Reviewers first.
+            $verifier_ids = getMulEmpIds((array) PERMIS[AUDIT_STAGE['reviewer']['role']]);
             $assignedUsers = getUseremail($verifier_ids);
             $officer_email =array_unique((array)$assignedUsers );
             if (!empty($officer_email)) {
@@ -648,7 +640,7 @@ public function storereport(Request $request)
                         new AuditAtarEmail($item)
                     );
             }
-            $message = 'Waiting for Verifier Approval';
+            $message = __('audit.stage_waiting_notif_msg', ['record' => __('audit.record_audit_report'), 'stage' => __('common.reviewer')]);
             $img = asset(
                 'assets/images/notifcation.png'
             );
@@ -659,7 +651,7 @@ public function storereport(Request $request)
                 'mobile_notification' =>
                     json_encode([
                         'title' =>$message,
-                        'message' =>'Waiting for Verifier Approval and Audit Form Submitted',
+                        'message' => $message,
                         'icon' => $img,
                         'module' => 1,
                         'style' =>'font-size: 1rem;',
@@ -1084,24 +1076,14 @@ public function auditReportUpdate(Request $request)
         // Submit
         if ($request->action_type == '2') {
             $auditNcFormUpdateData = [
-                'audit_plan_app_status' => 8,
+                'audit_plan_app_status' => AUDIT_REPORT_STATUS['WAITING_REVIEWER'],
                 'report_form_submited_by' =>
                     $user_id,
                 'report_form_submited_role' =>
                     $user_role,
             ];
-            $verifierrole =
-                $Permission['verifier'];
-            $verifiers =
-                getVerifiers($verifierrole);
-            $verifier_ids = array_map(
-                function ($verifier) {
-                    return is_object($verifier)
-                        ? $verifier->user_id
-                        : $verifier;
-                },
-                $verifiers
-            );
+            // 3-level approval: a resubmitted report waits on the Reviewers first.
+            $verifier_ids = getMulEmpIds((array) PERMIS[AUDIT_STAGE['reviewer']['role']]);
             $assignedUsers =
                 getUseremail(
                     array_merge(
@@ -1120,7 +1102,7 @@ public function auditReportUpdate(Request $request)
             }
             // Notification
             $message =
-                'Audit - Waiting for Approval';
+                __('audit.stage_waiting_notif_msg', ['record' => __('audit.record_audit_report'), 'stage' => __('common.reviewer')]);
             $img =
                 asset(
                     'assets/images/notifcation.png'
@@ -1135,7 +1117,7 @@ public function auditReportUpdate(Request $request)
                         'title' =>
                             $message,
                         'message' =>
-                            'Waiting for Approval and Audit Form Updated',
+                            $message,
                         'icon' =>
                             $img,
                         'module' => 1,
@@ -1151,7 +1133,7 @@ public function auditReportUpdate(Request $request)
             $mobileData = [
                 'title' => $message,
                 'message' =>
-                    'Waiting for Approval and Audit Form Updated',
+                    $message,
                 'icon' => $img,
                 'module' => 1,
                 'style' => 'font-size: 1rem;',

@@ -266,13 +266,13 @@ class MasterController extends Controller
     }
     public function update(Request $request)
     {
+        $id = decryptId($request->id);
+        $rules = [
+            'question' => 'required',
+            'correct_answer' => 'required',
+        ];
+        Validator::make($request->all(), $rules)->validate();
         try {
-            $id = decryptId($request->id);
-            $rules = [
-                'question' => 'required',
-                'correct_answer' => 'required',
-            ];
-            Validator::make($request->all(), $rules)->validate();
             $this->assessment->updates($id);
             Session::flash('success', __('training.question_updated_success'));
             return redirect(admin_url('trng/question/list'));
@@ -751,7 +751,7 @@ class MasterController extends Controller
                 'useeafterfix'   => 'required|image|mimes:jpg,jpeg,png|max:2048',
             ];
             $messages = [
-                'unit_id.required'       => __('administration.val_select_unit'),
+                'unit_id.required'       => __('administration.select_unit_name'),
                 'desid_id.required'      => __('training.val_select_designation'),
                 'employee_name.required' => __('training.val_enter_employee_name_msg'),
                 'useeafterfix.required'  => __('training.upload_signature'),
@@ -794,14 +794,18 @@ class MasterController extends Controller
                 'unit_id'        => 'required',
                 'desid_id'       => 'required',
                 'employee_name'  => 'required|min:3',
-                'useeafterfix'   => 'required|image|mimes:jpg,jpeg,png|max:2048',
+                'useeafterfix'   => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
             ];
             $messages = [
-                'unit_id.required'       => __('administration.val_select_unit'),
+                'unit_id.required'       => __('administration.select_unit_name'),
                 'desid_id.required'      => __('training.val_select_designation'),
                 'employee_name.required' => __('training.val_enter_employee_name_msg'),
                 'useeafterfix.required'  => __('training.upload_signature'),
             ];
+            $validator = Validator::make($request->all(), $rules, $messages);
+            if ($validator->fails()) {
+                return redirect()->back()->withErrors($validator)->withInput();
+            }
             $this->employee->updates($id);
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('trng/emp/list'));

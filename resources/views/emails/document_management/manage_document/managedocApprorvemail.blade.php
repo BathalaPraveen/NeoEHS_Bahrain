@@ -59,13 +59,14 @@
                             <b>{{ __('common.loc') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getLocationname($details['document_spec_loc_id']) }}</td>
+                            valign="top"> {{ !empty($details['document_spec_loc_id']) ? getLocationname($details['document_spec_loc_id']) : '-' }}</td>
                     </tr>
+                    <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.unit') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getUnitname($details['document_plant_id'])}}</td>
+                            valign="top"> {{ !empty($details['document_plant_id']) ? getUnitname($details['document_plant_id']) : '-' }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
@@ -79,21 +80,23 @@
                             <b>{{ __('document.approver_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            {{getUsername($details['approver_log_id']) }}</td>
+                            {{ !empty($details['approver_log_id']) ? getUsername($details['approver_log_id']) : '-' }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('document.description_entered_by_approver') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            {{$details['doc_appr_desc'] }}</td>
+                            {{ $details['doc_appr_desc'] ?? '-' }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('document.approval_status') }}</b>
                         </td>
                        <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
-                            @if(isset($details['approval_type_id']) && $details['approval_type_id'] == 2)
+                            @if(!empty($details['status_label']))
+                            {{ $details['status_label'] }}
+                            @elseif(isset($details['approval_type_id']) && $details['approval_type_id'] == DOC_LOG_TYPE['APPROVER_APPROVED'])
                             {{ __('common.approved') }}
                             @else
                             {{ __('common.rejected') }}

@@ -45,8 +45,8 @@ class Inspection_SubCategory_Model extends Model
         ->groupBy('master_insp_subcategory.fk_category_id', 'master_insp_category.category');
 
         $query->orderBy('master_insp_subcategory.fk_category_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         $org_total_counts = $data->count();

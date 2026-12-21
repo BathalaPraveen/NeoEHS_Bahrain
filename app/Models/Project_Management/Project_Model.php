@@ -74,13 +74,20 @@ class Project_Model extends Model
             DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name")
         );
 
-        if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
+        $userRoleIds = getUserRoleId($userid);
+        if (
+            !empty(array_intersect($userRoleIds, $MeetingPermission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $MeetingPermission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $MeetingPermission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $MeetingPermission['approve'] ?? []))
+        ) {
             $query->where('s.status', '1');
-        } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
+        } elseif (
+            !empty(array_intersect($userRoleIds, $MeetingPermission['view_ad'])) ||
+            !empty(array_intersect($userRoleIds, $MeetingPermission['dept_head'] ?? []))
+        ) {
             $query->where('s.status', '1');
             $query->where('s.company_id', $user_clid);
-        } elseif (in_array($user_type, $MeetingPermission['approve'])) {
-            $query->where('s.status', '1');
         } else {
             $query->where('s.status', '1')
                 ->where(function ($q) use ($userid) {
@@ -191,8 +198,8 @@ class Project_Model extends Model
         $org_total_counts = $query->count();
         $total_records = $org_total_counts;
 
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) ($request->start ?? 0))->limit((int) $request->length);
         }
         $data = $query->get();
 
@@ -300,9 +307,9 @@ class Project_Model extends Model
     {
         $request = request();
         $user = Auth::user();
-        $employeeList = $request->employee;
+        $employeeList = (array) ($request->employee ?? []);
         $employeeString = implode(',', $employeeList);
-        $departmentList = $request->department;
+        $departmentList = (array) ($request->department ?? []);
         $decryptedIds = array_map('decryptId', $departmentList);
         $departmentString = implode(',', $decryptedIds);
         $project_id = ($request->project_id);
@@ -318,7 +325,7 @@ class Project_Model extends Model
                 'location_id'           => decryptId($request->cont_location),
                 'department'            => decryptId($request->cont_dept),
                 'project_title'         => decryptId($request->project_title),
-                'project_description'   => $request->project_decription,
+                'project_description'   => $request->project_description ?? $request->project_decription,
                 'sdate'                 => DBdateformat($request->start_date),
                 'edate'                 => DBdateformat($request->end_date),
                 'department_groups'     => $departmentString,
@@ -328,7 +335,7 @@ class Project_Model extends Model
             ];
             $this->where('project_id', $project_id)->update($data);
             Project_Employee_Model::where('fk_project_id', $project_id)->delete();
-            foreach ($request->employee as $empId) {
+            foreach ($employeeList as $empId) {
                 Project_Employee_Model::create([
                     'fk_project_id'     => $project_id,
                     'employee_id' => $empId,
@@ -385,13 +392,20 @@ class Project_Model extends Model
                 DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
                 DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name")
             );
-            if (in_array($user_type, $MeetingPermission['view_supadmin'])) {
+            $userRoleIds = getUserRoleId($userid);
+            if (
+                !empty(array_intersect($userRoleIds, $MeetingPermission['view_supadmin'])) ||
+                !empty(array_intersect($userRoleIds, $MeetingPermission['reviewer'] ?? [])) ||
+                !empty(array_intersect($userRoleIds, $MeetingPermission['verifier'] ?? [])) ||
+                !empty(array_intersect($userRoleIds, $MeetingPermission['approve'] ?? []))
+            ) {
                 $query->where('s.status', '1');
-            } elseif (in_array($user_type, $MeetingPermission['view_ad'])) {
+            } elseif (
+                !empty(array_intersect($userRoleIds, $MeetingPermission['view_ad'])) ||
+                !empty(array_intersect($userRoleIds, $MeetingPermission['dept_head'] ?? []))
+            ) {
                 $query->where('s.status', '1');
                 $query->where('s.company_id', $user_clid);
-            } elseif (in_array($user_type, $MeetingPermission['approve'])) {
-                $query->where('s.status', '1');
             } else {
                 $query->where('s.status', '1')
                     ->where(function ($q) use ($userid) {
@@ -669,16 +683,19 @@ class Project_Model extends Model
         // ✅ OTHERWISE RETURN STATUS ARRAY
         return [
             [
-                'status' => 'Scheduled',
-                'count'  => $scheduled
+                'status'      => 'Scheduled',
+                'status_code' => 1,
+                'count'       => $scheduled
             ],
             [
-                'status' => 'In Progress',
-                'count'  => $inProgress
+                'status'      => 'In Progress',
+                'status_code' => 2,
+                'count'       => $inProgress
             ],
             [
-                'status' => 'Completed',
-                'count'  => $completed
+                'status'      => 'Completed',
+                'status_code' => 3,
+                'count'       => $completed
             ]
         ];
     }

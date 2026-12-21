@@ -52,7 +52,7 @@
                                                 <label class="form-label require">{{ __('safety_inspection_management.category') }}</label>
                                                 <select name="category" id="category" class=" form-control select2"
                                                     style="width: 100%">
-                                                    <option value="">{{ __('common.select_insp_category') }}</option>
+                                                    <option value="">{{ __('safety_inspection_management.select_insp_category') }}</option>
                                                     @foreach ($categoryList as $category)
                                                         <option value="{{ encryptId($category->id) }}"
                                                             {{ encryptId($category->id) == encryptId($subcategories[0]->fk_category_id) ? 'selected' : '' }}>

@@ -69,3 +69,5 @@ public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUB.arab.UZB .json
 public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUBdata.json
 public/pdf/temp/mpdf/ttfontdata/xbriyazB.GSUBGPOStables.dat
 public/pdf/temp/mpdf/ttfontdata/xbriyazB.mtx.json
+
+.claude/settings.local.json

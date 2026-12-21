@@ -72,9 +72,9 @@
                                         <h5 class="card-title">{{ __('machinery.schedule_list') }}</h5>
                                     </div>
                                     <div class="ms-auto">
+                                        <x-button-filter dataId="" class="search me-1"
+                                            href=""></x-button-filter>
                                         @if (CheckUserPermission('add'))
-                                            <x-button-filter dataId="" class="search me-1"
-                                                href=""></x-button-filter>
                                             <x-button-add dataId="" class="add btn btn-primary"
                                                 href="{{ admin_url('machinary/schedule/add') }}">{{ __('machinery.add_schedule') }}</x-button-add>
                                         @endif
@@ -125,7 +125,7 @@
                                                                 <select name="engineer_name" id="engineer_name"
                                                                     class=" form-control select2" style="width: 100%">
                                                                     <option value="">
-                                                                        {{ __('machinery.select_maintenance_type') }}</option>
+                                                                        {{ __('common.select_emp') }}</option>
                                                                     @foreach ($EmployeeList as $emp)
                                                                         <option value="{{ encryptId($emp->user_id) }}">
                                                                             {{ $emp->emp_name }}</option>
@@ -182,6 +182,22 @@
                                                                 </select>
                                                             </div>
 
+                                                            @foreach ([
+                                                                'reviewer' => $reviewerEmployees ?? collect(),
+                                                                'verifier' => $verifierEmployees ?? collect(),
+                                                                'approver' => $approverEmployees ?? collect(),
+                                                            ] as $filterStage => $filterEmployees)
+                                                                <div class="col-md-3 mt-3 form-input">
+                                                                    <label class="form-label">{{ __('common.' . $filterStage) }}</label>
+                                                                    <select name="{{ $filterStage }}_id" id="{{ $filterStage }}_id"
+                                                                        class="form-control select2" style="width: 100%">
+                                                                        <option value="">{{ __('common.select_' . $filterStage) }}</option>
+                                                                        @foreach ($filterEmployees as $emp)
+                                                                            <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                </div>
+                                                            @endforeach
 
                                                             <div class="col-md-3 mt-3 mb-3 d-flex align-items-end gap-2">
                                                                 <x-button-search class="me-2"></x-button-search>
@@ -207,6 +223,12 @@
                                                     <th>{{ __('machinery.engineer_name') }}</th>
                                                     <th>{{ __('machinery.maintenance_date') }}</th>
                                                     <th>{{ __('machinery.maintenance_type') }}</th>
+                                                    <th>{{ __('common.reviewer') }}</th>
+                                                    <th>{{ __('machinery.reviewed_date_time') }}</th>
+                                                    <th>{{ __('common.verifier') }}</th>
+                                                    <th>{{ __('machinery.verified_date_time') }}</th>
+                                                    <th>{{ __('common.approver') }}</th>
+                                                    <th>{{ __('machinery.approved_date_time') }}</th>
                                                     <th>{{ __('common.status') }}</th>
                                                     <th>{{ __('common.created_date') }}</th>
                                                     <th>{{ __('common.action') }}</th>
@@ -303,6 +325,9 @@
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.status = $('#status').val();
+                        d.reviewer_id = $('#reviewer_id').val();
+                        d.verifier_id = $('#verifier_id').val();
+                        d.approver_id = $('#approver_id').val();
                         d.dashboard_comp = $('#dashboard_comp').val();
                         d.dashboard_unit = $('#dashboard_unit').val();
                         d.dashboard_loc = $('#dashboard_loc').val();
@@ -311,7 +336,6 @@
                         d.dashboard_start_date = $('#dashboard_start_date').val();
                         d.dashboard_end_date = $('#dashboard_end_date').val();
                         d.dashboard_month = $('#dashboard_month').val();
-                        d.dashboard_status = $('#dashboard_status').val();
                     }
                 },
                 columns: [{
@@ -337,6 +361,30 @@
                     {
                         data: 'maintenance_type',
                         name: 'maintenance_type'
+                    },
+                    {
+                        data: 'reviewed_by',
+                        name: 'reviewed_by'
+                    },
+                    {
+                        data: 'review_datetime',
+                        name: 'review_datetime'
+                    },
+                    {
+                        data: 'verified_by',
+                        name: 'verified_by'
+                    },
+                    {
+                        data: 'verifier_datetime',
+                        name: 'verifier_datetime'
+                    },
+                    {
+                        data: 'approved_by',
+                        name: 'approved_by'
+                    },
+                    {
+                        data: 'approve_datetime',
+                        name: 'approve_datetime'
                     },
                     {
                         data: 'status_text',
@@ -382,6 +430,9 @@
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     status = $('#status').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     dashboard_comp = $('#dashboard_comp').val();
                                     dashboard_unit = $('#dashboard_unit').val();
                                     dashboard_loc = $('#dashboard_loc').val();
@@ -402,7 +453,10 @@
                                         '&maintanace_date=' + maintanace_date +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
-                                        '&status=' + status+
+                                        '&status=' + status +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
@@ -425,6 +479,9 @@
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     status = $('#status').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     dashboard_comp = $('#dashboard_comp').val();
                                     dashboard_unit = $('#dashboard_unit').val();
                                     dashboard_loc = $('#dashboard_loc').val();
@@ -446,7 +503,10 @@
                                         '&maintanace_date=' + maintanace_date +
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
-                                        '&status=' + status+
+                                        '&status=' + status +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_loc=' + dashboard_loc +
@@ -477,6 +537,7 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
+                $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_department, #dashboard_month, #dashboard_start_date, #dashboard_end_date, #dashboard_status').val('');
 
                 setTimeout(function() {
                     table.draw();

@@ -68,8 +68,8 @@ class Waste_Type_Master_Model extends Model
                 );
 
             $query->orderBy(WAS_TYP_MAS .'.was_waste_type_category', 'DESC');
-            if ($request->length != -1) {
-                $query->offset($request->start)->limit($request->length);
+            if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+                $query->offset((int)$request->start)->limit((int)$request->length);
             }
             $data = $query->get();
 

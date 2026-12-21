@@ -67,8 +67,6 @@
             </div>
         </div>
     </div>
-    </div>
-    </div>
     <div class="modal fade" id="add" tabindex="-1" aria-labelledby="addLabel" aria-hidden="true">
         <div class="modal-dialog bg-transparent">
             <div class="modal-content bg-white">

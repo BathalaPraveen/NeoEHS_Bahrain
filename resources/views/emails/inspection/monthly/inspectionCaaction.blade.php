@@ -24,98 +24,101 @@
                             <b>{{ __('safety_inspection_management.inspection_atar_id') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                        valign="top"> {{ $details['insp_id'] }}</td>
+                        valign="top"> {{ $details['insp_id'] ?? 'N/A' }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.reporter_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getUsername($details['insp_reporter_id']) }}</td>
+                            valign="top"> {{ getUsername($details['insp_reporter_id'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.reporters_designation') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getUserdesignation($details['insp_reporter_desg_id'] )}}</td>
+                            valign="top"> {{ getUserdesignation($details['insp_reporter_desg_id'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.assign_to') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getUsername($details['insp_assigner_id']) }}</td>
+                            valign="top"> {{ getUsername($details['insp_assigner_id'] ?? null) }}</td>
                     </tr>
+
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.reported_date_time_col') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ Displaydatetimeformat($details['insp_report_datetime']) }}</td>
+                            valign="top"> {{ Displaydatetimeformat($details['insp_report_datetime'] ?? null) }}</td>
                     </tr>
+
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.company_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getCompanyname($details['insp_comp_id']) }}</td>
+                            valign="top"> {{ getCompanyname($details['insp_comp_id'] ?? null) }}</td>
                     </tr>
+
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.loc_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getLocationname($details['insp_area_id']) }}</td>
+                            valign="top"> {{ getLocationname($details['insp_area_id'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.unit_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getUnitname($details['insp_building_id'])}}</td>
+                            valign="top"> {{ getUnitname($details['insp_building_id'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('common.dept_name') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ getDepartment($details['insp_dept_id']) }}</td>
+                            valign="top"> {{ getDepartment($details['insp_dept_id'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.project') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{getProject($details['insp_project_id'] )}}</td>
+                            valign="top"> {{ getProject($details['insp_project_id'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.category') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ $details['insp_cat_id'] }}</td>
+                            valign="top"> {{ $details['insp_cat_id'] ?? '-' }}</td>
                     </tr>
                    <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.risk_rating') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ $details['insp_risk_id'] }}</td>
+                            valign="top"> {{ $details['insp_risk_id'] ?? '-' }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.target_date_for_ca') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ Displaydateformat($details['insp_final_tar_date_time']) }}</td>
+                            valign="top"> {{ Displaydateformat($details['insp_final_tar_date_time'] ?? null) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('safety_inspection_management.description_assigner') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{($details['insp_assigner_desc']) }}</td>
+                            valign="top"> {{ $details['insp_assigner_desc'] ?? '-' }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -123,3 +126,4 @@
     </tr>
 </table>
 @stop
+

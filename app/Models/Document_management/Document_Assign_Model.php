@@ -91,7 +91,7 @@ class Document_Assign_Model extends Model
                 ->whereRaw("FIND_IN_SET(?, " . DOC_MAIN_FLOW . ".doc_assign_emp_id)", [$userid])
                 ->whereDate(DOC_MAIN_FLOW . '.doc_assign_end_date', '>=', $today);
         }
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+        if (!empty($request->search['value'])) {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query
@@ -168,7 +168,7 @@ class Document_Assign_Model extends Model
         if ($request->has('dashboard_department') && $request->dashboard_department) {
             $query = $query->where(DOC_MAIN_FLOW . '.doc_assign_dept_id', decryptId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '') {
+        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '' && !($request->filled('doc_assign_app_status') || $request->doc_assign_app_status === '0')) {
 
             $today = date('Y-m-d');
 
@@ -216,8 +216,8 @@ class Document_Assign_Model extends Model
         $org_total_counts = $query->count();
 
         $query->orderBy('doc_assign_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         // dd($query->toSql($data));
@@ -264,7 +264,7 @@ class Document_Assign_Model extends Model
             'doc_assign_reporter_id' => $request->user_id,
             'doc_assign_reporter_type_id' => $request->doc_assign_reporter_type_id,
             'doc_assign_reporter_desg_id' => $request->designation_id,
-            'doc_assign_report_datetime' => DBdatetimeformat($request->reported_date),
+            'doc_assign_report_datetime' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'doc_assign_comp_id' => decryptId($request->cont_company),
             'doc_assign_plant_id' => decryptId($request->cont_unit),
             'doc_assign_spec_loc_id' => decryptId($request->cont_location),
@@ -427,7 +427,7 @@ class Document_Assign_Model extends Model
         if ($request->has('dashboard_department') && $request->dashboard_department) {
             $query = $query->where(DOC_MAIN_FLOW . '.doc_assign_dept_id', decryptId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '') {
+        if ($request->has('dashboard_status') && $request->dashboard_status !== null && $request->dashboard_status !== '' && !($request->filled('doc_assign_app_status') || $request->doc_assign_app_status === '0')) {
 
             $today = date('Y-m-d');
 
@@ -659,16 +659,19 @@ class Document_Assign_Model extends Model
 
         return [
             [
-                'status' => 'Drafted',
-                'count'  => (int) $result->drafted
+                'status'      => 'Drafted',
+                'status_code' => 0,
+                'count'       => (int) $result->drafted
             ],
             [
-                'status' => 'Submitted',
-                'count'  => (int) $result->submitted
+                'status'      => 'Submitted',
+                'status_code' => 1,
+                'count'       => (int) $result->submitted
             ],
             [
-                'status' => 'Expired',
-                'count'  => (int) $result->expired
+                'status'      => 'Expired',
+                'status_code' => 2,
+                'count'       => (int) $result->expired
             ]
         ];
     }

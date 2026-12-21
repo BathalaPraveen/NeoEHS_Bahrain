@@ -48,7 +48,7 @@
                             {{
                                 $details['status'] == 2
                                     ? __('machinery.status_in_progress')
-                                    : ($details['status'] == 3 ? __('machinery.status_waiting_for_approval') : '-')
+                                    : ($details['status'] == 3 ? __('machinery.waiting_for_reviewer_approval') : '-')
                             }}
                         </td>
                     </tr>
@@ -57,7 +57,7 @@
                             <b>{{ __('common.description') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ !!($details['schedule_desc'])!! }}</td>
+                            valign="top">{!! $details['schedule_desc'] ?? '' !!}</td>
                     </tr>
                 </tbody>
             </table>

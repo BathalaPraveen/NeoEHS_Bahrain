@@ -279,48 +279,40 @@
                 </tbody>
             </table>
         @endif
-        @if ($AatarCaData->audit_app_status == 3 || $AatarCaData->audit_app_status == 4)
-            <table class="info-table">
-                <tr>
-                    <td colspan="4" class="section-header">
-                        {{ __('audit.approver_approval_details') }}
-                    </td>
-                </tr>
-                @foreach ($PlantApprovalDetails as $Plantdata)
+        @foreach (['reviewer', 'verifier', 'approver'] as $logStage)
+            @if (!empty($stageLogs[$logStage]) && $stageLogs[$logStage]->isNotEmpty())
+                <table class="info-table">
                     <tr>
-                        <td class="label-cell">{{ __('common.status') }}</td>
-                        <td class="value-cell">
-                            @if ($Plantdata->approval_type_id == 3)
-                                <span class="badge bg-success" style="color: green;">{{ __('common.approved') }}</span>
-                            @else
-                                <span class="badge bg-danger" style="color: red;">{{ __('common.rejected') }}</span>
-                            @endif
-                        </td>
-                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
-                        <td class="value-cell">
-                            {{ Displaydatetimeformat($Plantdata->fk_uh_datetime) ?? '-' }}
+                        <td colspan="4" class="section-header">
+                            {{ __('audit.' . $logStage . '_log_details') }}
                         </td>
                     </tr>
-                    <tr>
-                        <td class="label-cell">{{ __('common.app_rej_by') }}</td>
-                        <td class="value-cell">{{ getUsername($Plantdata->fk_uh_login_id) ?? '-' }}</td>
-                        <td class="label-cell">{{ __('common.ca_assigned_to') }}</td>
-                        <td class="value-cell"> {{ getUsername($Plantdata->fk_assigner_role_id) ?? '-' }}</td>
-                    </tr>
-                    @if ($Plantdata->approval_type_id == 4)
+                    @foreach ($stageLogs[$logStage] as $log)
                         <tr>
-                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-                            <td class="full-value-cell" colspan="4"> {{ $Plantdata->fk_uh_app_desc }}</td>
+                            <td class="label-cell">{{ __('common.status') }}</td>
+                            <td class="value-cell">
+                                @if ($log->approved)
+                                    <span style="color: green;">{{ __('common.approved') }}</span>
+                                @else
+                                    <span style="color: red;">{{ __('common.rejected') }}</span>
+                                @endif
+                            </td>
+                            <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
+                            <td class="value-cell">{{ $log->datetime ? Displaydatetimeformat($log->datetime) : '-' }}</td>
                         </tr>
-                    @endif
-                    @if ($Plantdata->approval_type_id == 3)
                         <tr>
-                            <td class="label-cell">{{ __('common.app_res') }}</td>
-                            <td class="full-value-cell" colspan="4"> {{ $Plantdata->fk_uh_app_desc }}</td>
+                            <td class="label-cell">{{ __('common.app_rej_by') }}</td>
+                            <td class="value-cell">{{ getUsername($log->by) ?? '-' }}</td>
+                            <td class="label-cell">{{ __('common.ca_assigned_to') }}</td>
+                            <td class="value-cell">{{ getUsername($log->assignee) ?? '-' }}</td>
                         </tr>
-                    @endif
-                @endforeach
-            </table>
-        @endif
+                        <tr>
+                            <td class="label-cell">{{ $log->approved ? __('common.app_res') : __('common.rej_for_res') }}</td>
+                            <td class="full-value-cell" colspan="4">{{ $log->remarks ?: '-' }}</td>
+                        </tr>
+                    @endforeach
+                </table>
+            @endif
+        @endforeach
     </div>
 @endsection

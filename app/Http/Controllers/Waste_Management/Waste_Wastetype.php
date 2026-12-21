@@ -122,7 +122,8 @@ class Waste_Wastetype extends Controller
         try {
             $rules = [
                 'main_category_id' => 'required',
-                'sub_category_id' => 'required',
+                'sub_category_id'  => 'required',
+                'waste_type'       => 'required|array|min:1',
             ];
             $messages = [
                 'main_category_id.required' => __('waste_management.please_enter_waste_category_name'),
@@ -153,7 +154,8 @@ class Waste_Wastetype extends Controller
             $id = decryptId($request->was_sub_cat_id);
             $rules = [
                 'main_category_id' => 'required',
-                'sub_category_id' => 'required',
+                'sub_category_id'  => 'required',
+                'waste_type'       => 'required|array|min:1',
             ];
             $messages = [
                 'main_category_id.required' => __('waste_management.please_enter_waste_category_name'),

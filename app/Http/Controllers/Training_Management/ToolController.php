@@ -285,7 +285,7 @@ class ToolController extends Controller
                     Mail::to($officer_email)->queue(new ToolEmail($details));
                 }
                 if (!empty($assignedUsers)) {
-                    $message = __('training.toolbox_updated_notification');
+                    $message = __('training.toolbox_created_notification');
                     $img = asset('assets/images/notifcation.png');
                     $notificationData = [
                         'notification_type'   => 1,

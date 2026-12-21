@@ -74,8 +74,9 @@
                                             $AatarCaData->audit_app_status == 4
                                         ) {
                                             $url = 'audit/add/saveCaAProveDetails';
-                                        } elseif ($AatarCaData->audit_app_status == 2) {
-                                            $url = 'audit/add/Final_Approve';
+                                        } elseif (!empty($pendingStage)) {
+                                            // Reviewer -> Verifier -> Approver
+                                            $url = 'audit/atar/' . $pendingStage . '_approve';
                                         } elseif ($AatarCaData->audit_app_status == 5) {
                                             $url = 'audit/add/overdue_update';
                                         }
@@ -452,117 +453,62 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    @if ($PlantApprovalDetails->count() > 0)
-                                                        <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>{{ __('audit.approver_approval_details') }}</b>
-                                                            </div>
-                                                            <div class="card-body p-0 ">
-                                                                @foreach ($PlantApprovalDetails as $Plantdata)
-                                                                    <div class="table-responsive table-bordered">
-                                                                        <table class="table mt-2"
-                                                                            style="width: 100%; margin-bottom: 0;">
-                                                                            <tbody>
-                                                                                <tr>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('common.status') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        @if ($Plantdata->approval_type_id == 3)
-                                                                                            <span
-                                                                                                class="badge bg-success">{{ __('common.approved') }}</span>
-                                                                                        @else
-                                                                                            <span
-                                                                                                class="badge bg-danger">{{ __('common.rejected') }}</span>
-                                                                                        @endif
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('common.app_rej_DT') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        {{ Displaydatetimeformat($Plantdata->fk_uh_datetime) ?? '-' }}
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('common.app_rej_by') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        {{ getUsername($Plantdata->fk_uh_login_id) ?? '-' }}
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('common.ca_assigned_to') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        {{ getUsername($Plantdata->fk_assigner_role_id) ?? '-' }}
-                                                                                    </td>
-                                                                                </tr>
-                                                                                @if ($Plantdata->approval_type_id == 4)
+                                                    {{-- Reviewer / Verifier / Approver approval logs --}}
+                                                    @foreach (['reviewer', 'verifier', 'approver'] as $logStage)
+                                                        @if (!empty($stageLogs[$logStage]) && $stageLogs[$logStage]->isNotEmpty())
+                                                            <div class="card p-3">
+                                                                <div class="container-bg p-9">
+                                                                    <b>{{ __('audit.' . $logStage . '_log_details') }}</b>
+                                                                </div>
+                                                                <div class="card-body p-0">
+                                                                    @foreach ($stageLogs[$logStage] as $log)
+                                                                        <div class="table-responsive table-bordered">
+                                                                            <table class="table mt-2" style="width: 100%; margin-bottom: 0;">
+                                                                                <tbody>
                                                                                     <tr>
-                                                                                        <td
-                                                                                            style="width: 20%; text-align: left;">
-                                                                                            <b>{{ __('common.rej_for_res') }}</b>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;">
+                                                                                            @if ($log->approved)
+                                                                                                <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                                            @else
+                                                                                                <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                                            @endif
                                                                                         </td>
-                                                                                        <td
-                                                                                            style="width: 5%; text-align: center;">
-                                                                                            :
-                                                                                        </td>
-                                                                                        <td style="width: 75%; text-align: left;"
-                                                                                            colspan="5">
-                                                                                            {{ $Plantdata->fk_uh_app_desc }}
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('audit.app_rej_dat_tim') }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;">
+                                                                                            {{ $log->datetime ? Displaydatetimeformat($log->datetime) : '-' }}
                                                                                         </td>
                                                                                     </tr>
-                                                                                @endif
-                                                                                @if ($Plantdata->approval_type_id == 3)
                                                                                     <tr>
-                                                                                        <td
-                                                                                            style="width: 20%; text-align: left;">
-                                                                                            <b>{{ __('common.app_res') }}</b>
-                                                                                        </td>
-                                                                                        <td
-                                                                                            style="width: 5%; text-align: center;">
-                                                                                            :
-                                                                                        </td>
-                                                                                        <td style="width: 75%; text-align: left;"
-                                                                                            colspan="5">
-                                                                                            {{ $Plantdata->fk_uh_app_desc }}
-                                                                                        </td>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_by') }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;">{{ getUsername($log->by) ?? '-' }}</td>
+                                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.ca_assigned_to') }}</b></td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 25%; text-align: left;">{{ getUsername($log->assignee) ?? '-' }}</td>
                                                                                     </tr>
-                                                                                @endif
-                                                                                </td>
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
-                                                                @endforeach
+                                                                                    <tr>
+                                                                                        <td style="width: 20%; text-align: left;">
+                                                                                            <b>{{ $log->approved ? __('common.app_res') : __('common.rej_for_res') }}</b>
+                                                                                        </td>
+                                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                                        <td style="width: 75%; text-align: left;" colspan="4">{{ $log->remarks ?: '-' }}</td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                    @endforeach
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    @endif
+                                                        @endif
+                                                    @endforeach
                                                     @if (
-                                                        ((in_array((int) $user_type, $AuditPermission['view_ad']) ||
+                                                        (in_array((int) $user_type, $AuditPermission['view_ad']) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin']) ||
                                                             $AatarCaData->action_by == $user_id) &&
-                                                            $AatarCaData->audit_app_status == 1) ||
-                                                            $AatarCaData->audit_app_status == 4)
+                                                            in_array((int) $AatarCaData->audit_app_status, [AUDIT_ATAR_STATUS['CA_PENDING'], AUDIT_ATAR_STATUS['REVIEWER_REJECTED']], true))
                                                         <div class="card p-3">
                                                             <div class="container-bg p-9">
                                                                 <b>{{ __('common.action_taken') }}</b>
@@ -639,86 +585,60 @@
                                                             <x-button-submit class="submit"></x-button-submit>
                                                         </div>
                                                     @endif
-                                                    @if (
-                                                        (in_array((int) $user_id, $approver_ids) ||
-                                                            in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
-                                                            $AatarCaData->audit_app_status == 2)
-                                                        <div class="card p-3">
-                                                            <div class="container-bg p-9">
-                                                                <b>{{ __('audit.approver_approval_details') }}</b>
-                                                            </div>
-                                                            <div class="card-body">
-                                                                <div class="row">
-                                                                    <div class="col-md-4">
-                                                                        <div class="form-group form-input">
-                                                                            <label class="form-label">{{ __('common.name') }}</label>
-                                                                            <input type="text" readonly name="so_name"
-                                                                                id='so_name' class="form-control"
-                                                                                value="{{ getUsername($user_id) }}">
+                                                    {{-- Reviewer -> Verifier -> Approver: only the stage the item waits on, for its role holders --}}
+                                                    @foreach (['reviewer', 'verifier', 'approver'] as $formStage)
+                                                        @if (!empty($stageAccess[$formStage]))
+                                                            <input type="hidden" name="ca_id" value="{{ $AatarCaData->nc_id }}">
+                                                            <div class="card p-3">
+                                                                <div class="container-bg p-9">
+                                                                    <b>{{ __('audit.' . $formStage . '_approval_details') }}</b>
+                                                                </div>
+                                                                <div class="card-body">
+                                                                    <div class="row">
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label">{{ __('common.name') }}</label>
+                                                                                <input type="text" readonly class="form-control" value="{{ getUsername($user_id) }}">
+                                                                            </div>
                                                                         </div>
-                                                                        <input type="hidden" id="user_id"
-                                                                            name="user_id" value="{{ $user_id }}">
-                                                                        <input type="hidden" id="role_id"
-                                                                            name="role_id" value="{{ $user->role }}">
-                                                                        <input type="hidden" id="ca_id"
-                                                                            name="ca_id"
-                                                                            value="{{ $AatarCaData->nc_id }}">
-                                                                        <input type="hidden" id="main_id"
-                                                                            name="main_id"
-                                                                            value="{{ $AuditReportData->audit_fk_id }}">
-                                                                        <input type="hidden" id="plan_id"
-                                                                            name="plan_id"
-                                                                            value="{{ $AuditReportData->audit_plan_auto_id }}">
-                                                                        <input type="hidden" id="designation_id"
-                                                                            name="designation_id"
-                                                                            value="{{ $user->designation_id }}">
-                                                                        <input type="hidden" name="datetime"
-                                                                            value="{{ Displaydatetimeformat(now()) }}" />
-                                                                        <input type="hidden" id="fk_assiner_login_id"
-                                                                            name="fk_assiner_login_id"
-                                                                            value="{{ $AatarCaData->action_by }}">
-                                                                    </div>
-                                                                    <div class="col-md-4">
-                                                                        <div class="form-group form-input">
-                                                                            <label class="form-label">{{ __('common.designation') }}</label>
-                                                                            <input type="text" readonly
-                                                                                name="desg_name" id='desg_name'
-                                                                                class="form-control"
-                                                                                value="{{ getDesignationname($user->designation_id) }}">
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label">{{ __('common.des_name') }}</label>
+                                                                                <input type="text" readonly class="form-control"
+                                                                                    value="{{ getDesignationname($user->designation_id) }}">
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-md-4">
-                                                                        <div class="form-group form-input">
-                                                                            <label class="form-label">{{ __('common.date_and_time') }}</label>
-                                                                            <input type="text" id="planthd_so_datetime"
-                                                                                name="planthd_so_datetime"
-                                                                                value="{{ Displaydatetimeformat(now()) }}"
-                                                                                disabled class="form-control datepicker">
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label">{{ __('common.date_and_time') }}</label>
+                                                                                <input type="text" disabled class="form-control" value="{{ Displaydatetimeformat(now()) }}">
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-md-12 mt-2">
-                                                                        <div class="form-group form-input">
-                                                                            <label
-                                                                                class="form-label require">{{ __('common.reason') }}</label>
-                                                                            <textarea id="atar_plant_hd_approve_res" class="form-control" name='atar_plant_hd_approve_res' rows="4"
-                                                                                cols="4"></textarea>
-                                                                            <span
-                                                                                class="text-danger atar_plant_hd_approve_res"
-                                                                                style="font-size: 12px;"></span>
+                                                                        <div class="col-md-12 mt-2">
+                                                                            <div class="form-group form-input">
+                                                                                <label class="form-label require">{{ __('common.reason') }}</label>
+                                                                                <textarea id="{{ 'atar_' . $formStage . '_res' }}" class="form-control stage-remarks" name="{{ 'atar_' . $formStage . '_res' }}" rows="4" cols="4">{{ old('atar_' . $formStage . '_res') }}</textarea>
+                                                                                @error('atar_' . $formStage . '_res')
+                                                                                    <span class="text-danger" style="font-size: 12px;">{{ $message }}</span>
+                                                                                @enderror
+                                                                                @error('approve')
+                                                                                    <span class="text-danger" style="font-size: 12px;">{{ $message }}</span>
+                                                                                @enderror
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                            </div>
-                                                            <div class="form-group m-t-10" style="text-align: center;">
-                                                                <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                                    <input type="submit" class="btn btn-success submit-buttons"
-                                                                        name="approve" value="Approve" />
-                                                                    <input type="submit" class="btn btn-danger submit-buttons"
-                                                                        name="reject" value="Reject" />
+                                                                <div class="form-group m-t-10" style="text-align: center;">
+                                                                    <div class="col-sm-offset-2 col-sm-12 submit-button">
+                                                                        <button type="submit" class="btn btn-success submit-buttons stage-decision-btn" name="approve"
+                                                                            value="{{ AUDIT_ACTION['APPROVE'] }}">{{ __('common.approve') }}</button>
+                                                                        <button type="submit" class="btn btn-danger submit-buttons stage-decision-btn" name="approve"
+                                                                            value="{{ AUDIT_ACTION['REJECT'] }}">{{ __('common.reject') }}</button>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                    @endif
+                                                        @endif
+                                                    @endforeach
                                                     @if (
                                                         (in_array((int) $user_type, $AuditPermission['view_ad']) ||
                                                             in_array((int) $user_type, $AuditPermission['view_supadmin'])) &&
@@ -885,6 +805,24 @@
                 inputDate.setHours(0, 0, 0, 0);
                 return inputDate >= today;
             }, "{{ __('common.target_date_past') }}");
+            // Which stage decision button was pressed (approve / reject).
+            var stageAction = null;
+            $(document).on('click', '.stage-decision-btn', function() {
+                stageAction = $(this).val();
+            });
+            var stageRemarksRule = {
+                required: true,
+                minlength: 3,
+                maxlength: 1000,
+                normalizer: function(value) {
+                    return $.trim(value);
+                }
+            };
+            var stageRemarksMsg = {
+                required: "{{ __('common.res_req') }}",
+                minlength: "{{ __('audit.reason_min_3_characters') }}",
+                maxlength: "{{ __('audit.max_1000_characters') }}"
+            };
             $('#atarview').validate({
                 rules: {
                     assigner_desc: {
@@ -895,14 +833,9 @@
                             return $.trim(value);
                         }
                     },
-                    atar_plant_hd_approve_res: {
-                        required: true,
-                        minlength: 3,
-                        maxlength: 255,
-                        normalizer: function(value) {
-                            return $.trim(value);
-                        }
-                    },
+                    atar_reviewer_res: stageRemarksRule,
+                    atar_verifier_res: stageRemarksRule,
+                    atar_approver_res: stageRemarksRule,
                     non_con: {
                         required: true
                     },
@@ -923,11 +856,9 @@
                         minlength: "{{ __('audit.reason_min_3_characters') }}",
                         maxlength: "{{ __('audit.max_255_characters') }}"
                     },
-                    atar_plant_hd_approve_res: {
-                        required: "{{ __('common.res_req') }}",
-                        minlength: "{{ __('audit.reason_min_3_characters') }}",
-                        maxlength: "{{ __('audit.max_255_characters') }}"
-                    },
+                    atar_reviewer_res: stageRemarksMsg,
+                    atar_verifier_res: stageRemarksMsg,
+                    atar_approver_res: stageRemarksMsg,
                     non_con: {
                         required: "{{ __('common.select_nc_type') }}"
                     },
@@ -962,6 +893,14 @@
                     $(element).removeClass('is-invalid');
                 },
                 submitHandler: function(form) {
+                    if (stageAction) {
+                        $(form).find('input[type="hidden"][name="approve"]').remove();
+                        $('<input>', {
+                            type: 'hidden',
+                            name: 'approve',
+                            value: stageAction
+                        }).appendTo(form);
+                    }
                     form.submit();
                 }
             });

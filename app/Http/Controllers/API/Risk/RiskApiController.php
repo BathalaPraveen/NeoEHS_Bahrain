@@ -1377,26 +1377,13 @@ class RiskApiController extends Controller
                 $hiradata->atar_department_id,
             ];
             $notfid = $id;
-            // Get Verifier Users
-            $employeeId =
-                $this->getHiraVerifier(
-                    $details['atar_company_id']
-                );
-            $assignedUsers =
-                is_array($employeeId)
-                ? implode(
-                    ',',
-                    array_filter(
-                        array_map(
-                            'strval',
-                            $employeeId
-                        )
-                    )
-                )
-                : (string) $employeeId;
+            // Get Reviewer Users
+            $HiraPermission = HIRA_PER;
+            $employeeId = getMulEmpIds($HiraPermission['review']);
+            $assignedUsersArray = array_values(array_unique(array_filter(array_map('strval', (array) $employeeId))));
+            $assignedUsers = implode(',', $assignedUsersArray);
             // Mail
-            $officer_email =
-                getUseremail($assignedUsers);
+            $officer_email = !empty($assignedUsersArray) ? getMultiUseremail($assignedUsersArray) : [];
             if (!empty($officer_email)) {
                 Mail::to($officer_email)
                     ->queue(
@@ -1404,27 +1391,18 @@ class RiskApiController extends Controller
                     );
             }
             // Notification
-            $message =
-                'Waiting for Verifier approve';
+            $message = __('hira.waiting_for_reviewer_approval');
             $img =
                 asset(
                     'assets/images/notifcation.png'
                 );
             $mobileData = [
                 'title' => $message,
-                'message' =>
-                getUsername(
-                    $details['atar_hsse_id']
-                ) .
-                    ' has been assigned CA to ' .
-                    getUsername(
-                        $details['atar_assign_unit_id']
-                    ) .
-                    ' and Target Date to complete CA ' .
-                    Displaydatetimeformat(
-                        $details['atar_assign_target_date']
-                    ) .
-                    ' Verifier has been waiting to approve',
+                'message' => __('hira.reviewer_waiting_message', [
+                    'assigner' => getUsername($details['atar_hsse_id']),
+                    'assignee' => getUsername($details['atar_assign_unit_id']),
+                    'date' => Displaydatetimeformat($details['atar_assign_target_date']),
+                ]),
                 'icon' => $img,
                 'module' => 1,
                 'style' =>

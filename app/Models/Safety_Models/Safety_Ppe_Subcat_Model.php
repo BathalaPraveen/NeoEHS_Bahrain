@@ -45,8 +45,8 @@ class Safety_Ppe_Subcat_Model extends Model
             ->groupBy(PPE_CAT . '.category', PPE_CAT . '.id', PPE_CAT . '.category_status')
             ->orderBy(PPE_CAT . '.id', 'DESC');
 
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         $org_total_counts = $data->count();

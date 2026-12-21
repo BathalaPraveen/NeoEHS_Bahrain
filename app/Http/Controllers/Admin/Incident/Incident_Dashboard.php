@@ -121,7 +121,7 @@ class Incident_Dashboard extends Controller
             return response()->json(['Incident_status' => $IncidentStatus]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -157,7 +157,7 @@ class Incident_Dashboard extends Controller
                 'categories' => $categories,
                 'series' => [
                     [
-                        'name' => __('admin_dashboard.incident'),
+                        'name' => __('incident.incident'),
                         'data' => $data
                     ]
                 ],
@@ -165,7 +165,7 @@ class Incident_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             report($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -193,7 +193,7 @@ class Incident_Dashboard extends Controller
         } catch (Exception $ex) {
             dd($ex);
             // report($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -211,7 +211,7 @@ class Incident_Dashboard extends Controller
             $rows = $this->inc_notif
                 ->getIncidentByMonthAndStatus($company_id, $location_id, $unit_id, $department_id,$start_date,$end_date);
 
-                $statusLabels = [
+            $statusLabels = [
                 1  => __('incident.new_incident_reported'),
                 2  => __('incident.incident_notification_closed'),
                 3  => __('incident.detailed_investigation_not_required'),
@@ -225,6 +225,10 @@ class Incident_Dashboard extends Controller
                 11 => __('incident.approver_rejected'),
                 12 => __('incident.approved_and_investigation_closed'),
                 13 => __('incident.investigation_review_pending'),
+                14 => __('incident.waiting_for_reviewer'),
+                15 => __('incident.reviewer_rejected'),
+                16 => __('incident.reviewer_approved'),
+                17 => __('incident.non_critical_incident'),
             ];
 
             // Prepare months
@@ -257,8 +261,9 @@ class Incident_Dashboard extends Controller
                 }
 
                 $series[] = [
-                    'name' => $label,
-                    'data' => $data
+                    'name'        => $label,
+                    'status_code' => $status,
+                    'data'        => $data
                 ];
             }
 
@@ -270,7 +275,7 @@ class Incident_Dashboard extends Controller
         } catch (\Exception $ex) {
             report($ex);
             // dd($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 
@@ -337,7 +342,7 @@ class Incident_Dashboard extends Controller
             ]);
         } catch (\Exception $ex) {
             dd($ex);
-            return response()->json(['error' => __('messages.something_wrong_short')], 500);
+            return response()->json(['error' => __('incident.something_wrong_short')], 500);
         }
     }
 }

@@ -710,7 +710,7 @@
                                     },
                                     error: function() {
                                         Swal.fire("{{ __('common.error') }}",
-                                            "{{ __('common.server_error') }}",
+                                            "{{ __('common.something_went_wrong') }}",
                                             'error');
                                     }
                                 });

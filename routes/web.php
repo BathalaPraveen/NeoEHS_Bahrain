@@ -8,10 +8,7 @@ use App\Http\Controllers\Admin\EmployeeManagement\EmployeeController;
 use App\Http\Controllers\Admin\ContractorManagement\ContractorController;
 use App\Http\Controllers\Admin\{LoginController, NotificationController, AdminController, AdminSettingsController, DashboardController, HomePageImageController, SettingsController, LocalizationController, LoginPageImagesController, ProfileController, UserLogController, UserPermissionController, UserRoleController, UploadLogController, TestController, UserLoginDetailsController};
 use App\Http\Controllers\Admin\Master\{CompanyController, LocationController, UnitController, DepartmentController, DesignationController, ProjectController};
-use App\Http\Controllers\Admin\Observation\{Observation_Category, Observation_Activities_Controller, Observation_Controller, Observation_Dashboard};
 use App\Http\Controllers\Machinery_Management\{Machinery_Master_Controller, Machinery_Schedule_Controller, Machinery_Dashboard_Controller};
-use App\Http\Controllers\Policy_Management\{Policy_Category_Controller, Policy_Type_Controller, Policy_Version_Controller, Policy_Controller, Policy_Assign_Controller, Policy_Dashboard_Controller};
-
 use App\Http\Controllers\Inspection\Inspection_Category;
 use App\Http\Controllers\Inspection\Inspection_SubCategory;
 use App\Http\Controllers\Inspection\Inspection_SubCategoryData;
@@ -32,9 +29,6 @@ use App\Http\Controllers\Project_Management\Project_Dashboard;
 use App\Http\Controllers\Project_Management\Project_Task;
 use App\Http\Controllers\Training_Management\MasterController;
 use App\Http\Controllers\Training_Management\{VisitorController, HSEInductionController, ToolController, TrainingController, TrngDashboardController};
-use App\Http\Controllers\safety_meeting\Meeting_Controller;
-use App\Http\Controllers\safety_meeting\Meeting_Dashboard;
-use App\Http\Controllers\Legal_Compliance\{Master, LegalCompliance_Controller, Legal_Dashboard_Controller};
 use App\Http\Controllers\Audit\{Audit_type, Audit_Plan_Controller, Audit_Report_Controller, Audit_Atar_Controller, Audit_Dashboard_Controller};
 use App\Http\Controllers\Chemicals\{Chem_Master_Controller, Chem_Main_Controller, Chem_Issue_Controller, Chem_Return_Controller};
 
@@ -44,20 +38,6 @@ use App\Http\Controllers\Safety_Management\Safety_Ppe_Master_Controller;
 use App\Http\Controllers\Safety_Management\Safety_Ppe_Main_Controller;
 use App\Http\Controllers\Safety_Management\Safety_Ppe_Issue_Controller;
 use App\Http\Controllers\Safety_Management\Safety_Ppe_Return_Controller;
-use App\Http\Controllers\Ptw\Masters\Ptw_Exc_Category;
-use App\Http\Controllers\Ptw\Masters\Ptw_Check_Points;
-use App\Http\Controllers\Ptw\Permit\Ptw_General;
-use App\Http\Controllers\Ptw\Permit\Ptw_Hot_Permit;
-use App\Http\Controllers\Ptw\Permit\Ptw_Height_Permit;
-use App\Http\Controllers\Ptw\Permit\Ptw_Lifting_Permit;
-use App\Http\Controllers\Ptw\Permit\Ptw_Excavation_Permit;
-use App\Http\Controllers\Ptw\Permit\Ptw_Night_Permit;
-use App\Http\Controllers\Ptw\Masters\Ptw_Gtw;
-use App\Http\Controllers\Ptw\Masters\Ptw_Hwp;
-use App\Http\Controllers\Ptw\Masters\Ptw_Hiwt;
-use App\Http\Controllers\Ptw\Masters\Ptw_Lwt;
-use App\Http\Controllers\Ptw\Masters\Ptw_Hira;
-use App\Http\Controllers\Ptw\Dashboard\Ptw_Dashboard;
 use App\Http\Controllers\Carbon_Emission\MonthlyReport\{Montly_Report_Controller};
 use App\Http\Controllers\Carbon_Emission\LCA\Master\{Carbon_LcaUom_Controller, ProductController, LCA_Report_Controller};
 use App\Http\Controllers\Carbon_Emission\Masters\{Carbon_Category_Controller, Carbon_SubCategory_Controller, Carbon_Country_Controller, Carbon_Location_Controller, Carbon_Uom_Controller, Carbon_Particulars_Controller, Carbon_SubCategory_Data_Controller, Carbon_Production_Controller};
@@ -66,8 +46,6 @@ use App\Http\Controllers\Carbon_Emission\YearlyReport\Yearly_Report_Controller;
 use App\Http\Controllers\Carbon_Emission\Summary\SummaryController;
 use App\Http\Controllers\Carbon_Emission\Dashboard\{Carbon_Dashboard_Controller};
 use App\Http\Controllers\Carbon_Emission\Emission\{EmissionScope1, EmissionScope2, EmissionScope3, EmissionScope1and2, EmissionScope1and2and3};
-use App\Http\Controllers\Emergency\Masters\{Emgcy_Disaster_Controller, Emgcy_Equipment_Controller, Emgcy_Protective_Controller, Emer_Steps_Using_Equ_Controller, Emer_Procedure_Follow_Controller,Emgcy_Contact_Controller};
-use App\Http\Controllers\Emergency\{Emergency_Alert_Controller, Emergency_Dashboard_Controller};
 
 Route::get('cache', function () {
     Artisan::call('optimize:clear');
@@ -210,10 +188,6 @@ Route::middleware(['securityheader'])->group(function () {
                     Route::post('delete',  [UserRoleController::class, 'delete']);
                     Route::get('export/excel', [UserRoleController::class, 'exportExcel']);
                     Route::get('export/pdf', [UserRoleController::class, 'exportPdf']);
-                    Route::get('import', [UserRoleController::class, 'import']);
-                    Route::post('import/submit', [UserRoleController::class, 'importSubmit']);
-                    Route::get('list/{companyId}', [UserRoleController::class, 'list']);
-                    Route::get('sampledownload', [UserRoleController::class, 'DownloadSample']);
                 });
                 Route::post('admin_settings/security/update/submit/', [AdminSettingsController::class, 'updateSecurity']);
                 Route::post('admin_settings/update/submit', [AdminSettingsController::class, 'updateAdminSettings']);
@@ -314,14 +288,14 @@ Route::middleware(['securityheader'])->group(function () {
             /**
              * Location Master
              */
-            Route::get('location/list', [LocationController::class, 'index'])->middleware('role:location,view');
-            Route::post('location/list', [LocationController::class, 'index'])->middleware('role:location,view');
-            Route::get('location/add', [LocationController::class, 'add'])->middleware('role:location,add');
+            Route::get('location/list', [LocationController::class, 'index'])->middleware('role:location_master,view');
+            Route::post('location/list', [LocationController::class, 'index'])->middleware('role:location_master,view');
+            Route::get('location/add', [LocationController::class, 'add'])->middleware('role:location_master,add');
             Route::post('location/add/submit',  [LocationController::class, 'store']);
-            Route::get('location/edit/{id}',  [LocationController::class, 'edit'])->middleware('role:location,edit');
+            Route::get('location/edit/{id}',  [LocationController::class, 'edit'])->middleware('role:location_master,edit');
             Route::post('location/edit/submit', [LocationController::class, 'update']);
             Route::post('location/unique', [LocationController::class, 'uniqueCheck']);
-            Route::post('location/delete',  [LocationController::class, 'delete'])->middleware('role:location,delete');
+            Route::post('location/delete',  [LocationController::class, 'delete'])->middleware('role:location_master,delete');
             Route::get('location/export/excel', [LocationController::class, 'exportExcel']);
             Route::get('location/export/pdf', [LocationController::class, 'exportPdf']);
             Route::get('location/import', [LocationController::class, 'import']);
@@ -335,13 +309,13 @@ Route::middleware(['securityheader'])->group(function () {
              * unit master
              */
             Route::group(['prefix' => 'unit'], function () {
-                Route::get('/list', [UnitController::class, 'index'])->middleware('role:unit,view');
-                Route::post('/list', [UnitController::class, 'index'])->middleware('role:unit,view');
-                Route::get('/add', [UnitController::class, 'add'])->middleware('role:unit,add');
+                Route::get('/list', [UnitController::class, 'index'])->middleware('role:unit_master,view');
+                Route::post('/list', [UnitController::class, 'index'])->middleware('role:unit_master,view');
+                Route::get('/add', [UnitController::class, 'add'])->middleware('role:unit_master,add');
                 Route::post('/add/submit', [UnitController::class, 'store']);
-                Route::get('/edit/{id}', [UnitController::class, 'edit'])->middleware('role:unit,edit');
+                Route::get('/edit/{id}', [UnitController::class, 'edit'])->middleware('role:unit_master,edit');
                 Route::post('/edit/submit', [UnitController::class, 'update']);
-                Route::post('/delete', [UnitController::class, 'delete'])->middleware('role:unit,delete');
+                Route::post('/delete', [UnitController::class, 'delete'])->middleware('role:unit_master,delete');
                 Route::get('/export/excel', [UnitController::class, 'exportExcel']);
                 Route::get('/export/pdf', [UnitController::class, 'exportPdf']);
                 Route::get('/sampledownload', [UnitController::class, 'DownloadSample']);
@@ -359,11 +333,11 @@ Route::middleware(['securityheader'])->group(function () {
             Route::group(['prefix' => 'department'], function () {
                 Route::get('/list', [DepartmentController::class, 'index']);
                 Route::post('/list', [DepartmentController::class, 'index']);
-                Route::get('/add', [DepartmentController::class, 'add'])->middleware('role:department,add');
+                Route::get('/add', [DepartmentController::class, 'add'])->middleware('role:department_master,add');
                 Route::post('/add/submit', [DepartmentController::class, 'store']);
-                Route::get('/edit/{id}', [DepartmentController::class, 'edit'])->middleware('role:department,edit');
+                Route::get('/edit/{id}', [DepartmentController::class, 'edit'])->middleware('role:department_master,edit');
                 Route::post('/edit/submit', [DepartmentController::class, 'update']);
-                Route::post('/delete', [DepartmentController::class, 'delete'])->middleware('role:department,delete');
+                Route::post('/delete', [DepartmentController::class, 'delete'])->middleware('role:department_master,delete');
                 Route::get('/export/excel', [DepartmentController::class, 'exportExcel']);
                 Route::get('/export/pdf', [DepartmentController::class, 'exportPdf']);
                 Route::get('/sampledownload', [DepartmentController::class, 'DownloadSample']);
@@ -379,11 +353,11 @@ Route::middleware(['securityheader'])->group(function () {
             Route::group(['prefix' => 'project'], function () {
                 Route::get('/list', [ProjectController::class, 'index']);
                 Route::post('/list', [ProjectController::class, 'index']);
-                Route::get('/add', [ProjectController::class, 'add'])->middleware('role:project,add');
+                Route::get('/add', [ProjectController::class, 'add'])->middleware('role:project_master,add');
                 Route::post('/add/submit', [ProjectController::class, 'store']);
-                Route::get('/edit/{id}', [ProjectController::class, 'edit'])->middleware('role:project,edit');
+                Route::get('/edit/{id}', [ProjectController::class, 'edit'])->middleware('role:project_master,edit');
                 Route::post('/edit/submit', [ProjectController::class, 'update']);
-                Route::post('/delete', [ProjectController::class, 'delete'])->middleware('role:project,delete');
+                Route::post('/delete', [ProjectController::class, 'delete'])->middleware('role:project_master,delete');
                 Route::get('/import', [ProjectController::class, 'import']);
                 Route::get('/export/excel', [ProjectController::class, 'exportExcel']);
                 Route::get('/export/pdf', [ProjectController::class, 'exportPdf']);
@@ -394,27 +368,6 @@ Route::middleware(['securityheader'])->group(function () {
 
 
 
-
-
-            /**
-             * Observation Module
-             */
-
-
-            /**
-             * Observation Category Master
-             */
-            Route::group(['prefix' => 'observation_category'], function () {
-                Route::get('/list', [Observation_Category::class, 'index'])->middleware('role:obs_master_hse_cat,view');
-                Route::post('/list', [Observation_Category::class, 'index'])->middleware('role:obs_master_hse_cat,view');
-                Route::post('/add/submit', [Observation_Category::class, 'store']);
-                Route::get('/edit/{id}', [Observation_Category::class, 'edit']);
-                Route::post('/update', [Observation_Category::class, 'update']);
-                Route::post('/delete', [Observation_Category::class, 'delete'])->middleware('role:obs_master_hse_cat,delete');
-                Route::get('/export/excel', [Observation_Category::class, 'exportExcel']);
-                Route::get('/export/pdf', [Observation_Category::class, 'exportPdf']);
-                Route::post('/unique', [Observation_Category::class, 'Uniquecheck']);
-            });
 
 
             Route::group(['prefix' => 'contractor'], function () {
@@ -435,52 +388,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/activate', [ContractorController::class, 'contractorActivate']);
                 Route::post('/Deactivate', [ContractorController::class, 'contractorDeActivate']);
                 Route::post('/password', [ContractorController::class, 'passwordstore']);
-            });
-
-
-
-            /**
-             * Observation Activities Master
-             */
-            Route::group(['prefix' => 'type_of_activities'], function () {
-                Route::get('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:obs_master_bbs_type,view');
-                Route::post('/list', [Observation_Activities_Controller::class, 'index'])->middleware('role:obs_master_bbs_type,view');
-                Route::post('/add/submit', [Observation_Activities_Controller::class, 'store']);
-                Route::get('/edit/{id}', [Observation_Activities_Controller::class, 'edit']);
-                Route::post('/update', [Observation_Activities_Controller::class, 'update']);
-                Route::post('/delete', [Observation_Activities_Controller::class, 'delete'])->middleware('role:obs_master_bbs_type,delete');
-                Route::get('/export/excel', [Observation_Activities_Controller::class, 'exportExcel']);
-                Route::get('/export/pdf', [Observation_Activities_Controller::class, 'exportPdf']);
-                Route::post('/unique', [Observation_Activities_Controller::class, 'Uniquecheck']);
-            });
-            /**
-             * Observation
-             */
-            Route::group(['prefix' => 'observation'], function () {
-
-                //dashoboard
-                Route::get('/dashboard', [Observation_Dashboard::class, 'index'])->middleware('role:dashboard,view');
-                Route::get('dashboard/ObservationDisplayCardDashboard', [Observation_Dashboard::class, 'ObservationDisplayCardDashboard']);
-                Route::get('dashboard/ObservationMonthCount', [Observation_Dashboard::class, 'ObservationMonthCount']);
-                Route::get('dashboard/ObservationStatusCount', [Observation_Dashboard::class, 'ObservationStatusCount']);
-                Route::get('dashboard/ObservationCategoryMonthChart', [Observation_Dashboard::class, 'ObservationCategoryMonthChart']);
-
-                Route::get('/list', [Observation_Controller::class, 'index']);
-                Route::post('/list', [Observation_Controller::class, 'index']);
-                Route::get('/add', [Observation_Controller::class, 'add']);
-                Route::get('/edit/{obs_auto_id}', [Observation_Controller::class, 'edit']);
-                Route::post('/edit/submit', [Observation_Controller::class, 'update']);
-                Route::post('/add/submit', [Observation_Controller::class, 'store']);
-                Route::post('/delete', [Observation_Controller::class, 'delete']);
-                Route::get('/export/excel', [Observation_Controller::class, 'exportExcel']);
-                Route::get('/export/pdf', [Observation_Controller::class, 'exportPdf']);
-                Route::get('/view/{obs_auto_id}', [Observation_Controller::class, 'view']);
-                Route::get('/pdf/{obs_auto_id}', [Observation_Controller::class, 'Pdf']);
-                Route::post('/add/saveStatus', [Observation_Controller::class, 'saveStatus']);
-                Route::post('/add/action', [Observation_Controller::class, 'saveCADetails']);
-                Route::post('/add/saveApproveDetails', [Observation_Controller::class, 'saveApproveDetails']);
-                Route::post('/add/saveFinalApproveDetails', [Observation_Controller::class, 'saveFinalApproveDetails']);
-                Route::get('/cron_update', [Observation_Controller::class, 'task_overdue_status_update']);
             });
 
             Route::group(['prefix' => 'incident'], function () {
@@ -542,6 +449,8 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('reporting/getEmpdetails', [Incident_Reporting::class, 'getEmpdetails']);
                 Route::post('reporting/addInjury', [Incident_Reporting::class, 'addInjury']);
                 Route::post('reporting/empwithtoe/submit', [Incident_Reporting::class, 'empwithtoe']);
+                Route::post('reporting/identify_type/submit', [Incident_Reporting::class, 'identifyIncidentType']);
+                Route::post('reporting/reviewer_action/submit', [Incident_Reporting::class, 'reviewerAction']);
                 Route::get('reporting/pdf/{incident_id}', [Incident_Reporting::class, 'Pdf']);
                 Route::get('reporting/employee/ajax-list', [Incident_Reporting::class, 'getEmployees']);
 
@@ -559,6 +468,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('atar/saveStatus', [Atar_Incident::class, 'saveStatus']);
                 Route::post('atar/saveCADetails', [Atar_Incident::class, 'saveCADetails']);
                 Route::post('atar/saveApproveDetails', [Atar_Incident::class, 'saveApproveDetails']);
+                Route::post('atar/reviewer_approve', [Atar_Incident::class, 'saveAtarReviewerApprove']);
+                Route::post('atar/verifier_approve', [Atar_Incident::class, 'saveAtarVerifierApprove']);
+                Route::post('atar/approver_approve', [Atar_Incident::class, 'saveAtarApproverApprove']);
                 Route::post('atar/delete', [Atar_Incident::class, 'Delete']);
                 Route::get('atar/pdf/{atar_auto_id}', [Atar_Incident::class, 'Pdf']);
 
@@ -650,6 +562,16 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/saveApproveDetails', [Monthly_Controller::class, 'saveApproveDetails']);
                 Route::get('/atar_export/excel', [Monthly_Controller::class, 'atar_exportExcel']);
                 Route::get('/atar_export/pdf', [Monthly_Controller::class, 'atar_exportPdf']);
+
+                // 3-level approval (Reviewer -> Verifier -> Approver): main inspection
+                Route::post('/main/reviewer_approve', [Monthly_Controller::class, 'saveMainReviewerApprove']);
+                Route::post('/main/verifier_approve', [Monthly_Controller::class, 'saveMainVerifierApprove']);
+                Route::post('/main/approver_approve', [Monthly_Controller::class, 'saveMainApproverApprove']);
+
+                // 3-level approval (Reviewer -> Verifier -> Approver): ATAR items
+                Route::post('/atar/reviewer_approve', [Monthly_Controller::class, 'saveAtarReviewerApprove']);
+                Route::post('/atar/verifier_approve', [Monthly_Controller::class, 'saveAtarVerifierApprove']);
+                Route::post('/atar/approver_approve', [Monthly_Controller::class, 'saveAtarApproverApprove']);
             });
             Route::group(['prefix' => 'inspection'], routes: function () {
                 //Dashboard
@@ -710,64 +632,15 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('task/list', [Project_Task::class, 'index']);
                 Route::get('task/view/{task_id}', [Project_Task::class, 'View']);
                 Route::post('task/saveCADetails', [Project_Task::class, 'saveCADetails']);
+                Route::post('task/saveReviewerApprove', [Project_Task::class, 'saveReviewerApprove']);
+                Route::post('task/saveVerifierApprove', [Project_Task::class, 'saveVerifierApprove']);
+                Route::post('task/saveApproverApprove', [Project_Task::class, 'saveApproverApprove']);
                 Route::post('task/savePlantHeadApprove', [Project_Task::class, 'savePlantHeadApprove']);
                 Route::post('task/saveReassignDetails', [Project_Task::class, 'saveReassignDetails']);
                 Route::get('task/export/excel', [Project_Task::class, 'exportExcel']);
                 Route::get('task/export/pdf', [Project_Task::class, 'exportPdf']);
                 Route::post('task/delete', [Project_Task::class, 'delete']);
                 Route::get('task/pdf/{task_id}', [Project_Task::class, 'Pdf']);
-            });
-
-            // Safety Meeting
-            Route::group(['prefix' => 'meeting'], function () {
-                Route::get('/dashboard', [Meeting_Dashboard::class, 'index'])->middleware('role:dashboard,view');
-                Route::get('dashboard/MeetingDisplayCardDashboard', [Meeting_Dashboard::class, 'MeetingDisplayCardDashboard']);
-                Route::get('dashboard/TaskDisplayCardDashboard', [Meeting_Dashboard::class, 'TaskDisplayCardDashboard']);
-                Route::get('dashboard/MeetingCalendar', [Meeting_Dashboard::class, 'MeetingCalendar']);
-                Route::get('dashboard/MeetingMonthCount', [Meeting_Dashboard::class, 'MeetingMonthCount']);
-                Route::get('dashboard/TaskStatusCount', [Meeting_Dashboard::class, 'TaskStatusCount']);
-                Route::get('dashboard/MeetingStatusCount', [Meeting_Dashboard::class, 'MeetingStatusCount']);
-                Route::get('dashboard/TaskMonthCount', [Meeting_Dashboard::class, 'TaskMonthCount']);
-
-
-
-                Route::get('/list', [Meeting_Controller::class, 'index']);
-                Route::post('/list', [Meeting_Controller::class, 'index']);
-                Route::get('/add', [Meeting_Controller::class, 'Add_Meetig']);
-                Route::post('/add/submit', [Meeting_Controller::class, 'Store']);
-                Route::post('/actionTaken/submit', [Meeting_Controller::class, 'actionTaken']);
-                Route::get('/export/pdf', [Meeting_Controller::class, 'meeting_exportPdf']);
-                Route::get('/export/excel', [Meeting_Controller::class, 'meeting_ExportExcel']);
-                Route::get('/getmultemp', [Meeting_Controller::class, 'getMultEmp'])->name('meeting.getmultemp');
-
-                Route::get('/edit/{meeting_id}', [Meeting_Controller::class, 'edit']);
-                Route::get('/view/{meeting_id}', [Meeting_Controller::class, 'view']);
-                Route::get('/pdf/{meeting_id}', [Meeting_Controller::class, 'pdf']);
-                Route::get('/addAttendance/{meeting_id}', [Meeting_Controller::class, 'attendance']);
-                Route::post('/attendence/submit', [Meeting_Controller::class, 'att_store']);
-                Route::get('/view/{meeting_id}', [Meeting_Controller::class, 'view']);
-                Route::post('/delete',  [Meeting_Controller::class, 'meeting_delete']);
-
-                Route::post('/update', [Meeting_Controller::class, 'update']);
-                Route::post('/cat/delete',  [Meeting_Controller::class, 'delete']);
-                Route::get('/cat/export/pdf', [Meeting_Controller::class, 'exportPdf']);
-                Route::get('/cat/export/excel', [Meeting_Controller::class, 'ExportExcel']);
-                Route::get('/getEmployee', [Meeting_Controller::class, 'getEmployee']);
-
-                // task
-                Route::get('/task_list', [Meeting_Controller::class, 'task_list']);
-                Route::post('/task_list', [Meeting_Controller::class, 'task_list']);
-                Route::get('/assigntask/{meeting_id}', [Meeting_Controller::class, 'assigntask']);
-                Route::post('/assigntask/submit', [Meeting_Controller::class, 'task_store']);
-                Route::post('/task/saveApproveDetails', [Meeting_Controller::class, 'saveApproveDetails']);
-                Route::post('/saveReassignDetails', [Meeting_Controller::class, 'saveReassignDetails']);
-                Route::get('/task_view/{task_id}', [Meeting_Controller::class, 'task_view']);
-                Route::get('/task_pdf/{task_id}', [Meeting_Controller::class, 'task_pdf']);
-                Route::post('task/delete', [Meeting_Controller::class, 'task_delete']);
-                Route::get('/task_pdf', [Meeting_Controller::class, 'task_exportPdf']);
-                Route::get('/task_excel', [Meeting_Controller::class, 'task_ExportExcel']);
-                Route::post('/task_event/delete',  [Meeting_Controller::class, 'taskevent_delete']);
-                Route::post('/taskdata/delete',  [Meeting_Controller::class, 'taskdata_delete']);
             });
 
             /**
@@ -1123,6 +996,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/view/{document_auto_id}', [Document_Manage_Controller::class, 'view']);
                 Route::get('/pdf/{document_auto_id}', [Document_Manage_Controller::class, 'Pdf']);
                 Route::post('/add/saveApproveStatus', [Document_Manage_Controller::class, 'saveApproveStatus']);
+                Route::post('/reviewer_approve', [Document_Manage_Controller::class, 'saveReviewerApprove']);
+                Route::post('/verifier_approve', [Document_Manage_Controller::class, 'saveVerifierApprove']);
+                Route::post('/approver_approve', [Document_Manage_Controller::class, 'saveApproverApprove']);
             });
 
             /**
@@ -1188,6 +1064,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/action', [Hira_Controller::class, 'saveCADetails']);
                 Route::post('/add/saveApproveDetails', [Hira_Controller::class, 'saveApproveDetails']);
                 Route::post('/add/saveFinalApproveDetails', [Hira_Controller::class, 'saveFinalApproveDetails']);
+                Route::post('/main/reviewer_approve', [Hira_Controller::class, 'saveMainReviewerApprove']);
+                Route::post('/main/verifier_approve', [Hira_Controller::class, 'saveMainVerifierApprove']);
+                Route::post('/main/approver_approve', [Hira_Controller::class, 'saveMainApproverApprove']);
                 Route::post('/getRiskMatrixColor', [Hira_Controller::class, 'getRiskMatrixColor']);
                 Route::post('/risk_delete', [Hira_Controller::class, 'deleteRiskRow']);
                 Route::post('/hazard_delete', [Hira_Controller::class, 'DeleteHazard']);
@@ -1218,42 +1097,11 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/saveStatus', [Hira_Atar_Controller::class, 'saveStatus']);
                 Route::post('/add/action', [Hira_Atar_Controller::class, 'saveCADetails']);
                 Route::post('/add/saveApproveDetails', [Hira_Atar_Controller::class, 'saveApproveDetails']);
+                Route::post('/atar/reviewer_approve', [Hira_Atar_Controller::class, 'saveAtarReviewerApprove']);
+                Route::post('/atar/verifier_approve', [Hira_Atar_Controller::class, 'saveAtarVerifierApprove']);
+                Route::post('/atar/approver_approve', [Hira_Atar_Controller::class, 'saveAtarApproverApprove']);
             });
 
-            /**
-             * Legal Compliance
-             */
-            Route::group(['prefix' => 'legal_compliance'], function () {
-                Route::get('/list', [LegalCompliance_Controller::class, 'index']);
-                Route::post('/list', [LegalCompliance_Controller::class, 'index']);
-                Route::get('/add', [LegalCompliance_Controller::class, 'add']);
-                Route::get('/edit/{atar_auto_id}', [LegalCompliance_Controller::class, 'edit']);
-                Route::post('/edit/submit', [LegalCompliance_Controller::class, 'update']);
-                Route::post('/add/submit', [LegalCompliance_Controller::class, 'store']);
-                Route::post('/delete', [LegalCompliance_Controller::class, 'delete']);
-                Route::get('/export/excel', [LegalCompliance_Controller::class, 'exportExcel']);
-                Route::get('/export/pdf', [LegalCompliance_Controller::class, 'exportPdf']);
-                Route::get('/view/{atar_auto_id}', [LegalCompliance_Controller::class, 'view']);
-                Route::get('/pdf/{atar_auto_id}', [LegalCompliance_Controller::class, 'Pdf']);
-                Route::post('/add/saveStatus', [LegalCompliance_Controller::class, 'saveStatus']);
-                Route::post('/add/action', [LegalCompliance_Controller::class, 'saveCADetails']);
-                Route::post('/add/saveFinalApproveDetails', [LegalCompliance_Controller::class, 'saveFinalApproveDetails']);
-            });
-            //   master
-            Route::get('legal/master', [Master::class, 'index']);
-            Route::post('legal/master', [Master::class, 'index']);
-            Route::post('legal/add/submit', [Master::class, 'store']);
-            Route::get('/legal/master/edit/{id}', [Master::class, 'edit']);
-            Route::post('legal/master/update', [Master::class, 'update']);
-            Route::post('legal/master/delete',  [Master::class, 'delete']);
-            Route::get('legal/master/export/pdf', [Master::class, 'exportPdf']);
-            Route::get('legal/master/export/excel', [Master::class, 'ExportExcel']);
-            Route::post('legal/unique', [Master::class, 'Uniquecheck']);
-
-            Route::get('legal/dashboard', [Legal_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
-            Route::get('legal/dashboard/LegalDisplayCardDashboard', [Legal_Dashboard_Controller::class, 'LegalDisplayCardDashboard']);
-            Route::get('legal/dashboard/LegalMonthBarchat', [Legal_Dashboard_Controller::class, 'LegalMonthchart']);
-            Route::get('legal/dashboard/legalpiechart', [Legal_Dashboard_Controller::class, 'LegalStatus']);
             /**
              * Audut Type Master
              */
@@ -1299,10 +1147,11 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('/add/approve_rechedule', [Audit_Report_Controller::class, 'approveRechedule']);
                 Route::post('/recheduling_reject', [Audit_Report_Controller::class, 'recheduling_reject']);
                 Route::get('/ca_report/{audit_plan_auto_id}', [Audit_Report_Controller::class, 'CaReport']);
-                Route::post('/add/saveDeptHeadDetails', [Audit_Report_Controller::class, 'saveDeptHeadDetails']);
                 Route::get('/ca_report_edit/{audit_plan_auto_id}', [Audit_Report_Controller::class, 'CaReport_edit']);
                 Route::post('/getAuditreport', [Audit_Report_Controller::class, 'getAuditreport']);
-                Route::post('/add/saveFinalApproveDetails', [Audit_Report_Controller::class, 'savePlantHeadApprove']);
+                Route::post('report/reviewer_approve', [Audit_Report_Controller::class, 'saveReviewerApprove']);
+                Route::post('report/verifier_approve', [Audit_Report_Controller::class, 'saveVerifierApprove']);
+                Route::post('report/approver_approve', [Audit_Report_Controller::class, 'saveApproverApprove']);
                 Route::get('/report/pdf/{audit_plan_auto_id}', [Audit_Report_Controller::class, 'Pdf']);
                 Route::post('/getAuditreport_edit', [Audit_Report_Controller::class, 'getAuditreport_edit']);
                 Route::post('/ca_deleteone', [Audit_Report_Controller::class, 'ca_deleteone']);
@@ -1315,7 +1164,9 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('atar/report/{nc_id}', [Audit_Atar_Controller::class, 'AtarApprovals']);
                 Route::get('atar/pdf/{nc_id}', [Audit_Atar_Controller::class, 'Pdf']);
                 Route::post('/add/saveCaAProveDetails', [Audit_Atar_Controller::class, 'saveCADetails']);
-                Route::post('/add/Final_Approve', [Audit_Atar_Controller::class, 'savePlantHeadApprove']);
+                Route::post('atar/reviewer_approve', [Audit_Atar_Controller::class, 'saveReviewerApprove']);
+                Route::post('atar/verifier_approve', [Audit_Atar_Controller::class, 'saveVerifierApprove']);
+                Route::post('atar/approver_approve', [Audit_Atar_Controller::class, 'saveApproverApprove']);
                 Route::post('/add/overdue_update', [Audit_Atar_Controller::class, 'overdue_update']);
                 Route::get('dashboard', [Audit_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
                 Route::get('dashboard/AuditPlanMonth', [Audit_Dashboard_Controller::class, 'AuditPlanMonth']);
@@ -1607,9 +1458,13 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('/schedule/export/excel', [Machinery_Schedule_Controller::class, 'ExportExcel']);
                 Route::post('/schedule/delete',  [Machinery_Schedule_Controller::class, 'delete']);
                 Route::get('/schedule/view/{id}', [Machinery_Schedule_Controller::class, 'view']);
+                Route::get('/schedule/pdf/{id}', [Machinery_Schedule_Controller::class, 'Pdf']);
                 Route::post('/schedule/report/submit', [Machinery_Schedule_Controller::class, 'Report']);
                 Route::post('/schedule/reportupdate', [Machinery_Schedule_Controller::class, 'ReportUpdate']);
                 Route::post('/schedule/approve', [Machinery_Schedule_Controller::class, 'Approve']);
+                Route::post('/schedule/reviewer_approve', [Machinery_Schedule_Controller::class, 'saveReviewerApprove']);
+                Route::post('/schedule/verifier_approve', [Machinery_Schedule_Controller::class, 'saveVerifierApprove']);
+                Route::post('/schedule/approver_approve', [Machinery_Schedule_Controller::class, 'saveApproverApprove']);
                 Route::get('/schedule/edit/{id}', [Machinery_Schedule_Controller::class, 'edit']);
                 Route::post('/schedule/update', [Machinery_Schedule_Controller::class, 'update']);
                 Route::get('/report', [Machinery_Schedule_Controller::class, 'reportlist']);
@@ -1622,289 +1477,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::get('dashboard/MachineMonthBarchat', [Machinery_Dashboard_Controller::class, 'AuditPlanMonth']);
                 Route::get('dashboard/ScheduleMonthCount', [Machinery_Dashboard_Controller::class, 'ScheduleMonthCount']);
                 Route::get('dashboard/schepiechart', [Machinery_Dashboard_Controller::class, 'ScheduleStatus']);
-            });
-
-            //Policy Mangement
-
-            Route::group(['prefix' => 'policy'], function () {
-                Route::get('/category', [Policy_Category_Controller::class, 'index']);
-                Route::post('/category', [Policy_Category_Controller::class, 'index']);
-                Route::post('/category/add/submit', [Policy_Category_Controller::class, 'Store']);
-                Route::get('/category/edit/{id}', [Policy_Category_Controller::class, 'edit']);
-                Route::post('/category/update', [Policy_Category_Controller::class, 'update']);
-                Route::post('/category/delete',  [Policy_Category_Controller::class, 'delete']);
-                Route::get('/category/export/pdf', [Policy_Category_Controller::class, 'exportPdf']);
-                Route::get('/category/export/excel', [Policy_Category_Controller::class, 'ExportExcel']);
-                Route::post('/unique', [Policy_Category_Controller::class, 'Uniquecheck']);
-
-                Route::get('/policy_type', [Policy_Type_Controller::class, 'index']);
-                Route::post('/policy_type', [Policy_Type_Controller::class, 'index']);
-                Route::get('policy_type/add', [Policy_Type_Controller::class, 'add']);
-                Route::post('policy_type/unique', [Policy_Type_Controller::class, 'uniqueCheck']);
-                Route::post('/policy_type/add/submit', [Policy_Type_Controller::class, 'Store']);
-                Route::get('/policy_type/edit/{id}', [Policy_Type_Controller::class, 'edit']);
-                Route::post('/policy_type/update', [Policy_Type_Controller::class, 'update']);
-                Route::post('/policy_type/delete',  [Policy_Type_Controller::class, 'delete']);
-                Route::get('/policy_type/export/pdf', [Policy_Type_Controller::class, 'exportPdf']);
-                Route::get('/policy_type/export/excel', [Policy_Type_Controller::class, 'ExportExcel']);
-                Route::get('policylist/ajax-list/{categoryId}/{id}', [Policy_Type_Controller::class, 'list']);
-
-                Route::get('/version', [Policy_Version_Controller::class, 'index']);
-                Route::post('/version', [Policy_Version_Controller::class, 'index']);
-                Route::post('/version/add/submit', [Policy_Version_Controller::class, 'Store']);
-                Route::get('/version/edit/{id}', [Policy_Version_Controller::class, 'edit']);
-                Route::post('/version/update', [Policy_Version_Controller::class, 'update']);
-                Route::post('/version/delete',  [Policy_Version_Controller::class, 'delete']);
-                Route::get('/version/export/pdf', [Policy_Version_Controller::class, 'exportPdf']);
-                Route::get('/version/export/excel', [Policy_Version_Controller::class, 'ExportExcel']);
-                Route::post('/version/unique', [Policy_Version_Controller::class, 'uniqueCheck']);
-
-                Route::get('/policylist', [Policy_Controller::class, 'index']);
-                Route::post('/policylist', [Policy_Controller::class, 'index']);
-                Route::get('policylist/add', [Policy_Controller::class, 'add']);
-                Route::post('/policylist/add/submit', [Policy_Controller::class, 'Store']);
-                Route::get('/policylist/edit/{id}', [Policy_Controller::class, 'edit']);
-                Route::post('/policylist/update', [Policy_Controller::class, 'update']);
-                Route::post('/policylist/delete',  [Policy_Controller::class, 'delete']);
-                Route::get('/policylist/export/pdf', [Policy_Controller::class, 'exportPdf']);
-                Route::get('/policylist/export/excel', [Policy_Controller::class, 'ExportExcel']);
-                Route::get('/policylist/view/{id}', [Policy_Controller::class, 'view']);
-                Route::post('/policylist/report/submit', [Policy_Controller::class, 'Approval']);
-
-                Route::get('/assignpolicy', [Policy_Assign_Controller::class, 'index']);
-                Route::post('/assignpolicy', [Policy_Assign_Controller::class, 'index']);
-                Route::get('/assignpolicy/add', [Policy_Assign_Controller::class, 'add']);
-                Route::post('/assignpolicy/add/submit', [Policy_Assign_Controller::class, 'Store']);
-                Route::post('/assignpolicy/delete',  [Policy_Assign_Controller::class, 'delete']);
-                Route::get('/assignpolicy/export/pdf', [Policy_Assign_Controller::class, 'exportPdf']);
-                Route::get('/assignpolicy/export/excel', [Policy_Assign_Controller::class, 'ExportExcel']);
-                Route::get('/assignpolicy/view/{id}', [Policy_Assign_Controller::class, 'view']);
-                Route::get('/assignpolicy/edit/{id}', [Policy_Assign_Controller::class, 'edit']);
-                Route::post('/assignpolicy/update', [Policy_Assign_Controller::class, 'update']);
-                Route::get('dashboard', [Policy_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
-                Route::get('dashboard/PolicyDisplayCardDashboard', [Policy_Dashboard_Controller::class, 'PolicyDisplayCardDashboard']);
-                Route::get('dashboard/PolicyMonthBarchat', [Policy_Dashboard_Controller::class, 'PolicyMonthchart']);
-                Route::get('dashboard/AssignMonthCount', [Policy_Dashboard_Controller::class, 'AssignMonthCount']);
-                Route::get('dashboard/policypiechart', [Policy_Dashboard_Controller::class, 'PolicyStatus']);
-                Route::get('dashboard/assignpiechart', [Policy_Dashboard_Controller::class, 'AssignStatus']);
-            });
-            /**
-             * PTW
-             */
-            Route::group(['prefix' => 'ptw'], function () {
-
-                //Dashboard
-                Route::get('/dashboard', [Ptw_Dashboard::class, 'index'])->middleware('role:dashboard,view');
-                Route::get('dashboard/GeneralDisplayCardDashboard', [Ptw_Dashboard::class, 'GeneralDisplayCardDashboard']);
-                Route::get('dashboard/HotDisplayCardDashboard', [Ptw_Dashboard::class, 'HotDisplayCardDashboard']);
-                Route::get('dashboard/HeightDisplayCardDashboard', [Ptw_Dashboard::class, 'HeightDisplayCardDashboard']);
-                Route::get('dashboard/LiftingDisplayCardDashboard', [Ptw_Dashboard::class, 'LiftingDisplayCardDashboard']);
-                Route::get('dashboard/NightDisplayCardDashboard', [Ptw_Dashboard::class, 'NightDisplayCardDashboard']);
-                Route::get('dashboard/ExcavationDisplayCardDashboard', [Ptw_Dashboard::class, 'ExcavationDisplayCardDashboard']);
-                Route::get('dashboard/GeneralPermitMonth', [Ptw_Dashboard::class, 'GeneralPermitMonth']);
-                Route::get('dashboard/GeneralStatusCount', [Ptw_Dashboard::class, 'GeneralStatusCount']);
-                Route::get('dashboard/HotPermitMonth', [Ptw_Dashboard::class, 'HotPermitMonth']);
-                Route::get('dashboard/HotStatusCount', [Ptw_Dashboard::class, 'HotStatusCount']);
-                Route::get('dashboard/HeightPermitMonth', [Ptw_Dashboard::class, 'HeightPermitMonth']);
-                Route::get('dashboard/HeightStatusCount', [Ptw_Dashboard::class, 'HeightStatusCount']);
-                Route::get('dashboard/LiftingPermitMonth', [Ptw_Dashboard::class, 'LiftingPermitMonth']);
-                Route::get('dashboard/LiftingStatusCount', [Ptw_Dashboard::class, 'LiftingStatusCount']);
-                Route::get('dashboard/NightPermitMonth', [Ptw_Dashboard::class, 'NightPermitMonth']);
-                Route::get('dashboard/NightStatusCount', [Ptw_Dashboard::class, 'NightStatusCount']);
-                Route::get('dashboard/ExcavationPermitMonth', [Ptw_Dashboard::class, 'ExcavationPermitMonth']);
-                Route::get('dashboard/ExcavationStatusCount', [Ptw_Dashboard::class, 'ExcavationStatusCount']);
-
-
-                Route::get('/exc_category_list', [Ptw_Exc_Category::class, 'index']);
-                Route::post('/exc_category_list', [Ptw_Exc_Category::class, 'index']);
-                Route::post('/category_add/submit', [Ptw_Exc_Category::class, 'Store']);
-                Route::post('/category/check_unique', [Ptw_Exc_Category::class, 'checkUnique']);
-                Route::get('/category/edit/{id}', [Ptw_Exc_Category::class, 'edit']);
-                Route::post('/category/update', [Ptw_Exc_Category::class, 'update']);
-                Route::post('/category/delete', [Ptw_Exc_Category::class, 'Delete']);
-                Route::get('/category/export/pdf', [Ptw_Exc_Category::class, 'exportPdf']);
-                Route::get('/category/export/excel', [Ptw_Exc_Category::class, 'ExportExcel']);
-
-                //Check Points
-                Route::get('/exc_checkpoints_list', [Ptw_Check_Points::class, 'index']);
-                Route::post('/exc_checkpoints_list', [Ptw_Check_Points::class, 'index']);
-                Route::get('/check_point/add', [Ptw_Check_Points::class, 'add']);
-                Route::post('/check_point/add/submit', [Ptw_Check_Points::class, 'Store']);
-                Route::get('/check_point/edit/{id}', [Ptw_Check_Points::class, 'edit']);
-                Route::post('/check_point/edit/submit', [Ptw_Check_Points::class, 'Update']);
-                Route::post('/check_point/delete_one', [Ptw_Check_Points::class, 'Delete_check_point_data']);
-                Route::post('/check_point/delete', [Ptw_Check_Points::class, 'Delete']);
-                Route::get('/check_point/export/pdf', [Ptw_Check_Points::class, 'exportPdf']);
-                Route::get('/check_point/export/excel', [Ptw_Check_Points::class, 'ExportExcel']);
-                Route::post('/check_point/unique', [Ptw_Check_Points::class, 'uniqueCheckpoint']);
-
-                // GWP Master
-                Route::get('/gwt_list', [Ptw_Gtw::class, 'index']);
-                Route::post('/gwt_list', [Ptw_Gtw::class, 'index']);
-                Route::get('/gwt_add', [Ptw_Gtw::class, 'add']);
-                Route::post('/gwt_submit', [Ptw_Gtw::class, 'store']);
-                Route::get('export/gwt_excel', [Ptw_Gtw::class, 'ExportExcel']);
-                Route::get('export/gwt_pdf', [Ptw_Gtw::class, 'exportPdf']);
-                Route::get('/gwt_edit/{id}', [Ptw_Gtw::class, 'edit']);
-                Route::post('edit/gwt_submit', [Ptw_Gtw::class, 'update']);
-                Route::post('/gwt_delete',  [Ptw_Gtw::class, 'delete']);
-
-
-                // HWP Master
-                Route::get('/hwp_list', [Ptw_Hwp::class, 'index']);
-                Route::post('/hwp_list', [Ptw_Hwp::class, 'index']);
-                Route::get('/hwp_add', [Ptw_Hwp::class, 'add']);
-                Route::post('/hwp_submit', [Ptw_Hwp::class, 'store']);
-                Route::get('export/hwp_excel', [Ptw_Hwp::class, 'ExportExcel']);
-                Route::get('export/hwp_pdf', [Ptw_Hwp::class, 'exportPdf']);
-                Route::get('/hwp_edit/{id}', [Ptw_Hwp::class, 'edit']);
-                Route::post('edit/hwp_submit', [Ptw_Hwp::class, 'update']);
-                Route::post('/hwp_delete',  [Ptw_Hwp::class, 'delete']);
-
-
-                // HIWT Master
-                Route::get('/hiwt_list', [Ptw_Hiwt::class, 'index']);
-                Route::post('/hiwt_list', [Ptw_Hiwt::class, 'index']);
-                Route::get('/hiwt_add', [Ptw_Hiwt::class, 'add']);
-                Route::post('/hiwt_submit', [Ptw_Hiwt::class, 'store']);
-                Route::get('export/hiwt_excel', [Ptw_Hiwt::class, 'ExportExcel']);
-                Route::get('export/hiwt_pdf', [Ptw_Hiwt::class, 'exportPdf']);
-                Route::get('/hiwt_edit/{id}', [Ptw_Hiwt::class, 'edit']);
-                Route::post('edit/hiwt_submit', [Ptw_Hiwt::class, 'update']);
-                Route::post('/hiwt_delete',  [Ptw_Hiwt::class, 'delete']);
-
-                // LWT Master
-                Route::get('/lwt_list', [Ptw_Lwt::class, 'index']);
-                Route::post('/lwt_list', [Ptw_Lwt::class, 'index']);
-                Route::get('/lwt_add', [Ptw_Lwt::class, 'add']);
-                Route::post('/lwt_submit', [Ptw_Lwt::class, 'store']);
-                Route::get('export/lwt_excel', [Ptw_Lwt::class, 'ExportExcel']);
-                Route::get('export/lwt_pdf', [Ptw_Lwt::class, 'exportPdf']);
-                Route::get('/lwt_edit/{id}', [Ptw_Lwt::class, 'edit']);
-                Route::post('edit/lwt_submit', [Ptw_Lwt::class, 'update']);
-                Route::post('/lwt_delete',  [Ptw_Lwt::class, 'delete']);
-
-                // Hira Master
-                Route::get('/hira_list', [Ptw_Hira::class, 'index']);
-                Route::post('/hira_list', [Ptw_Hira::class, 'index']);
-                Route::get('/hira_add', [Ptw_Hira::class, 'add']);
-                Route::get('/hira_view/{id}', [Ptw_Hira::class, 'view']);
-
-                Route::post('/hira_submit', [Ptw_Hira::class, 'store']);
-                Route::get('export/hira_excel', [Ptw_Hira::class, 'ExportExcel']);
-                Route::get('export/hira_pdf', [Ptw_Hira::class, 'exportPdf']);
-                Route::get('/hira_edit/{id}', [Ptw_Hira::class, 'edit']);
-                Route::post('edit/hira_submit', [Ptw_Hira::class, 'update']);
-                Route::post('/hira_delete',  [Ptw_Hira::class, 'delete']);
-
-                Route::post('/hira/approve', [Ptw_Hira::class, 'saveFinalApproveDetails']);
-
-                //Generl Work Permit
-                Route::get('/general_work_permit_list', [Ptw_General::class, 'index']);
-                Route::post('/general_work_permit_list', [Ptw_General::class, 'index']);
-                Route::get('/general/add', [Ptw_General::class, 'Add_General']);
-                Route::post('/general/add/submit', [Ptw_General::class, 'Store']);
-                Route::get('/general/edit/{id}', [Ptw_General::class, 'Edit_General']);
-                Route::post('/general/evidence/delete_one', [Ptw_General::class, 'deleteEvidence']);
-                Route::post('/general/other/delete_one', [Ptw_General::class, 'deleteOtherImage']);
-                Route::post('/general/update', [Ptw_General::class, 'Update']);
-                Route::get('/general/view/{id}', [Ptw_General::class, 'View_General']);
-                Route::post('/general/permit_review_approval', [Ptw_General::class, 'permit_review_approval']);
-                Route::post('/general/permit_approver_approval', [Ptw_General::class, 'permit_approver_approval']);
-                Route::post('/general/permit_final_approval', [Ptw_General::class, 'permit_final_approval']);
-                Route::get('/general/pdf/{id}', [Ptw_General::class, 'Pdf']);
-                Route::get('/general/export/excel', [Ptw_General::class, 'ExportExcel']);
-                Route::get('/general/export/pdf', [Ptw_General::class, 'ExportPdf']);
-                Route::post('/general/general_delete/', [Ptw_General::class, 'general_delete']);
-
-                //Hot Work Permit
-                Route::get('/hot_work_permit_list', [Ptw_Hot_Permit::class, 'index']);
-                Route::post('/hot_work_permit_list', [Ptw_Hot_Permit::class, 'index']);
-                Route::get('/hot/add', [Ptw_Hot_Permit::class, 'Add_Hot']);
-                Route::post('/hot/add/submit', [Ptw_Hot_Permit::class, 'Store']);
-                Route::get('/hot/edit/{id}', [Ptw_Hot_Permit::class, 'Edit_Hot']);
-                Route::post('/hot/evidence/delete_one', [Ptw_Hot_Permit::class, 'deleteEvidence']);
-                Route::post('/hot/other/delete_one', [Ptw_Hot_Permit::class, 'deleteOtherImage']);
-                Route::post('/hot/update', [Ptw_Hot_Permit::class, 'Update']);
-                Route::get('/hot/view/{id}', [Ptw_Hot_Permit::class, 'View_Hot']);
-                Route::post('/hot/permit_review_approval', [Ptw_Hot_Permit::class, 'permit_review_approval']);
-                Route::post('/hot/permit_approver_approval', [Ptw_Hot_Permit::class, 'permit_approver_approval']);
-                Route::post('/hot/permit_final_approval', [Ptw_Hot_Permit::class, 'permit_final_approval']);
-                Route::get('/hot/pdf/{id}', [Ptw_Hot_Permit::class, 'Pdf']);
-                Route::get('/hot/export/excel', [Ptw_Hot_Permit::class, 'ExportExcel']);
-                Route::get('/hot/export/pdf', [Ptw_Hot_Permit::class, 'ExportPdf']);
-                Route::post('/hot/hot_delete/', [Ptw_Hot_Permit::class, 'hot_delete']);
-
-                //Height Work Permit
-                Route::get('/height_work_permit_list', [Ptw_Height_Permit::class, 'index']);
-                Route::post('/height_work_permit_list', [Ptw_Height_Permit::class, 'index']);
-                Route::get('/height/add', [Ptw_Height_Permit::class, 'Add_Height']);
-                Route::post('/height/add/submit', [Ptw_Height_Permit::class, 'Store']);
-                Route::get('/height/edit/{id}', [Ptw_Height_Permit::class, 'Edit_Height']);
-                Route::post('/height/evidence/delete_one', [Ptw_Height_Permit::class, 'deleteEvidence']);
-                Route::post('/height/other/delete_one', [Ptw_Height_Permit::class, 'deleteOtherImage']);
-                Route::post('/height/update', [Ptw_Height_Permit::class, 'Update']);
-                Route::get('/height/view/{id}', [Ptw_Height_Permit::class, 'View_Height']);
-                Route::post('/height/permit_review_approval', [Ptw_Height_Permit::class, 'permit_review_approval']);
-                Route::post('/height/permit_approver_approval', [Ptw_Height_Permit::class, 'permit_approver_approval']);
-                Route::post('/height/permit_final_approval', [Ptw_Height_Permit::class, 'permit_final_approval']);
-                Route::get('/height/pdf/{id}', [Ptw_Height_Permit::class, 'Pdf']);
-                Route::get('/height/export/excel', [Ptw_Height_Permit::class, 'ExportExcel']);
-                Route::get('/height/export/pdf', [Ptw_Height_Permit::class, 'ExportPdf']);
-                Route::post('/height/height_delete/', [Ptw_Height_Permit::class, 'height_delete']);
-
-                //Lifting Work Permit
-                Route::get('/lifting_work_permit_list', [Ptw_Lifting_Permit::class, 'index']);
-                Route::post('/lifting_work_permit_list', [Ptw_Lifting_Permit::class, 'index']);
-                Route::get('/lifting/add', [Ptw_Lifting_Permit::class, 'Add_Lifting']);
-                Route::post('/lifting/add/submit', [Ptw_Lifting_Permit::class, 'Store']);
-                Route::get('/lifting/edit/{id}', [Ptw_Lifting_Permit::class, 'Edit_Lifting']);
-                Route::post('/lifting/evidence/delete_one', [Ptw_Lifting_Permit::class, 'deleteEvidence']);
-                Route::post('/lifting/other/delete_one', [Ptw_Lifting_Permit::class, 'deleteOtherImage']);
-                Route::post('/lifting/update', [Ptw_Lifting_Permit::class, 'Update']);
-                Route::get('/lifting/view/{id}', [Ptw_Lifting_Permit::class, 'View_Lifting']);
-                Route::post('/lifting/permit_review_approval', [Ptw_Lifting_Permit::class, 'permit_review_approval']);
-                Route::post('/lifting/permit_approver_approval', [Ptw_Lifting_Permit::class, 'permit_approver_approval']);
-                Route::post('/lifting/permit_final_approval', [Ptw_Lifting_Permit::class, 'permit_final_approval']);
-                Route::get('/lifting/pdf/{id}', [Ptw_Lifting_Permit::class, 'Pdf']);
-                Route::get('/lifting/export/excel', [Ptw_Lifting_Permit::class, 'ExportExcel']);
-                Route::get('/lifting/export/pdf', [Ptw_Lifting_Permit::class, 'ExportPdf']);
-                Route::post('/lifting/lifting_delete/', [Ptw_Lifting_Permit::class, 'lifting_delete']);
-
-                //Excavation Work Permit
-                Route::get('/excavation_work_permit_list', [Ptw_Excavation_Permit::class, 'index']);
-                Route::post('/excavation_work_permit_list', [Ptw_Excavation_Permit::class, 'index']);
-                Route::get('/excavation/add', [Ptw_Excavation_Permit::class, 'Add_Excavation']);
-                Route::post('/excavation/add/submit', [Ptw_Excavation_Permit::class, 'Store']);
-                Route::get('/excavation/edit/{id}', [Ptw_Excavation_Permit::class, 'Edit_Excavation']);
-                Route::post('/excavation/work/delete_one', [Ptw_Excavation_Permit::class, 'deleteWork']);
-                Route::post('/excavation/other/delete_one', [Ptw_Excavation_Permit::class, 'deleteOtherImage']);
-                Route::post('/excavation/update', [Ptw_Excavation_Permit::class, 'Update']);
-                Route::get('/excavation/view/{id}', [Ptw_Excavation_Permit::class, 'View_Excavation']);
-                Route::post('/excavation/permit_review_approval', [Ptw_Excavation_Permit::class, 'permit_review_approval']);
-                Route::post('/excavation/permit_approver_approval', [Ptw_Excavation_Permit::class, 'permit_approver_approval']);
-                Route::post('/excavation/permit_final_approval', [Ptw_Excavation_Permit::class, 'permit_final_approval']);
-                Route::get('/excavation/pdf/{id}', [Ptw_Excavation_Permit::class, 'Pdf']);
-                Route::get('/excavation/export/excel', [Ptw_Excavation_Permit::class, 'ExportExcel']);
-                Route::get('/excavation/export/pdf', [Ptw_Excavation_Permit::class, 'ExportPdf']);
-                Route::post('/excavation/excavation_delete/', [Ptw_Excavation_Permit::class, 'excavation_delete']);
-                //Night Work Permit
-                Route::get('/night_work_permit_list', [Ptw_Night_Permit::class, 'index']);
-                Route::post('/night_work_permit_list', [Ptw_Night_Permit::class, 'index']);
-                Route::get('/night/add', [Ptw_Night_Permit::class, 'Add_night']);
-                Route::post('/night/add/submit', [Ptw_Night_Permit::class, 'Store']);
-                Route::get('/night/edit/{id}', [Ptw_Night_Permit::class, 'Edit_Night']);
-                Route::post('/night/evidence/delete_one', [Ptw_Night_Permit::class, 'deleteEvidence']);
-                Route::post('/night/other/delete_one', [Ptw_Night_Permit::class, 'deleteOtherImage']);
-                Route::post('/night/update', [Ptw_Night_Permit::class, 'Update']);
-                Route::get('/night/view/{id}', [Ptw_Night_Permit::class, 'View_Night']);
-                Route::post('/night/permit_review_approval', [Ptw_Night_Permit::class, 'permit_review_approval']);
-                Route::post('/night/permit_approver_approval', [Ptw_Night_Permit::class, 'permit_approver_approval']);
-                Route::post('/night/permit_final_approval', [Ptw_Night_Permit::class, 'permit_final_approval']);
-                Route::get('/night/pdf/{id}', [Ptw_Night_Permit::class, 'Pdf']);
-                Route::get('/night/export/excel', [Ptw_Night_Permit::class, 'ExportExcel']);
-                Route::get('/night/export/pdf', [Ptw_Night_Permit::class, 'ExportPdf']);
-                Route::post('/night/night_delete/', [Ptw_Night_Permit::class, 'night_delete']);
             });
 
             /**
@@ -2010,12 +1582,12 @@ Route::middleware(['securityheader'])->group(function () {
 
                 Route::get('/lca/product/list', [ProductController::class, 'index']);
                 Route::post('/lca/product/list', [ProductController::class, 'index']);
-                Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:location,add');
+                Route::get('/lca/product/add', [ProductController::class, 'add'])->middleware('role:carbon_lca_product,add');
                 Route::post('/lca/product/add/submit',  [ProductController::class, 'store']);
-                Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:location,edit');
+                Route::get('/lca/product/edit/{id}',  [ProductController::class, 'edit'])->middleware('role:carbon_lca_product,edit');
                 Route::post('/lca/product/edit/submit', [ProductController::class, 'update']);
                 Route::post('/lca/product/unique', [ProductController::class, 'uniqueCheck']);
-                Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:location,delete');
+                Route::post('/lca/product/delete',  [ProductController::class, 'delete'])->middleware('role:carbon_lca_product,delete');
                 Route::get('/lca/product/export/excel', [ProductController::class, 'exportExcel']);
                 Route::get('/lca/product/export/pdf', [ProductController::class, 'exportPdf']);
                 Route::get('/lca/product/ajax-list/{uomId}/{id}', [ProductController::class, 'list']);
@@ -2143,99 +1715,6 @@ Route::middleware(['securityheader'])->group(function () {
                 Route::post('emission/getScope1and2and3EmissionIntensityPDF', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityPDF']);
                 Route::post('emission/getScope1and2and3EmissionIntensityExcel', [EmissionScope1and2and3::class, 'getScope1and2and3EmissionIntensityExcel']);
             });
-
-            //Emergency
-            Route::group(['prefix' => 'emergency'], function () {
-                Route::get('/typeof_disasters', [Emgcy_Disaster_Controller::class, 'index']);
-                Route::post('/typeof_disasters', [Emgcy_Disaster_Controller::class, 'index']);
-                Route::post('/typeof_disasters/add/submit', [Emgcy_Disaster_Controller::class, 'Store']);
-                Route::get('/typeof_disasters/edit/{id}', [Emgcy_Disaster_Controller::class, 'edit']);
-                Route::post('/typeof_disasters/update', [Emgcy_Disaster_Controller::class, 'update']);
-                Route::post('/typeof_disasters/delete',  [Emgcy_Disaster_Controller::class, 'delete']);
-                Route::get('/typeof_disasters/export/pdf', [Emgcy_Disaster_Controller::class, 'exportPdf']);
-                Route::get('/typeof_disasters/export/excel', [Emgcy_Disaster_Controller::class, 'ExportExcel']);
-                Route::post('/typeof_disasters/unique', [Emgcy_Disaster_Controller::class, 'Uniquecheck']);
-
-                //Equipment Type
-                Route::get('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
-                Route::post('/equipmenttype', [Emgcy_Equipment_Controller::class, 'index']);
-                Route::post('/equipmenttype/add/submit', [Emgcy_Equipment_Controller::class, 'Store']);
-                Route::post('/equipmenttype/unique', [Emgcy_Equipment_Controller::class, 'Uniquecheck']);
-                Route::get('/equipmenttype/edit/{id}', [Emgcy_Equipment_Controller::class, 'edit']);
-                Route::post('/equipmenttype/update', [Emgcy_Equipment_Controller::class, 'update']);
-                Route::post('/equipmenttype/delete',  [Emgcy_Equipment_Controller::class, 'delete']);
-                Route::get('/equipmenttype/export/pdf', [Emgcy_Equipment_Controller::class, 'exportPdf']);
-                Route::get('/equipmenttype/export/excel', [Emgcy_Equipment_Controller::class, 'ExportExcel']);
-
-                //Protective Equipment
-                Route::get('/protective_equipment', [Emgcy_Protective_Controller::class, 'index']);
-                Route::post('/protective_equipment', [Emgcy_Protective_Controller::class, 'index']);
-                Route::post('/protective_equipment/add/submit', [Emgcy_Protective_Controller::class, 'Store']);
-                Route::post('/protective_equipment/unique', [Emgcy_Protective_Controller::class, 'Uniquecheck']);
-                Route::get('/protective_equipment/edit/{id}', [Emgcy_Protective_Controller::class, 'edit']);
-                Route::post('/protective_equipment/update', [Emgcy_Protective_Controller::class, 'update']);
-                Route::post('/protective_equipment/delete',  [Emgcy_Protective_Controller::class, 'delete']);
-                Route::get('/protective_equipment/export/pdf', [Emgcy_Protective_Controller::class, 'exportPdf']);
-                Route::get('/protective_equipment/export/excel', [Emgcy_Protective_Controller::class, 'ExportExcel']);
-
-                //Equipment Using Steps
-                Route::get('/steps_equipment', [Emer_Steps_Using_Equ_Controller::class, 'index']);
-                Route::post('/steps_equipment', [Emer_Steps_Using_Equ_Controller::class, 'index']);
-                Route::get('/steps_equipment/add', [Emer_Steps_Using_Equ_Controller::class, 'Add']);
-                Route::post('/steps_equipment/add/submit', [Emer_Steps_Using_Equ_Controller::class, 'Store']);
-                Route::post('/steps_equipment/unique', [Emer_Steps_Using_Equ_Controller::class, 'UniqueCheck']);
-                Route::get('/steps_equipment/edit/{id}', [Emer_Steps_Using_Equ_Controller::class, 'edit']);
-                Route::post('/steps_equipment/update', [Emer_Steps_Using_Equ_Controller::class, 'update']);
-                Route::post('/steps_equipment/delete',  [Emer_Steps_Using_Equ_Controller::class, 'delete']);
-                Route::get('/steps_equipment/export/pdf', [Emer_Steps_Using_Equ_Controller::class, 'exportPdf']);
-                Route::get('/steps_equipment/export/excel', [Emer_Steps_Using_Equ_Controller::class, 'ExportExcel']);
-
-                //Disaster Procedures
-                Route::get('/proceduretofollow', [Emer_Procedure_Follow_Controller::class, 'index']);
-                Route::post('/proceduretofollow', [Emer_Procedure_Follow_Controller::class, 'index']);
-                Route::get('/proceduretofollow/add', [Emer_Procedure_Follow_Controller::class, 'Add']);
-                Route::post('/proceduretofollow/add/submit', [Emer_Procedure_Follow_Controller::class, 'Store']);
-                Route::post('/proceduretofollow/unique', [Emer_Procedure_Follow_Controller::class, 'UniqueCheck']);
-                Route::get('/proceduretofollow/edit/{id}', [Emer_Procedure_Follow_Controller::class, 'edit']);
-                Route::post('/proceduretofollow/update', [Emer_Procedure_Follow_Controller::class, 'update']);
-                Route::post('/proceduretofollow/delete',  [Emer_Procedure_Follow_Controller::class, 'delete']);
-                Route::get('/proceduretofollow/export/pdf', [Emer_Procedure_Follow_Controller::class, 'exportPdf']);
-                Route::get('/proceduretofollow/export/excel', [Emer_Procedure_Follow_Controller::class, 'ExportExcel']);
-
-                //Emergency Contact
-                Route::get('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
-                Route::post('/emergency_contact', [Emgcy_Contact_Controller::class, 'index']);
-                Route::post('/emergency_contact/add/submit', [Emgcy_Contact_Controller::class, 'Store']);
-                Route::post('/emergency_contact/uniquecheck', [Emgcy_Contact_Controller::class, 'Uniquecheck']);
-                Route::get('/emergency_contact/edit/{id}', [Emgcy_Contact_Controller::class, 'edit']);
-                Route::post('/emergency_contact/update', [Emgcy_Contact_Controller::class, 'update']);
-                Route::post('/emergency_contact/delete',  [Emgcy_Contact_Controller::class, 'delete']);
-                Route::get('/emergency_contact/export/pdf', [Emgcy_Contact_Controller::class, 'exportPdf']);
-                Route::get('/emergency_contact/export/excel', [Emgcy_Contact_Controller::class, 'ExportExcel']);
-
-                //Emergency Aler
-                Route::get('/alert', [Emergency_Alert_Controller::class, 'index']);
-                Route::post('/alert', [Emergency_Alert_Controller::class, 'index']);
-                Route::get('/alert/add', [Emergency_Alert_Controller::class, 'Add']);
-                Route::post('/alert/store', [Emergency_Alert_Controller::class, 'Store']);
-                Route::get('/alert/getmultemp', [Emergency_Alert_Controller::class, 'getMultEmp'])->name('emergency.alert.getmultemp');
-                Route::get('/alert/edit/{id}', [Emergency_Alert_Controller::class, 'edit']);
-                Route::post('/alert/update', [Emergency_Alert_Controller::class, 'update']);
-                Route::get('/alert/view/{id}', [Emergency_Alert_Controller::class, 'view']);
-                Route::get('/alert/pdf/{id}', [Emergency_Alert_Controller::class, 'pdf']);
-                Route::post('alert/delete',  [Emergency_Alert_Controller::class, 'emergency_delete']);
-                Route::get('alert/disaster-details',[Emergency_Alert_Controller::class, 'getDisasterDetails'])->name('emergency.alert.disaster.details');
-                Route::get('/alert/export/pdf', [Emergency_Alert_Controller::class, 'emergency_exportPdf']);
-                Route::get('/alert/export/excel', [Emergency_Alert_Controller::class, 'emergency_ExportExcel']);
-
-                //Emergency Dashboard
-                Route::get('/dashboard', [Emergency_Dashboard_Controller::class, 'index'])->middleware('role:dashboard,view');
-                Route::get('dashboard/EmergencyDisplayCardDashboard', [Emergency_Dashboard_Controller::class, 'EmergencyDisplayCardDashboard']);
-                Route::get('dashboard/EmergencyMonthCount', [Emergency_Dashboard_Controller::class, 'EmergencyMonthCount']);
-                Route::get('dashboard/EmergencyStatusCount', [Emergency_Dashboard_Controller::class, 'EmergencyStatusCount']);
-                Route::get('dashboard/EmergencyTypeMonthReport', [Emergency_Dashboard_Controller::class, 'EmergencyTypeMonthReport']);
-            });
-
-        });
+});
     });
 });

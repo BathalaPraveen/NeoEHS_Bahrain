@@ -97,7 +97,7 @@
                                         @if (CheckUserPermission('add'))
                                             <x-button-add dataId="" class="add btn btn-primary"
                                                 href="{{ admin_url('chemical/issue/add') }}"
-                                                style="margin-left: 2px;">{{ __('chemical.issue_chemical') }}
+                                                style="margin-left: 2px;">{{ __('chemical.chem_issue') }}
                                             </x-button-add>
                                         @endif
                                     </div>
@@ -395,7 +395,7 @@
                 success: function(response) {
                     var $employeeSelect = $('#employee');
                     $employeeSelect.empty().append(
-                        '<option value="">{{ __('common.select_employee') }}</option>');
+                        '<option value="">{{ __('common.select_emp') }}</option>');
                     $.each(response, function(index, employee) {
                         $employeeSelect.append(
                             $('<option>', {

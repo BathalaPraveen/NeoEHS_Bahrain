@@ -583,18 +583,109 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                            @if (
-                                                $NotificationDetails->ins_app_status == '1' &&
-                                                (
-                                                    in_array((int) $user->id, $DeptHeadIds) ||
-                                                    in_array((int) $user_type, $IncidentPermission['view_supadmin'])
-                                                )
-                                            )
+                                            @if (!empty($NotificationDetails->incident_type))
+                                                <div class="card p-3">
+                                                    <div class="container-bg p-9">
+                                                        <h5>{{ __('incident.identify_incident_type') }}</h5>
+                                                    </div>
+                                                    <div class="card-body p-0">
+                                                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0;">
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('incident.identify_incident_type') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 25%; text-align: left;">
+                                                                        @if ($NotificationDetails->incident_type === 'critical')
+                                                                            <span class="badge bg-danger">{{ __('incident.critical') }}</span>
+                                                                        @else
+                                                                            <span class="badge bg-info">{{ __('incident.non_critical') }}</span>
+                                                                        @endif
+                                                                    </td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 25%; text-align: left;">
+                                                                        {!! getIncRepStatus($NotificationDetails->ins_app_status) !!}
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            @endif
+
+                                            @if (isset($ReviewerLogs) && $ReviewerLogs->count() > 0)
+                                                <div class="card p-3">
+                                                    <div class="container-bg p-9">
+                                                        <h5>{{ __('incident.reviewer_action_log') }}</h5>
+                                                    </div>
+                                                    <div class="card-body p-0">
+                                                        <table class="table table-bordered" style="width: 100%; margin-bottom: 0;">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>{{ __('common.sno') }}</th>
+                                                                    <th>{{ __('incident.reviewed_by_reviewer') }}</th>
+                                                                    <th>{{ __('incident.review_status') }}</th>
+                                                                    <th>{{ __('incident.reviewer_remarks') }}</th>
+                                                                    <th>{{ __('incident.date_and_time') }}</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @foreach ($ReviewerLogs as $logIndex => $log)
+                                                                    <tr>
+                                                                        <td>{{ $logIndex + 1 }}</td>
+                                                                        <td>{{ getUsername($log->reviewer_id) ?: '-' }}</td>
+                                                                        <td>
+                                                                            @if ((int) $log->reviewer_status === 1)
+                                                                                <span class="badge bg-success">{{ __('incident.approve') }}</span>
+                                                                            @else
+                                                                                <span class="badge bg-danger">{{ __('incident.reject') }}</span>
+                                                                            @endif
+                                                                        </td>
+                                                                        <td style="text-align: left;">{{ $log->reviewer_remarks }}</td>
+                                                                        <td>{{ $log->reviewed_at ? Displaydatetimeformat($log->reviewed_at) : '-' }}</td>
+                                                                    </tr>
+                                                                @endforeach
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            @endif
+
+                                            @php
+                                                $isDeptHeadOrSuperAdmin = in_array((int) $user->id, $DeptHeadIds) || !empty(array_intersect($userRoles ?? getUserRoleId($user->id), $IncidentPermission['view_supadmin'] ?? []));
+                                                $canSelectIncidentType = ((int) $NotificationDetails->ins_app_status === 1) && $isDeptHeadOrSuperAdmin;
+                                                $canSelectInvestigation = in_array((int) $NotificationDetails->ins_app_status, [16, 17]) && $isDeptHeadOrSuperAdmin;
+                                            @endphp
+
+                                            @if ($canSelectIncidentType || $canSelectInvestigation)
+                                                <input type="hidden" name="incident_id" value="{{ encryptId($NotificationDetails->incident_id) }}">
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>{{ __('common.action') }}</h5>
                                                     </div>
-                                                    <div class="mb-3 mt-2">
+                                                    @if ($canSelectIncidentType)
+                                                        <div class="mb-3 mt-2" id="identifyIncidentTypeGroup">
+                                                            <label class="fw-bold d-block mb-2 require">{{ __('incident.identify_incident_type') }}</label>
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input identify-incident-radio"
+                                                                    type="radio" name="identify_incident_type"
+                                                                    id="incidentTypeCritical" value="critical">
+                                                                <label class="form-check-label" for="incidentTypeCritical">
+                                                                    {{ __('incident.critical') }}
+                                                                </label>
+                                                            </div>
+                                                            <div class="form-check form-check-inline">
+                                                                <input class="form-check-input identify-incident-radio"
+                                                                    type="radio" name="identify_incident_type"
+                                                                    id="incidentTypeNonCritical" value="non_critical">
+                                                                <label class="form-check-label" for="incidentTypeNonCritical">
+                                                                    {{ __('incident.non_critical') }}
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    @endif
+                                                    <div id="investigationChoiceWrapper" style="display: {{ $canSelectInvestigation ? 'block' : 'none' }};">
+                                                    <div class="mb-3 mt-2" id="detailInvestigationGroup">
                                                         <div class="form-check">
                                                             <input class="form-check-input investigation-radio"
                                                                 type="radio" name="detail_investigation"
@@ -917,6 +1008,7 @@
 
 
                                                     </div>
+                                                    </div>
                                                     <div class="submit-button text-center">
                                                         <input type="hidden" name="action_type" id="action_type"
                                                             value="1">
@@ -927,6 +1019,50 @@
                                 </div>
                             </div>
                         </div>
+                        @else
+                            </form>
+                        @endif
+                        @php
+                            $isReviewerUser = !empty(array_intersect($userRoles ?? getUserRoleId($user->id), array_merge($IncidentPermission['reviewer'] ?? [], $IncidentPermission['view_supadmin'] ?? [])));
+                        @endphp
+                        @if ((int) $NotificationDetails->ins_app_status === 14 && $NotificationDetails->incident_type === 'critical' && $isReviewerUser)
+                            <div class="col-12 mt-3">
+                                <div class="card p-3">
+                                    <div class="container-bg p-9">
+                                        <h5>{{ __('incident.reviewer_action') }}</h5>
+                                    </div>
+                                    <form method="POST" id="reviewer_action_form"
+                                        action="{{ admin_url('incident/reporting/reviewer_action/submit') }}">
+                                        @csrf
+                                        <input type="hidden" name="incident_id"
+                                            value="{{ encryptId($NotificationDetails->incident_id) }}">
+                                        <div class="mb-3 mt-2" id="reviewerActionGroup">
+                                            <label class="fw-bold d-block mb-2 require">{{ __('incident.reviewer_action') }}</label>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input reviewer-action-radio" type="radio"
+                                                    name="reviewer_action" id="reviewerApprove" value="approve">
+                                                <label class="form-check-label text-success fw-bold" for="reviewerApprove">
+                                                    {{ __('incident.approve') }}
+                                                </label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input reviewer-action-radio" type="radio"
+                                                    name="reviewer_action" id="reviewerReject" value="reject">
+                                                <label class="form-check-label text-danger fw-bold" for="reviewerReject">
+                                                    {{ __('incident.reject') }}
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="reviewer_remarks" class="fw-bold mb-1 require" id="reviewerRemarksLabel">{{ __('incident.reviewer_remarks') }}</label>
+                                            <textarea class="form-control" name="reviewer_remarks" id="reviewer_remarks" rows="3"></textarea>
+                                        </div>
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-primary">{{ __('common.submit') }}</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -1704,9 +1840,23 @@ $(document).on("click", ".submit-buttons", function(e) {
 
     $('.error-msg').remove();
 
+    // Identify Incident Type validation (if visible)
+    if ($('input[name="identify_incident_type"]').length) {
+        if (!$('input[name="identify_incident_type"]:checked').length) {
+            $('#identifyIncidentTypeGroup').append(
+                '<div class="error-msg text-danger">{{ __("incident.pls_select_identify_incident_type") }}</div>'
+            );
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        }
+        form.attr('action', "{{ admin_url('incident/reporting/identify_type/submit') }}");
+        return true;
+    }
+
     // Investigation type validation
     if (!$('input[name="detail_investigation"]:checked').length) {
-        $('.mb-3.mt-2').append(
+        $('#detailInvestigationGroup').append(
             '<div class="error-msg text-danger">{{ __("incident.pls_select_inv_type") }}</div>'
         );
         isValid = false;
@@ -1872,6 +2022,37 @@ $(document).on("click", ".submit-buttons", function(e) {
                 CKEDITOR.replace('noninvestigation_des');
             }
 
+            // Identify Incident Type radio handler
+            $('.identify-incident-radio').change(function() {
+                $('.error-msg').remove();
+                $('#incident_report_add').attr('action', "{{ admin_url('incident/reporting/identify_type/submit') }}");
+            });
+
+            // Reviewer Action radio & form validation
+            $('.reviewer-action-radio').change(function() {
+                $('.reviewer-error-msg').remove();
+            });
+
+            $('#reviewer_action_form').submit(function(e) {
+                $('.reviewer-error-msg').remove();
+                let valid = true;
+                if (!$('input[name="reviewer_action"]:checked').length) {
+                    $('#reviewerActionGroup').append(
+                        '<div class="reviewer-error-msg text-danger mt-1">{{ __("incident.pls_select_reviewer_action") }}</div>'
+                    );
+                    valid = false;
+                }
+                if ($('#reviewer_remarks').val().trim() === '') {
+                    $('#reviewer_remarks').after(
+                        '<div class="reviewer-error-msg text-danger mt-1">{{ __("incident.reviewer_remarks_required") }}</div>'
+                    );
+                    valid = false;
+                }
+                if (!valid) {
+                    e.preventDefault();
+                }
+            });
+
             // Radio button change handler
             $('.investigation-radio').change(function() {
                 $('.error-msg').remove();
@@ -1890,9 +2071,20 @@ $(document).on("click", ".submit-buttons", function(e) {
                 $('.error-msg').remove();
                 let isValid = true;
 
+                if ($('input[name="identify_incident_type"]').length) {
+                    if (!$('input[name="identify_incident_type"]:checked').length) {
+                        $('#identifyIncidentTypeGroup').append(
+                            '<div class="error-msg text-danger">{{ __("incident.pls_select_identify_incident_type") }}</div>');
+                        e.preventDefault();
+                        return false;
+                    }
+                    $('#incident_report_add').attr('action', "{{ admin_url('incident/reporting/identify_type/submit') }}");
+                    return true;
+                }
+
                 // Radio button validation
                 if (!$('input[name="detail_investigation"]:checked').length) {
-                    $('.mb-3.mt-2').append(
+                    $('#detailInvestigationGroup').append(
                         '<div class="error-msg text-danger">{{ __("incident.pls_select_inv_type") }}</div>');
                     isValid = false;
                 }

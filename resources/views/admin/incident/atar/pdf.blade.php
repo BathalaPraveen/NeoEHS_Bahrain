@@ -49,6 +49,24 @@
                             {{ Displaydatetimeformat($value->atar_report_datetime) }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
+                            {{ !empty($value->reviewed_by) ? $value->reviewed_by : '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ !empty($value->review_datetime) ? Displaydatetimeformat($value->review_datetime) : '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ !empty($value->verified_by) ? $value->verified_by : '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ !empty($value->verifier_datetime) ? Displaydatetimeformat($value->verifier_datetime) : '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ !empty($value->approved_by) ? $value->approved_by : '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ !empty($value->approve_datetime) ? Displaydatetimeformat($value->approve_datetime) : '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
                             {{ strip_tags(getAtarIncStatus($value->atar_app_status)) }}
                         </td>
                     </tr>

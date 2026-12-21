@@ -305,7 +305,7 @@
             "", end_date =
             "") {
             var url = "{{ admin_url('machinary/dashboard/MachineMonthBarchat') }}";
-            $('#auditplanmonth').html('');
+            $('#machinebarchat').html('');
             if (MachineMonthchart) {
                 MachineMonthchart.destroy();
                 MachineMonthchart = null;
@@ -373,7 +373,7 @@
                                             company: company_id,
                                             location: location_id,
                                             unit: unit_id,
-                                            department_id: department_id,
+                                            department: department_id,
                                             start_date: start_date,
                                             end_date: end_date
                                         });
@@ -410,7 +410,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "{{ __('machinery.machine') }}"
+                                    formatter: val => val + " {{ __('machinery.machine') }}"
                                 }
                             }
                         }
@@ -539,7 +539,7 @@
                             },
                             tooltip: {
                                 y: {
-                                    formatter: val => val + "{{ __('machinery.schedule') }}"
+                                    formatter: val => val + " {{ __('machinery.schedule') }}"
                                 }
                             }
                         }
@@ -588,17 +588,21 @@
                         return;
                     }
 
-                                            // Map English status to translated status for display
+                        // Map canonical English status to translated status for display
                         let statusTranslationMap = {
                             'Scheduled': '{{ __('machinery.status_scheduled') }}',
                             'In Progress': '{{ __('machinery.status_in_progress') }}',
-                            'Waiting For Approval': '{{ __('machinery.status_waiting_for_approval') }}',
+                            'Waiting For Reviewer Approval': '{{ __('machinery.waiting_for_reviewer_approval') }}',
+                            'Waiting For Verifier Approval': '{{ __('machinery.waiting_for_verifier_approval') }}',
+                            'Waiting For Approver Approval': '{{ __('machinery.waiting_for_approver_approval') }}',
                             'Completed': '{{ __('machinery.status_completed') }}',
                             'Over Due': '{{ __('machinery.status_over_due') }}',
-                            'Rejected': '{{ __('machinery.status_rejected') }}'
+                            'Reviewer Rejected': '{{ __('machinery.reviewer_rejected') }}',
+                            'Verifier Rejected': '{{ __('machinery.verifier_rejected') }}',
+                            'Approver Rejected': '{{ __('machinery.approver_rejected') }}'
                         };
                         let labels = data.map(v => statusTranslationMap[v.status] || v.status);
-                                            let values = data.map(v => Number(v.count));
+                        let values = data.map(v => Number(v.count));
 
                     // ✅ IMPORTANT: Check total count
                     let total = values.reduce((a, b) => a + b, 0);
@@ -609,15 +613,6 @@
                         );
                         return;
                     }
-
-                    let statusMap = {
-                    '{{ __('machinery.status_scheduled') }}': 1,
-                    '{{ __('machinery.status_in_progress') }}': 2,
-                    '{{ __('machinery.status_waiting_for_approval') }}': 3,
-                    '{{ __('machinery.status_completed') }}': 4,
-                    '{{ __('machinery.status_over_due') }}': 5,
-                    '{{ __('machinery.status_rejected') }}': 6
-                };
 
                     schepiechart = new ApexCharts(
                         document.querySelector("#schepiechart"), {
@@ -646,19 +641,16 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-
-                                        let selectedStatus =
-                                            chartContext.w.globals.labels[config.dataPointIndex];
-
-                                        let opertional_status = statusMap[selectedStatus] ?? '';
+                                        let row = data[config.dataPointIndex];
+                                        let opertional_status = row ? row.status_id : '';
                                         if (!opertional_status) return;
 
                                         let params = new URLSearchParams({
                                             opertional_status: opertional_status,
-                                            company_id: company_id,
-                                            location_id: location_id,
-                                            unit_id: unit_id,
-                                            department_id: department_id,
+                                            company: company_id,
+                                            location: location_id,
+                                            unit: unit_id,
+                                            department: department_id,
                                             start_date: start_date,
                                             end_date: end_date
                                         });
@@ -679,9 +671,13 @@
                                 '#f39c12',
                                 '#3498db',
                                 '#f1c40f',
+                                '#17a2b8',
+                                '#536bf5',
                                 '#2ecc71',
                                 '#e74c3c',
-                                '#8e44ad'
+                                '#c0392b',
+                                '#8e44ad',
+                                '#d35400'
                             ],
                             tooltip: {
                                 y: {
@@ -790,7 +786,7 @@
             MachScheDisplayDashboardCards(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayScheMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
             DisplayScheStatusCount(company_id, location_id, unit_id, department_id, start_date, end_date);
-            DisplayMachineMonthCount(company_id, location_id, unit_id, start_date, end_date);
+            DisplayMachineMonthCount(company_id, location_id, unit_id, department_id, start_date, end_date);
         }
         $('#formsearch').submit(function(e) {
             e.preventDefault();

@@ -87,14 +87,14 @@
                             <b>{{ __('hira.label_target_date_complete_ca') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ Displaydateformat($details['atar_final_tar_date_time']) }}</td>
+                            valign="top"> {{ Displaydateformat($details['atar_final_tar_date_time'] ?? ($details['atar_assign_target_date'] ?? '')) }}</td>
                     </tr>
                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('hira.label_description_assigner') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{($details['atar_assign_hod_desc']) }}</td>
+                            valign="top"> {{ $details['atar_assign_hod_desc'] ?? '' }}</td>
                     </tr>
                 </tbody>
             </table>

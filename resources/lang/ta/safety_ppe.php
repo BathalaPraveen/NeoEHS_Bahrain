@@ -3,10 +3,10 @@
 return [
 
     // Dashboard master links
-    'safety_equipment_stock' => 'பாதுகாப்பு உபகரண கையிருப்பு',
-    'safety_equipment_issue' => 'பாதுகாப்பு உபகரண வழங்கல்',
-    'safety_equipment_return' => 'பாதுகாப்பு உபகரண திரும்பப்பெறுதல்',
-    'safety_equipment_unusable' => 'பாதுகாப்பு உபகரணம் பயன்படுத்த முடியாதவை',
+    'safety_equipment_stock' => 'உபகரண கையிருப்பு',
+    'safety_equipment_issue' => 'உபகரண வழங்கல்',
+    'safety_equipment_return' => 'உபகரண திரும்பப்பெறுதல்',
+    'safety_equipment_unusable' => 'பயன்படுத்த முடியாத உபகரணங்கள்',
     'equipment_stock_chart_series' => 'உபகரண கையிருப்பு',
 
     // Category
@@ -64,10 +64,10 @@ return [
     'expiry_date' => 'காலாவதி தேதி',
     'expiry_date_required' => 'காலாவதி தேதி தேவை.',
     'total_quantity' => 'மொத்த அளவு',
-    'safety_equipment_deleted_success' => 'பாதுகாப்பு உபகரணம் வெற்றிகரமாக நீக்கப்பட்டது',
-    'stock_excel_filename' => 'Safety Equipment.xlsx',
-    'equipment_report_pdf_title' => 'பாதுகாப்பு/PPE உபகரண அறிக்கை',
-    'equipment_report_pdf_filename' => 'Safety-PPE Equipment.pdf',
+    'safety_equipment_deleted_success' => 'உபகரணம் வெற்றிகரமாக நீக்கப்பட்டது',
+    'stock_excel_filename' => 'Equipment.xlsx',
+    'equipment_report_pdf_title' => 'உபகரண அறிக்கை',
+    'equipment_report_pdf_filename' => 'Equipment.pdf',
 
     // Issue
     'issue_excel_filename' => 'Equipment Issue Details.xlsx',
@@ -93,8 +93,8 @@ return [
     'something_went_wrong_try_again' => 'ஏதோ தவறு நடந்தது, பிறகு மீண்டும் முயற்சிக்கவும்!',
 
     // Root / shared breadcrumbs
-    'safety_ppe_root' => 'பாதுகாப்பு / PPE உபகரணங்கள்',
-    'safety_equipments_dashboard' => 'பாதுகாப்பு உபகரணங்கள் டாஷ்போர்டு',
+    'safety_ppe_root' => 'உபகரண மேலாண்மை',
+    'safety_equipments_dashboard' => 'உபகரணங்கள் டாஷ்போர்டு',
 
     // Category
     'category_list' => 'வகை பட்டியல்',
@@ -142,8 +142,8 @@ return [
     'unusable_label' => 'பயன்படுத்த முடியாதது',
 
     // Issue
-    'issue_title' => 'பாதுகாப்பு உபகரண வழங்கல்',
-    'issue_list_title' => 'பாதுகாப்பு உபகரண வழங்கல் பட்டியல்',
+    'issue_title' => 'உபகரண வழங்கல்',
+    'issue_list_title' => 'உபகரண வழங்கல் பட்டியல்',
     'add_issue_equipment' => 'வழங்கல் உபகரணத்தைச் சேர்',
     'view_issued_equipment' => 'வழங்கப்பட்ட உபகரணத்தைக் காண்க',
     'issue_export_pdf_title' => 'உபகரண வழங்கல் விவரங்கள் PDF',
@@ -156,8 +156,8 @@ return [
     'please_enter_value_lte_balance' => 'மீதி அளவுக்குச் சமமான அல்லது குறைவான மதிப்பை உள்ளிடவும்',
 
     // Return
-    'return_title' => 'பாதுகாப்பு உபகரண திரும்பப்பெறுதல்',
-    'return_list_title' => 'பாதுகாப்பு உபகரண திரும்பப்பெறுதல் பட்டியல்',
+    'return_title' => 'உபகரண திரும்பப்பெறுதல்',
+    'return_list_title' => 'உபகரண திரும்பப்பெறுதல் பட்டியல்',
     'add_return_equipment' => 'திரும்பப்பெறும் உபகரணத்தைச் சேர்',
     'view_return_equipment' => 'திரும்பப்பெறப்பட்ட உபகரணத்தைக் காண்க',
     'return_export_pdf_title' => 'உபகரண திரும்பப்பெறுதல் விவரங்கள் PDF',
@@ -171,23 +171,23 @@ return [
     'please_enter_value_lt_issued' => 'வழங்கப்பட்ட அளவை விடக் குறைவான மதிப்பை உள்ளிடவும்',
 
     // Unusable
-    'unusable_list_title' => 'பாதுகாப்பு உபகரணம் பயன்படுத்த முடியாதவை பட்டியல்',
+    'unusable_list_title' => 'பயன்படுத்த முடியாத உபகரண பட்டியல்',
     'unusable_pdf_title' => 'பயன்படுத்த முடியாத உபகரணம் PDF',
     'view_unusable_equipment' => 'பயன்படுத்த முடியாத உபகரணத்தைக் காண்க',
     'unusable_export_pdf_title' => 'பயன்படுத்த முடியாத உபகரணங்கள் விவரங்கள் PDF',
 
     // Stock
-    'stock_add_title' => 'பாதுகாப்பு உபகரணம் சேர்',
-    'stock_edit_title' => 'பாதுகாப்பு உபகரணம் திருத்து',
-    'add_safety_equipment_breadcrumb' => 'பாதுகாப்பு உபகரணத்தைச் சேர்',
-    'edit_safety_equipment_breadcrumb' => 'பாதுகாப்பு உபகரணத்தைத் திருத்து',
-    'safety_equipment' => 'பாதுகாப்பு உபகரணம்',
-    'safety_equipment_list' => 'பாதுகாப்பு உபகரண பட்டியல்',
-    'stock_list_title' => 'பாதுகாப்பு உபகரண கையிருப்பு பட்டியல்',
-    'stock_pdf_title' => 'பாதுகாப்பு உபகரணங்கள் PDF',
+    'stock_add_title' => 'உபகரணம் சேர்',
+    'stock_edit_title' => 'உபகரணம் திருத்து',
+    'add_safety_equipment_breadcrumb' => 'உபகரணத்தைச் சேர்',
+    'edit_safety_equipment_breadcrumb' => 'உபகரணத்தைத் திருத்து',
+    'safety_equipment' => 'உபகரணம்',
+    'safety_equipment_list' => 'உபகரண பட்டியல்',
+    'stock_list_title' => 'உபகரண கையிருப்பு பட்டியல்',
+    'stock_pdf_title' => 'உபகரணங்கள் PDF',
     'stock_report_title' => 'உபகரண கையிருப்பு அறிக்கை',
-    'view_safety_equipment_stock' => 'பாதுகாப்பு உபகரண கையிருப்பைக் காண்க',
-    'safety_equipment_stock_header' => 'பாதுகாப்பு உபகரண கையிருப்பு',
+    'view_safety_equipment_stock' => 'உபகரண கையிருப்பைக் காண்க',
+    'safety_equipment_stock_header' => 'உபகரண கையிருப்பு',
     'stock_id_label' => 'கையிருப்பு ஐடி',
     'stock_reported_by' => 'கையிருப்பு அறிவித்தவர்',
     'stock_reported_date' => 'கையிருப்பு அறிவிக்கப்பட்ட தேதி',

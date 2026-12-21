@@ -1707,7 +1707,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#location_id').empty().append('<option value="">{{ __("administration.val_select_location") }}</option>');
+                    $('#location_id').empty().append('<option value="">{{ __("administration.select_location_name") }}</option>');
                     $.each(data, function(key, value) {
                         $('#location_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1719,7 +1719,7 @@
                 }
             });
         } else {
-            $('#location_id').empty().append('<option value="">{{ __("administration.val_select_location") }}</option>');
+            $('#location_id').empty().append('<option value="">{{ __("administration.select_location_name") }}</option>');
             $('#location_id').trigger('change.');
         }
     });
@@ -1731,7 +1731,7 @@
                 type: 'GET',
                 dataType: 'json',
                 success: function(data) {
-                    $('#unit_id').empty().append('<option value="">{{ __("administration.val_select_unit") }}</option>');
+                    $('#unit_id').empty().append('<option value="">{{ __("administration.select_unit_name") }}</option>');
                     $.each(data, function(key, value) {
                         $('#unit_id').append('<option value="' + value.id + '">' + value
                             .name + '</option>');
@@ -1743,7 +1743,7 @@
                 }
             });
         } else {
-            $('#unit_id').empty().append('<option value="">{{ __("administration.val_select_unit") }}</option>');
+            $('#unit_id').empty().append('<option value="">{{ __("administration.select_unit_name") }}</option>');
             $('#unit_id').trigger('change.');
         }
     });
@@ -1756,7 +1756,7 @@
                 dataType: 'json',
                 success: function(data) {
                     $('#department_id').empty().append(
-                        '<option value="">{{ __("administration.val_select_dept") }}</option>');
+                        '<option value="">{{ __("administration.select_department_name") }}</option>');
                     $.each(data, function(index, department) {
                         $('#department_id').append(
                             '<option value="' + department.id + '">' + department.name +
@@ -1771,7 +1771,7 @@
                 },
             });
         } else {
-            $('#department_id').empty().append('<option value="">{{ __("administration.val_select_dept") }}</option>');
+            $('#department_id').empty().append('<option value="">{{ __("administration.select_department_name") }}</option>');
             $('#department_id').trigger('change');
         }
     });

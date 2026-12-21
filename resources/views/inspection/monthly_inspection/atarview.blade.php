@@ -8,31 +8,38 @@
             padding: 8px;
             text-align: center;
         }
+
         #insp_assigner_target_date:disabled,
         #fk_insp_so_datetime:disabled {
             background-color: #e9ecef !important;
             color: #495057;
             opacity: 1;
         }
+
         span#useeafterfix\[\]-error {
             padding: 86px;
         }
+
         .btn-info,
         .btn-success,
         .btn-danger {
             border-radius: 7px;
             color: white;
         }
+
         .btn-success {
             background-color: rgb(40, 167, 69);
         }
+
         .btn-success:hover,
         .btn-success:focus {
             background-color: rgb(40, 167, 69);
         }
+
         .btn-danger {
             background-color: rgb(220, 53, 69);
         }
+
         .btn-danger:hover,
         .btn-danger:focus {
             background-color: rgb(220, 53, 69);
@@ -56,6 +63,7 @@
                         </ol>
                     </nav>
                 </div>
+
             </div>
             <div class="row">
                 <div class="col">
@@ -63,22 +71,30 @@
                         $Permission = PERMIS;
                         $url = '';
                         if (isset($insAtarData)) {
-                            if ($insAtarData->insp_app_status == 1 || $insAtarData->insp_app_status == 8) {
+                            $atarStatus = (int) $insAtarData->insp_app_status;
+                            if (in_array($atarStatus, [INSP_STATUS['WAITING_CA_ASSIGN'], INSP_STATUS['OVERDUE']], true)) {
                                 $url = 'monthly_inspection/add/saveStatus';
-                            } elseif ($insAtarData->insp_app_status == 4 || $insAtarData->insp_app_status == 7) {
+                            } elseif (in_array($atarStatus, [INSP_STATUS['CA_PENDING'], INSP_STATUS['REVIEWER_REJECTED']], true)) {
                                 $url = 'monthly_inspection/add/action';
-                            } elseif ($insAtarData->insp_app_status == 3) {
+                            } elseif (in_array($atarStatus, INSP_STAGE_STATUS['reviewer'], true)) {
+                                $url = 'monthly_inspection/atar/reviewer_approve';
+                            } elseif (in_array($atarStatus, INSP_STAGE_STATUS['verifier'], true)) {
+                                $url = 'monthly_inspection/atar/verifier_approve';
+                            } elseif (in_array($atarStatus, INSP_STAGE_STATUS['approver'], true)) {
+                                $url = 'monthly_inspection/atar/approver_approve';
+                            } elseif ($atarStatus === INSP_STATUS['APPROVED_CLOSED']) {
                                 $url = 'monthly_inspection/add/action';
-                            } elseif ($insAtarData->insp_app_status == 5 || $insAtarData->insp_app_status == 10) {
-                                $url = 'monthly_inspection/add/saveApproveDetails';
                             }
                         }
                     @endphp
+                  
                         <div class="card mainCard">
                             <div class="card border-top border-0 border-4 border-primary">
+
                                 <div class="card-body">
                                     <div class="card-header">
                                         <div class="d-lg-flex align-items-center gap-3">
+
                                             <div class="position-relative">
                                                 <h5 class="card-title">{{ __('safety_inspection_management.atar_inspection_view') }}</h5>
                                             </div>
@@ -89,6 +105,7 @@
                                         </div>
                                     </div>
                                     <hr />
+
                                       <form method="POST" id="observationView" action="{{ admin_url($url) }}" enctype="multipart/form-data">
                                     @csrf
                                     <div class="col-12">
@@ -131,6 +148,7 @@
                                                                 {{ Displaydatetimeformat($insAtarData->insp_report_datetime) }}
                                                             </td>
                                                         </tr>
+
                                                         <tr>
                                                             <td style="width: 20%; text-align: left;">
                                                                 <b>{{ __('common.company_name') }}</b>
@@ -164,6 +182,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
+
                                                             <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.project') }}</b></td>
                                                             <td style="width: 5%; text-align: center;">:</td>
                                                             <td style="width: 25%; text-align: left;">
@@ -189,7 +208,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
                                 <div class="card p-3">
                                     <div class="container-bg p-9">
                                         <h5>{{ __('safety_inspection_management.inspection_details') }}</h5>
@@ -217,6 +235,7 @@
                                                         <td style="width: 25%; text-align: left;" colspan="4">
                                                             {{ $insAtarData->insp_desc ?? '-' }}
                                                         </td>
+
                                                     </tr>
                                                     @if (!empty($evidenceimg))
                                                         <tr>
@@ -251,6 +270,7 @@
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_inspection_management.assign_reassign_log') }}</h5>
+
                                         </div>
                                         <div class="card-header m-0 mt-2 "
                                                 style="background: orange !important;padding:10px;color:#ffffff;"><b>{{ __('safety_inspection_management.assign_details') }}</b></div>
@@ -325,7 +345,10 @@
                                         </div>
                                     </div>
                                 @endif
-                                @if ($insAtarData->insp_app_status == 1 || $insAtarData->insp_app_status == 8)
+                                @if (
+                                    ($insAtarData->insp_app_status == 1 || $insAtarData->insp_app_status == 8) &&
+                                    !empty(array_intersect(getUserRoleId(Auth::id()), array_merge($Permission['view_ad'] ?? [], $Permission['view_supadmin'] ?? [])))
+                                )
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
                                             <h5>{{ __('safety_inspection_management.status_details') }}</h5>
@@ -337,7 +360,7 @@
                                                 <input type="hidden" id="insp_reporter_id" name="insp_reporter_id"
                                                     value="{{ $insAtarData->insp_reporter_id }}">
                                                 <!-- Risk Rating -->
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
                                                     <div class="form-group form-input">
                                                         <label class="form-label require">{{ __('safety_inspection_management.risk_rating') }}</label>
                                                         <select name="insp_risk_id" id="insp_risk_id"
@@ -355,7 +378,7 @@
                                                     </div>
                                                 </div>
                                                 <!-- Assignee -->
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
                                                     <div class="form-group form-input">
                                                         <label class="form-label require">{{ __('safety_inspection_management.assignee') }}</label>
                                                         <select name="insp_assigner_id" id="insp_assigner_id"
@@ -372,12 +395,12 @@
                                                             style="font-size: 12px;"></span>
                                                     </div>
                                                     <input type="hidden" id="assigner_type_id" name="assigner_type_id"
-                                                        value="{{ $employee->user_role }}">
+                                                        value="{{ $employee->user_role ?? '' }}">
+                                                <span class="text-danger cont_company_error"
+                                                            style="font-size: 12px;"></span>
                                                 </div>
-                                                <input type="hidden" id="assigner_type_id" name="assigner_type_id"
-                                                    value="{{ $employee->user_role }}">
                                                 <!-- Target Date -->
-                                                <div class="col-md-4">
+                                                <div class="col-md-3">
                                                     <div class="form-group form-input">
                                                         <label class="form-label">{{ __('safety_inspection_management.target_date') }}</label>
                                                         <input type="text" id="insp_assigner_target_date"
@@ -453,23 +476,29 @@
                                                                     <td style="width: 5%; text-align: center;">:</td>
                                                                     <td style="width: 75%; text-align: left;" colspan="4">
                                                                         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+
                                                                             @php
                                                                                 $filteredImages = $actionimage->where(
                                                                                     'fk_ca_log_id',
                                                                                     $status->ca_log_id
                                                                                 );
                                                                             @endphp
+
                                                                             @if ($filteredImages->isNotEmpty())
                                                                                 @foreach ($filteredImages as $actimg)
+
                                                                                     @php
                                                                                         $filePath = $actimg->insp_file_path
                                                                                             ? asset('storage/' . $actimg->insp_file_path)
                                                                                             : asset('assets/images/photo.png');
+
                                                                                         $extension = strtolower(
                                                                                             pathinfo($actimg->insp_file_path, PATHINFO_EXTENSION)
                                                                                         );
+
                                                                                         $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
                                                                                     @endphp
+
                                                                                     @if (in_array($extension, $imageExtensions))
                                                                                         {{-- IMAGE FILE --}}
                                                                                         <div class="fileinput-preview img-thumbnail"
@@ -489,13 +518,16 @@
                                                                                             </a>
                                                                                         </div>
                                                                                     @endif
+
                                                                                 @endforeach
                                                                             @else
                                                                                 <p>{{ __('safety_inspection_management.no_images_uploaded') }}</p>
                                                                             @endif
+
                                                                         </div>
                                                                     </td>
                                                                 </tr>
+
                                                             </tbody>
                                                         </table>
                                                     </div>
@@ -504,86 +536,270 @@
                                         </div>
                                     @endif
                                 @endif
-                                @if ($getObsApproval->isNotEmpty())
+                                @php
+                                    $allApprLogs = (isset($atarApprovalLogs) && $atarApprovalLogs->isNotEmpty()) ? $atarApprovalLogs : ((isset($getObsApproval) && is_object($getObsApproval)) ? $getObsApproval : collect());
+                                    $rLogs = $reviewerLogs ?? collect();
+                                    $vLogs = $verifierLogs ?? collect();
+                                    $aLogs = $approverLogs ?? collect();
+                                    $legacyLogs = $allApprLogs->filter(fn ($l) => in_array((int) $l->approval_type_id, [INSP_LOG_TYPE['LEGACY_APPROVED'], INSP_LOG_TYPE['LEGACY_REJECTED']], true));
+                                @endphp
+
+                                {{-- 1. Reviewer Approval Log --}}
+                                @if ($rLogs->isNotEmpty())
                                     <div class="card p-3">
-                                        <div class="container-bg p-9">
-                                            <h5> {{ __('safety_inspection_management.approval_log') }}</h5>
-                                        </div>
-                                        @foreach ($getObsApproval as $approval)
-                                            <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
-                                                <div class="table-responsive table-bordered">
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ __('safety_inspection_management.reviewer_log_details') }}</label>
+                                        <div class="card-body p-0">
+                                            @foreach ($rLogs as $rLog)
+                                                @php
+                                                    $isRevAppr = ((int) $rLog->approval_type_id === INSP_LOG_TYPE['REVIEWER_APPROVED']);
+                                                    $reason = $rLog->fk_approver_app_desc ?: ($rLog->fk_approver_rej_desc ?: ($rLog->remarks ?? ''));
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
                                                     <table class="table" style="width: 100%; margin-bottom: 0;">
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;">
-                                                                    <b>{{ __('common.status') }}</b>
-                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    @if ($approval->approval_type_id == 1)
-                                                                        <span class="badge bg-success">{{ __('safety_inspection_management.approved_badge') }}</span>
+                                                                    @if ($isRevAppr)
+                                                                        <span class="badge bg-success">{{ __('safety_inspection_management.reviewed') }}</span>
                                                                     @else
-                                                                        <span class="badge bg-danger">{{ __('safety_inspection_management.rejected_badge') }}</span>
+                                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
                                                                     @endif
                                                                 </td>
-                                                                <td style="width: 20%; text-align: left;">
-                                                                    <b>{{ __('safety_inspection_management.approved_rejected_date_time') }}</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.rev_rej_DT') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ Displaydatetimeformat($approval->approver_report_dt) }}
-                                                                    <input type="hidden" id="supperviser_reporter_id"
-                                                                        name="supperviser_reporter_id"
-                                                                        value="{{ $insAtarData->insp_reporter_id }}">
+                                                                    {{ Displaydatetimeformat($rLog->approver_report_dt ?? $rLog->action_datetime ?? $rLog->created_at) }}
                                                                 </td>
-                                                            </tr>
+                            </tr>
                                                             <tr>
-                                                                <td style="width: 20%; text-align: left;">
-                                                                    <b>{{ __('safety_inspection_management.approved_rejected_by') }}</b></td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.rev_rej_by') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername($approval->approver_login_id) }}
-                                                                    <input type="hidden" id="fk_insp_supervisor_des_id"
-                                                                        name="fk_insp_supervisor_des_id"
-                                                                        value="{{ $insAtarData->insp_reporter_desg_id }}">
+                                                                    {{ getUsername($rLog->approver_login_id) }} ({{ getUserRoleName($rLog->approver_login_id) }})
                                                                 </td>
                                                                 <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.ca_completed_by') }}</b></td>
                                                                 <td style="width: 5%; text-align: center;">:</td>
                                                                 <td style="width: 25%; text-align: left;">
-                                                                    {{ getUsername($approval->fk_assigner_login_id) }}
+                                                                    {{ getUsername($rLog->fk_assigner_login_id ?? $insAtarData->insp_assigner_id) }}
                                                                 </td>
                                                             </tr>
-                                                            @if ($approval->approval_type_id == 2)
+                                                            @if (!$isRevAppr)
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.rejected_for_reason') }}</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.rej_for_res') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
-                                                                    <td style="width: 75%; text-align: left;"
-                                                                        colspan="5">
-                                                                        {{ $approval->fk_approver_rej_desc }}
-                                                                    </td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
                                                                 </tr>
+                                                            @else
+                                                                @if (!empty($reason))
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.rev_res') }}</b></td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
+                                                                    </tr>
+                                                                @endif
                                                             @endif
-                                                            @if ($approval->approval_type_id == 1)
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+
+                                {{-- 2. Verifier Approval Log --}}
+                                @if ($vLogs->isNotEmpty())
+                                    <div class="card p-3">
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ __('safety_inspection_management.verifier_log_details') }}</label>
+                                        <div class="card-body p-0">
+                                            @foreach ($vLogs as $vLog)
+                                                @php
+                                                    $isVerAppr = ((int) $vLog->approval_type_id === INSP_LOG_TYPE['VERIFIER_APPROVED']);
+                                                    $revApprovedLog = $rLogs->where('approval_type_id', INSP_LOG_TYPE['REVIEWER_APPROVED'])->last();
+                                                    $revByName = $revApprovedLog ? getUsername($revApprovedLog->approver_login_id) : '-';
+                                                    $reason = $vLog->fk_approver_app_desc ?: ($vLog->fk_approver_rej_desc ?: ($vLog->remarks ?? ''));
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
+                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    @if ($isVerAppr)
+                                                                        <span class="badge bg-success">{{ __('safety_inspection_management.verified') }}</span>
+                                                                    @else
+                                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                    @endif
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.ver_rej_DT') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ Displaydatetimeformat($vLog->approver_report_dt ?? $vLog->action_datetime ?? $vLog->created_at) }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.ver_rej_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($vLog->approver_login_id) }} ({{ getUserRoleName($vLog->approver_login_id) }})
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.reviewed_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ $revByName }}
+                                                                </td>
+                                                            </tr>
+                                                            @if (!$isVerAppr)
                                                                 <tr>
-                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.approved_reason') }}</b></td>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.rej_for_res') }}</b></td>
                                                                     <td style="width: 5%; text-align: center;">:</td>
-                                                                    <td style="width: 75%; text-align: left;"
-                                                                        colspan="5">
-                                                                        {{ $approval->fk_approver_app_desc }}
-                                                                    </td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
+                                                                </tr>
+                                                            @else
+                                                                @if (!empty($reason))
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.ver_res') }}</b></td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
+                                                                    </tr>
+                                                                @endif
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+
+                                {{-- 3. Approver Approval Log --}}
+                                @if ($aLogs->isNotEmpty())
+                                    <div class="card p-3">
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ __('safety_inspection_management.approver_log_details') }}</label>
+                                        <div class="card-body p-0">
+                                            @foreach ($aLogs as $aLog)
+                                                @php
+                                                    $isApproverAppr = ((int) $aLog->approval_type_id === INSP_LOG_TYPE['APPROVER_APPROVED']);
+                                                    $verApprovedLog = $vLogs->where('approval_type_id', INSP_LOG_TYPE['VERIFIER_APPROVED'])->last();
+                                                    $verByName = $verApprovedLog ? getUsername($verApprovedLog->approver_login_id) : '-';
+                                                    $reason = $aLog->fk_approver_app_desc ?: ($aLog->fk_approver_rej_desc ?: ($aLog->remarks ?? ''));
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
+                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    @if ($isApproverAppr)
+                                                                        <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                    @else
+                                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                    @endif
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_DT') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ Displaydatetimeformat($aLog->approver_report_dt ?? $aLog->action_datetime ?? $aLog->created_at) }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($aLog->approver_login_id) }} ({{ getUserRoleName($aLog->approver_login_id) }})
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.verified_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ $verByName }}
+                                                                </td>
+                                                            </tr>
+                                                            @if (!$isApproverAppr)
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.rej_for_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
+                                                                </tr>
+                                                            @else
+                                                                @if (!empty($reason))
+                                                                    <tr>
+                                                                        <td style="width: 20%; text-align: left;"><b>{{ __('common.app_res') }}</b></td>
+                                                                        <td style="width: 5%; text-align: center;">:</td>
+                                                                        <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
+                                                                    </tr>
+                                                                @endif
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+
+                                {{-- Legacy logs if present --}}
+                                @if ($legacyLogs->isNotEmpty())
+                                    <div class="card p-3">
+                                        <div class="container-bg p-9">
+                                            <h5>{{ __('safety_inspection_management.approval_log') }}</h5>
+                                        </div>
+                                        <div class="card-body p-0">
+                                            @foreach ($legacyLogs as $lLog)
+                                                @php
+                                                    $isLegacyAppr = ((int) $lLog->approval_type_id === INSP_LOG_TYPE['LEGACY_APPROVED']);
+                                                    $reason = $lLog->fk_approver_app_desc ?: ($lLog->fk_approver_rej_desc ?: ($lLog->remarks ?? ''));
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
+                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    <span class="badge {{ $isLegacyAppr ? 'bg-success' : 'bg-danger' }}">
+                                                                        {{ $isLegacyAppr ? __('safety_inspection_management.approved_badge') : __('safety_inspection_management.rejected_badge') }}
+                                                                    </span>
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.approved_rejected_date_time') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ Displaydatetimeformat($lLog->approver_report_dt ?? $lLog->action_datetime ?? $lLog->created_at) }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.approved_rejected_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($lLog->approver_login_id) }}
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('safety_inspection_management.ca_completed_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($lLog->fk_assigner_login_id ?? $insAtarData->insp_assigner_id) }}
+                                                                </td>
+                                                            </tr>
+                                                            @if (!empty($reason))
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.reason') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{{ $reason }}</td>
                                                                 </tr>
                                                             @endif
                                                         </tbody>
                                                     </table>
                                                 </div>
-                                            </div>
-                                        @endforeach
+                                            @endforeach
+                                        </div>
                                     </div>
                                 @endif
                                 @if (
                                         in_array($insAtarData->insp_app_status, [4, 7]) &&
                                         (
-                                            in_array((int) $user_type, $Permission['view_ad']) ||
-                                            in_array((int) $user_type, $Permission['view_supadmin']) ||
+                                            in_array((int) $user_type, ($Permission['view_ad'] ?? [])) ||
+                                            in_array((int) $user_type, ($Permission['view_supadmin'] ?? [])) ||
                                             in_array((int) $user_id, $obslogstatus->pluck('fk_new_assigner_id')->toArray())
                                         )
                                     )
@@ -639,6 +855,7 @@
                                                                             <input type="file" name="useeafterfix[]"
                                                                                 class="form-control other_competency_certi"
                                                                                 accept="image/*,application/pdf"><br>
+                                                                        </span>
                                                                     </div>
                                                                 </div>
                                                                 <span class="error fileuploaderror"></span>
@@ -653,90 +870,160 @@
                                         </div>
                                     </div>
                                 @endif
-                                @if (
-                                    in_array($insAtarData->insp_app_status, [5, 10]) &&
-                                    (
-                                        in_array((int) $user_type, $Permission['view_ad']) ||
-                                        in_array((int) $user_type, $Permission['view_supadmin']) ||
-                                        in_array((int) $user_id, $approver_ids)
-                                    )
-                                )
+           
+
+                                {{-- Level 1: Reviewer Approval Card --}}
+                                @if (!empty($stageAccess['reviewer']))
                                     <div class="card p-3">
                                         <div class="container-bg p-9">
-                                            <h5>{{ __('safety_inspection_management.approve_details') }}</h5>
+                                            <h5>{{ __('safety_inspection_management.reviewer_details') }}</h5>
                                         </div>
                                         <div class="card-body">
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
                                                         <label class="form-label">{{ __('safety_inspection_management.name') }}</label>
-                                                        <input type="text" readonly name="so_name" id='so_name'
-                                                            class="form-control"
-                                                            value="{{ getUsername($user_id) }}">
+                                                        <input type="text" readonly class="form-control" value="{{ getUsername($user_id) }}">
                                                     </div>
-                                                    <input type="hidden" id="fk_insp_so_login_id"
-                                                        name="fk_insp_so_login_id"
-                                                        value="{{ $user_id }}">
                                                 </div>
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
                                                         <label class="form-label">{{ __('safety_inspection_management.designation') }}</label>
-                                                        <input type="text" readonly name="so_desg_name"
-                                                            id='insp_by_des' class="form-control"
-                                                            value="{{ getDesignationname($user->designation_id) }}">
+                                                        <input type="text" readonly class="form-control" value="{{ getDesignationname($user->designation_id) }}">
                                                     </div>
                                                 </div>
-                                                <input type="hidden" id="fk_insp_so_role_id" name="fk_insp_so_role_id"
-                                                    value="{{  $user_type }}">
                                                 <div class="col-md-4">
                                                     <div class="form-group form-input">
                                                         <label class="form-label">{{ __('safety_inspection_management.date_and_time') }}</label>
-                                                        <input type="text" id="fk_insp_so_datetime"
-                                                            name="fk_insp_so_datetime"
-                                                            value="{{ Displaydatetimeformat(now()) }}" disabled
-                                                            class="form-control datepicker">
-                                                        <input type="hidden" name="fk_insp_so_datetime"
-                                                            value="{{ Displaydatetimeformat(now()) }}" />
+                                                        <input type="text" disabled class="form-control" value="{{ Displaydatetimeformat(now()) }}">
                                                     </div>
                                                 </div>
-                                                <input type="hidden" id="fk_insp_so_login_id" name="fk_insp_so_login_id"
-                                                    value="{{$user_id }}">
                                                 <div class="col-md-12 mt-2">
                                                     <div class="form-group form-input">
                                                         <label class="form-label require">{{ __('safety_inspection_management.reason') }}</label>
-                                                        <textarea id="insp_hsse_es_type_id" class="form-control" name='insp_hsse_es_type_id' rows="4" cols="4"></textarea>
-                                                        <span class="text-danger other_cert_start_date_error"
-                                                            style="font-size: 12px;"></span>
+                                                        <textarea id="atar_reviewer_res" class="form-control" name='atar_reviewer_res' rows="4" cols="4"></textarea>
+                                                        <span class="text-danger atar_reviewer_res" style="font-size: 12px;"></span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <input type="hidden" id="insp_item_auto_id" name="insp_item_auto_id"
-                                                value="{{ $insAtarData->insp_item_auto_id }}">
-                                            <input type="hidden" name="aisi_login_id"
-                                                value="{{ $insAtarData->insp_assigner_id }}" />
-                                            <input type="hidden" name="aisi_role_id"
-                                                value="{{ $insAtarData->insp_assigner_type_id }}" />
-                                            <input type="hidden" name="aisi_report_dt" value="{{ now() }}" />
-                                            <input type="hidden" name="aisi_desc"
-                                                value="{{ $insAtarData->insp_assigner_desc }}" />
-                                            <input type="hidden" name="fk_insp_main_auto_id"
-                                                value="{{ $insAtarData->fk_insp_main_auto_id }}" /> <input type="hidden"
-                                                name="aisi_target_date"
-                                                value="{{ $insAtarData->insp_final_tar_date_time }}" />
+                                            <input type="hidden" name="insp_item_auto_id" value="{{ $insAtarData->insp_item_auto_id }}">
+                                            <input type="hidden" name="aisi_login_id" value="{{ $insAtarData->insp_assigner_id }}" />
+                                            <input type="hidden" name="aisi_role_id" value="{{ $insAtarData->insp_assigner_type_id }}" />
+                                            <input type="hidden" name="aisi_desc" value="{{ $insAtarData->insp_assigner_desc }}" />
+                                            <input type="hidden" name="fk_insp_main_auto_id" value="{{ $insAtarData->fk_insp_main_auto_id }}" />
+                                            <input type="hidden" name="aisi_target_date" value="{{ $insAtarData->insp_final_tar_date_time }}" />
                                         </div>
                                         <div class="form-group m-t-10" style="text-align: center;">
                                             <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                <input type="submit" class="btn btn-success submit-buttons" name="approve"
-                                                    value="{{ __('safety_inspection_management.approve') }}" />
-                                                <input type="submit" class="btn btn-danger submit-buttons" name="reject"
-                                                    value="{{ __('safety_inspection_management.reject') }}" />
+                                                <button type="submit" class="btn btn-success submit-buttons" name="approve" value="{{ INSP_ACTION['APPROVE'] }}">{{ __('safety_inspection_management.approve') }}</button>
+                                                <button type="submit" class="btn btn-danger submit-buttons" name="approve" value="{{ INSP_ACTION['REJECT'] }}">{{ __('safety_inspection_management.reject') }}</button>
                                             </div>
                                         </div>
-                            </div>
-                            @endif
+                                    </div>
+                                @endif
+
+                                {{-- Level 2: Verifier Approval Card --}}
+                                @if (!empty($stageAccess['verifier']))
+                                    <div class="card p-3">
+                                        <div class="container-bg p-9">
+                                            <h5>{{ __('safety_inspection_management.verifier_details') }}</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('safety_inspection_management.name') }}</label>
+                                                        <input type="text" readonly class="form-control" value="{{ getUsername($user_id) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('safety_inspection_management.designation') }}</label>
+                                                        <input type="text" readonly class="form-control" value="{{ getDesignationname($user->designation_id) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('safety_inspection_management.date_and_time') }}</label>
+                                                        <input type="text" disabled class="form-control" value="{{ Displaydatetimeformat(now()) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 mt-2">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label require">{{ __('safety_inspection_management.reason') }}</label>
+                                                        <textarea id="atar_verifier_res" class="form-control" name='atar_verifier_res' rows="4" cols="4"></textarea>
+                                                        <span class="text-danger atar_verifier_res" style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" name="insp_item_auto_id" value="{{ $insAtarData->insp_item_auto_id }}">
+                                            <input type="hidden" name="aisi_login_id" value="{{ $insAtarData->insp_assigner_id }}" />
+                                            <input type="hidden" name="aisi_role_id" value="{{ $insAtarData->insp_assigner_type_id }}" />
+                                            <input type="hidden" name="aisi_desc" value="{{ $insAtarData->insp_assigner_desc }}" />
+                                            <input type="hidden" name="fk_insp_main_auto_id" value="{{ $insAtarData->fk_insp_main_auto_id }}" />
+                                            <input type="hidden" name="aisi_target_date" value="{{ $insAtarData->insp_final_tar_date_time }}" />
+                                        </div>
+                                        <div class="form-group m-t-10" style="text-align: center;">
+                                            <div class="col-sm-offset-2 col-sm-12 submit-button">
+                                                <button type="submit" class="btn btn-success submit-buttons" name="approve" value="{{ INSP_ACTION['APPROVE'] }}">{{ __('safety_inspection_management.approve') }}</button>
+                                                <button type="submit" class="btn btn-danger submit-buttons" name="approve" value="{{ INSP_ACTION['REJECT'] }}">{{ __('safety_inspection_management.reject') }}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
+
+                                {{-- Level 3: Approver Approval Card --}}
+                                @if (!empty($stageAccess['approver']))
+                                    <div class="card p-3">
+                                        <div class="container-bg p-9">
+                                            <h5>{{ __('safety_inspection_management.approver_details') }}</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-4">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('safety_inspection_management.name') }}</label>
+                                                        <input type="text" readonly class="form-control" value="{{ getUsername($user_id) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('safety_inspection_management.designation') }}</label>
+                                                        <input type="text" readonly class="form-control" value="{{ getDesignationname($user->designation_id) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label">{{ __('safety_inspection_management.date_and_time') }}</label>
+                                                        <input type="text" disabled class="form-control" value="{{ Displaydatetimeformat(now()) }}">
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12 mt-2">
+                                                    <div class="form-group form-input">
+                                                        <label class="form-label require">{{ __('safety_inspection_management.reason') }}</label>
+                                                        <textarea id="atar_approver_res" class="form-control" name='atar_approver_res' rows="4" cols="4"></textarea>
+                                                        <span class="text-danger atar_approver_res" style="font-size: 12px;"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <input type="hidden" name="insp_item_auto_id" value="{{ $insAtarData->insp_item_auto_id }}">
+                                            <input type="hidden" name="aisi_login_id" value="{{ $insAtarData->insp_assigner_id }}" />
+                                            <input type="hidden" name="aisi_role_id" value="{{ $insAtarData->insp_assigner_type_id }}" />
+                                            <input type="hidden" name="aisi_desc" value="{{ $insAtarData->insp_assigner_desc }}" />
+                                            <input type="hidden" name="fk_insp_main_auto_id" value="{{ $insAtarData->fk_insp_main_auto_id }}" />
+                                            <input type="hidden" name="aisi_target_date" value="{{ $insAtarData->insp_final_tar_date_time }}" />
+                                        </div>
+                                        <div class="form-group m-t-10" style="text-align: center;">
+                                            <div class="col-sm-offset-2 col-sm-12 submit-button">
+                                                <button type="submit" class="btn btn-success submit-buttons" name="approve" value="{{ INSP_ACTION['APPROVE'] }}">{{ __('safety_inspection_management.approve') }}</button>
+                                                <button type="submit" class="btn btn-danger submit-buttons" name="approve" value="{{ INSP_ACTION['REJECT'] }}">{{ __('safety_inspection_management.reject') }}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endif
                         </div>
-                </div>
                 </form>
+                </div>
             </div>
         </div>
     </div>
@@ -769,7 +1056,7 @@
                             <span class="btn-file" style="display: inline-block;">
                                 <span class="btn btn-sm btn-primary fileinput-new">{{ __('safety_inspection_management.upload_attachment') }}</span>
                                 <span class="btn btn-sm btn-warning fileinput-exists">{{ __('common.change') }}</span>
-                                <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,appl"><br>
+                                <input type="file" name="useeafterfix[]" class="form-control other_competency_certi" accept="image/*,application/pdf"><br>
                                 <span class="text-danger other_competency_certi_error" style="font-size: 12px;"></span>
                             </span>
                         </div>
@@ -780,9 +1067,11 @@
         `;
             $('.competency-details .row').append(newFields);
         });
+
         $(document).ready(function() {
             dateData();
             setTargetDate();
+
             function setTargetDate() {
                 var riskRating = $('#insp_risk_id').val();
                 console.log('Risk Rating:', riskRating);
@@ -804,6 +1093,7 @@
                 var formattedDate = ('0' + targetDate.getDate()).slice(-2) + '-' +
                     ('0' + (targetDate.getMonth() + 1)).slice(-2) + '-' +
                     targetDate.getFullYear();
+
                 $('#insp_assigner_target_date').val(formattedDate);
                 $('#insp_assigner_target_date').datepicker('update', formattedDate);
                 $('#insp_assigner_target_date_hidden').val(formattedDate)
@@ -812,10 +1102,47 @@
                 setTargetDate();
             });
         });
+
+
         $(document).ready(function() {
+            var submitAction = '';
+            $('.submit-buttons').on('click', function() {
+                submitAction = $(this).val();
+            });
+
             $('#observationView').validate({
-                ignore: [],
+                ignore: ':hidden:not(.select2-hidden-accessible), [disabled]',
                 rules: {
+                    atar_reviewer_res: {
+                        required: function() {
+                            return $('#atar_reviewer_res').length > 0;
+                        },
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    atar_verifier_res: {
+                        required: function() {
+                            return $('#atar_verifier_res').length > 0;
+                        },
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
+                    atar_approver_res: {
+                        required: function() {
+                            return $('#atar_approver_res').length > 0;
+                        },
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        }
+                    },
                     insp_assigner_id: {
                         required: true
                     },
@@ -867,6 +1194,21 @@
                     },
                 },
                 messages: {
+                    atar_reviewer_res: {
+                        required: "{{ __('common.reason_req') }}",
+                        minlength: "{{ __('safety_inspection_management.reason_min_chars') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
+                    },
+                    atar_verifier_res: {
+                        required: "{{ __('common.reason_req') }}",
+                        minlength: "{{ __('safety_inspection_management.reason_min_chars') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
+                    },
+                    atar_approver_res: {
+                        required: "{{ __('common.reason_req') }}",
+                        minlength: "{{ __('safety_inspection_management.reason_min_chars') }}",
+                        maxlength: "{{ __('safety_inspection_management.max_255') }}"
+                    },
                     insp_assigner_id: {
                         required: "{{ __('safety_inspection_management.select_assignee') }}"
                     },
@@ -917,6 +1259,13 @@
                     }
                 },
                 submitHandler: function(form) {
+                    if (submitAction && !$(form).find('input[type="hidden"][name="approve"]').length) {
+                        $('<input>').attr({
+                            type: 'hidden',
+                            name: 'approve',
+                            value: submitAction
+                        }).appendTo(form);
+                    }
                     for (instance in CKEDITOR.instances) {
                         CKEDITOR.instances[instance].updateElement();
                     }

@@ -422,217 +422,59 @@
                                                 @endif
                                             </div>
                                         @endif
-                                        @if (!empty($DeptapprovalDetails) && count($DeptapprovalDetails) > 0)
-                                            <div class="col-12">
-                                                <div class="section-header">
-                                                    <b>{{ __('audit.verifier_approve_details') }}</b>
-                                                </div>
-                                                <div class="row" style="margin: 0;">
-                                                    <div class="col-12 table-responsive" style="margin-top: 0;">
-                                                        @foreach ($DeptapprovalDetails as $Deptdata)
-                                                            <table class="table"
-                                                                style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 10px;">
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.status') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            @if ($Deptdata->approval_type_id == 1)
-                                                                                <span class="badge bg-success"
-                                                                                    style="color: green">{{ __('common.approved') }}</span>
-                                                                            @else
-                                                                                <span class="badge bg-danger"
-                                                                                    style="color: red">{{ __('common.rejected') }}</span>
-                                                                            @endif
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.app_rej_dat_tim') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            {{ Displaydatetimeformat($Deptdata->approver_report_dt) ?? '-' }}
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.approved_rejected_by') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            {{ getUsername($Deptdata->approver_login_id) ?? '-' }}
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.audit_report_completed_by') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            {{ getUsername($Deptdata->fk_assigner_login_id) ?? '-' }}
-                                                                        </td>
-                                                                    </tr>
-                                                                    @if ($Deptdata->approval_type_id == 2)
+                                        {{-- Reviewer / Verifier / Approver approval logs --}}
+                                        @php
+                                            $pdfCell = 'text-align: left; padding: 8px; border: 1px solid #ddd;';
+                                        @endphp
+                                        @foreach (['reviewer', 'verifier', 'approver'] as $logStage)
+                                            @if (!empty($stageLogs[$logStage]) && $stageLogs[$logStage]->isNotEmpty())
+                                                <div class="col-12">
+                                                    <div class="section-header">
+                                                        <b>{{ __('audit.' . $logStage . '_log_details') }}</b>
+                                                    </div>
+                                                    <div class="row" style="margin: 0;">
+                                                        <div class="col-12 table-responsive" style="margin-top: 0;">
+                                                            @foreach ($stageLogs[$logStage] as $log)
+                                                                <table class="table"
+                                                                    style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 10px;">
+                                                                    <tbody>
                                                                         <tr>
-                                                                            <td
-                                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>{{ __('common.rej_for_res') }}</b>
+                                                                            <td style="width: 20%; {{ $pdfCell }}"><b>{{ __('audit.status') }}</b></td>
+                                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">:</td>
+                                                                            <td style="width: 25%; {{ $pdfCell }}">
+                                                                                @if ($log->approved)
+                                                                                    <span style="color: green">{{ __('common.approved') }}</span>
+                                                                                @else
+                                                                                    <span style="color: red">{{ __('common.rejected') }}</span>
+                                                                                @endif
                                                                             </td>
-                                                                            <td
-                                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                                :</td>
-                                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                                colspan="4">
-                                                                                {{ $Deptdata->fk_approver_rej_desc }}
+                                                                            <td style="width: 20%; {{ $pdfCell }}"><b>{{ __('audit.app_rej_dat_tim') }}</b></td>
+                                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">:</td>
+                                                                            <td style="width: 25%; {{ $pdfCell }}">
+                                                                                {{ $log->datetime ? Displaydatetimeformat($log->datetime) : '-' }}
                                                                             </td>
                                                                         </tr>
-                                                                    @endif
-                                                                    @if ($Deptdata->approval_type_id == 1)
                                                                         <tr>
-                                                                            <td
-                                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>{{ __('common.app_res') }}</b>
-                                                                            </td>
-                                                                            <td
-                                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                                :</td>
-                                                                            <td style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                                colspan="4">
-                                                                                {{ $Deptdata->fk_approver_app_desc }}
-                                                                            </td>
+                                                                            <td style="width: 20%; {{ $pdfCell }}"><b>{{ __('audit.approved_rejected_by') }}</b></td>
+                                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">:</td>
+                                                                            <td style="width: 25%; {{ $pdfCell }}">{{ getUsername($log->by) ?? '-' }}</td>
+                                                                            <td style="width: 20%; {{ $pdfCell }}"><b>{{ __('audit.audit_report_completed_by') }}</b></td>
+                                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">:</td>
+                                                                            <td style="width: 25%; {{ $pdfCell }}">{{ getUsername($log->assignee) ?? '-' }}</td>
                                                                         </tr>
-                                                                    @endif
-
-                                                                </tbody>
-                                                            </table>
-                                                        @endforeach
+                                                                        <tr>
+                                                                            <td style="width: 20%; {{ $pdfCell }}">
+                                                                                <b>{{ $log->approved ? __('common.app_res') : __('common.rej_for_res') }}</b>
+                                                                            </td>
+                                                                            <td style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">:</td>
+                                                                            <td style="width: 75%; {{ $pdfCell }}" colspan="4">{{ $log->remarks ?: '-' }}</td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            @endforeach
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        @endif
-                                        @if (!empty($PlantapprovalDetails) && count($PlantapprovalDetails) > 0)
-                                            <div class="col-12">
-                                                <div class="section-header">
-                                                    <b>{{ __('audit.approver_approval_details') }}</b>
-                                                </div>
-                                                <div class="row" style="margin: 0;">
-                                                    <div class="col-12 table-responsive" style="margin-top: 0;">
-                                                        @foreach ($PlantapprovalDetails as $Plantdata)
-                                                            <table class="table"
-                                                                style="width: 100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 10px;">
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.status') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            @if ($Plantdata->approval_type_id == 3)
-                                                                                <span class="badge bg-success"
-                                                                                    style="color: green">{{ __('common.approved') }}</span>
-                                                                            @else
-                                                                                <span class="badge bg-danger"
-                                                                                    style="color: red">{{ __('common.rejected') }}</span>
-                                                                            @endif
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.app_rej_dat_tim') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            {{ Displaydatetimeformat($Plantdata->approver_report_dt) ?? '-' }}
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.approved_rejected_by') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            {{ getUsername($Plantdata->approver_login_id) ?? '-' }}
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            <b>{{ __('audit.audit_report_completed_by') }}</b>
-                                                                        </td>
-                                                                        <td
-                                                                            style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                            :</td>
-                                                                        <td
-                                                                            style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                            {{ getUsername($Plantdata->fk_assigner_login_id) ?? '-' }}
-                                                                        </td>
-                                                                    </tr>
-                                                                    @if ($Plantdata->approval_type_id == 4)
-                                                                        <tr>
-                                                                            <td
-                                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>{{ __('common.rej_for_res') }}</b>
-                                                                            </td>
-                                                                            <td
-                                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                                :</td>
-                                                                            <td style="width: 75%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                                colspan="4">
-                                                                                {{ $Plantdata->fk_approver_rej_desc }}
-                                                                            </td>
-                                                                        </tr>
-                                                                    @endif
-                                                                    @if ($Plantdata->approval_type_id == 3)
-                                                                        <tr>
-                                                                            <td
-                                                                                style="width: 20%; text-align: left; padding: 8px; border: 1px solid #ddd;">
-                                                                                <b>{{ __('common.app_res') }}</b>
-                                                                            </td>
-                                                                            <td
-                                                                                style="width: 5%; text-align: center; padding: 8px; border: 1px solid #ddd;">
-                                                                                :</td>
-                                                                            <td style="width: 25%; text-align: left; padding: 8px; border: 1px solid #ddd;"
-                                                                                colspan="4">
-                                                                                {{ $Plantdata->fk_approver_app_desc }}
-                                                                            </td>
-                                                                        </tr>
-                                                                    @endif
-                                                                </tbody>
-                                                            </table>
-                                                        @endforeach
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                                            @endif
+                                        @endforeach
     @stop

@@ -254,7 +254,8 @@ class Inspection_Category extends Controller
     }
     public function checkUnique(Request $request)
     {
-        $exists = $this->inspection_category->checkUnique($request->insp_cat, decryptId($request->category_id));
+        $categoryId = !empty($request->category_id) ? decryptId($request->category_id) : null;
+        $exists = $this->inspection_category->checkUnique($request->insp_cat, $categoryId);
         if ($exists) {
             return response()->json(false);
         } else {

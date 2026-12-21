@@ -215,7 +215,7 @@ class Yearly_Report_Controller extends Controller
             }
             $currentDateTime = now()->format('Y-m-d_H-i-s');
             $filename = __('carbon.yearly_scope1_excel_prefix') . "{$currentDateTime}.xlsx";
-            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+            return streamSimpleXlsxDownload($excelData, $filename);
         } catch (\Exception $e) {
             return response()->json([
                 'error' => $e->getMessage()
@@ -480,7 +480,7 @@ class Yearly_Report_Controller extends Controller
             }
             $currentDateTime = now()->format('Y-m-d_H-i-s');
             $filename = __('carbon.yearly_scope2_excel_prefix') . "{$currentDateTime}.xlsx";
-            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+            return streamSimpleXlsxDownload($excelData, $filename);
         } catch (\Exception $e) {
             return response()->json([
                 'error' => $e->getMessage()
@@ -745,7 +745,7 @@ class Yearly_Report_Controller extends Controller
             }
             $currentDateTime = now()->format('Y-m-d_H-i-s');
             $filename = __('carbon.yearly_scope3_excel_prefix') . "{$currentDateTime}.xlsx";
-            return SimpleXLSXGen::fromArray($excelData)->downloadAs($filename);
+            return streamSimpleXlsxDownload($excelData, $filename);
         } catch (\Exception $e) {
             return response()->json([
                 'error' => $e->getMessage()

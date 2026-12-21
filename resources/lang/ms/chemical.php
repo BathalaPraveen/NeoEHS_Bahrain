@@ -161,4 +161,6 @@ return [
     'chem_issue' => 'Pengeluaran Bahan Kimia',
     'chem_return' => 'Pemulangan Bahan Kimia',
     'chem_unusable' => 'Bahan Kimia Tidak Boleh Digunakan',
+    'confirm_delete_stock' => 'Adakah anda mahu memadam stok bahan kimia ini?',
+    'unable_delete_chem' => 'Tidak dapat memadam bahan kimia.',
 ];

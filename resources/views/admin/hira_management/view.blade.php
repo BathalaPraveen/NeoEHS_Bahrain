@@ -141,16 +141,19 @@
                             <hr />
                             @php
                                 $url = '';
-                                 if (
-                                    (in_array((int) $user_type, $hira_permission['view_ad']) ||
-                                        in_array((int) $user_type, $hira_permission['view_supadmin']) || $hiraData->review_by == Auth::user()->id) &&
-                                        ($hiraData->hirarc_flow_status == 2)){
-                                          $url = 'hira/add/saveApproveDetails';
-                                        }
-                                 if (
-                                    (in_array((int) $user_type, $hira_permission['view_ad']) || in_array((int) $user_type, $hira_permission['view_supadmin']) || in_array((int) $user_type, $hira_permission['verifier'])) && ($hiraData->hirarc_flow_status == 3)){
-                                          $url = 'hira/add/saveFinalApproveDetails';
-                                        }
+                                $userRoleIds = $userRoleId ?? getUserRoleId($user_id);
+                                $isSupAdmin = !empty(array_intersect($userRoleIds, (array)($hira_permission['view_supadmin'] ?? [])));
+                                $canReviewer = in_array((int)$hiraData->hirarc_flow_status, [1, 2, 10], true) && ($isSupAdmin || !empty(array_intersect($userRoleIds, (array)($hira_permission['review'] ?? []))) || $hiraData->review_by == $user_id);
+                                $canVerifier = in_array((int)$hiraData->hirarc_flow_status, [6, 12], true) && ($isSupAdmin || !empty(array_intersect($userRoleIds, (array)($hira_permission['verify'] ?? []))));
+                                $canApprover = ((int)$hiraData->hirarc_flow_status === 11) && ($isSupAdmin || !empty(array_intersect($userRoleIds, (array)($hira_permission['approve'] ?? []))));
+
+                                if ($canReviewer) {
+                                    $url = 'hira/main/reviewer_approve';
+                                } elseif ($canVerifier) {
+                                    $url = 'hira/main/verifier_approve';
+                                } elseif ($canApprover) {
+                                    $url = 'hira/main/approver_approve';
+                                }
                             @endphp
                             <form method="POST" id="HiraView" action="{{ admin_url($url) }}" enctype="multipart/form-data">
                                 @csrf
@@ -324,168 +327,258 @@
                                         </table>
                                     </div>
                                 </div>
-                                   @if  ($approvolData->isNotEmpty())
-                                <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg">
-                                        <h5>{{ __('hira.reviewer_approval_details') }}</h5>
-                                    </div>
-                                    <div class="log-section">
-                                        <div class="container-bg" style="background-color: #ffc107; border-left-color: #ff9800;">
-                                            <h5>{{ __('hira.approval_details') }}</h5>
+                                {{-- Risk Separate Approval Logs (same layout as the other 3-level approval modules) --}}
+                                @php
+                                    $rLogs = $reviewerApprovalData ?? collect();
+                                    $vLogs = $verifierApprovalData ?? collect();
+                                    $aLogs = $approverApprovalData ?? collect();
+                                @endphp
+
+                                {{-- 1. Reviewer Approval Log --}}
+                                @if ($rLogs->isNotEmpty())
+                                    <div class="card p-3">
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ __('hira.reviewer_log_details') }}</label>
+                                        <div class="card-body p-0">
+                                            @foreach ($rLogs as $rLog)
+                                                @php
+                                                    $isRevAppr = ((int) $rLog->approval_type_id === 6);
+                                                    $rBy = $rLog->approver_login_id ?? $rLog->exec_login_id;
+                                                    $rRemarks = $rLog->remarks ?? $rLog->reason;
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
+                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    @if ($isRevAppr)
+                                                                        <span class="badge bg-success">{{ __('hira.reviewed') }}</span>
+                                                                    @else
+                                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                    @endif
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('hira.rev_rej_DT') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ Displaydatetimeformat($rLog->action_datetime ?? $rLog->exec_report_dt) }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('hira.rev_rej_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($rBy) }} ({{ getUserRoleName($rBy) }})
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.reporter_name') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($hiraData->reporter_id) }}
+                                                                </td>
+                                                            </tr>
+                                                            @if (!$isRevAppr)
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.rej_for_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{!! $rRemarks !!}</td>
+                                                                </tr>
+                                                            @elseif (!empty($rRemarks))
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.rev_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{!! $rRemarks !!}</td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
                                         </div>
-                                        @foreach ($approvolData as $log)
-                                        <div class="row g-3">
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_reject_by') }}</label>
-                                                <div class="view-data">{{ getUsername($log->exec_login_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_reject_role_by') }}</label>
-                                                <div class="view-data">{{ getRoleName($log->exec_role_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_reject_designation_by') }}</label>
-                                                <div class="view-data">{{ getUserdesignation($log->exec_des_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_rejected_date_time') }}</label>
-                                                <div class="view-data">{{ Displaydatetimeformat($log->exec_report_dt) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_rejected_status') }}</label>
-                                                <div class="view-data"> @if ($log->hir_type_id == 2)
-                                                    <span class="badge bg-success">{{ __('common.approved') }}</span>
-                                                @else
-                                                    <span class="badge bg-danger">{{ __('common.rejected') }}</span>
-                                                @endif </div>
-                                            </div>
-                                            <div class="col-md-12 form-input">
-                                                <label class="form-label">{{ __('common.reason') }}</label>
-                                                <div class="view-data">{!! $log->reason !!}</div>
-                                            </div>
-                                        </div>
-                                        @endforeach
                                     </div>
-                                </div>
                                 @endif
-                             @if ($finalapprovaldata->isNotEmpty())
-                                <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg">
-                                        <h5>{{ __('hira.final_approval') }}</h5>
-                                    </div>
-                                    <div class="log-section">
-                                        <div class="container-bg" style="background-color: #ffc107; border-left-color: #ff9800;">
-                                            <h5>{{ __('hira.approval_details') }}</h5>
+
+                                {{-- 2. Verifier Approval Log --}}
+                                @if ($vLogs->isNotEmpty())
+                                    @php
+                                        $revApprovedLog = $rLogs->where('approval_type_id', 6)->last();
+                                        $revByName = $revApprovedLog ? getUsername($revApprovedLog->approver_login_id ?? $revApprovedLog->exec_login_id) : '-';
+                                    @endphp
+                                    <div class="card p-3">
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ __('hira.verifier_log_details') }}</label>
+                                        <div class="card-body p-0">
+                                            @foreach ($vLogs as $vLog)
+                                                @php
+                                                    $isVerAppr = ((int) $vLog->approval_type_id === 11);
+                                                    $vBy = $vLog->approver_login_id ?? $vLog->exec_login_id;
+                                                    $vRemarks = $vLog->remarks ?? $vLog->reason;
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
+                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    @if ($isVerAppr)
+                                                                        <span class="badge bg-success">{{ __('hira.verified') }}</span>
+                                                                    @else
+                                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                    @endif
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('hira.ver_rej_DT') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ Displaydatetimeformat($vLog->action_datetime ?? $vLog->exec_report_dt) }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('hira.ver_rej_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($vBy) }} ({{ getUserRoleName($vBy) }})
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('hira.reviewed_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ $revByName }}</td>
+                                                            </tr>
+                                                            @if (!$isVerAppr)
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.rej_for_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{!! $vRemarks !!}</td>
+                                                                </tr>
+                                                            @elseif (!empty($vRemarks))
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('hira.ver_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{!! $vRemarks !!}</td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
                                         </div>
-                                        @foreach ($finalapprovaldata as $log)
-                                        <div class="row g-3">
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_reject_by') }}</label>
-                                                <div class="view-data">{{ getUsername($log->exec_login_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_reject_role_by') }}</label>
-                                                <div class="view-data">{{ getRoleName($log->exec_role_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_reject_designation_by') }}</label>
-                                                <div class="view-data">{{ getUserdesignation($log->exec_des_id) }}</div>
-                                            </div>
-                                            <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_rejected_date_time') }}</label>
-                                                <div class="view-data">{{ Displaydatetimeformat($log->exec_report_dt) }}</div>
-                                            </div>
-                                             <div class="col-md-4 form-input">
-                                                <label class="form-label">{{ __('hira.label_approved_rejected_status') }}</label>
-                                                <div class="view-data"> @if ($log->hir_type_id == 4)
-                                                    <span class="badge bg-success">{{ __('common.approved') }}</span>
-                                                @else
-                                                    <span class="badge bg-danger">{{ __('common.rejected') }}</span>
-                                                @endif </div>
-                                            </div>
-                                            <div class="col-md-12 form-input">
-                                                <label class="form-label">{{ __('common.reason') }}</label>
-                                                <div class="view-data">{!! $log->reason !!}</div>
-                                            </div>
-                                        </div>
-                                        @endforeach
                                     </div>
-                                </div>
                                 @endif
-                                          <!-- Approve 1 -->
-                                @if (
-                                    (in_array((int) $user_type, $hira_permission['view_ad']) ||
-                                        in_array((int) $user_type, $hira_permission['view_supadmin']) || $hiraData->review_by == Auth::user()->id) &&
-                                        ($hiraData->hirarc_flow_status == 2))
-                                <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg">
-                                        <h5>{{ __('hira.reviewer_approval') }}</h5>
+
+                                {{-- 3. Approver Approval Log --}}
+                                @if ($aLogs->isNotEmpty())
+                                    @php
+                                        $verApprovedLog = $vLogs->where('approval_type_id', 11)->last();
+                                        $verByName = $verApprovedLog ? getUsername($verApprovedLog->approver_login_id ?? $verApprovedLog->exec_login_id) : '-';
+                                    @endphp
+                                    <div class="card p-3">
+                                        <label for="" class="fw-bold p-2 btn-primary" style="font-size:18px;" id="card-header-box">{{ __('hira.approver_log_details') }}</label>
+                                        <div class="card-body p-0">
+                                            @foreach ($aLogs as $aLog)
+                                                @php
+                                                    $isApproverAppr = ((int) $aLog->approval_type_id === 3);
+                                                    $aBy = $aLog->approver_login_id ?? $aLog->exec_login_id;
+                                                    $aRemarks = $aLog->remarks ?? $aLog->reason;
+                                                @endphp
+                                                <div class="table-responsive table-bordered mt-2">
+                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    @if ($isApproverAppr)
+                                                                        <span class="badge bg-success">{{ __('common.approved') }}</span>
+                                                                    @else
+                                                                        <span class="badge bg-danger">{{ __('common.rejected') }}</span>
+                                                                    @endif
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_DT') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ Displaydatetimeformat($aLog->action_datetime ?? $aLog->exec_report_dt) }}
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.app_rej_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ getUsername($aBy) }} ({{ getUserRoleName($aBy) }})
+                                                                </td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('hira.verified_by') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ $verByName }}</td>
+                                                            </tr>
+                                                            @if (!$isApproverAppr)
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.rej_for_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{!! $aRemarks !!}</td>
+                                                                </tr>
+                                                            @elseif (!empty($aRemarks))
+                                                                <tr>
+                                                                    <td style="width: 20%; text-align: left;"><b>{{ __('common.app_res') }}</b></td>
+                                                                    <td style="width: 5%; text-align: center;">:</td>
+                                                                    <td style="width: 75%; text-align: left;" colspan="4">{!! $aRemarks !!}</td>
+                                                                </tr>
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
                                     </div>
-                                    <div class="row g-3">
-                                        <div class="col-md-4 form-input">
-                                            <label class="form-label">{{ __('common.name') }}</label>
-                                            <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
-                                            <input type="hidden" id="fk_hira_so_login_id" name="fk_hira_so_login_id" value="{{ Auth::user()->id; }}">
-                                        </div>
-                                        <div class="col-md-4 form-input">
-                                            <label class="form-label">{{ __('common.des_name') }}</label>
-                                            <input type="text" readonly name="so_desg_name" id='hira_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
-                                            <input type="hidden" id="fk_hira_des_id" name="fk_hira_des_id" value="{{ Auth::user()->designation_id }}">
-                                        </div>
-                                        <div class="col-md-4 form-input">
-                                            <label class="form-label">{{ __('common.date_time') }}</label>
-                                            <input type="text" id="fk_hira_so_datetime" name="fk_hira_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
-                                            <input type="hidden" id="fk_hira_so_role_id" name="fk_hira_so_role_id" value="{{ Auth::user()->role }}">
-                                        </div>
-                                        <div class="col-md-12 form-input">
-                                            <label class="form-label require">{{ __('common.reason') }}</label>
-                                            <textarea id="hira_approval_reason" class="form-control" name='hira_approval_reason' rows="4" cols="4"></textarea>
-                                            <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-                                    <div class="btn-submit-section text-center">
-                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
-                                    </div>
-                                </div>
                                 @endif
-                                          <!-- Approve 2 -->
-                                @if (
-                                    (in_array((int) $user_type, $hira_permission['view_ad']) ||
-                                        in_array((int) $user_type, $hira_permission['view_supadmin']) || in_array((int) $user_type, $hira_permission['verifier'])) &&
-                                        ($hiraData->hirarc_flow_status == 3))
-                                <div class="p-4 border rounded" style="margin-bottom:20px;">
-                                    <div class="container-bg">
-                                        <h5>{{ __('hira.verifier_approval') }}</h5>
-                                    </div>
-                                    <div class="row g-3">
-                                        <div class="col-md-4 form-input">
-                                            <label class="form-label">{{ __('common.name') }}</label>
-                                            <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
-                                            <input type="hidden" id="fk_hira_so_login_id" name="fk_hira_so_login_id" value="{{ Auth::user()->id; }}">
+
+                                {{-- Reviewer / Verifier / Approver decision card: only the stage the record waits on --}}
+                                @foreach ([
+                                    'reviewer' => [$canReviewer, 'hira.reviewer_approval'],
+                                    'verifier' => [$canVerifier, 'hira.verifier_approval'],
+                                    'approver' => [$canApprover, 'hira.approver_approval'],
+                                ] as $formStage => [$canStage, $stageTitle])
+                                    @if ($canStage)
+                                        <div class="card p-3">
+                                            <div class="container-bg p-9">
+                                                <h5>{{ __($stageTitle) }}</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">{{ __('common.name') }}</label>
+                                                            <input type="text" readonly name="so_name" id='so_name' class="form-control" value="{{ getUsername(Auth::user()->id) }}">
+                                                            <input type="hidden" id="fk_hira_so_login_id" name="fk_hira_so_login_id" value="{{ Auth::user()->id }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">{{ __('common.des_name') }}</label>
+                                                            <input type="text" readonly name="so_desg_name" id='hira_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
+                                                            <input type="hidden" id="fk_hira_des_id" name="fk_hira_des_id" value="{{ Auth::user()->designation_id }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label">{{ __('common.date_time') }}</label>
+                                                            <input type="text" id="fk_hira_so_datetime" name="fk_hira_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
+                                                            <input type="hidden" id="fk_hira_so_role_id" name="fk_hira_so_role_id" value="{{ Auth::user()->role }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12 mt-2">
+                                                        <div class="form-group form-input">
+                                                            <label class="form-label require">{{ __('common.reason') }}</label>
+                                                            <textarea id="main_{{ $formStage }}_res" class="form-control" name="main_{{ $formStage }}_res" rows="4" cols="4"></textarea>
+                                                            <span class="text-danger main_{{ $formStage }}_res_error" style="font-size: 12px;"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group m-t-10" style="text-align: center;">
+                                                <div class="col-sm-offset-2 col-sm-12 submit-button">
+                                                    <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
+                                                    <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="col-md-4 form-input">
-                                            <label class="form-label">{{ __('common.des_name') }}</label>
-                                            <input type="text" readonly name="so_desg_name" id='hira_by_des' class="form-control" value="{{ getUserdesignation(Auth::user()->designation_id) }}">
-                                            <input type="hidden" id="fk_hira_des_id" name="fk_hira_des_id" value="{{ Auth::user()->designation_id }}">
-                                        </div>
-                                        <div class="col-md-4 form-input">
-                                            <label class="form-label">{{ __('common.date_time') }}</label>
-                                            <input type="text" id="fk_hira_so_datetime" name="fk_hira_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control datepicker">
-                                            <input type="hidden" id="fk_hira_so_role_id" name="fk_hira_so_role_id" value="{{ Auth::user()->role }}">
-                                        </div>
-                                        <div class="col-md-12 form-input">
-                                            <label class="form-label require">{{ __('common.reason') }}</label>
-                                            <textarea id="hira_approval_reason" class="form-control" name='hira_approval_reason' rows="4" cols="4"></textarea>
-                                            <span class="text-danger other_cert_start_date_error" style="font-size: 12px;"></span>
-                                        </div>
-                                    </div>
-                                    <div class="btn-submit-section text-center">
-                                        <input type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve" />
-                                        <input type="submit" class="btn btn-danger submit-buttons" name="reject" value="Reject" />
-                                    </div>
-                                </div>
-                                @endif
+                                    @endif
+                                @endforeach
                             </form>
                         </div>
                     </div>
@@ -571,7 +664,23 @@
             $('#HiraView').validate({
                 ignore: [],
                 rules: {
-                    hira_approval_reason: {
+                    main_reviewer_res: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                    },
+                    main_verifier_res: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 255,
+                        normalizer: function(value) {
+                            return $.trim(value);
+                        },
+                    },
+                    main_approver_res: {
                         required: true,
                         minlength: 3,
                         maxlength: 255,
@@ -581,7 +690,17 @@
                     },
                 },
                 messages: {
-                    hira_approval_reason: {
+                    main_reviewer_res: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
+                    },
+                    main_verifier_res: {
+                        required: "{{ __('common.res_req') }}",
+                        minlength: "{{ __('common.minchar') }}",
+                        maxlength: "{{ __('hira.val_max_255_chars') }}"
+                    },
+                    main_approver_res: {
                         required: "{{ __('common.res_req') }}",
                         minlength: "{{ __('common.minchar') }}",
                         maxlength: "{{ __('hira.val_max_255_chars') }}"

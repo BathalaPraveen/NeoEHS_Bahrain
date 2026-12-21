@@ -104,9 +104,48 @@
                                         </select>
                                     </div>
 
-                                    <div class="col-md-3 mt-3 d-flex gap-2">
-                                        <x-button-search />
-                                        <x-button-reset />
+                                    <div class="col-md-3 mt-2 form-input">
+                                        <label class="form-label">{{ __('common.reviewer') }}</label>
+                                        <select id="reviewer_id" name="reviewer_id" class="form-control select2" style="width: 100%">
+                                            <option value="">{{ __('common.select_reviewer') }}</option>
+                                            @if(isset($reviewerEmployees))
+                                                @foreach ($reviewerEmployees as $emp)
+                                                    <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-3 mt-2 form-input">
+                                        <label class="form-label">{{ __('common.verifier') }}</label>
+                                        <select id="verifier_id" name="verifier_id" class="form-control select2" style="width: 100%">
+                                            <option value="">{{ __('common.select_verifier') }}</option>
+                                            @if(isset($verifierEmployees))
+                                                @foreach ($verifierEmployees as $emp)
+                                                    <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-3 mt-2 form-input">
+                                        <label class="form-label">{{ __('common.approver') }}</label>
+                                        <select id="approver_id" name="approver_id" class="form-control select2" style="width: 100%">
+                                            <option value="">{{ __('common.select_approver') }}</option>
+                                            @if(isset($approverEmployees))
+                                                @foreach ($approverEmployees as $emp)
+                                                    <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-3 mt-2">
+                                        <label class="form-label d-none d-md-block">&nbsp;</label>
+                                        <div class="d-flex gap-2">
+                                            <x-button-search />
+                                            <x-button-reset />
+                                        </div>
                                     </div>
 
                                 </div>
@@ -129,6 +168,12 @@
                                         <th>{{ __('incident.responsible_person_name') }}</th>
                                         <th>{{ __('incident.target_date') }}</th>
                                         <th>{{ __('incident.reported_date_time') }}</th>
+                                        <th>{{ __('incident.reviewed_by') }}</th>
+                                        <th>{{ __('incident.reviewed_date_time') }}</th>
+                                        <th>{{ __('incident.verified_by') }}</th>
+                                        <th>{{ __('incident.verified_date_time') }}</th>
+                                        <th>{{ __('incident.approved_by') }}</th>
+                                        <th>{{ __('incident.approved_date_time') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -289,6 +334,9 @@
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.atar_app_status = $('#atar_app_status').val();
+                        d.reviewer_id = $('#reviewer_id').val();
+                        d.verifier_id = $('#verifier_id').val();
+                        d.approver_id = $('#approver_id').val();
                         d.atar_status = "{{ request('dashboard_atarstatus') }}";
                         d.dashboard_comp = "{{ request('company_id') }}";
                         d.dashboard_loc = "{{ request('location_id') }}";
@@ -340,6 +388,30 @@
                         name: 'atar_report_datetime',
                     },
                     {
+                        data: 'reviewed_by',
+                        name: 'reviewed_by',
+                    },
+                    {
+                        data: 'review_datetime',
+                        name: 'review_datetime',
+                    },
+                    {
+                        data: 'verified_by',
+                        name: 'verified_by',
+                    },
+                    {
+                        data: 'verifier_datetime',
+                        name: 'verifier_datetime',
+                    },
+                    {
+                        data: 'approved_by',
+                        name: 'approved_by',
+                    },
+                    {
+                        data: 'approve_datetime',
+                        name: 'approve_datetime',
+                    },
+                    {
                         data: 'status_text',
                         name: 'status_text',
                     },
@@ -380,6 +452,9 @@
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     atar_app_status = $('#atar_app_status').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
 
                                     atar_status = "{{ request('dashboard_atarstatus') }}";
                                     dashboard_comp = "{{ request('company_id') }}";
@@ -401,9 +476,12 @@
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&atar_app_status=' + atar_app_status +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
-                                        '&dashboard_unit=' + dashboard_dept +
+                                        '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
@@ -424,6 +502,9 @@
                                     start_date = $('#start_date').val();
                                     end_date = $('#end_date').val();
                                     atar_app_status = $('#atar_app_status').val();
+                                    reviewer_id = $('#reviewer_id').val();
+                                    verifier_id = $('#verifier_id').val();
+                                    approver_id = $('#approver_id').val();
                                     atar_status = "{{ request('dashboard_atarstatus') }}";
                                     dashboard_comp = "{{ request('company_id') }}";
                                     dashboard_loc = "{{ request('location_id') }}";
@@ -444,9 +525,12 @@
                                         '&start_date=' + start_date +
                                         '&end_date=' + end_date +
                                         '&atar_app_status=' + atar_app_status +
+                                        '&reviewer_id=' + reviewer_id +
+                                        '&verifier_id=' + verifier_id +
+                                        '&approver_id=' + approver_id +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
-                                        '&dashboard_unit=' + dashboard_dept +
+                                        '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_dept=' + dashboard_dept +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +

@@ -23,13 +23,13 @@
                         $TRA_TH_END_DATE_TIME = $value->edate;
 
                         if ($currentDate >= $TRA_TH_START_DATE_TIME && $currentDate <= $TRA_TH_END_DATE_TIME) {
-                            $titileStat1 = 'In Progress';
+                            $titileStat1 = __('project.project_status_in_progress');
                         } elseif ($TRA_TH_START_DATE_TIME > $currentDate) {
-                            $titileStat1 = 'Scheduled';
+                            $titileStat1 = __('project.project_status_scheduled');
                         } elseif ($TRA_TH_START_DATE_TIME < $currentDate && $TRA_TH_END_DATE_TIME < $currentDate) {
-                            $titileStat1 = 'Completed';
+                            $titileStat1 = __('project.project_status_completed');
                         } else {
-                            $titileStat1 = 'Unknown';
+                            $titileStat1 = '-';
                     } @endphp <tr>
                         <td style='padding: 7px;border: 0.5px solid;text-align:center'>
                             {{ $i }}

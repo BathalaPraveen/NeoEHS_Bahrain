@@ -56,8 +56,8 @@ class Carbon_Sub_Category_Data extends Model
             )
             ->orderBy('subcat.id', 'DESC');
 
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if (isset($request->length) && $request->length != -1) {
+            $query->offset($request->start ?? 0)->limit($request->length);
         }
 
         $data = $query->get();

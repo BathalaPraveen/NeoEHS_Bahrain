@@ -43,7 +43,7 @@ class Atar_Inc_Ca_Act_Log extends Model
             'fk_atar_assigner_role_id' => $request->atar_reporter_id,
             'fk_atar_assigner_des_id' => $user->id,
             'fk_atar_ca_desc' => $request->assigner_desc,
-            'fk_atar_ca_datetime' => DBdatetimeformat($request->datetime),
+            'fk_atar_ca_datetime' => !empty($request->datetime) ? DBdatetimeformat($request->datetime) : now(),
             'created_by' => Auth::id()
         ];
         $action = $this->create($action_log);

@@ -132,11 +132,11 @@
             </tr>
             <tr>
                 <td class="label-cell">{{ __('document.document_description') }}</td>
-                <td class="full-value-cell" colspan="4"> {{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}</td>
+                <td class="full-value-cell" colspan="3"> {{ trim(html_entity_decode(strip_tags($documentData->document_desc))) }}</td>
             </tr>
             <tr>
                 <td class="label-cell">{{ __('document.create_new_document') }}</td>
-                <td class="full-value-cell" colspan="4">{{ trim(html_entity_decode(strip_tags($documentData->document_new_doc))) }}</td>
+                <td class="full-value-cell" colspan="3">{{ trim(html_entity_decode(strip_tags($documentData->document_new_doc))) }}</td>
             </tr>
             @if ($image && $image->isNotEmpty())
             <tr>
@@ -176,31 +176,92 @@
             </tr>
             @endif
         </table>
-        @if (!empty($approvels) && $approvels->count())
-            <table class="info-table">
-                <tr>
-                    <td colspan="4" class="section-header">
-                        {{ __('document.approval_details') }}
-                    </td>
-                </tr>
-                @foreach ($approvels as $c)
-                    @if (!$loop->first)
+        @php
+            $rLogs = $reviewerLogs ?? collect();
+            $vLogs = $verifierLogs ?? collect();
+            $aLogs = $approverLogs ?? collect();
+            $pdfLogGroups = [
+                [
+                    'logs' => $rLogs,
+                    'heading' => __('document.reviewer_log_details'),
+                    'approved_type' => DOC_LOG_TYPE['REVIEWER_APPROVED'],
+                    'approved_label' => __('document.reviewed'),
+                    'dt_label' => __('document.rev_rej_dt'),
+                    'by_label' => __('document.rev_rej_by'),
+                    'reason_label' => __('document.rev_res'),
+                    'prev_label' => null,
+                    'prev_name' => null,
+                ],
+                [
+                    'logs' => $vLogs,
+                    'heading' => __('document.verifier_log_details'),
+                    'approved_type' => DOC_LOG_TYPE['VERIFIER_APPROVED'],
+                    'approved_label' => __('document.verified'),
+                    'dt_label' => __('document.ver_rej_dt'),
+                    'by_label' => __('document.ver_rej_by'),
+                    'reason_label' => __('document.ver_res'),
+                    'prev_label' => __('document.reviewed_by'),
+                    'prev_name' => optional($rLogs->where('approval_type_id', DOC_LOG_TYPE['REVIEWER_APPROVED'])->last())->approver_log_id
+                        ? getUsername($rLogs->where('approval_type_id', DOC_LOG_TYPE['REVIEWER_APPROVED'])->last()->approver_log_id)
+                        : '-',
+                ],
+                [
+                    'logs' => $aLogs,
+                    'heading' => __('document.approver_log_details'),
+                    'approved_type' => DOC_LOG_TYPE['APPROVER_APPROVED'],
+                    'approved_label' => __('common.approved'),
+                    'dt_label' => __('document.app_rej_dt'),
+                    'by_label' => __('document.app_rej_by'),
+                    'reason_label' => __('document.app_res'),
+                    'prev_label' => __('document.verified_by'),
+                    'prev_name' => optional($vLogs->where('approval_type_id', DOC_LOG_TYPE['VERIFIER_APPROVED'])->last())->approver_log_id
+                        ? getUsername($vLogs->where('approval_type_id', DOC_LOG_TYPE['VERIFIER_APPROVED'])->last()->approver_log_id)
+                        : '-',
+                ],
+            ];
+        @endphp
+        @foreach ($pdfLogGroups as $logGroup)
+            @if ($logGroup['logs']->isNotEmpty())
+                <table class="info-table">
+                    <tr>
+                        <td colspan="4" class="section-header">
+                            {{ $logGroup['heading'] }}
+                        </td>
+                    </tr>
+                    @foreach ($logGroup['logs'] as $logItem)
+                        @php
+                            $isStageAppr = ((int) $logItem->approval_type_id === $logGroup['approved_type']);
+                        @endphp
+                        @if (!$loop->first)
+                            <tr>
+                                <td colspan="4" style="border: none; height: 10px;"></td>
+                            </tr>
+                        @endif
                         <tr>
-                            <td colspan="4" style="border: none; height: 15px;"></td>
+                            <td class="label-cell">{{ __('common.status') }}</td>
+                            <td class="value-cell">{{ $isStageAppr ? $logGroup['approved_label'] : __('common.rejected') }}</td>
+                            <td class="label-cell">{{ $logGroup['dt_label'] }}</td>
+                            <td class="value-cell">{{ Displaydatetimeformat($logItem->created_at) }}</td>
                         </tr>
-                    @endif
-                    <tr>
-                        <td class="label-cell">{{ __('document.approver_name') }}</td>
-                        <td class="value-cell"> {{ getUsername($c->approver_log_id) }}</td>
-                        <td class="label-cell">{{ __('document.approval_status') }}</td>
-                        <td class="value-cell"> {{ $c->approval_type_id != '3' ? __('common.approved') : __('common.rejected') }}</td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">{{ __('common.remarks') }}</td>
-                        <td class="full-value-cell" colspan="4"> {{ $c->doc_appr_desc }}</td>
-                    </tr>
-                @endforeach
-            </table>
-        @endif
+                        <tr>
+                            <td class="label-cell">{{ $logGroup['by_label'] }}</td>
+                            <td class="value-cell" @if (!$logGroup['prev_label']) colspan="3" @endif>
+                                {{ getUsername($logItem->approver_log_id) }} ({{ getUserRoleName($logItem->approver_log_id) }})
+                            </td>
+                            @if ($logGroup['prev_label'])
+                                <td class="label-cell">{{ $logGroup['prev_label'] }}</td>
+                                <td class="value-cell">{{ $logGroup['prev_name'] }}</td>
+                            @endif
+                        </tr>
+                        @if (!empty($logItem->doc_appr_desc))
+                            <tr>
+                                <td class="label-cell">{{ $isStageAppr ? $logGroup['reason_label'] : __('common.rej_for_res') }}</td>
+                                <td class="full-value-cell" colspan="3">{{ $logItem->doc_appr_desc }}</td>
+                            </tr>
+                        @endif
+                    @endforeach
+                </table>
+            @endif
+        @endforeach
     </div>
 @endsection

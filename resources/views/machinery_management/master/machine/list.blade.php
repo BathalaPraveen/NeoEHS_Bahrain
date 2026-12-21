@@ -471,6 +471,7 @@
             $(document).on('click', '#resetform', function() {
                 $('#formsearch .select2').val('');
                 $('#formsearch .select2').trigger('change');
+                $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_department, #dashboard_month, #dashboard_start_date, #dashboard_end_date').val('');
                 setTimeout(function() {
                     table.draw();
                 }, 150);

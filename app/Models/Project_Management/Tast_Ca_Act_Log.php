@@ -40,15 +40,16 @@ class Tast_Ca_Act_Log extends Model
     public function CaActionSave()
     {
         $request = request();
+        $user = Auth::user();
         $task_log = [
             'fk_task_id' => $request->task_id,
             "fk_project_id" => $request->project_id,
             'approval_type_id' => 2,
-            'fk_task_assigner_login_id' => $request->user_id,
-            'fk_task_assigner_role_id' => $request->role_id,
-            'fk_task_assigner_des_id' => $request->designation_id,
+            'fk_task_assigner_login_id' => $request->user_id ?: ($user->id ?? null),
+            'fk_task_assigner_role_id' => $request->role_id ?: ($user->role ?? null),
+            'fk_task_assigner_des_id' => $request->designation_id ?: ($user->designation_id ?? null),
             'task_ca_desc' => $request->assigner_desc,
-            'task_ca_datetime' => DBdatetimeformat($request->datetime),
+            'task_ca_datetime' => $request->datetime ? DBdatetimeformat($request->datetime) : now(),
             'created_by' => Auth::id()
         ];
         $action = $this->create($task_log);
@@ -73,6 +74,81 @@ class Tast_Ca_Act_Log extends Model
             ->get();
 
         return $data;
+    }
+
+    public function verifierAppget($id)
+    {
+        $data = $this->whereIn('approval_type_id', [5, 6])
+            ->where('fk_task_id', $id)
+            ->get();
+
+        return $data;
+    }
+
+    public function approverAppget($id)
+    {
+        $data = $this->whereIn('approval_type_id', [7, 8])
+            ->where('fk_task_id', $id)
+            ->get();
+
+        return $data;
+    }
+
+    public function reviewerapproval($id)
+    {
+        $request = request();
+        $user = Auth::user();
+        $isApproved = ($request->approve == "Approve");
+        $approval_log = [
+            'fk_task_id' => $id,
+            'fk_project_id' => $request->project_id,
+            'approval_type_id' => $isApproved ? 3 : 4,
+            'fk_task_assigner_login_id' => $request->user_id ?: ($user->id ?? null),
+            'fk_task_assigner_role_id' => $request->role_id ?: ($user->role ?? null),
+            'fk_task_assigner_des_id' => $request->designation_id ?: ($user->designation_id ?? null),
+            'task_ca_desc' => $request->task_plant_hd_approve_res,
+            'task_ca_datetime' => $request->datetime ? DBdatetimeformat($request->datetime) : now(),
+            'created_by' => Auth::id()
+        ];
+        return $this->create($approval_log);
+    }
+
+    public function verifierapproval($id)
+    {
+        $request = request();
+        $user = Auth::user();
+        $isApproved = ($request->approve == "Approve");
+        $approval_log = [
+            'fk_task_id' => $id,
+            'fk_project_id' => $request->project_id,
+            'approval_type_id' => $isApproved ? 6 : 5,
+            'fk_task_assigner_login_id' => $request->user_id ?: ($user->id ?? null),
+            'fk_task_assigner_role_id' => $request->role_id ?: ($user->role ?? null),
+            'fk_task_assigner_des_id' => $request->designation_id ?: ($user->designation_id ?? null),
+            'task_ca_desc' => $request->task_plant_hd_approve_res,
+            'task_ca_datetime' => $request->datetime ? DBdatetimeformat($request->datetime) : now(),
+            'created_by' => Auth::id()
+        ];
+        return $this->create($approval_log);
+    }
+
+    public function approverapproval($id)
+    {
+        $request = request();
+        $user = Auth::user();
+        $isApproved = ($request->approve == "Approve");
+        $approval_log = [
+            'fk_task_id' => $id,
+            'fk_project_id' => $request->project_id,
+            'approval_type_id' => $isApproved ? 8 : 7,
+            'fk_task_assigner_login_id' => $request->user_id ?: ($user->id ?? null),
+            'fk_task_assigner_role_id' => $request->role_id ?: ($user->role ?? null),
+            'fk_task_assigner_des_id' => $request->designation_id ?: ($user->designation_id ?? null),
+            'task_ca_desc' => $request->task_plant_hd_approve_res,
+            'task_ca_datetime' => $request->datetime ? DBdatetimeformat($request->datetime) : now(),
+            'created_by' => Auth::id()
+        ];
+        return $this->create($approval_log);
     }
 
     public function plantheadapproval($id)

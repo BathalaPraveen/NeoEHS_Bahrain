@@ -60,7 +60,7 @@
                             <b>{{ __('common.description') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ !!($details['schedule_desc'])!! }}</td>
+                            valign="top">{!! $details['schedule_desc'] ?? '' !!}</td>
                     </tr>
                     
                 </tbody>
