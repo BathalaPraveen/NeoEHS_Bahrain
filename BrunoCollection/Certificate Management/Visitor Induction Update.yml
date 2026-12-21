@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/training/visitor/update/1"
+  url: "{{baseUrl}}/api/v1/training/visitor/update/2"
   body:
     type: json
     data: |-
@@ -18,9 +18,9 @@ http:
           "vst_conducted_by": "HSE Senior Coordinator",
           "vst_venue_desc": "Gate 2 Briefing Room",
           "vst_induction_desc": "Visitor Safety Briefing Updated",
-          "induction_date": "2026-05-12",
-          "vst_start_date": "2026-05-12",
-          "vst_end_date": "2026-05-12",
+          "induction_date": "2027-01-12",
+          "vst_start_date": "2027-01-12",
+          "vst_end_date": "2027-01-12",
           "vst_start_time": "10:00",
           "vst_end_time": "10:30"
       }

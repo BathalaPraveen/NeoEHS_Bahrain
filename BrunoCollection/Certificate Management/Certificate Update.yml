@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/training/update/1"
+  url: "{{baseUrl}}/api/v1/training/update/2"
   body:
     type: json
     data: |-
@@ -18,8 +18,8 @@ http:
           "tr_title": "Fire Safety Training Updated",
           "tr_conducted_by": "HSE Lead Trainer",
           "tr_venue_desc": "Training Hall B",
-          "tr_start_date": "2026-05-12",
-          "tr_end_date": "2026-05-12",
+          "tr_start_date": "2027-01-12",
+          "tr_end_date": "2027-01-12",
           "tr_start_time": "10:00",
           "tr_end_time": "12:00",
           "tr_emp_unit_id": [1],

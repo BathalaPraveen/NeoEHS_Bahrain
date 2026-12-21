@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/training/toolbox/update/1"
+  url: "{{baseUrl}}/api/v1/training/toolbox/update/2"
   body:
     type: json
     data: |-
@@ -18,8 +18,8 @@ http:
           "tr_title": "Daily PPE Briefing Updated",
           "tr_venue": "Site Bay 2",
           "tr_conducted_by": "HSE Lead",
-          "tr_start_date": "2026-05-12",
-          "tr_end_date": "2026-05-12",
+          "tr_start_date": "2027-01-12",
+          "tr_end_date": "2027-01-12",
           "tr_start_time": "08:30",
           "tr_end_time": "09:00",
           "employee": [2]

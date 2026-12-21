@@ -761,11 +761,6 @@ class TrainingApiController extends Controller
                 return response()->json(['status' => false, 'message' => 'Certificate data not found'], 404);
             }
 
-            $currentStatus = $this->computeStatus($training->tr_app_status, $training->tr_start_date, $training->tr_end_date, $training->img_attendance_submit_method, true);
-            if ($currentStatus['is_edit'] === 0) {
-                return response()->json(['status' => false, 'message' => 'Completed training cannot be edited'], 422);
-            }
-
             $appStatus = (int) ($request->input('action_type') ?? $request->input('tr_app_status') ?? $training->tr_app_status ?? 1);
             $merged = array_merge($request->all(), [
                 'tr_comp_id' => $this->resolveId($request->input('tr_comp_id') ?? $request->input('cont_company') ?? $training->tr_comp_id),
@@ -1191,11 +1186,6 @@ class TrainingApiController extends Controller
                 ->first();
             if (!$record) {
                 return response()->json(['status' => false, 'message' => 'HSE Induction not found'], 404);
-            }
-
-            $currentStatus = $this->computeStatus($record->tr_app_status, $record->tr_start_date, $record->tr_end_date, null, false);
-            if ($currentStatus['is_edit'] === 0) {
-                return response()->json(['status' => false, 'message' => 'Completed HSE Induction cannot be edited'], 422);
             }
 
             $appStatus = (int) ($request->input('action_type') ?? $request->input('tr_app_status') ?? $record->tr_app_status ?? 1);
@@ -1784,11 +1774,6 @@ class TrainingApiController extends Controller
                 return response()->json(['status' => false, 'message' => 'Toolbox talk not found'], 404);
             }
 
-            $currentStatus = $this->computeStatus($record->tr_app_status, $record->tr_start_date, $record->tr_end_date, null, false, 'visitor_status');
-            if ($currentStatus['is_edit'] === 0) {
-                return response()->json(['status' => false, 'message' => 'Completed toolbox talk cannot be edited'], 422);
-            }
-
             $appStatus = (int) ($request->input('action_type') ?? $request->input('tr_app_status') ?? $record->tr_app_status ?? 1);
             $venue = $request->input('tr_venue') ?? $request->input('tr_venue_desc') ?? $record->tr_venue;
             $merged = array_merge($request->all(), [
@@ -2260,11 +2245,6 @@ class TrainingApiController extends Controller
                 ->first();
             if (!$record) {
                 return response()->json(['status' => false, 'message' => 'Visitor induction not found'], 404);
-            }
-
-            $currentStatus = $this->computeStatus($record->vst_app_status, $record->vst_start_date, $record->vst_end_date, null, false, 'visitor_status');
-            if ($currentStatus['is_edit'] === 0) {
-                return response()->json(['status' => false, 'message' => 'Completed visitor induction cannot be edited'], 422);
             }
 
             $appStatus = (int) ($request->input('action_type') ?? $request->input('vst_app_status') ?? $record->vst_app_status ?? 1);
