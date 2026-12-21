@@ -1,18 +1,16 @@
 info:
-  name: Safety Issue Store
+  name: Equipment Return Delete
   type: http
-  seq: 12
+  seq: 18
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/safety/issue/store"
+  url: "{{baseUrl}}/api/v1/safety/return/delete"
   body:
     type: json
     data: |-
       {
-          "quantity_issued":  2,
-          "emp_id":  1,
-          "equip_id":  1
+          "id":  1
       }
   auth:
     type: bearer

@@ -67,7 +67,7 @@ class SafetyApiController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => 'Safety PPE master data fetched successfully',
+                'message' => 'Equipment master data fetched successfully',
                 'data' => [
                     'categories' => $this->category->where('trash', 'NO')->get(),
                     'subcategories' => $this->subcat->where('trash', 'NO')->get(),
@@ -100,7 +100,7 @@ class SafetyApiController extends Controller
                 'created_by' => $user->id,
             ]);
 
-            return response()->json(['status' => true, 'message' => 'Safety category created successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment category created successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -130,7 +130,7 @@ class SafetyApiController extends Controller
                 'created_by' => $user->id,
             ]);
 
-            return response()->json(['status' => true, 'message' => 'Safety subcategory created successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment subcategory created successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -160,7 +160,7 @@ class SafetyApiController extends Controller
                 'created_by' => $user->id,
             ]);
 
-            return response()->json(['status' => true, 'message' => 'Safety equipment created successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment created successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -184,7 +184,7 @@ class SafetyApiController extends Controller
                 ['created_by' => $user->id]
             ));
 
-            return response()->json(['status' => true, 'message' => 'Safety supplier created successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment supplier created successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -202,7 +202,7 @@ class SafetyApiController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => 'Safety stock form data fetched successfully',
+                'message' => 'Equipment stock form data fetched successfully',
                 'data' => [
                     'companyList' => $this->company->select('id', 'company_name')->where('status', '1')->get(),
                     'locationList' => $this->location->select('id', 'location_name')->where('status', '1')->get(),
@@ -234,7 +234,7 @@ class SafetyApiController extends Controller
             }
             $list = $query->get();
 
-            return response()->json(['status' => true, 'message' => 'Safety stock list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment stock list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -268,7 +268,7 @@ class SafetyApiController extends Controller
                 'trash' => 'NO',
             ]);
 
-            return response()->json(['status' => true, 'message' => 'Safety stock created successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment stock created successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -284,14 +284,14 @@ class SafetyApiController extends Controller
 
             $stock = $this->stock->where('id', $id)->where('trash', 'NO')->first();
             if (!$stock) {
-                return response()->json(['status' => false, 'message' => 'Safety stock not found'], 404);
+                return response()->json(['status' => false, 'message' => 'Equipment stock not found'], 404);
             }
 
             $details = $this->eqDetails->where('fk_stock_id', $id)->get();
 
             return response()->json([
                 'status' => true,
-                'message' => 'Safety stock details fetched successfully',
+                'message' => 'Equipment stock details fetched successfully',
                 'data' => ['stock' => $stock, 'details' => $details]
             ], 200);
         } catch (Exception $ex) {
@@ -314,7 +314,7 @@ class SafetyApiController extends Controller
 
             $this->stock->where('id', $request->id)->update(['trash' => 'YES', 'stock_status' => '0']);
 
-            return response()->json(['status' => true, 'message' => 'Safety stock deleted successfully'], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment stock deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -336,7 +336,7 @@ class SafetyApiController extends Controller
             }
             $list = $query->get();
 
-            return response()->json(['status' => true, 'message' => 'Safety issue list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment issue list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -371,7 +371,7 @@ class SafetyApiController extends Controller
                 ]
             ));
 
-            return response()->json(['status' => true, 'message' => 'Safety equipment issued successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment issued successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -387,10 +387,10 @@ class SafetyApiController extends Controller
 
             $record = $this->issue->where('id', $id)->where('trash', 'NO')->first();
             if (!$record) {
-                return response()->json(['status' => false, 'message' => 'Safety issue record not found'], 404);
+                return response()->json(['status' => false, 'message' => 'Equipment issue record not found'], 404);
             }
 
-            return response()->json(['status' => true, 'message' => 'Safety issue details fetched successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment issue details fetched successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -411,7 +411,7 @@ class SafetyApiController extends Controller
 
             $this->issue->where('id', $request->id)->update(['trash' => 'YES', 'issue_status' => '0', 'updated_by' => $user->id]);
 
-            return response()->json(['status' => true, 'message' => 'Safety issue deleted successfully'], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment issue deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -433,7 +433,7 @@ class SafetyApiController extends Controller
             }
             $list = $query->get();
 
-            return response()->json(['status' => true, 'message' => 'Safety return list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment return list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -465,7 +465,7 @@ class SafetyApiController extends Controller
                 ['created_by' => $user->id]
             ));
 
-            return response()->json(['status' => true, 'message' => 'Safety equipment returned successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment returned successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -481,10 +481,10 @@ class SafetyApiController extends Controller
 
             $record = $this->returnModel->where('id', $id)->where('trash', 'NO')->first();
             if (!$record) {
-                return response()->json(['status' => false, 'message' => 'Safety return record not found'], 404);
+                return response()->json(['status' => false, 'message' => 'Equipment return record not found'], 404);
             }
 
-            return response()->json(['status' => true, 'message' => 'Safety return details fetched successfully', 'data' => $record], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment return details fetched successfully', 'data' => $record], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -505,7 +505,7 @@ class SafetyApiController extends Controller
 
             $this->returnModel->where('id', $request->id)->update(['trash' => 'YES', 'return_status' => '0', 'updated_by' => $user->id]);
 
-            return response()->json(['status' => true, 'message' => 'Safety return deleted successfully'], 200);
+            return response()->json(['status' => true, 'message' => 'Equipment return deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }

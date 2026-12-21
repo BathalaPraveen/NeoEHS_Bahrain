@@ -1,16 +1,16 @@
 info:
-  name: Training Update
+  name: Certificate Delete
   type: http
-  seq: 5
+  seq: 6
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/training/update/1"
+  url: "{{baseUrl}}/api/v1/training/delete"
   body:
     type: json
     data: |-
       {
-          "tr_title":  "Fire Safety Training Updated"
+          "id":  1
       }
   auth:
     type: bearer

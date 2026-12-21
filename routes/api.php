@@ -149,7 +149,7 @@ Route::prefix('v1')->group(function () {
         Route::post('task/update/{id}', [TaskApiController::class, 'taskUpdate']);
         Route::post('task/delete', [TaskApiController::class, 'taskDelete']);
 
-        // Certificate / Training Management
+        // Certificate Management
         Route::get('training/add', [TrainingApiController::class, 'add']);
         Route::post('training/store', [TrainingApiController::class, 'store']);
         Route::get('training/list', [TrainingApiController::class, 'list']);
@@ -172,7 +172,7 @@ Route::prefix('v1')->group(function () {
         Route::get('training/visitor/view/{id}', [TrainingApiController::class, 'visitorView']);
         Route::post('training/visitor/delete', [TrainingApiController::class, 'visitorDelete']);
 
-        // Equipment Management (Safety PPE)
+        // Equipment Management
         Route::get('safety/masters', [SafetyApiController::class, 'masterData']);
         Route::post('safety/category/store', [SafetyApiController::class, 'categoryStore']);
         Route::post('safety/subcategory/store', [SafetyApiController::class, 'subcategoryStore']);

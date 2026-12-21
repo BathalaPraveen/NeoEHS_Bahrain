@@ -1,11 +1,11 @@
 info:
-  name: Training Add
+  name: Certificate List
   type: http
-  seq: 2
+  seq: 4
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/v1/training/add"
+  url: "{{baseUrl}}/api/v1/training/list"
   auth:
     type: bearer
     token: "{{NeoKey}}"

@@ -1,17 +1,17 @@
 info:
-  name: Safety Subcategory Store
+  name: Equipment Return Store
   type: http
-  seq: 3
+  seq: 16
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/safety/subcategory/store"
+  url: "{{baseUrl}}/api/v1/safety/return/store"
   body:
     type: json
     data: |-
       {
-          "fk_cat_id":  1,
-          "subcategory":  "Helmets"
+          "issue_id":  1,
+          "return_quantity":  1
       }
   auth:
     type: bearer

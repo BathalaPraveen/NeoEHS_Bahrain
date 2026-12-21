@@ -337,7 +337,7 @@ class RiskApiController extends Controller
                             );
                         if ((int) $request->action_type !== 0) {
                             $message =
-                                'New HIRA ATAR has been created - ' .
+                                'New Risk ATAR has been created - ' .
                                 ($atar->atar_id ?? '');
                             $img = url(
                                 'assets/images/notifcation.png'
@@ -346,9 +346,9 @@ class RiskApiController extends Controller
                                 'title' =>
                                 $message,
                                 'message' => (getUsername($user->id) ?? '') .
-                                    ' created a HIRA ATAR on ' .
+                                    ' created a Risk ATAR on ' .
                                     displaydateformat(now()) .
-                                    ' (HIRA: ' .
+                                    ' (Risk: ' .
                                     ($id->hirarc_unique_id ?? '') .
                                     ')',
                                 'icon' =>
@@ -486,7 +486,7 @@ class RiskApiController extends Controller
                 $employeeId =
                     $details['review_by'];
                 $message =
-                    'New Hira has been created - ' .
+                    'New Risk has been created - ' .
                     ($details['hirarc_unique_id'] ?? '');
                 $img =
                     url(
@@ -496,7 +496,7 @@ class RiskApiController extends Controller
                     'title' =>
                     $message,
                     'message' => (getUsername($details['reporter_id']) ?? '') .
-                        ' has created a New Hira on ' .
+                        ' has created a New Risk on ' .
                         displaydateformat(
                             $details['created_at']
                         ) .
@@ -549,8 +549,8 @@ class RiskApiController extends Controller
                 'status' => true,
                 'message' =>
                 $request->action_type != 0
-                    ? 'HIRA Submitted Successfully'
-                    : 'HIRA Saved as Draft Successfully',
+                    ? 'Risk Submitted Successfully'
+                    : 'Risk Saved as Draft Successfully',
                 'data' => $id
             ], 200);
         } catch (\Exception $ex) {
@@ -649,7 +649,7 @@ class RiskApiController extends Controller
             });
             return response()->json([
                 'status' => true,
-                'message' => 'HIRA List',
+                'message' => 'Risk List',
                 'total_records' =>
                 $data['total_records'] ?? 0,
                 'filter_records' =>
@@ -683,7 +683,7 @@ class RiskApiController extends Controller
             if (!$hiraData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA Data Not Found'
+                    'message' => 'Risk Data Not Found'
                 ], 404);
             }
             $risks = $this->Hira_risk_flow
@@ -801,7 +801,7 @@ class RiskApiController extends Controller
             return response()->json([
                 'status' => true,
                 'message' =>
-                'HIRA Edit Data',
+                'Risk Edit Data',
                 'data' =>
                 $data
             ], 200);
@@ -833,7 +833,7 @@ class RiskApiController extends Controller
             if (!$hiraData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA not found'
+                    'message' => 'Risk not found'
                 ], 404);
             }
             $actionType = $request->action_type;
@@ -1064,7 +1064,7 @@ class RiskApiController extends Controller
             DB::commit();
             return response()->json([
                 'status' => true,
-                'message' => 'HIRA updated successfully',
+                'message' => 'Risk updated successfully',
                 'data' => $hiraMain
             ], 200);
         } catch (\Exception $error) {
@@ -1090,7 +1090,7 @@ class RiskApiController extends Controller
             if (empty($request->id)) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA ID is required'
+                    'message' => 'Risk ID is required'
                 ], 400);
             }
             $id = $request->id;
@@ -1098,14 +1098,14 @@ class RiskApiController extends Controller
             if (!$hira) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA not found'
+                    'message' => 'Risk not found'
                 ], 404);
             }
             $delete = $this->hira->deleterecord($id);
             if ($delete) {
                 return response()->json([
                     'status' => true,
-                    'message' => 'HIRA deleted successfully'
+                    'message' => 'Risk deleted successfully'
                 ], 200);
             }
             return response()->json([
@@ -1146,7 +1146,7 @@ class RiskApiController extends Controller
             if (!$hiraData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA not found'
+                    'message' => 'Risk not found'
                 ], 404);
             }
             $approvolData = $this->Hira_main_log
@@ -1219,7 +1219,7 @@ class RiskApiController extends Controller
             ];
             return response()->json([
                 'status' => true,
-                'message' => 'HIRA View',
+                'message' => 'Risk View',
                 'data' => [
                     'user' => $user,
                     'user_id' => $user_id,

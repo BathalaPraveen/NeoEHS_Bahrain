@@ -64,7 +64,7 @@ class CarbonApiController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => 'Carbon emission master data fetched successfully',
+                'message' => 'Carbon footprint master data fetched successfully',
                 'data' => [
                     'categories' => $this->category->where('trash', 'NO')->get(),
                     'subcategories' => $this->subcat->where('trash', 'NO')->get(),
@@ -309,7 +309,7 @@ class CarbonApiController extends Controller
                 'total_n2o_result' => (clone $query)->sum('n2o_result'),
             ];
 
-            return response()->json(['status' => true, 'message' => 'Carbon emission summary fetched successfully', 'data' => $totals], 200);
+            return response()->json(['status' => true, 'message' => 'Carbon footprint summary fetched successfully', 'data' => $totals], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }

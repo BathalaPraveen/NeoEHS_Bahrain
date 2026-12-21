@@ -1,16 +1,16 @@
 info:
-  name: Safety Issue Delete
+  name: Certificate Update
   type: http
-  seq: 14
+  seq: 5
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/safety/issue/delete"
+  url: "{{baseUrl}}/api/v1/training/update/1"
   body:
     type: json
     data: |-
       {
-          "id":  1
+          "tr_title":  "Fire Safety Training Updated"
       }
   auth:
     type: bearer

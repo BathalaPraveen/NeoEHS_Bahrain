@@ -53,7 +53,7 @@ class TrainingApiController extends Controller
             if (!$trData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'Training data not found'
+                    'message' => 'Certificate data not found'
                 ], 404);
             }
             $companyList = $this->company->CompanyList();
@@ -110,7 +110,7 @@ class TrainingApiController extends Controller
                 ->toArray();
             return response()->json([
                 'status' => true,
-                'message' => 'Training view data fetched successfully',
+                'message' => 'Certificate view data fetched successfully',
                 'data' => [
                     'companyList' => $companyList,
                     'username' => $username,
@@ -149,7 +149,7 @@ class TrainingApiController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => 'Training form data fetched successfully',
+                'message' => 'Certificate form data fetched successfully',
                 'data' => [
                     'companyList' => $this->company->select('id', 'company_name')->where('status', '1')->get(),
                     'locationList' => $this->location->select('id', 'location_name')->where('status', '1')->get(),
@@ -185,7 +185,7 @@ class TrainingApiController extends Controller
             }
             $list = $query->get();
 
-            return response()->json(['status' => true, 'message' => 'Training list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
+            return response()->json(['status' => true, 'message' => 'Certificate list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -223,7 +223,7 @@ class TrainingApiController extends Controller
                 ]
             ));
 
-            return response()->json(['status' => true, 'message' => 'Training created successfully', 'data' => $training], 200);
+            return response()->json(['status' => true, 'message' => 'Certificate created successfully', 'data' => $training], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -239,7 +239,7 @@ class TrainingApiController extends Controller
 
             $training = $this->training->where('tr_auto_id', $id)->where('trash', 'NO')->first();
             if (!$training) {
-                return response()->json(['status' => false, 'message' => 'Training data not found'], 404);
+                return response()->json(['status' => false, 'message' => 'Certificate data not found'], 404);
             }
 
             $this->training->where('tr_auto_id', $id)->update(array_merge(
@@ -252,7 +252,7 @@ class TrainingApiController extends Controller
                 ['updated_by' => $user->id]
             ));
 
-            return response()->json(['status' => true, 'message' => 'Training updated successfully', 'data' => $this->training->find($id)], 200);
+            return response()->json(['status' => true, 'message' => 'Certificate updated successfully', 'data' => $this->training->find($id)], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }
@@ -273,7 +273,7 @@ class TrainingApiController extends Controller
 
             $this->training->where('tr_auto_id', $request->id)->update(['trash' => 'YES', 'tr_status' => '0', 'updated_by' => $user->id]);
 
-            return response()->json(['status' => true, 'message' => 'Training deleted successfully'], 200);
+            return response()->json(['status' => true, 'message' => 'Certificate deleted successfully'], 200);
         } catch (Exception $ex) {
             return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
         }

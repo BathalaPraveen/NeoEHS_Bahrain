@@ -1,16 +1,16 @@
 info:
-  name: Training Delete
+  name: Equipment Supplier Store
   type: http
-  seq: 6
+  seq: 5
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/training/delete"
+  url: "{{baseUrl}}/api/v1/safety/supplier/store"
   body:
     type: json
     data: |-
       {
-          "id":  1
+          "supplier":  "Safety Corp"
       }
   auth:
     type: bearer

@@ -1,17 +1,18 @@
 info:
-  name: Safety Stock Store
+  name: Equipment Store
   type: http
-  seq: 8
+  seq: 4
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/safety/stock/store"
+  url: "{{baseUrl}}/api/v1/safety/equipment/store"
   body:
     type: json
     data: |-
       {
-          "fk_supplier_id":  1,
-          "company":  1
+          "equipment":  "Hard Hat",
+          "fk_subcat_id":  1,
+          "fk_cat_id":  1
       }
   auth:
     type: bearer
