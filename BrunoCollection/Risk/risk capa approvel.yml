@@ -7,22 +7,17 @@ http:
   method: POST
   url: "{{baseUrl}}/api/v1/risk/saveca"
   body:
-    type: json
-    data: "{\r
-
-      \    \"atar_auto_id\": 5,\r
-
-      \    \"atar_assigner_desc\": \"Corrective action completed and verified\",\r
-
-      \    \"useeafterfix[]\": [\r
-
-      \        \"image1.jpg\",\r
-
-      \        \"image2.jpg\"\r
-
-      \    ]\r
-
-      }"
+    type: multipart-form
+    data:
+      - name: atar_auto_id
+        type: text
+        value: "5"
+      - name: atar_assigner_desc
+        type: text
+        value: "Corrective action completed and verified"
+      - name: useeafterfix[]
+        type: file
+        value: []
   auth:
     type: bearer
     token: "{{NeoKey}}"

@@ -75,7 +75,7 @@ Route::prefix('v1')->group(function () {
         Route::post('risk/delete', [RiskApiController::class, 'deleteHira']);
         Route::get('risk/view/{id}', [RiskApiController::class, 'viewHira']);
         Route::post('risk/saveca', [RiskApiController::class, 'saveCADetails']);
-        Route::get('risk/matrix/list', [RiskApiController::class, 'RiskMatrixlist']);
+        Route::get('risk/matrix/list', [RiskApiController::class, 'riskMatrixList']);
 
         // Dashboards
         Route::get('dashboard', [DashboardApiController::class, 'index']);
