@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Carbon Usage Update
   type: http
   seq: 6
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "activity_value":  300
-    }  auth:
+      {
+          "activity_value":  300
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

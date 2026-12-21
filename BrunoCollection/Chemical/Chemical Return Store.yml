@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Chemical Return Store
   type: http
   seq: 16
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "issue_id":  1,
-        "return_quantity":  2
-    }  auth:
+      {
+          "issue_id":  1,
+          "return_quantity":  2
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

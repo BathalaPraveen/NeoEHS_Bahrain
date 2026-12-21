@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Contractor Update
   type: http
   seq: 25
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "cont_name":  "ABC Contractors Updated"
-    }  auth:
+      {
+          "cont_name":  "ABC Contractors Updated"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

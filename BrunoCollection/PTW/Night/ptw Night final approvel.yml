@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/night/approve
+  url: "{{baseUrl}}/api/v1/ptw/night/approve"
   body:
     type: json
     data: "{\r

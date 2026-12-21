@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Employee Store
   type: http
   seq: 18
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "emp_name":  "John Doe",
-        "company":  1,
-        "email":  "john@example.com"
-    }  auth:
+      {
+          "emp_name":  "John Doe",
+          "company":  1,
+          "email":  "john@example.com"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

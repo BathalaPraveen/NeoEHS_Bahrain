@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Type Store
   type: http
   seq: 4
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "was_type_name":  "Liquid"
-    }  auth:
+      {
+          "was_type_name":  "Liquid"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

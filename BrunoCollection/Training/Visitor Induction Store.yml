@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Visitor Induction Store
   type: http
   seq: 16
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "vst_induction_desc":  "Visitor Safety Briefing",
-        "vst_comp_id":  1
-    }  auth:
+      {
+          "vst_induction_desc":  "Visitor Safety Briefing",
+          "vst_comp_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

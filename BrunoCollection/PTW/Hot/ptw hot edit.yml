@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/ptw/hot/edit/3
+  url: "{{baseUrl}}/api/v1/ptw/hot/edit/3"
   auth:
     type: bearer
     token: "{{NeoKey}}"

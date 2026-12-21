@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/height/store
+  url: "{{baseUrl}}/api/v1/ptw/height/store"
   body:
     type: json
     data: "{\r

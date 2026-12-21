@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Vendor Store
   type: http
   seq: 6
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "was_vendor_name":  "Green Disposal Co"
-    }  auth:
+      {
+          "was_vendor_name":  "Green Disposal Co"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

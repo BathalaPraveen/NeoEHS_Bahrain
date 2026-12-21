@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Subcategory Store
   type: http
   seq: 3
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "was_sub_cat_name":  "Chemical Waste",
-        "fk_was_main_cat_id":  1
-    }  auth:
+      {
+          "was_sub_cat_name":  "Chemical Waste",
+          "fk_was_main_cat_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Machinery Update
   type: http
   seq: 6
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "machine_name":  "CNC Lathe Updated"
-    }  auth:
+      {
+          "machine_name":  "CNC Lathe Updated"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

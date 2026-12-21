@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Training Store
   type: http
   seq: 3
@@ -9,12 +9,13 @@ http:
   body:
     type: json
     data: |-
-    {
-        "tr_start_date":  "2026-01-10",
-        "tr_end_date":  "2026-01-10",
-        "tr_comp_id":  1,
-        "tr_title":  "Fire Safety Training"
-    }  auth:
+      {
+          "tr_start_date":  "2026-01-10",
+          "tr_end_date":  "2026-01-10",
+          "tr_comp_id":  1,
+          "tr_title":  "Fire Safety Training"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

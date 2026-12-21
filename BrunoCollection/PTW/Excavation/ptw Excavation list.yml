@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/ptw/excavation/list
+  url: "{{baseUrl}}/api/v1/ptw/excavation/list"
   auth:
     type: bearer
     token: "{{NeoKey}}"

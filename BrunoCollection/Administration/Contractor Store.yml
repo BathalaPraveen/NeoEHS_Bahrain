@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Contractor Store
   type: http
   seq: 23
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "cont_email_id":  "abc@example.com",
-        "cont_name":  "ABC Contractors"
-    }  auth:
+      {
+          "cont_email_id":  "abc@example.com",
+          "cont_name":  "ABC Contractors"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

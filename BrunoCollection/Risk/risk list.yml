@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/risk/list
+  url: "{{baseUrl}}/api/v1/risk/list"
   auth:
     type: bearer
     token: "{{NeoKey}}"

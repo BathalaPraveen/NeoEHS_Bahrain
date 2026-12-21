@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Update
   type: http
   seq: 11
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "disposal_quantity":  120
-    }  auth:
+      {
+          "disposal_quantity":  120
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

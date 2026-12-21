@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Schedule Update
   type: http
   seq: 12
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "maintenance_date":  "2026-02-15"
-    }  auth:
+      {
+          "maintenance_date":  "2026-02-15"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/ptw/add-general
+  url: "{{baseUrl}}/api/v1/ptw/add-general"
   body:
     type: json
     data: ""

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Carbon Usage Store
   type: http
   seq: 4
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "category_id":  1,
-        "subcategory_id":  1,
-        "activity_value":  250
-    }  auth:
+      {
+          "category_id":  1,
+          "subcategory_id":  1,
+          "activity_value":  250
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

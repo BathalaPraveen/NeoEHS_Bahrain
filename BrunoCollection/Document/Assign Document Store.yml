@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Assign Document Store
   type: http
   seq: 12
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "doc_assign_comp_id":  1,
-        "doc_assign_docname_id":  1,
-        "doc_assign_emp_id":  1
-    }  auth:
+      {
+          "doc_assign_comp_id":  1,
+          "doc_assign_docname_id":  1,
+          "doc_assign_emp_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

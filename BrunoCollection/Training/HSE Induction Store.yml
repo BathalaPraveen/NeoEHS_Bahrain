@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: HSE Induction Store
   type: http
   seq: 8
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "tr_title":  "New Hire Induction",
-        "tr_comp_id":  1
-    }  auth:
+      {
+          "tr_title":  "New Hire Induction",
+          "tr_comp_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/general/store
+  url: "{{baseUrl}}/api/v1/ptw/general/store"
   headers:
     - name: Accept
       value: application/json

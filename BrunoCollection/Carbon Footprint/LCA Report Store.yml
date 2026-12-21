@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: LCA Report Store
   type: http
   seq: 9
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "product_id":  1
-    }  auth:
+      {
+          "product_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

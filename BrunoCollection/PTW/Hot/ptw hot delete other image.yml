@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/hot/delete-other-image
+  url: "{{baseUrl}}/api/v1/ptw/hot/delete-other-image"
   body:
     type: json
     data: ""

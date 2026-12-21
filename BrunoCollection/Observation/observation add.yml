@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/observation/add-data
+  url: "{{baseUrl}}/api/v1/observation/add-data"
   params:
     - name: createdAt
       value: 2024-01-10

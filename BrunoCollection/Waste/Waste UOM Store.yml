@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste UOM Store
   type: http
   seq: 5
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "was_uom_name":  "Kg"
-    }  auth:
+      {
+          "was_uom_name":  "Kg"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

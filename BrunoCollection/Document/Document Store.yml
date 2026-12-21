@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Document Store
   type: http
   seq: 6
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "document_comp_id":  1,
-        "document_doc_type":  1,
-        "document_doc_name":  "Fire Safety SOP"
-    }  auth:
+      {
+          "document_comp_id":  1,
+          "document_doc_type":  1,
+          "document_doc_name":  "Fire Safety SOP"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

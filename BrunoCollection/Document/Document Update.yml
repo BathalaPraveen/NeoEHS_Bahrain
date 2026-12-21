@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Document Update
   type: http
   seq: 8
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "document_doc_name":  "Fire Safety SOP v2"
-    }  auth:
+      {
+          "document_doc_name":  "Fire Safety SOP v2"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

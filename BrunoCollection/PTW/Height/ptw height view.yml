@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/ptw/height/view/7
+  url: "{{baseUrl}}/api/v1/ptw/height/view/7"
   auth:
     type: bearer
     token: "{{NeoKey}}"

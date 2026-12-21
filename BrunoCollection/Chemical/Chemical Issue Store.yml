@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Chemical Issue Store
   type: http
   seq: 12
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "chem_id":  1,
-        "emp_id":  1,
-        "quantity_issued":  5
-    }  auth:
+      {
+          "chem_id":  1,
+          "emp_id":  1,
+          "quantity_issued":  5
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

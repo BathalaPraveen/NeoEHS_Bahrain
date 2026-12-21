@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Training Update
   type: http
   seq: 5
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "tr_title":  "Fire Safety Training Updated"
-    }  auth:
+      {
+          "tr_title":  "Fire Safety Training Updated"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

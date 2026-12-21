@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Project Update
   type: http
   seq: 7
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "project_title":  "Safety Upgrade Updated"
-    }  auth:
+      {
+          "project_title":  "Safety Upgrade Updated"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

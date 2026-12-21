@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/hot/review
+  url: "{{baseUrl}}/api/v1/ptw/hot/review"
   body:
     type: json
     data: "{\r

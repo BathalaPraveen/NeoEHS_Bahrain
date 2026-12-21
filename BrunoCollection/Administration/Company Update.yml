@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Company Update
   type: http
   seq: 4
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "company_id":  "COMP001",
-        "company_name":  "Updated Company",
-        "short_name":  "UC"
-    }  auth:
+      {
+          "company_id":  "COMP001",
+          "company_name":  "Updated Company",
+          "short_name":  "UC"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

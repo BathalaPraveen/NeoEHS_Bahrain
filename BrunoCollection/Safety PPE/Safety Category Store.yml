@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Safety Category Store
   type: http
   seq: 2
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "category":  "Head Protection"
-    }  auth:
+      {
+          "category":  "Head Protection"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

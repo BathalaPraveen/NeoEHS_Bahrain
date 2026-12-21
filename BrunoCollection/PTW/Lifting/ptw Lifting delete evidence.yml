@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/lifting/delete-evidence
+  url: "{{baseUrl}}/api/v1/ptw/lifting/delete-evidence"
   body:
     type: text
     data: "{\r

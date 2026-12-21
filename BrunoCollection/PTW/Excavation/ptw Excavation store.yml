@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/excavation/store
+  url: "{{baseUrl}}/api/v1/ptw/excavation/store"
   body:
     type: multipart-form
     data:

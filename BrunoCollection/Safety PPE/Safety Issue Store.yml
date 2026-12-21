@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Safety Issue Store
   type: http
   seq: 12
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "quantity_issued":  2,
-        "emp_id":  1,
-        "equip_id":  1
-    }  auth:
+      {
+          "quantity_issued":  2,
+          "emp_id":  1,
+          "equip_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

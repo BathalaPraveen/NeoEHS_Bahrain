@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/risk/saveca
+  url: "{{baseUrl}}/api/v1/risk/saveca"
   body:
     type: json
     data: "{\r

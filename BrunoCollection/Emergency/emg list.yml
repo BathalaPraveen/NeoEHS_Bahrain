@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/emg/list
+  url: "{{baseUrl}}/api/v1/emg/list"
   auth:
     type: bearer
     token: "{{NeoKey}}"

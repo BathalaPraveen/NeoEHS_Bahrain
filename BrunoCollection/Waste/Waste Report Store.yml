@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Report Store
   type: http
   seq: 14
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "disposal_report_comp_id":  1,
-        "disposal_report_quantity":  100
-    }  auth:
+      {
+          "disposal_report_comp_id":  1,
+          "disposal_report_quantity":  100
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

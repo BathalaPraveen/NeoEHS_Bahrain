@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Safety Stock Store
   type: http
   seq: 8
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "fk_supplier_id":  1,
-        "company":  1
-    }  auth:
+      {
+          "fk_supplier_id":  1,
+          "company":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

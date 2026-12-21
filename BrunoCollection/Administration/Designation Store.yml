@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Designation Store
   type: http
   seq: 13
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "designation_name":  "Safety Officer",
-        "role":  1
-    }  auth:
+      {
+          "designation_name":  "Safety Officer",
+          "role":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

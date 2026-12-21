@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Store
   type: http
   seq: 9
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "disposal_quantity":  100,
-        "disposal_category":  1,
-        "disposal_comp_id":  1
-    }  auth:
+      {
+          "disposal_quantity":  100,
+          "disposal_category":  1,
+          "disposal_comp_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Location Store
   type: http
   seq: 7
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "location_name":  "Main Plant",
-        "company_id":  1
-    }  auth:
+      {
+          "location_name":  "Main Plant",
+          "company_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Chemical Category Store
   type: http
   seq: 2
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "category":  "Solvents"
-    }  auth:
+      {
+          "category":  "Solvents"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

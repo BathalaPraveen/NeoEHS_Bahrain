@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Safety Return Store
   type: http
   seq: 16
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "issue_id":  1,
-        "return_quantity":  1
-    }  auth:
+      {
+          "issue_id":  1,
+          "return_quantity":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

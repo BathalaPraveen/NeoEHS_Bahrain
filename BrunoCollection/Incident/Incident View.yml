@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: {{baseUrl}}/api/v1/incident/view/1
+  url: "{{baseUrl}}/api/v1/incident/view/1"
   body:
     type: json
     data: ""

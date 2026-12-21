@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Chemical Store
   type: http
   seq: 4
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "fk_subcat_id":  1,
-        "chemical":  "Acetone",
-        "fk_cat_id":  1
-    }  auth:
+      {
+          "fk_subcat_id":  1,
+          "chemical":  "Acetone",
+          "fk_cat_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

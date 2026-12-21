@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Task Update
   type: http
   seq: 11
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "task_status":  "1",
-        "task_title":  "Updated Task"
-    }  auth:
+      {
+          "task_status":  "1",
+          "task_title":  "Updated Task"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Document Type Store
   type: http
   seq: 2
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "doc_document_type":  "SOP"
-    }  auth:
+      {
+          "doc_document_type":  "SOP"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

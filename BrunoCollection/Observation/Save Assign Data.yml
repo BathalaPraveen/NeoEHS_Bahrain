@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/observation/save-status
+  url: "{{baseUrl}}/api/v1/observation/save-status"
   auth:
     type: bearer
     token: "{{NeoKey}}"

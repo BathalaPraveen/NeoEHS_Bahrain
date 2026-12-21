@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Waste Delete
   type: http
   seq: 12
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "id":  1
-    }  auth:
+      {
+          "id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Unit Store
   type: http
   seq: 9
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "unit_name":  "Unit A",
-        "company_id":  1,
-        "location_id":  1
-    }  auth:
+      {
+          "unit_name":  "Unit A",
+          "company_id":  1,
+          "location_id":  1
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

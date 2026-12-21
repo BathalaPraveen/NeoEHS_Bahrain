@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Safety Supplier Store
   type: http
   seq: 5
@@ -9,9 +9,10 @@ http:
   body:
     type: json
     data: |-
-    {
-        "supplier":  "Safety Corp"
-    }  auth:
+      {
+          "supplier":  "Safety Corp"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

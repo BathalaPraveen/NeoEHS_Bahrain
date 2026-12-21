@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/ptw/excavation/verify
+  url: "{{baseUrl}}/api/v1/ptw/excavation/verify"
   body:
     type: json
     data: "{\r

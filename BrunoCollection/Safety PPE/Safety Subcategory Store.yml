@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Safety Subcategory Store
   type: http
   seq: 3
@@ -9,10 +9,11 @@ http:
   body:
     type: json
     data: |-
-    {
-        "fk_cat_id":  1,
-        "subcategory":  "Helmets"
-    }  auth:
+      {
+          "fk_cat_id":  1,
+          "subcategory":  "Helmets"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 

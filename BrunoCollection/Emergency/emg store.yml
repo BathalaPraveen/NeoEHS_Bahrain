@@ -5,7 +5,7 @@ info:
 
 http:
   method: POST
-  url: {{baseUrl}}/api/v1/emg/store
+  url: "{{baseUrl}}/api/v1/emg/store"
   body:
     type: json
     data: "{\r

@@ -1,4 +1,4 @@
-﻿info:
+info:
   name: Machinery Store
   type: http
   seq: 4
@@ -9,11 +9,12 @@ http:
   body:
     type: json
     data: |-
-    {
-        "company_id":  1,
-        "machine_no":  "M-101",
-        "machine_name":  "CNC Lathe"
-    }  auth:
+      {
+          "company_id":  1,
+          "machine_no":  "M-101",
+          "machine_name":  "CNC Lathe"
+      }
+  auth:
     type: bearer
     token: "{{NeoKey}}"
 
