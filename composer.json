@@ -20,16 +20,17 @@
         "kreait/firebase-php": "^7.17",
         "kreait/laravel-firebase": "^6.0",
         "laravel/framework": "^12.0",
-        "laravel/passport": "^12.4",
+        "laravel/passport": "13.10.0",
         "laravel/sanctum": "^4.3",
         "laravel/socialite": "^5.23",
         "laravel/tinker": "^2.10",
         "laravel/ui": "^4.6",
-        "maatwebsite/excel": "^3.1",
-        "mailersend/laravel-driver": "^2.8",
+        "maatwebsite/excel": "^4.0",
+        "mailersend/laravel-driver": "^3.2",
         "mpdf/mpdf": "^8.2",
         "opcodesio/log-viewer": "^3.17",
-        "openspout/openspout": "4.24.5",
+        "openspout/openspout": "^4.32",
+        "phpseclib/phpseclib": "4.0.3",
         "pragmarx/google2fa": "^8.0",
         "pragmarx/google2fa-laravel": "^2.0",
         "resend/resend-php": "^0.16.0",
@@ -48,7 +49,7 @@
         "spatie/laravel-failed-job-monitor": "^4.3",
         "spatie/laravel-ignition": "^2.9",
         "spatie/laravel-permission": "^6.15",
-        "spatie/simple-excel": "^3.7",
+        "spatie/simple-excel": "^3.11",
         "symfony/http-client": "^7.2",
         "symfony/mailgun-mailer": "^7.2",
         "symfony/postmark-mailer": "^7.2",
@@ -116,7 +117,7 @@
             "php-http/discovery": true
         },
         "platform": {
-            "php": "8.2"
+            "php": "8.5.12"
         },
         "audit": {
             "block-insecure": false
