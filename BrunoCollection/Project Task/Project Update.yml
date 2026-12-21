@@ -1,0 +1,22 @@
+﻿info:
+  name: Project Update
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/project/update/1"
+  body:
+    type: json
+    data: |-
+    {
+        "project_title":  "Safety Upgrade Updated"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

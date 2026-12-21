@@ -1,0 +1,70 @@
+info:
+  name: Incident Update
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/incident/update/34
+  body:
+    type: json
+    data: "{\r
+
+      \  \"incident_id\": 1,\r
+
+      \  \"action_type\": 1,\r
+
+      \r
+
+      \  \"eventDate\": \"2026-05-14\",\r
+
+      \  \"eventTime\": \"10:30\",\r
+
+      \r
+
+      \  \"cont_company\": 1,\r
+
+      \  \"cont_unit\": 1,\r
+
+      \  \"cont_location\": 1,\r
+
+      \  \"cont_dept\": 1,\r
+
+      \r
+
+      \  \"description\": \"Updated incident report\",\r
+
+      \r
+
+      \  \"immediateAction\": \"Updated corrective action\",\r
+
+      \r
+
+      \  \"equipmentInvolved\": \"Machine B\",\r
+
+      \r
+
+      \  \"obs_reporter_id\": 1,\r
+
+      \  \"obs_reporter\": \"Praveen\",\r
+
+      \r
+
+      \  \"reported_icpassno\": \"IC123456\",\r
+
+      \  \"reported_phoneno\": \"9876543210\",\r
+
+      \r
+
+      \  \"exactlocation\": \"Updated location\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

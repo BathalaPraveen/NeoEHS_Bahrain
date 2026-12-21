@@ -1,0 +1,24 @@
+﻿info:
+  name: Assign Document Store
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/document/assign/store"
+  body:
+    type: json
+    data: |-
+    {
+        "doc_assign_comp_id":  1,
+        "doc_assign_docname_id":  1,
+        "doc_assign_emp_id":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

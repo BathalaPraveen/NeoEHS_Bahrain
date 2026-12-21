@@ -1,0 +1,56 @@
+info:
+  name: Audit Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/audit/store
+  body:
+    type: json
+    data: "{\r
+
+      \  \"action_type\": 1,\r
+
+      \  \"cont_company\": 1,\r
+
+      \  \"cont_unit\": 1,\r
+
+      \  \"cont_location\": 1,\r
+
+      \  \"audit_type\": 1,\r
+
+      \  \"standards\": \"ISO 45001\",\r
+
+      \  \"auditplans\": [\r
+
+      \    {\r
+
+      \      \"department\": 1,\r
+
+      \      \"start_date\": \"2026-05-15\",\r
+
+      \      \"end_date\": \"2026-05-20\",\r
+
+      \      \"auditor\": [2,3],\r
+
+      \      \"lead_auditor\": 2,\r
+
+      \      \"auditee\": [4,5],\r
+
+      \      \"lead_auditee\": 4\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

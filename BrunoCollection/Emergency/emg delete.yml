@@ -1,0 +1,20 @@
+info:
+  name: emg delete
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/emg/delete
+  body:
+    type: json
+    data: "{\r\n    \"id\": 3\r\n}"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

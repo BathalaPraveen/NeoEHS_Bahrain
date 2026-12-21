@@ -1,0 +1,17 @@
+info:
+  name: risk add
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: {{baseUrl}}/api/v1/risk/add
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

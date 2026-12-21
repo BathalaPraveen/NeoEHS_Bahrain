@@ -1,0 +1,23 @@
+﻿info:
+  name: Visitor Induction Store
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/training/visitor/store"
+  body:
+    type: json
+    data: |-
+    {
+        "vst_induction_desc":  "Visitor Safety Briefing",
+        "vst_comp_id":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,28 @@
+info:
+  name: ptw  Lifting review approval
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/lifting/review
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ptw_id\": 9,\r
+
+      \    \"action\": \"APPROVE\",\r
+
+      \    \"reason\": \"OK\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

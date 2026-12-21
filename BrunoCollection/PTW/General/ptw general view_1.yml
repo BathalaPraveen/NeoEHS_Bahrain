@@ -1,0 +1,17 @@
+info:
+  name: ptw general view_1
+  type: http
+  seq: 13
+
+http:
+  method: GET
+  url: {{baseUrl}}/api/v1/ptw/general/view/11
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

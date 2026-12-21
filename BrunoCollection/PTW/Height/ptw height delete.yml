@@ -1,0 +1,20 @@
+info:
+  name: ptw height delete
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/height/delete
+  body:
+    type: json
+    data: "{\r\n  \"id\": 5\r\n}"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

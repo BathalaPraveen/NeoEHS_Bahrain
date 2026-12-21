@@ -1,0 +1,28 @@
+info:
+  name: ptw height delete evidence
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/height/delete-evidence
+  body:
+    type: text
+    data: "{\r
+
+      \    \"ptw_id\": 42,\r
+
+      \    \"action\": \"APPROVE\",\r
+
+      \    \"reason\": \"OK\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

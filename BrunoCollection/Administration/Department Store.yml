@@ -1,0 +1,25 @@
+﻿info:
+  name: Department Store
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/department/store"
+  body:
+    type: json
+    data: |-
+    {
+        "unit_id":  1,
+        "company_id":  1,
+        "location_id":  1,
+        "department_name":  "HSE"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

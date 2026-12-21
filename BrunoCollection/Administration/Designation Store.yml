@@ -1,0 +1,23 @@
+﻿info:
+  name: Designation Store
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/designation/store"
+  body:
+    type: json
+    data: |-
+    {
+        "designation_name":  "Safety Officer",
+        "role":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+﻿info:
+  name: Employee Delete
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/employee/delete"
+  body:
+    type: json
+    data: |-
+    {
+        "id":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

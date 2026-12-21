@@ -1,0 +1,24 @@
+﻿info:
+  name: Company Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/company/store"
+  body:
+    type: json
+    data: |-
+    {
+        "company_id":  "COMP001",
+        "company_name":  "Test Company",
+        "short_name":  "TC"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

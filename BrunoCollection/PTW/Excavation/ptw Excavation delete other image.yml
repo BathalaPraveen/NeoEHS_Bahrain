@@ -1,0 +1,17 @@
+info:
+  name: ptw Excavation delete other image
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/excavation/delete-other-image
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,86 @@
+info:
+  name: ptw Night update
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/night/update/8
+  body:
+    type: json
+    data: "{\r
+
+      \    \"action_type\": 1,\r
+
+      \    \"cont_company\": 1,\r
+
+      \    \"cont_location\": 1,\r
+
+      \    \"cont_unit\": 1,\r
+
+      \    \"cont_dept\": 1,\r
+
+      \    \"project_id\": 1,\r
+
+      \r
+
+      \    \"specific_area\": \"Night maintenance work at Boiler Area\",\r
+
+      \r
+
+      \    \"approved_by\": [2, 3],\r
+
+      \r
+
+      \    \"user_id\": 1,\r
+
+      \    \"designation_id\": 2,\r
+
+      \r
+
+      \    \"ptw_date\": \"2026-05-21\",\r
+
+      \    \"fromtime\": \"22:00\",\r
+
+      \    \"totime\": \"06:00\",\r
+
+      \r
+
+      \    \"work\": [\r
+
+      \        {\r
+
+      \            \"work_activity\": \"Boiler maintenance\",\r
+
+      \            \"skilled_workers\": 5,\r
+
+      \            \"unskilled_workers\": 3,\r
+
+      \            \"foreman_name\": \"Ramesh\"\r
+
+      \        },\r
+
+      \        {\r
+
+      \            \"work_activity\": \"Pipeline checking\",\r
+
+      \            \"skilled_workers\": 2,\r
+
+      \            \"unskilled_workers\": 1,\r
+
+      \            \"foreman_name\": \"Suresh\"\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

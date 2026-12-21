@@ -1,0 +1,24 @@
+﻿info:
+  name: Safety Equipment Store
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/safety/equipment/store"
+  body:
+    type: json
+    data: |-
+    {
+        "equipment":  "Hard Hat",
+        "fk_subcat_id":  1,
+        "fk_cat_id":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

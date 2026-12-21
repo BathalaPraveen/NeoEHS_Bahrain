@@ -1,0 +1,282 @@
+info:
+  name: risk update
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/risk/update/5
+  body:
+    type: json
+    data: "{\r
+
+      \    \"action_type\": 1,\r
+
+      \    \"reporter_id\": 1,\r
+
+      \    \"reporter\": \"Gowsalya\",\r
+
+      \    \"reporter_role_id\": 1,\r
+
+      \    \"user_desgination_id\": 1,\r
+
+      \    \"DES_NAME\": \"Safety Officer\",\r
+
+      \r
+
+      \    \"report_datetime\": \"2026-05-26 12:30:00\",\r
+
+      \r
+
+      \    \"cont_company\": 1,\r
+
+      \    \"cont_location\": 1,\r
+
+      \    \"cont_unit\": 1,\r
+
+      \    \"cont_dept\": 1,\r
+
+      \    \"fk_project_id\": 1,\r
+
+      \r
+
+      \    \"review_by\": 2,\r
+
+      \r
+
+      \    \"doc_no\": \"HIRA-DOC-001\",\r
+
+      \    \"activity_details\": \"Hot Work Welding Activity\",\r
+
+      \    \"issue_no\": \"ISSUE-01\",\r
+
+      \r
+
+      \    \"revision_no\": \"1\",\r
+
+      \    \"revision_date\": \"2026-05-26\",\r
+
+      \    \"issue_date\": \"2026-05-26\",\r
+
+      \r
+
+      \    \"risk\": [\r
+
+      \        {\r
+
+      \            \"risk_id\": 1,\r
+
+      \r
+
+      \            \"department\": 1,\r
+
+      \r
+
+      \            \"hira_no\": \"HIRA-SUB-001\",\r
+
+      \r
+
+      \            \"activity\": \"Welding Activity\",\r
+
+      \r
+
+      \            \"hazard_status\": 1,\r
+
+      \r
+
+      \            \"severity\": 4,\r
+
+      \r
+
+      \            \"likelihood\": 3,\r
+
+      \r
+
+      \            \"risk_rate\": 12,\r
+
+      \r
+
+      \            \"color_code\": \"#ff0000\",\r
+
+      \r
+
+      \            \"recommendation\": 2,\r
+
+      \r
+
+      \            \"rec_yes_text\": \"Provide fire extinguisher nearby\",\r
+
+      \r
+
+      \            \"status\": 1,\r
+
+      \r
+
+      \            \"hazard_name\": [\r
+
+      \                \"Fire Hazard\",\r
+
+      \                \"Smoke Hazard\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"haz_hidden_id\": [\r
+
+      \                1,\r
+
+      \                2\r
+
+      \            ],\r
+
+      \r
+
+      \            \"required_action\": [\r
+
+      \                \"Use PPE\",\r
+
+      \                \"Use Safety Gloves\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"required_action_id\": [\r
+
+      \                1,\r
+
+      \                2\r
+
+      \            ],\r
+
+      \r
+
+      \            \"latest_action\": [\r
+
+      \                \"Supervisor Verified\",\r
+
+      \                \"Area Inspected\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"latest_action_id\": [\r
+
+      \                1,\r
+
+      \                2\r
+
+      \            ]\r
+
+      \        },\r
+
+      \r
+
+      \        {\r
+
+      \            \"department\": 2,\r
+
+      \r
+
+      \            \"hira_no\": \"HIRA-SUB-002\",\r
+
+      \r
+
+      \            \"activity\": \"Grinding Work\",\r
+
+      \r
+
+      \            \"hazard_status\": 2,\r
+
+      \r
+
+      \            \"severity\": 5,\r
+
+      \r
+
+      \            \"likelihood\": 4,\r
+
+      \r
+
+      \            \"risk_rate\": 20,\r
+
+      \r
+
+      \            \"color_code\": \"#ffaa00\",\r
+
+      \r
+
+      \            \"recommendation\": 1,\r
+
+      \r
+
+      \            \"rec_yes_text\": \"\",\r
+
+      \r
+
+      \            \"status\": 0,\r
+
+      \r
+
+      \            \"hazard_name\": [\r
+
+      \                \"Spark Hazard\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"haz_hidden_id\": [\r
+
+      \                \"\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"required_action\": [\r
+
+      \                \"Wear Face Shield\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"required_action_id\": [\r
+
+      \                \"\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"latest_action\": [\r
+
+      \                \"Checked By Safety Team\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"latest_action_id\": [\r
+
+      \                \"\"\r
+
+      \            ]\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

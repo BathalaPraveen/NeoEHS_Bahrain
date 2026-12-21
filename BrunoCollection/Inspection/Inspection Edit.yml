@@ -1,0 +1,17 @@
+info:
+  name: Inspection Edit
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: {{baseUrl}}/api/v1/monthly-inspection/edit/2
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

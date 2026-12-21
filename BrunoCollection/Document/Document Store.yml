@@ -1,0 +1,24 @@
+﻿info:
+  name: Document Store
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/document/store"
+  body:
+    type: json
+    data: |-
+    {
+        "document_comp_id":  1,
+        "document_doc_type":  1,
+        "document_doc_name":  "Fire Safety SOP"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

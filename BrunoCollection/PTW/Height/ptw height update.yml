@@ -1,0 +1,72 @@
+info:
+  name: ptw height update
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/height/update/7
+  body:
+    type: json
+    data: "{\r
+
+      \    \"action_type\": \"1\",\r
+
+      \r
+
+      \    \"cont_company\": \"1\",\r
+
+      \    \"cont_location\": \"1\",\r
+
+      \    \"cont_unit\": \"1\",\r
+
+      \    \"cont_dept\": \"1\",\r
+
+      \    \"project_id\": \"1\",\r
+
+      \r
+
+      \    \"specific_area\": \"Boiler Area\",\r
+
+      \r
+
+      \    \"ptw_date\": \"2026-05-19\",\r
+
+      \    \"shift\": \"General\",\r
+
+      \    \"fromtime\": \"09:00\",\r
+
+      \    \"totime\": \"18:00\",\r
+
+      \r
+
+      \    \"approved_by\": [\"2\", \"3\"],\r
+
+      \r
+
+      \    \"item\": {\r
+
+      \        \"precaution_id\": [\"1\", \"2\"],\r
+
+      \        \"precaution_status\": [\"1\", \"2\"],\r
+
+      \        \"remarks\": [    \r
+
+      \            \"Checked properly\",\r
+
+      \            \"Need correction\"\r
+
+      \        ]\r
+
+      \    }\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

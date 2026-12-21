@@ -1,0 +1,20 @@
+info:
+  name: disaster details
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: {{baseUrl}}/api/v1/emg/disasterdetails/list
+  body:
+    type: json
+    data: "{\r\n    \"disaster_id\": 1\r\n}"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

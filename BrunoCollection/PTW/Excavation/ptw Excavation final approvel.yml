@@ -1,0 +1,28 @@
+info:
+  name: ptw Excavation final approvel
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/excavation/approve
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ptw_id\": 5,\r
+
+      \    \"action\": \"STOP\",\r
+
+      \    \"reason\": \"Work completed successfully\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

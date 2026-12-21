@@ -1,0 +1,96 @@
+info:
+  name: Inspection Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/monthly-inspection/store
+  body:
+    type: json
+    data: "{\r
+
+      \  \"action_type\": 1,\r
+
+      \r
+
+      \  \"cont_company\": \"1\",\r
+
+      \  \"cont_location\": \"1\",\r
+
+      \  \"cont_unit\": \"1\",\r
+
+      \  \"cont_dept\": \"1\",\r
+
+      \r
+
+      \  \"ins_project_id\": \"1\",\r
+
+      \  \"ins_cat_id\": \"1\",\r
+
+      \  \"ins_date\": \"2026-05-13\",\r
+
+      \r
+
+      \  \"item\": {\r
+
+      \    \"sub_cat_data_id\": {\r
+
+      \      \"0\": 1,\r
+
+      \      \"1\": 2\r
+
+      \    },\r
+
+      \r
+
+      \    \"ins_sub_id\": {\r
+
+      \      \"0\": 10,\r
+
+      \      \"1\": 11\r
+
+      \    },\r
+
+      \r
+
+      \    \"selection\": {\r
+
+      \      \"0\": \"0\",\r
+
+      \      \"1\": \"1\"\r
+
+      \    },\r
+
+      \r
+
+      \    \"notes\": {\r
+
+      \      \"0\": \"Inspection completed\",\r
+
+      \      \"1\": \"Need correction\"\r
+
+      \    },\r
+
+      \r
+
+      \    \"is_checked\": {\r
+
+      \      \"0\": 1,\r
+
+      \      \"1\": 0\r
+
+      \    }\r
+
+      \  }\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

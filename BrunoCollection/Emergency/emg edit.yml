@@ -1,0 +1,17 @@
+info:
+  name: emg edit
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: {{baseUrl}}/api/v1/emg/edit/5
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,20 @@
+info:
+  name: ptw hot delete
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/hot/delete
+  body:
+    type: json
+    data: "{\r\n  \"id\": 8\r\n}"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

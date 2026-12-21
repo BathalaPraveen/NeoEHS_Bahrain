@@ -1,0 +1,28 @@
+info:
+  name: ptw Night verfier approval
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/night/verify
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ptw_id\": 8,\r
+
+      \    \"action\": \"APPROVE\",\r
+
+      \    \"reason\": \"OK\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

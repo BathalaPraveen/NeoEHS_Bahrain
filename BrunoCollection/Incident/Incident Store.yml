@@ -1,0 +1,104 @@
+info:
+  name: Incident Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/incident/store
+  body:
+    type: json
+    data: "{\r
+
+      \  \"action_type\": 1,\r
+
+      \r
+
+      \  \"eventDate\": \"2026-05-14\",\r
+
+      \  \"eventTime\": \"10:30\",\r
+
+      \r
+
+      \  \"cont_company\": \"1\",\r
+
+      \  \"cont_unit\": \"1\",\r
+
+      \  \"cont_location\": \"1\",\r
+
+      \  \"cont_dept\": \"1\",\r
+
+      \r
+
+      \  \"eventRelatedTo\": [1, 2],\r
+
+      \  \"eventType\": [1],\r
+
+      \r
+
+      \  \"description\": \"Test incident from API\",\r
+
+      \r
+
+      \  \"immediateAction\": \"Immediate corrective action taken\",\r
+
+      \r
+
+      \  \"equipmentInvolved\": \"Machine A\",\r
+
+      \r
+
+      \  \"police_check\": \"N\",\r
+
+      \  \"police_caseno\": \"\",\r
+
+      \  \"police_otherinifo\": \"\",\r
+
+      \r
+
+      \  \"hospital_check\": \"N\",\r
+
+      \  \"hospital_caseno\": \"\",\r
+
+      \  \"hospital_otherinifo\": \"\",\r
+
+      \r
+
+      \  \"other_check\": \"N\",\r
+
+      \  \"other_caseno\": \"\",\r
+
+      \  \"other_otherinifo\": \"\",\r
+
+      \r
+
+      \  \"obs_reporter_id\": 1,\r
+
+      \  \"obs_reporter\": \"Praveen\",\r
+
+      \r
+
+      \  \"reported_icpassno\": \"IC123456\",\r
+
+      \r
+
+      \  \"reported_phoneno\": \"9876543210\",\r
+
+      \r
+
+      \  \"obs_report_datetime\": \"2026-05-14 10:30:00\",\r
+
+      \r
+
+      \  \"exactlocation\": \"Near Production Area\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

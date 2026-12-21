@@ -1,0 +1,23 @@
+﻿info:
+  name: Waste Report Store
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/waste/report/store"
+  body:
+    type: json
+    data: |-
+    {
+        "disposal_report_comp_id":  1,
+        "disposal_report_quantity":  100
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

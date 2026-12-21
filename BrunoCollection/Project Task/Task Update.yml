@@ -1,0 +1,23 @@
+﻿info:
+  name: Task Update
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/task/update/1"
+  body:
+    type: json
+    data: |-
+    {
+        "task_status":  "1",
+        "task_title":  "Updated Task"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,249 @@
+info:
+  name: risk store
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/risk/store
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: "{\r
+
+      \    \"action_type\": 1,\r
+
+      \r
+
+      \    \"report_datetime\": \"2026-05-26 11:30:00\",\r
+
+      \r
+
+      \    \"reporter_id\": 1,\r
+
+      \    \"reporter\": \"Gowsalya\",\r
+
+      \    \"reporter_role_id\": 1,\r
+
+      \    \"user_desgination_id\": 1,\r
+
+      \    \"DES_NAME\": \"Safety Officer\",\r
+
+      \r
+
+      \    \"cont_company\": 1,\r
+
+      \    \"cont_location\": 1,\r
+
+      \    \"cont_unit\": 1,\r
+
+      \    \"cont_dept\": 1,\r
+
+      \    \"fk_project_id\": 1,\r
+
+      \r
+
+      \    \"review_by\": 2,\r
+
+      \r
+
+      \    \"doc_no\": \"HIRA-DOC-001\",\r
+
+      \r
+
+      \    \"activity_details\": \"Hot Work Welding Activity\",\r
+
+      \r
+
+      \    \"issue_no\": \"ISSUE-01\",\r
+
+      \r
+
+      \    \"revision_no\": 1,\r
+
+      \r
+
+      \    \"revision_date\": \"2026-05-26\",\r
+
+      \r
+
+      \    \"issue_date\": \"2026-05-26\",\r
+
+      \r
+
+      \    \"risk\": [\r
+
+      \        {\r
+
+      \            \"department\": 1,\r
+
+      \r
+
+      \            \"activity\": \"Hot Work Welding Activity\",\r
+
+      \r
+
+      \            \"hira_no\": \"HIRA-001\",\r
+
+      \r
+
+      \            \"hazard_status\": 1,\r
+
+      \r
+
+      \            \"severity\": 5,\r
+
+      \r
+
+      \            \"likelihood\": 4,\r
+
+      \r
+
+      \            \"risk_rate\": 20,\r
+
+      \r
+
+      \            \"color_code\": \"Red\",\r
+
+      \r
+
+      \            \"recommendation\": 2,\r
+
+      \r
+
+      \            \"rec_yes_text\": \"Provide PPE, Fire Extinguisher and Fire Watcher\",\r
+
+      \r
+
+      \            \"status\": 1,\r
+
+      \r
+
+      \            \"hazard\": [\r
+
+      \                \"Fire Hazard\",\r
+
+      \                \"Gas Leakage\",\r
+
+      \                \"Burn Injury\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"latest_action\": [\r
+
+      \                \"Area barricaded\",\r
+
+      \                \"Toolbox talk completed\",\r
+
+      \                \"Gas test checked\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"required_action\": [\r
+
+      \                \"Use welding shield\",\r
+
+      \                \"Keep extinguisher nearby\",\r
+
+      \                \"Ensure proper ventilation\"\r
+
+      \            ]\r
+
+      \        },\r
+
+      \r
+
+      \        {\r
+
+      \            \"department\": 2,\r
+
+      \r
+
+      \            \"activity\": \"Grinding Work\",\r
+
+      \r
+
+      \            \"hira_no\": \"HIRA-002\",\r
+
+      \r
+
+      \            \"hazard_status\": 2,\r
+
+      \r
+
+      \            \"severity\": 3,\r
+
+      \r
+
+      \            \"likelihood\": 2,\r
+
+      \r
+
+      \            \"risk_rate\": 6,\r
+
+      \r
+
+      \            \"color_code\": \"Yellow\",\r
+
+      \r
+
+      \            \"recommendation\": 1,\r
+
+      \r
+
+      \            \"rec_yes_text\": \"\",\r
+
+      \r
+
+      \            \"status\": 2,\r
+
+      \r
+
+      \            \"hazard\": [\r
+
+      \                \"Flying particles\",\r
+
+      \                \"Eye injury\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"latest_action\": [\r
+
+      \                \"Machine inspected\",\r
+
+      \                \"Operator trained\"\r
+
+      \            ],\r
+
+      \r
+
+      \            \"required_action\": [\r
+
+      \                \"Wear face shield\",\r
+
+      \                \"Use hand gloves\"\r
+
+      \            ]\r
+
+      \        }\r
+
+      \    ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

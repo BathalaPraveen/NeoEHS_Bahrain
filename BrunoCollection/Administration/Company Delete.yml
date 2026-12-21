@@ -1,0 +1,22 @@
+﻿info:
+  name: Company Delete
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/company/delete"
+  body:
+    type: json
+    data: |-
+    {
+        "id":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

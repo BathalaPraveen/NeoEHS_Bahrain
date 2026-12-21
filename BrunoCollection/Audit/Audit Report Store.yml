@@ -1,0 +1,46 @@
+info:
+  name: Audit Report Store
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/audit/ca-report/store
+  body:
+    type: json
+    data: "{\r
+
+      \  \"audit_plan_auto_id\": 1,\r
+
+      \  \"checkaccOptin\": 1,\r
+
+      \  \"action_type\": 2,\r
+
+      \  \"overall\": {\r
+
+      \    \"desc\": \"Overall audit comments\"\r
+
+      \  },\r
+
+      \  \"corrective_preventive\": [\r
+
+      \    {\r
+
+      \      \"action_by\": 5,\r
+
+      \      \"target_date\": \"2026-05-20\"\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

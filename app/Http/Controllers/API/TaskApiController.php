@@ -2,7 +2,9 @@
 namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Project_Management\Project_Model;
 use App\Models\Project_Management\Project_Task_Model;
+use Illuminate\Support\Facades\Validator;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Master\Project;
 use App\Models\Admin\Master\Company;
@@ -17,6 +19,7 @@ use Illuminate\Support\Facades\Mail;
 class TaskApiController extends Controller
 {
     private $employee;
+    private $project_model;
     private $task_project;
     private $Project_MAS;
     private $company;
@@ -25,6 +28,7 @@ class TaskApiController extends Controller
     private $department;
     public function __construct()
     {
+        $this->project_model = new Project_Model();
         $this->task_project = new Project_Task_Model();
         $this->employee = new Employee();
         $this->Project_MAS = new Project();
@@ -238,4 +242,261 @@ public function task_store(Request $request)
         ], 500);
     }
 }
+
+    // ==================== PROJECT MANAGEMENT ====================
+
+    public function projectList(Request $request)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $query = $this->project_model->where('trash', 'NO')->orderBy('project_id', 'DESC');
+            if ($request->filled('company_id')) {
+                $query->where('company_id', $request->company_id);
+            }
+            if ($request->filled('status')) {
+                $query->where('status', $request->status);
+            }
+            if ($request->filled('search')) {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('project_unique_id', 'LIKE', "%{$search}%")
+                        ->orWhere('project_title', 'LIKE', "%{$search}%");
+                });
+            }
+            $list = $query->get();
+
+            return response()->json(['status' => true, 'message' => 'Project list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function projectAdd()
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Project form data fetched successfully',
+                'data' => [
+                    'companyList' => $this->company->select('id', 'company_name')->where('status', '1')->get(),
+                    'locationList' => $this->location->select('id', 'location_name')->where('status', '1')->get(),
+                    'unitList' => $this->unit->select('id', 'unit_name')->where('status', '1')->get(),
+                    'departmentList' => $this->department->select('id', 'department_name')->where('status', '1')->get(),
+                    'allemployee' => $this->employee->select('user_id', 'emp_name')->where('status', 2)->get(),
+                ]
+            ], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function projectStore(Request $request)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'project_title' => 'required|string',
+                'company_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return response()->json(['status' => false, 'message' => 'Validation error', 'errors' => $validator->errors()], 422);
+            }
+
+            $project = $this->project_model->store();
+
+            return response()->json(['status' => true, 'message' => 'Project created successfully', 'data' => $project], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function projectView($id)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $project = $this->project_model->where('project_id', $id)->where('trash', 'NO')->first();
+            if (!$project) {
+                return response()->json(['status' => false, 'message' => 'Project not found'], 404);
+            }
+
+            $tasks = $this->task_project->where('fk_project_id', $id)->where('trash', 'NO')->get();
+
+            return response()->json([
+                'status' => true,
+                'message' => 'Project details fetched successfully',
+                'data' => [
+                    'project' => $project,
+                    'tasks' => $tasks,
+                ]
+            ], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function projectUpdate(Request $request, $id)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $project = $this->project_model->where('project_id', $id)->where('trash', 'NO')->first();
+            if (!$project) {
+                return response()->json(['status' => false, 'message' => 'Project not found'], 404);
+            }
+
+            $this->project_model->where('project_id', $id)->update(array_merge(
+                $request->only([
+                    'company_id', 'plant_id', 'location_id', 'department',
+                    'project_title', 'project_description', 'sdate', 'edate',
+                    'department_groups', 'team_members', 'status'
+                ]),
+                ['updated_by' => $user->id]
+            ));
+
+            return response()->json(['status' => true, 'message' => 'Project updated successfully', 'data' => $this->project_model->find($id)], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function projectDelete(Request $request)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $validator = Validator::make($request->all(), ['id' => 'required|integer']);
+            if ($validator->fails()) {
+                return response()->json(['status' => false, 'message' => 'Validation error', 'errors' => $validator->errors()], 422);
+            }
+
+            $this->project_model->where('project_id', $request->id)->update(['trash' => 'YES', 'status' => '0', 'updated_by' => $user->id]);
+
+            return response()->json(['status' => true, 'message' => 'Project deleted successfully'], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    // ==================== PROJECT TASKS ====================
+
+    public function taskList(Request $request)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $query = $this->task_project->where('trash', 'NO')->orderBy('task_id', 'DESC');
+            if ($request->filled('fk_project_id')) {
+                $query->where('fk_project_id', $request->fk_project_id);
+            }
+            if ($request->filled('task_status')) {
+                $query->where('task_status', $request->task_status);
+            }
+            if ($request->filled('search')) {
+                $search = $request->search;
+                $query->where(function ($q) use ($search) {
+                    $q->where('task_unique_id', 'LIKE', "%{$search}%")
+                        ->orWhere('task_title', 'LIKE', "%{$search}%");
+                });
+            }
+            $list = $query->get();
+
+            return response()->json(['status' => true, 'message' => 'Task list fetched successfully', 'count' => $list->count(), 'data' => $list], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function taskView($id)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $task = $this->task_project->where('task_id', $id)->where('trash', 'NO')->first();
+            if (!$task) {
+                return response()->json(['status' => false, 'message' => 'Task not found'], 404);
+            }
+
+            return response()->json(['status' => true, 'message' => 'Task details fetched successfully', 'data' => $task], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function taskUpdate(Request $request, $id)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $task = $this->task_project->where('task_id', $id)->where('trash', 'NO')->first();
+            if (!$task) {
+                return response()->json(['status' => false, 'message' => 'Task not found'], 404);
+            }
+
+            $this->task_project->where('task_id', $id)->update(array_merge(
+                $request->only([
+                    'task_title', 'task_description', 'assigned_to',
+                    'target_date', 'task_status', 'task_hod_description',
+                    'task_assign_approve_desc', 'task_assign_reject_desc', 'status'
+                ]),
+                ['updated_by' => $user->id]
+            ));
+
+            return response()->json(['status' => true, 'message' => 'Task updated successfully', 'data' => $this->task_project->find($id)], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
+
+    public function taskDelete(Request $request)
+    {
+        try {
+            $user = Auth::guard('api')->user();
+            if (!$user) {
+                return response()->json(['status' => false, 'message' => 'Unauthenticated'], 401);
+            }
+
+            $validator = Validator::make($request->all(), ['id' => 'required|integer']);
+            if ($validator->fails()) {
+                return response()->json(['status' => false, 'message' => 'Validation error', 'errors' => $validator->errors()], 422);
+            }
+
+            $this->task_project->where('task_id', $request->id)->update(['trash' => 'YES', 'status' => '0', 'updated_by' => $user->id]);
+
+            return response()->json(['status' => true, 'message' => 'Task deleted successfully'], 200);
+        } catch (Exception $ex) {
+            return response()->json(['status' => false, 'message' => $ex->getMessage(), 'line' => $ex->getLine()], 500);
+        }
+    }
 }

@@ -1,0 +1,70 @@
+info:
+  name: emg update
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/emg/update/5
+  body:
+    type: json
+    data: "{\r
+
+      \    \"user_id\": 1,\r
+
+      \    \"designation_id\": 2,\r
+
+      \    \"reported_date\": \"2026-05-28 03:30:00\",\r
+
+      \r
+
+      \    \"cont_company\": 1,\r
+
+      \    \"cont_location\": 2,\r
+
+      \    \"cont_unit\": 3,\r
+
+      \    \"cont_dept\": 4,\r
+
+      \r
+
+      \    \"disaster\": 5,\r
+
+      \r
+
+      \    \"description\": \"Emergency alert test description\",\r
+
+      \r
+
+      \    \"department\": [\r
+
+      \        4,\r
+
+      \        5,\r
+
+      \        6\r
+
+      \    ],\r
+
+      \r
+
+      \    \"employee\": [\r
+
+      \        7,\r
+
+      \        8,\r
+
+      \        9\r
+
+      \    ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

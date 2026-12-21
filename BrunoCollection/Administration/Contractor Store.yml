@@ -1,0 +1,23 @@
+﻿info:
+  name: Contractor Store
+  type: http
+  seq: 23
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/contractor/store"
+  body:
+    type: json
+    data: |-
+    {
+        "cont_email_id":  "abc@example.com",
+        "cont_name":  "ABC Contractors"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

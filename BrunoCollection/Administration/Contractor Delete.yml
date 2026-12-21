@@ -1,0 +1,22 @@
+﻿info:
+  name: Contractor Delete
+  type: http
+  seq: 26
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/contractor/delete"
+  body:
+    type: json
+    data: |-
+    {
+        "id":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

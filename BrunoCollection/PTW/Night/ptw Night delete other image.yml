@@ -1,0 +1,17 @@
+info:
+  name: ptw Night delete other image
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/general/delete-other-image
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

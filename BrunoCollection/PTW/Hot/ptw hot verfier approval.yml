@@ -1,0 +1,28 @@
+info:
+  name: ptw hot verfier approval
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/hot/verify
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ptw_id\": 7,\r
+
+      \    \"action\": \"APPROVE\",\r
+
+      \    \"reason\": \"OK\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+﻿info:
+  name: Contractor Update
+  type: http
+  seq: 25
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/contractor/update/1"
+  body:
+    type: json
+    data: |-
+    {
+        "cont_name":  "ABC Contractors Updated"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

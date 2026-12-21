@@ -1,0 +1,22 @@
+﻿info:
+  name: Project Master Store
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/project-master/store"
+  body:
+    type: json
+    data: |-
+    {
+        "project_name":  "Bahrain Expansion"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

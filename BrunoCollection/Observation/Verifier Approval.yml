@@ -1,0 +1,28 @@
+info:
+  name: Verifier Approval
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/observation/save-approve-details
+  body:
+    type: json
+    data: "{\r
+
+      \    \"obs_auto_id\": 2,\r
+
+      \    \"obs_hsse_es_type_id\": 1,\r
+
+      \    \"approve\": \"Approve\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

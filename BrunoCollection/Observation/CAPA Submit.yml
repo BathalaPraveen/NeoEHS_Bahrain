@@ -1,0 +1,26 @@
+info:
+  name: CAPA Submit
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/observation/save-ca-details
+  body:
+    type: json
+    data: "{\r
+
+      \    \"obs_auto_id\": 2,\r
+
+      \    \"obs_assigner_desc\": \"CA completed successfully\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

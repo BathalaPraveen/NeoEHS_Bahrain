@@ -1,0 +1,28 @@
+info:
+  name: ptw Lifting final approvel
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: {{baseUrl}}/api/v1/ptw/lifting/approve
+  body:
+    type: json
+    data: "{\r
+
+      \    \"ptw_id\": 9,\r
+
+      \    \"action\": \"STOP\",\r
+
+      \    \"reason\": \"Work completed successfully\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

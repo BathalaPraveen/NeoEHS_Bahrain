@@ -1,0 +1,22 @@
+﻿info:
+  name: Chemical Supplier Store
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/chemical/supplier/store"
+  body:
+    type: json
+    data: |-
+    {
+        "supplier":  "ChemSupply Ltd"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

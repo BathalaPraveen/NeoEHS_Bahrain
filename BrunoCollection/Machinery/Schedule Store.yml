@@ -1,0 +1,24 @@
+﻿info:
+  name: Schedule Store
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/machinery/schedule/store"
+  body:
+    type: json
+    data: |-
+    {
+        "maintenance_date":  "2026-02-01",
+        "maintenance_type":  1,
+        "machine_name":  1
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,72 @@
+info:
+  name: observation add
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: {{baseUrl}}/api/v1/observation/add-data
+  params:
+    - name: createdAt
+      value: 2024-01-10
+      type: query
+      description: (Optional) filter for transactions created on or after date (YYYY-MM-DD)
+      disabled: true
+    - name: toAccountID
+      value: "19"
+      type: query
+      description: (Optional) filter for the account that initiated the transaction
+      disabled: true
+    - name: fromAccountID
+      value: "17"
+      type: query
+      description: (Optional) filter for the account that received the transaction
+      disabled: true
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var responseData = res.getBody();\r
+
+        \r
+
+        // Test to check if the response is an object with a transactions property\r
+
+        test(\"Response is an object with transactions property\", function () {\r
+
+        \    expect(responseData).to.be.an('object').that.has.property('transactions');\r
+
+        });\r
+
+        \r
+
+        // Test to check the structure and data types of the transactions array\r
+
+        test(\"Transactions array structure and data types are valid\", function () {\r
+
+        \    responseData.transactions.forEach(function(transaction) {\r
+
+        \        expect(transaction).to.be.an('object').that.has.property('id').to.be.a('number');\r
+
+        \        expect(transaction).to.have.property('createdAt').to.be.a('string');\r
+
+        \        expect(transaction).to.have.property('fromAccountId').to.be.a('number');\r
+
+        \        expect(transaction).to.have.property('toAccountId').to.be.a('number');\r
+
+        \        expect(transaction).to.have.property('currency').to.be.a('string');\r
+
+        \        expect(transaction).to.have.property('amount').to.be.a('number');\r
+
+        \    });\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

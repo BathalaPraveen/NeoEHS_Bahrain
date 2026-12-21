@@ -1,0 +1,22 @@
+﻿info:
+  name: Training Update
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/training/update/1"
+  body:
+    type: json
+    data: |-
+    {
+        "tr_title":  "Fire Safety Training Updated"
+    }  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
