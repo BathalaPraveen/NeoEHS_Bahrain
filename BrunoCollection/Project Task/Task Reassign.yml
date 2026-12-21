@@ -1,0 +1,27 @@
+info:
+  name: Task Reassign
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/task/reassign"
+  body:
+    type: json
+    data: |-
+      {
+          "task_id":  1,
+          "assigned_to":  1,
+          "target_date":  "2026-07-15",
+          "title":  "Reassigned Task Title",
+          "task_details":  "Reassigned corrective action details"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

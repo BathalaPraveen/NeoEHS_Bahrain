@@ -10,7 +10,11 @@ http:
     type: json
     data: |-
       {
-          "project_title":  "Safety Upgrade Updated"
+          "project_title":  1,
+          "project_description":  "Safety Upgrade Updated",
+          "sdate":  "2026-01-01",
+          "edate":  "2026-06-30",
+          "team_members":  [1]
       }
   auth:
     type: bearer

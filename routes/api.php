@@ -148,6 +148,8 @@ Route::prefix('v1')->group(function () {
         Route::get('task/view/{id}', [TaskApiController::class, 'taskView']);
         Route::post('task/update/{id}', [TaskApiController::class, 'taskUpdate']);
         Route::post('task/delete', [TaskApiController::class, 'taskDelete']);
+        Route::post('task/saveca', [TaskApiController::class, 'taskSaveCa']);
+        Route::post('task/reassign', [TaskApiController::class, 'taskReassign']);
 
         // Certificate Management
         Route::get('training/add', [TrainingApiController::class, 'add']);

@@ -10,8 +10,10 @@ http:
     type: json
     data: |-
       {
-          "task_status":  "1",
-          "task_title":  "Updated Task"
+          "task_title":  "Updated Task",
+          "task_description":  "Updated task description",
+          "assigned_to":  1,
+          "target_date":  "2026-06-30"
       }
   auth:
     type: bearer
