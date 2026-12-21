@@ -1,9 +1,9 @@
 <?php
 
-use App\Http\Controllers\Api\InspectionApiController;
-use App\Http\Controllers\Api\IncidentApiController;
-use App\Http\Controllers\Api\AuditApiController;
-use App\Http\Controllers\Api\LoginController;
+use App\Http\Controllers\API\InspectionApiController;
+use App\Http\Controllers\API\IncidentApiController;
+use App\Http\Controllers\API\AuditApiController;
+use App\Http\Controllers\API\LoginController;
 use App\Http\Controllers\API\Risk\RiskApiController;
 use App\Http\Controllers\API\DashboardApiController;
 use App\Http\Controllers\API\Admin\MasterApiController;
@@ -26,9 +26,6 @@ Route::prefix('v1')->group(function () {
     //     Route::post('password/otp', [LoginController::class, 'passwordOtp']);
     //     Route::post('password/change', [LoginController::class, 'passwordChange']);
 
-    //     Route::group(['prefix' => 'login-slider/'], function () {
-    //         Route::get('view', [LoginPageImagesController::class, 'view']);
-    //     });
     Route::post('/login', [LoginController::class, 'login']);
     Route::middleware('auth:api')->group(function () {
 
@@ -275,6 +272,4 @@ Route::prefix('v1')->group(function () {
         Route::post('carbon/lca-report/store', [CarbonApiController::class, 'lcaReportStore']);
         Route::get('carbon/summary', [CarbonApiController::class, 'summary']);
     });
-    Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
-    Route::post('task/store', [TaskApiController::class, 'task_store']);
 });
