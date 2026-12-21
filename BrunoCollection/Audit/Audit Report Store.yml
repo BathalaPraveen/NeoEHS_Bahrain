@@ -8,33 +8,37 @@ http:
   url: "{{baseUrl}}/api/v1/audit/ca-report/store"
   body:
     type: json
-    data: "{\r
-
-      \  \"audit_plan_auto_id\": 1,\r
-
-      \  \"checkaccOptin\": 1,\r
-
-      \  \"action_type\": 2,\r
-
-      \  \"overall\": {\r
-
-      \    \"desc\": \"Overall audit comments\"\r
-
-      \  },\r
-
-      \  \"corrective_preventive\": [\r
-
-      \    {\r
-
-      \      \"action_by\": 5,\r
-
-      \      \"target_date\": \"2026-05-20\"\r
-
-      \    }\r
-
-      \  ]\r
-
-      }"
+    data: |-
+      {
+          "audit_plan_auto_id": 1,
+          "auditfkid": 1,
+          "checkaccOptin": 1,
+          "action_type": 2,
+          "overall": {
+              "desc": "Overall audit comments"
+          },
+          "corrective_preventive": [
+              {
+                  "non_con": "Non-Conformance",
+                  "desc": "Missing fire extinguisher inspection tag",
+                  "send_atar": "Yes",
+                  "action_by": 5,
+                  "target_date": "2026-05-20"
+              }
+          ],
+          "imp": [
+              {
+                  "desc": "Conduct weekly extinguisher checks",
+                  "imp_action_by": 5
+              }
+          ],
+          "follow": [
+              {
+                  "desc": "Verify monthly inspection logbook",
+                  "follow_action_by": 5
+              }
+          ]
+      }
   auth:
     type: bearer
     token: "{{NeoKey}}"

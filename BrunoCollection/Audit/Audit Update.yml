@@ -8,19 +8,27 @@ http:
   url: "{{baseUrl}}/api/v1/audit/update/11"
   body:
     type: json
-    data: "{\r
-
-      \  \"action_type\": 1,\r
-
-      \  \"cont_unit\": 1,\r
-
-      \  \"cont_location\": 1,\r
-
-      \  \"audit_type\": 1,\r
-
-      \  \"standards\": \"ISO 45001\"\r
-
-      }"
+    data: |-
+      {
+          "action_type": 1,
+          "cont_company": 1,
+          "cont_unit": 1,
+          "cont_location": 1,
+          "audit_type": 1,
+          "standards": "ISO 45001",
+          "auditplans": [
+              {
+                  "audit_plan_auto_id": 11,
+                  "department": 1,
+                  "start_date": "2026-05-15",
+                  "end_date": "2026-05-20",
+                  "auditor": [2, 3],
+                  "lead_auditor": 2,
+                  "auditee": [4, 5],
+                  "lead_auditee": 4
+              }
+          ]
+      }
   auth:
     type: bearer
     token: "{{NeoKey}}"

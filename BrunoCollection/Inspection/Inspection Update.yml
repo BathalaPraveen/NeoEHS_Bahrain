@@ -8,77 +8,39 @@ http:
   url: "{{baseUrl}}/api/v1/monthly-inspection/update/2"
   body:
     type: json
-    data: "{\r
-
-      \  \"id\": 1,\r
-
-      \  \"action_type\": 1,\r
-
-      \r
-
-      \  \"item\": {\r
-
-      \    \"sub_cat_data_id\": {\r
-
-      \      \"0\": 1,\r
-
-      \      \"1\": 2\r
-
-      \    },\r
-
-      \r
-
-      \    \"ins_sub_id\": {\r
-
-      \      \"0\": 10,\r
-
-      \      \"1\": 11\r
-
-      \    },\r
-
-      \r
-
-      \    \"selection\": {\r
-
-      \      \"0\": \"Yes\",\r
-
-      \      \"1\": \"No\"\r
-
-      \    },\r
-
-      \r
-
-      \    \"notes\": {\r
-
-      \      \"0\": \"Updated note 1\",\r
-
-      \      \"1\": \"Updated note 2\"\r
-
-      \    },\r
-
-      \r
-
-      \    \"is_checked\": {\r
-
-      \      \"0\": 1,\r
-
-      \      \"1\": 0\r
-
-      \    },\r
-
-      \r
-
-      \    \"ins_item_id\": {\r
-
-      \      \"0\": 101,\r
-
-      \      \"1\": 102\r
-
-      \    }\r
-
-      \  }\r
-
-      }"
+    data: |-
+      {
+          "action_type": 1,
+          "cont_company": 1,
+          "cont_location": 1,
+          "cont_unit": 1,
+          "cont_dept": 1,
+          "ins_project_id": 1,
+          "ins_cat_id": 1,
+          "ins_date": "2026-05-13",
+          "item": {
+              "sub_cat_data_id": {
+                  "0": 1,
+                  "1": 2
+              },
+              "ins_sub_id": {
+                  "0": 10,
+                  "1": 11
+              },
+              "selection": {
+                  "0": "0",
+                  "1": "1"
+              },
+              "notes": {
+                  "0": "Updated note 1",
+                  "1": "Updated note 2"
+              },
+              "is_checked": {
+                  "0": 1,
+                  "1": 0
+              }
+          }
+      }
   auth:
     type: bearer
     token: "{{NeoKey}}"
