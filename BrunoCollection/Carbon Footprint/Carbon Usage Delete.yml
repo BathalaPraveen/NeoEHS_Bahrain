@@ -1,0 +1,23 @@
+info:
+  name: Carbon Usage Delete
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/carbon/usage/delete"
+  body:
+    type: json
+    data: |-
+      {
+          "id":  1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

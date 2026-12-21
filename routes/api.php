@@ -1,18 +1,21 @@
 <?php
 
-use App\Http\Controllers\Api\ObservationApiController;
-use App\Http\Controllers\Api\InspectionApiController;
-use App\Http\Controllers\Api\IncidentApiController;
-use App\Http\Controllers\Api\AuditApiController;
-use App\Http\Controllers\API\Emergency\EmergencyApiController;
-use App\Http\Controllers\Api\LoginController;
-use App\Http\Controllers\API\ptw\PtwGeneralApiController;
-use App\Http\Controllers\API\ptw\PtwHotApiController;
-use App\Http\Controllers\API\ptw\ptwHeightApiController;
-use App\Http\Controllers\API\ptw\ptwLifitingApiController;
-use App\Http\Controllers\API\ptw\ptwNightApiController;
-use App\Http\Controllers\API\ptw\ptwExcavationApiController;
+use App\Http\Controllers\API\InspectionApiController;
+use App\Http\Controllers\API\IncidentApiController;
+use App\Http\Controllers\API\AuditApiController;
+use App\Http\Controllers\API\LoginController;
 use App\Http\Controllers\API\Risk\RiskApiController;
+use App\Http\Controllers\API\DashboardApiController;
+use App\Http\Controllers\API\Admin\MasterApiController;
+use App\Http\Controllers\API\Admin\AdminApiController;
+use App\Http\Controllers\API\TaskApiController;
+use App\Http\Controllers\API\TrainingApiController;
+use App\Http\Controllers\API\SafetyApiController;
+use App\Http\Controllers\API\ChemicalApiController;
+use App\Http\Controllers\API\WasteApiController;
+use App\Http\Controllers\API\MachineryApiController;
+use App\Http\Controllers\API\DocumentApiController;
+use App\Http\Controllers\API\CarbonApiController;
 // use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -23,30 +26,12 @@ Route::prefix('v1')->group(function () {
     //     Route::post('password/otp', [LoginController::class, 'passwordOtp']);
     //     Route::post('password/change', [LoginController::class, 'passwordChange']);
 
-    //     Route::group(['prefix' => 'login-slider/'], function () {
-    //         Route::get('view', [LoginPageImagesController::class, 'view']);
-    //     });
     Route::post('/login', [LoginController::class, 'login']);
     Route::middleware('auth:api')->group(function () {
 
         Route::get('/profile', function () {
             return auth()->user();
         });
-
-        Route::get('/observation', [ObservationApiController::class, 'index']);
-
-
-        Route::get('/observation/add-data', [ObservationApiController::class, 'add']);
-        Route::post('/observation/store', [ObservationApiController::class, 'store']);
-        Route::get('/observation/list', [ObservationApiController::class, 'observationList']);
-        Route::post('observation/delete', [ObservationApiController::class, 'deleteObservation']);
-        Route::get('observation/view/{id}', [ObservationApiController::class, 'viewObservation']);
-        Route::get('observation/edit/{obs_auto_id}', [ObservationApiController::class, 'edit']);
-        Route::post('observation/update/{obs_auto_id}', [ObservationApiController::class, 'update']);
-        Route::post('observation/save-status', [ObservationApiController::class, 'saveStatus']);
-        Route::post('observation/save-ca-details', [ObservationApiController::class, 'saveCADetails']);
-        Route::post('observation/save-approve-details', [ObservationApiController::class, 'saveApproveDetails']);
-        Route::post('observation/save-final-approve-details', [ObservationApiController::class, 'saveFinalApproveDetails']);
 
 
         Route::get('/inspection/add-data', [InspectionApiController::class, 'add']);
@@ -80,83 +65,7 @@ Route::prefix('v1')->group(function () {
         Route::post('audit/report-edit/update', [AuditApiController::class, 'auditReportUpdate']);
         Route::get('auditreport/list', [AuditApiController::class, 'AuditReportList']);
 
-        Route::get('ptw/add-general', [PtwGeneralApiController::class, 'Add_General']);
-        Route::post('ptw/general/store', [PtwGeneralApiController::class, 'store']);
-        Route::get('ptw/general/list', [PtwGeneralApiController::class, 'generalList']);
-        Route::get('ptw/general/edit/{id}', [PtwGeneralApiController::class, 'edit']);
-        Route::post('ptw/general/update/{id}', [PtwGeneralApiController::class, 'update']);
-        Route::post('ptw/general/delete', [PtwGeneralApiController::class, 'deleteGeneralPermit']);
-        Route::post('ptw/general/review', [PtwGeneralApiController::class, 'permitReviewApproval']);
-        Route::post('ptw/general/verify', [PtwGeneralApiController::class, 'permitVerifierApproval']);
-        Route::post('ptw/general/approve', [PtwGeneralApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/general/view/{id}', [PtwGeneralApiController::class, 'viewGeneralPermit']);
-        Route::post('ptw/general/delete-evidence', [PtwGeneralApiController::class, 'deleteEvidence']);
-        Route::post('ptw/general/delete-other-image', [PtwGeneralApiController::class, 'deleteOtherImage']);
-
-        Route::get('ptw/hot/add', [PtwHotApiController::class, 'AddHot']);
-        Route::post('ptw/hot/store', [PtwHotApiController::class, 'store']);
-        Route::get('ptw/hot/list', [PtwHotApiController::class, 'hotList']);
-        Route::get('ptw/hot/edit/{id}', [ptwHotApiController::class, 'edit']);
-        Route::post('ptw/hot/update/{id}', [ptwHotApiController::class, 'update']);
-        Route::post('ptw/hot/delete', [ptwHotApiController::class, 'deleteHotPermit']);
-        Route::post('ptw/hot/review', [ptwHotApiController::class, 'permitReviewApproval']);
-        Route::post('ptw/hot/verify', [ptwHotApiController::class, 'permitVerifierApproval']);
-        Route::post('ptw/hot/approve', [ptwHotApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/hot/view/{id}', [ptwHotApiController::class, 'viewHotPermit']);
-        Route::post('ptw/hot/delete-evidence', [ptwHotApiController::class, 'deleteEvidence']);
-        Route::post('ptw/hot/delete-other-image', [ptwHotApiController::class, 'deleteOtherImage']);
-
-        Route::get('ptw/height/add', [PtwHeightApiController::class, 'AddHeight']);
-        Route::post('ptw/height/store', [PtwHeightApiController::class, 'store']);
-        Route::get('ptw/height/list', [PtwHeightApiController::class, 'heightList']);
-        Route::get('ptw/height/edit/{id}', [PtwHeightApiController::class, 'edit']);
-        Route::post('ptw/height/update/{id}', [PtwHeightApiController::class, 'update']);
-        Route::post('ptw/height/delete', [PtwHeightApiController::class, 'deleteHeightPermit']);
-        Route::post('ptw/height/review', [PtwHeightApiController::class, 'permitReviewApproval']);
-        Route::post('ptw/height/verify', [PtwHeightApiController::class, 'permitVerifierApproval']);
-        Route::post('ptw/height/approve', [PtwHeightApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/height/view/{id}', [PtwHeightApiController::class, 'viewHeightPermit']);
-        Route::post('ptw/height/delete-evidence', [PtwHeightApiController::class, 'deleteEvidence']);
-        Route::post('ptw/height/delete-other-image', [PtwHeightApiController::class, 'deleteOtherImage']);
-
-        Route::get('ptw/lifting/add', [ptwLifitingApiController::class, 'AddLifting']);
-        Route::post('ptw/lifting/store', [ptwLifitingApiController::class, 'store']);
-        Route::get('ptw/lifting/list', [ptwLifitingApiController::class, 'liftingList']);
-        Route::get('ptw/lifting/edit/{id}', [ptwLifitingApiController::class, 'edit']);
-        Route::post('ptw/lifting/update/{id}', [ptwLifitingApiController::class, 'update']);
-        Route::post('ptw/lifting/delete', [ptwLifitingApiController::class, 'deleteLiftingPermit']);
-        Route::post('ptw/lifting/review', [ptwLifitingApiController::class, 'permitReviewApproval']);
-        Route::post('ptw/lifting/verify', [ptwLifitingApiController::class, 'permitVerifierApproval']);
-        Route::post('ptw/lifting/approve', [ptwLifitingApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/lifting/view/{id}', [ptwLifitingApiController::class, 'viewLiftingPermit']);
-        Route::post('ptw/lifting/delete-evidence', [ptwLifitingApiController::class, 'deleteEvidence']);
-        Route::post('ptw/lifting/delete-other-image', [ptwLifitingApiController::class, 'deleteOtherImage']);
-
-        Route::get('ptw/night/add', [ptwNightApiController::class, 'AddNight']);
-        Route::post('ptw/night/store', [ptwNightApiController::class, 'store']);
-        Route::get('ptw/night/list', [ptwNightApiController::class, 'nightList']);
-        Route::get('ptw/night/edit/{id}', [ptwNightApiController::class, 'edit']);
-        Route::post('ptw/night/update/{id}', [ptwNightApiController::class, 'update']);
-        Route::post('ptw/night/delete', [ptwNightApiController::class, 'delete']);
-        Route::post('ptw/night/review', [ptwNightApiController::class, 'permitReviewApproval']);
-        Route::post('ptw/night/verify', [ptwNightApiController::class, 'permitVerifierApproval']);
-        Route::post('ptw/night/approve', [ptwNightApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/night/view/{id}', [ptwNightApiController::class, 'viewNightPermit']);
-        Route::post('ptw/night/delete-evidence', [ptwNightApiController::class, 'deleteEvidence']);
-        Route::post('ptw/night/delete-other-image', [ptwNightApiController::class, 'deleteOtherImage']);
-
-        Route::get('ptw/excavation/add', [ptwExcavationApiController::class, 'AddExcavation']);
-        Route::post('ptw/excavation/store', [ptwExcavationApiController::class, 'store']);
-        Route::get('ptw/excavation/list', [ptwExcavationApiController::class, 'list']);
-        Route::get('ptw/excavation/edit/{id}', [ptwExcavationApiController::class, 'edit']);
-        Route::post('ptw/excavation/update/{id}', [ptwExcavationApiController::class, 'update']);
-        Route::post('ptw/excavation/delete', [ptwExcavationApiController::class, 'delete']);
-        Route::post('ptw/excavation/review', [ptwExcavationApiController::class, 'permitReviewApproval']);
-        Route::post('ptw/excavation/verify', [ptwExcavationApiController::class, 'permitVerifierApproval']);
-        Route::post('ptw/excavation/approve', [ptwExcavationApiController::class, 'permitFinalApproval']);
-        Route::get('ptw/excavation/view/{id}', [ptwExcavationApiController::class, 'viewExcavationPermit']);
-        Route::post('ptw/excavation/delete-evidence', [ptwExcavationApiController::class, 'deleteEvidence']);
-        Route::post('ptw/excavation/delete-other-image', [ptwExcavationApiController::class, 'deleteOtherImage']);
+        
 
         Route::get('risk/add', [RiskApiController::class, 'Add']);
         Route::post('risk/store', [RiskApiController::class, 'store']);
@@ -168,16 +77,201 @@ Route::prefix('v1')->group(function () {
         Route::post('risk/saveca', [RiskApiController::class, 'saveCADetails']);
         Route::get('risk/matrix/list', [RiskApiController::class, 'RiskMatrixlist']);
 
+        // Dashboards
+        Route::get('dashboard', [DashboardApiController::class, 'index']);
+        Route::get('dashboard/cards', [DashboardApiController::class, 'cards']);
 
-        Route::get('emg/disasterdetails/list', [EmergencyApiController::class, 'getDisasterDetails']);
-        Route::get('emg/list', [EmergencyApiController::class, 'emergencyAlertList']);
-        Route::get('emg/add', [EmergencyApiController::class, 'addEmergencyAlert']);
-        Route::post('emg/store', [EmergencyApiController::class, 'store']);
-        Route::get('emg/edit/{id}', [EmergencyApiController::class, 'edit']);
-        Route::post('emg/update/{id}', [EmergencyApiController::class, 'update']);
-        Route::post('emg/delete', [EmergencyApiController::class, 'emergency_delete']);
-        Route::get('emg/view/{id}', [EmergencyApiController::class, 'view']);
+        // Administration - Masters
+        Route::get('admin/company/list', [MasterApiController::class, 'companyList']);
+        Route::post('admin/company/store', [MasterApiController::class, 'companyStore']);
+        Route::get('admin/company/view/{id}', [MasterApiController::class, 'companyView']);
+        Route::post('admin/company/update/{id}', [MasterApiController::class, 'companyUpdate']);
+        Route::post('admin/company/delete', [MasterApiController::class, 'companyDelete']);
+
+        Route::get('admin/location/list', [MasterApiController::class, 'locationList']);
+        Route::post('admin/location/store', [MasterApiController::class, 'locationStore']);
+        Route::get('admin/location/view/{id}', [MasterApiController::class, 'locationView']);
+        Route::post('admin/location/update/{id}', [MasterApiController::class, 'locationUpdate']);
+        Route::post('admin/location/delete', [MasterApiController::class, 'locationDelete']);
+
+        Route::get('admin/unit/list', [MasterApiController::class, 'unitList']);
+        Route::post('admin/unit/store', [MasterApiController::class, 'unitStore']);
+        Route::get('admin/unit/view/{id}', [MasterApiController::class, 'unitView']);
+        Route::post('admin/unit/update/{id}', [MasterApiController::class, 'unitUpdate']);
+        Route::post('admin/unit/delete', [MasterApiController::class, 'unitDelete']);
+
+        Route::get('admin/department/list', [MasterApiController::class, 'departmentList']);
+        Route::post('admin/department/store', [MasterApiController::class, 'departmentStore']);
+        Route::get('admin/department/view/{id}', [MasterApiController::class, 'departmentView']);
+        Route::post('admin/department/update/{id}', [MasterApiController::class, 'departmentUpdate']);
+        Route::post('admin/department/delete', [MasterApiController::class, 'departmentDelete']);
+
+        Route::get('admin/designation/list', [MasterApiController::class, 'designationList']);
+        Route::post('admin/designation/store', [MasterApiController::class, 'designationStore']);
+        Route::get('admin/designation/view/{id}', [MasterApiController::class, 'designationView']);
+        Route::post('admin/designation/update/{id}', [MasterApiController::class, 'designationUpdate']);
+        Route::post('admin/designation/delete', [MasterApiController::class, 'designationDelete']);
+
+        Route::get('admin/project-master/list', [MasterApiController::class, 'projectList']);
+        Route::post('admin/project-master/store', [MasterApiController::class, 'projectStore']);
+        Route::get('admin/project-master/view/{id}', [MasterApiController::class, 'projectView']);
+        Route::post('admin/project-master/update/{id}', [MasterApiController::class, 'projectUpdate']);
+        Route::post('admin/project-master/delete', [MasterApiController::class, 'projectDelete']);
+
+        // Administration - Employees, Contractors, Roles & Notifications
+        Route::get('admin/employee/add', [AdminApiController::class, 'employeeAdd']);
+        Route::get('admin/employee/list', [AdminApiController::class, 'employeeList']);
+        Route::post('admin/employee/store', [AdminApiController::class, 'employeeStore']);
+        Route::get('admin/employee/view/{id}', [AdminApiController::class, 'employeeView']);
+        Route::post('admin/employee/update/{id}', [AdminApiController::class, 'employeeUpdate']);
+        Route::post('admin/employee/delete', [AdminApiController::class, 'employeeDelete']);
+
+        Route::get('admin/contractor/list', [AdminApiController::class, 'contractorList']);
+        Route::post('admin/contractor/store', [AdminApiController::class, 'contractorStore']);
+        Route::get('admin/contractor/view/{id}', [AdminApiController::class, 'contractorView']);
+        Route::post('admin/contractor/update/{id}', [AdminApiController::class, 'contractorUpdate']);
+        Route::post('admin/contractor/delete', [AdminApiController::class, 'contractorDelete']);
+
+        Route::get('admin/role/list', [AdminApiController::class, 'roleList']);
+        Route::get('admin/notification/list', [AdminApiController::class, 'notificationList']);
+
+        // Project Management & Tasks
+        Route::get('project/add', [TaskApiController::class, 'projectAdd']);
+        Route::post('project/store', [TaskApiController::class, 'projectStore']);
+        Route::get('project/list', [TaskApiController::class, 'projectList']);
+        Route::get('project/view/{id}', [TaskApiController::class, 'projectView']);
+        Route::post('project/update/{id}', [TaskApiController::class, 'projectUpdate']);
+        Route::post('project/delete', [TaskApiController::class, 'projectDelete']);
+        Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
+        Route::post('task/store', [TaskApiController::class, 'task_store']);
+        Route::get('task/list', [TaskApiController::class, 'taskList']);
+        Route::get('task/view/{id}', [TaskApiController::class, 'taskView']);
+        Route::post('task/update/{id}', [TaskApiController::class, 'taskUpdate']);
+        Route::post('task/delete', [TaskApiController::class, 'taskDelete']);
+        Route::post('task/saveca', [TaskApiController::class, 'taskSaveCa']);
+        Route::post('task/reassign', [TaskApiController::class, 'taskReassign']);
+
+        // Certificate Management
+        Route::get('training/add', [TrainingApiController::class, 'add']);
+        Route::post('training/store', [TrainingApiController::class, 'store']);
+        Route::get('training/list', [TrainingApiController::class, 'list']);
+        Route::get('training/view/{tr_auto_id}', [TrainingApiController::class, 'view']);
+        Route::post('training/update/{id}', [TrainingApiController::class, 'update']);
+        Route::post('training/delete', [TrainingApiController::class, 'delete']);
+
+        Route::get('training/induction/list', [TrainingApiController::class, 'inductionList']);
+        Route::post('training/induction/store', [TrainingApiController::class, 'inductionStore']);
+        Route::get('training/induction/view/{id}', [TrainingApiController::class, 'inductionView']);
+        Route::post('training/induction/delete', [TrainingApiController::class, 'inductionDelete']);
+
+        Route::get('training/toolbox/list', [TrainingApiController::class, 'toolboxList']);
+        Route::post('training/toolbox/store', [TrainingApiController::class, 'toolboxStore']);
+        Route::get('training/toolbox/view/{id}', [TrainingApiController::class, 'toolboxView']);
+        Route::post('training/toolbox/delete', [TrainingApiController::class, 'toolboxDelete']);
+
+        Route::get('training/visitor/list', [TrainingApiController::class, 'visitorList']);
+        Route::post('training/visitor/store', [TrainingApiController::class, 'visitorStore']);
+        Route::get('training/visitor/view/{id}', [TrainingApiController::class, 'visitorView']);
+        Route::post('training/visitor/delete', [TrainingApiController::class, 'visitorDelete']);
+
+        // Equipment Management
+        Route::get('safety/masters', [SafetyApiController::class, 'masterData']);
+        Route::post('safety/category/store', [SafetyApiController::class, 'categoryStore']);
+        Route::post('safety/subcategory/store', [SafetyApiController::class, 'subcategoryStore']);
+        Route::post('safety/equipment/store', [SafetyApiController::class, 'equipmentStore']);
+        Route::post('safety/supplier/store', [SafetyApiController::class, 'supplierStore']);
+        Route::get('safety/stock/add', [SafetyApiController::class, 'stockAdd']);
+        Route::get('safety/stock/list', [SafetyApiController::class, 'stockList']);
+        Route::post('safety/stock/store', [SafetyApiController::class, 'stockStore']);
+        Route::get('safety/stock/view/{id}', [SafetyApiController::class, 'stockView']);
+        Route::post('safety/stock/delete', [SafetyApiController::class, 'stockDelete']);
+        Route::get('safety/issue/list', [SafetyApiController::class, 'issueList']);
+        Route::post('safety/issue/store', [SafetyApiController::class, 'issueStore']);
+        Route::get('safety/issue/view/{id}', [SafetyApiController::class, 'issueView']);
+        Route::post('safety/issue/delete', [SafetyApiController::class, 'issueDelete']);
+        Route::get('safety/return/list', [SafetyApiController::class, 'returnList']);
+        Route::post('safety/return/store', [SafetyApiController::class, 'returnStore']);
+        Route::get('safety/return/view/{id}', [SafetyApiController::class, 'returnView']);
+        Route::post('safety/return/delete', [SafetyApiController::class, 'returnDelete']);
+
+        // Chemical Management
+        Route::get('chemical/masters', [ChemicalApiController::class, 'masterData']);
+        Route::post('chemical/category/store', [ChemicalApiController::class, 'categoryStore']);
+        Route::post('chemical/subcategory/store', [ChemicalApiController::class, 'subcategoryStore']);
+        Route::post('chemical/chemical/store', [ChemicalApiController::class, 'chemicalStore']);
+        Route::post('chemical/supplier/store', [ChemicalApiController::class, 'supplierStore']);
+        Route::get('chemical/stock/add', [ChemicalApiController::class, 'stockAdd']);
+        Route::get('chemical/stock/list', [ChemicalApiController::class, 'stockList']);
+        Route::post('chemical/stock/store', [ChemicalApiController::class, 'stockStore']);
+        Route::get('chemical/stock/view/{id}', [ChemicalApiController::class, 'stockView']);
+        Route::post('chemical/stock/delete', [ChemicalApiController::class, 'stockDelete']);
+        Route::get('chemical/issue/list', [ChemicalApiController::class, 'issueList']);
+        Route::post('chemical/issue/store', [ChemicalApiController::class, 'issueStore']);
+        Route::get('chemical/issue/view/{id}', [ChemicalApiController::class, 'issueView']);
+        Route::post('chemical/issue/delete', [ChemicalApiController::class, 'issueDelete']);
+        Route::get('chemical/return/list', [ChemicalApiController::class, 'returnList']);
+        Route::post('chemical/return/store', [ChemicalApiController::class, 'returnStore']);
+        Route::get('chemical/return/view/{id}', [ChemicalApiController::class, 'returnView']);
+        Route::post('chemical/return/delete', [ChemicalApiController::class, 'returnDelete']);
+
+        // Waste Management
+        Route::get('waste/masters', [WasteApiController::class, 'masterData']);
+        Route::post('waste/category/store', [WasteApiController::class, 'categoryStore']);
+        Route::post('waste/subcategory/store', [WasteApiController::class, 'subcategoryStore']);
+        Route::post('waste/type/store', [WasteApiController::class, 'wasteTypeStore']);
+        Route::post('waste/uom/store', [WasteApiController::class, 'uomStore']);
+        Route::post('waste/vendor/store', [WasteApiController::class, 'vendorStore']);
+        Route::get('waste/add', [WasteApiController::class, 'add']);
+        Route::get('waste/list', [WasteApiController::class, 'list']);
+        Route::post('waste/store', [WasteApiController::class, 'store']);
+        Route::get('waste/view/{id}', [WasteApiController::class, 'view']);
+        Route::post('waste/update/{id}', [WasteApiController::class, 'update']);
+        Route::post('waste/delete', [WasteApiController::class, 'delete']);
+        Route::get('waste/report/list', [WasteApiController::class, 'reportList']);
+        Route::post('waste/report/store', [WasteApiController::class, 'reportStore']);
+        Route::post('waste/report/delete', [WasteApiController::class, 'reportDelete']);
+
+        // Machinery Management
+        Route::get('machinery/masters', [MachineryApiController::class, 'masterData']);
+        Route::get('machinery/add', [MachineryApiController::class, 'machineAdd']);
+        Route::get('machinery/list', [MachineryApiController::class, 'machineList']);
+        Route::post('machinery/store', [MachineryApiController::class, 'machineStore']);
+        Route::get('machinery/view/{id}', [MachineryApiController::class, 'machineView']);
+        Route::post('machinery/update/{id}', [MachineryApiController::class, 'machineUpdate']);
+        Route::post('machinery/delete', [MachineryApiController::class, 'machineDelete']);
+        Route::get('machinery/schedule/add', [MachineryApiController::class, 'scheduleAdd']);
+        Route::get('machinery/schedule/list', [MachineryApiController::class, 'scheduleList']);
+        Route::post('machinery/schedule/store', [MachineryApiController::class, 'scheduleStore']);
+        Route::get('machinery/schedule/view/{id}', [MachineryApiController::class, 'scheduleView']);
+        Route::post('machinery/schedule/update/{id}', [MachineryApiController::class, 'scheduleUpdate']);
+        Route::post('machinery/schedule/delete', [MachineryApiController::class, 'scheduleDelete']);
+
+        // Document Management
+        Route::get('document/type/list', [DocumentApiController::class, 'typeList']);
+        Route::post('document/type/store', [DocumentApiController::class, 'typeStore']);
+        Route::post('document/type/delete', [DocumentApiController::class, 'typeDelete']);
+        Route::get('document/add', [DocumentApiController::class, 'add']);
+        Route::get('document/list', [DocumentApiController::class, 'list']);
+        Route::post('document/store', [DocumentApiController::class, 'store']);
+        Route::get('document/view/{id}', [DocumentApiController::class, 'view']);
+        Route::post('document/update/{id}', [DocumentApiController::class, 'update']);
+        Route::post('document/delete', [DocumentApiController::class, 'delete']);
+        Route::get('document/assign/add', [DocumentApiController::class, 'assignAdd']);
+        Route::get('document/assign/list', [DocumentApiController::class, 'assignList']);
+        Route::post('document/assign/store', [DocumentApiController::class, 'assignStore']);
+        Route::get('document/assign/view/{id}', [DocumentApiController::class, 'assignView']);
+        Route::post('document/assign/delete', [DocumentApiController::class, 'assignDelete']);
+
+        // Carbon Footprint
+        Route::get('carbon/masters', [CarbonApiController::class, 'masterData']);
+        Route::get('carbon/usage/add', [CarbonApiController::class, 'usageAdd']);
+        Route::get('carbon/usage/list', [CarbonApiController::class, 'usageList']);
+        Route::post('carbon/usage/store', [CarbonApiController::class, 'usageStore']);
+        Route::get('carbon/usage/view/{id}', [CarbonApiController::class, 'usageView']);
+        Route::post('carbon/usage/update/{id}', [CarbonApiController::class, 'usageUpdate']);
+        Route::post('carbon/usage/delete', [CarbonApiController::class, 'usageDelete']);
+        Route::get('carbon/lca-report/list', [CarbonApiController::class, 'lcaReportList']);
+        Route::post('carbon/lca-report/store', [CarbonApiController::class, 'lcaReportStore']);
+        Route::get('carbon/summary', [CarbonApiController::class, 'summary']);
     });
-    Route::get('project/assigntask', [TaskApiController::class, 'assigntask']);
-    Route::post('task/store', [TaskApiController::class, 'task_store']);
 });

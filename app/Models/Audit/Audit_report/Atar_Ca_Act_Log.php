@@ -38,13 +38,14 @@ class Atar_Ca_Act_Log extends Model
     public function CaActionSave()
     {
         $request = request();
+        $user = Auth::user();
         $action_log = [
             'fk_audit_auto_main_id' => $request->ca_id, //catableid
-            'fk_audit_assigner_login_id' =>$request->user_id,
-            'fk_audit_assigner_role_id' => $request->role_id,
-            'fk_audit_assigner_des_id' => $request->designation_id,
+            'fk_audit_assigner_login_id' => $request->user_id ?? Auth::id(),
+            'fk_audit_assigner_role_id' => $request->role_id ?? ($user->role ?? null),
+            'fk_audit_assigner_des_id' => $request->designation_id ?? ($user->designation_id ?? null),
             'fk_audit_ca_desc' => $request->assigner_desc,
-            'fk_audit_ca_datetime' => DBdatetimeformat($request->datetime),
+            'fk_audit_ca_datetime' => !empty($request->datetime) ? DBdatetimeformat($request->datetime) : now(),
             'created_by' => Auth::id()
         ];
         $action = $this->create($action_log);

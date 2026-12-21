@@ -35,8 +35,8 @@ class Audit_type_model extends Model
         $data_count = $query;
         $total_records = $data_count->count();
         $query->orderBy('audit_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $query->get();
         $datas = array(

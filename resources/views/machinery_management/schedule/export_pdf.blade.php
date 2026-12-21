@@ -38,6 +38,24 @@
                             {{ $value->maintenance_type ?? '-' }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->reviewed_by ?? '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->review_datetime ?? '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->verified_by ?? '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->verifier_datetime ?? '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->approved_by ?? '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
+                            {{ $value->approve_datetime ?? '-' }}
+                        </td>
+                        <td style='padding: 7px;border: 0.5px solid'>
                             {{ strip_tags(getMachScheStatus($value->opertional_status)) ?? '-' }}
                         </td>
                         <td style='padding: 7px;border: 0.5px solid'>

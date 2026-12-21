@@ -46,48 +46,136 @@ class Document_Manage_Model extends Model
         'trash' => 'NO',
     ];
 
-    public function list()
+    /**
+     * Whether the logged in user may act on a workflow stage for a Manage Document record.
+     */
+    public static function canActOnStage($stage, $status, $userId = null)
     {
-        $request = request();
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
-        $search = '';
-        $userid =   $user->id;
-        $Permission = PERMIS;
-        $query = $this->select(
+        if (!isset(DOC_FLOW[$stage]) || !in_array((int) $status, DOC_FLOW[$stage]['statuses'], true)) {
+            return false;
+        }
+        $userId = $userId ?? Auth::id();
+        $userRoleIds = getUserRoleId($userId);
+        $permission = DOCPERM;
+        if (!empty(array_intersect($userRoleIds, $permission['view_supadmin'] ?? []))) {
+            return true;
+        }
+        $roleKey = DOC_STAGE[$stage]['role'] ?? '';
+        return !empty(array_intersect($userRoleIds, $permission[$roleKey] ?? []));
+    }
+
+    /**
+     * Latest approval action of one stage per document (actor id, name and date/time).
+     */
+    private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
+    {
+        $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
+        return DB::table(DOC_APPR_LOG . ' as ' . $alias)
+            ->join(
+                DB::raw('(SELECT doc_app_fk_id, MAX(doc_app_id) as max_id FROM ' . DOC_APPR_LOG . ' WHERE approval_type_id IN (' . $types . ') AND (trash = "NO" OR trash IS NULL) GROUP BY doc_app_fk_id) as ' . $alias . '_max'),
+                $alias . '.doc_app_id',
+                '=',
+                $alias . '_max.max_id'
+            )
+            ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.approver_log_id')
+            ->select(
+                $alias . '.doc_app_fk_id',
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.approver_log_id ELSE NULL END as ' . $userCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.created_at ELSE NULL END as ' . $dateCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '_emp.emp_name ELSE NULL END as ' . $nameCol)
+            );
+    }
+
+    /**
+     * Decodes either an encrypted filter value or a plain numeric id cleanly.
+     */
+    private function decodeFilterId($value)
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        return is_numeric($value) ? (int) $value : decryptId($value);
+    }
+
+    /**
+     * Role-based visibility scope for Manage Document records.
+     */
+    private function applyDocumentScope($query)
+    {
+        $userid = Auth::id();
+        $userRoleIds = getUserRoleId($userid);
+        $permission = DOCPERM;
+        $hasRole = function ($key) use ($userRoleIds, $permission) {
+            return !empty(array_intersect($userRoleIds, $permission[$key] ?? []));
+        };
+
+        $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
+        if ($hasRole('view_supadmin') || $hasRole('view_ad') || $hasRole('reviewer') || $hasRole('verifier') || $hasRole('approve')) {
+            return $query;
+        }
+
+        $today = date('Y-m-d');
+        return $query->where(function ($q) use ($userid, $today) {
+            $q->where(DOCMT_MAIN_FLOW . '.document_reporter_id', $userid)
+                ->orWhereExists(function ($sub) use ($userid, $today) {
+                    $sub->select(DB::raw(1))
+                        ->from(DOC_MAIN_FLOW . ' as assign')
+                        ->whereColumn('assign.doc_assign_docname_id', DOCMT_MAIN_FLOW . '.document_auto_id')
+                        ->where('assign.trash', 'NO')
+                        ->whereRaw('FIND_IN_SET(?, assign.doc_assign_emp_id)', [$userid])
+                        ->whereDate('assign.doc_assign_end_date', '>=', $today);
+                });
+        });
+    }
+
+    /**
+     * Base query for Manage Document list & export with Reviewer / Verifier / Approver log columns.
+     */
+    private function documentBaseQuery()
+    {
+        $logType = DOC_LOG_TYPE;
+        $revSub = $this->stageLogSub([$logType['REVIEWER_APPROVED'], $logType['REVIEWER_REJECTED']], 'rl', 'rev_user_id', 'review_datetime', 'reviewed_by');
+        $verSub = $this->stageLogSub([$logType['VERIFIER_APPROVED'], $logType['VERIFIER_REJECTED']], 'vl', 'ver_user_id', 'verifier_datetime', 'verified_by');
+        $appSub = $this->stageLogSub([$logType['APPROVER_APPROVED'], $logType['APPROVER_REJECTED']], 'al', 'app_user_id', 'approve_datetime', 'approved_by');
+
+        return $this->select(
             DOCMT_MAIN_FLOW . '.*',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
             DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
             DB::raw("CASE WHEN " . DOC_TYP_MAS . ".doc_document_status = '0' THEN NULL ELSE " . DOC_TYP_MAS . ".doc_document_type END AS doc_document_type"),
-            DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE  " . MAS_EMP . ".emp_name END AS emp_name"),
-        );
-        $query = $query->leftJoin(MAS_EMP, DOCMT_MAIN_FLOW . '.document_reporter_id', '=', MAS_EMP . '.user_id');
-        $query = $query->leftJoin(COMP, DOCMT_MAIN_FLOW . '.document_comp_id', '=', COMP . '.id');
-        $query = $query->leftJoin(LOC, DOCMT_MAIN_FLOW . '.document_plant_id', '=', LOC . '.id');
-        $query = $query->leftJoin(DEPT, DOCMT_MAIN_FLOW . '.document_dept_id', '=', DEPT . '.id');
-        $query = $query->leftJoin(UNT, DOCMT_MAIN_FLOW . '.document_spec_loc_id', '=', UNT . '.id');
-        $query = $query->leftJoin(DOC_TYP_MAS, DOCMT_MAIN_FLOW . '.document_doc_type', '=', DOC_TYP_MAS . '.doc_document_id');
+            DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE " . MAS_EMP . ".emp_name END AS emp_name"),
+            'rev_log.rev_user_id',
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.ver_user_id',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.app_user_id',
+            'app_log.approved_by',
+            'app_log.approve_datetime'
+        )
+            ->leftJoin(MAS_EMP, DOCMT_MAIN_FLOW . '.document_reporter_id', '=', MAS_EMP . '.user_id')
+            ->leftJoin(COMP, DOCMT_MAIN_FLOW . '.document_comp_id', '=', COMP . '.id')
+            ->leftJoin(LOC, DOCMT_MAIN_FLOW . '.document_spec_loc_id', '=', LOC . '.id')
+            ->leftJoin(DEPT, DOCMT_MAIN_FLOW . '.document_dept_id', '=', DEPT . '.id')
+            ->leftJoin(UNT, DOCMT_MAIN_FLOW . '.document_plant_id', '=', UNT . '.id')
+            ->leftJoin(DOC_TYP_MAS, DOCMT_MAIN_FLOW . '.document_doc_type', '=', DOC_TYP_MAS . '.doc_document_id')
+            ->leftJoinSub($revSub, 'rev_log', 'rev_log.doc_app_fk_id', '=', DOCMT_MAIN_FLOW . '.document_auto_id')
+            ->leftJoinSub($verSub, 'ver_log', 'ver_log.doc_app_fk_id', '=', DOCMT_MAIN_FLOW . '.document_auto_id')
+            ->leftJoinSub($appSub, 'app_log', 'app_log.doc_app_fk_id', '=', DOCMT_MAIN_FLOW . '.document_auto_id');
+    }
 
-        $today = date('Y-m-d');
-
-        if (in_array($user_type, $Permission['view_supadmin']) || (in_array($user_type, $Permission['view_ad']))) {
-            $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
-        } elseif (in_array($user_type, $Permission['approve'])) {
-            $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
-            $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', $user_clid);
-        } elseif (!in_array($user_type, $Permission['view_supadmin']) && !in_array($user_type, $Permission['view_ad'])) {
-            $query->leftJoin(DOC_MAIN_FLOW . ' as assign', 'assign.doc_assign_docname_id', '=', DOCMT_MAIN_FLOW . '.document_auto_id')
-                ->whereRaw("FIND_IN_SET(?, assign.doc_assign_emp_id)", [$userid])
-                ->whereDate('assign.doc_assign_end_date', '>=', $today);
-        }
-        if ($request->search['value'] != null || $request->search['value'] != '') {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
-                $query
-                    ->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
+    /**
+     * Applies search keyword, form filters, stage approver filters, and dashboard drill-down filters.
+     */
+    private function applyDocumentFilters($query, $request, $search)
+    {
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(DOCMT_MAIN_FLOW . '.document_doc_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
@@ -95,96 +183,111 @@ class Document_Manage_Model extends Model
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
                     ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
                     ->orWhere(DOC_TYP_MAS . '.doc_document_type', 'LIKE', '%' . $search . '%')
+                    ->orWhere('rev_log.reviewed_by', 'LIKE', "%{$search}%")
+                    ->orWhere('ver_log.verified_by', 'LIKE', "%{$search}%")
+                    ->orWhere('app_log.approved_by', 'LIKE', "%{$search}%")
                     ->orWhere(DOCMT_MAIN_FLOW . '.document_report_datetime', 'LIKE', '%' . DBdatetimeformat($search) . '%');
             });
         }
-        if ($request->has('cont_company') && $request->cont_company) {
-            $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', decryptId($request->cont_company));
+
+        if ($request->filled('cont_company')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', $this->decodeFilterId($request->cont_company));
         }
-        if ($request->has('cont_unit') && $request->cont_unit) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_plant_id', decryptId($request->cont_unit));
+        if ($request->filled('cont_unit')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_plant_id', $this->decodeFilterId($request->cont_unit));
         }
-        if ($request->has('cont_location') && $request->cont_location) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_spec_loc_id', decryptId($request->cont_location));
+        if ($request->filled('cont_location')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_spec_loc_id', $this->decodeFilterId($request->cont_location));
         }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_dept_id', decryptId($request->cont_dept));
+        if ($request->filled('cont_dept')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_dept_id', $this->decodeFilterId($request->cont_dept));
         }
-        if ($request->has('document_doc_type') && $request->document_doc_type) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_doc_type', decryptId($request->document_doc_type));
+        if ($request->filled('document_doc_type')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_doc_type', $this->decodeFilterId($request->document_doc_type));
         }
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '>=', $startDate);
+        if ($request->filled('start_date')) {
+            $query->where(DOCMT_MAIN_FLOW . '.created_at', '>=', Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s'));
         }
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '<=', $endDate);
+        if ($request->filled('end_date')) {
+            $query->where(DOCMT_MAIN_FLOW . '.created_at', '<=', Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s'));
+        }
+        if ($request->has('document_appr_status') && ($request->document_appr_status !== null && $request->document_appr_status !== '')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', $this->decodeFilterId($request->document_appr_status));
         }
 
-        if ($request->has('document_appr_status') && $request->document_appr_status || $request->document_appr_status == '0') {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', decryptId($request->document_appr_status));
+        $stageFilters = [
+            'reviewer_id' => 'rev_log.rev_user_id',
+            'verifier_id' => 'ver_log.ver_user_id',
+            'approver_id' => 'app_log.app_user_id',
+        ];
+        foreach ($stageFilters as $param => $col) {
+            if ($request->filled($param)) {
+                $query->where($col, $this->decodeFilterId($request->{$param}));
+            }
         }
 
-        //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', decryptId($request->dashboard_comp));
+        if ($request->filled('dashboard_comp')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', $this->decodeFilterId($request->dashboard_comp));
         }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_spec_loc_id', decryptId($request->dashboard_loc));
+        if ($request->filled('dashboard_loc')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_spec_loc_id', $this->decodeFilterId($request->dashboard_loc));
         }
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_plant_id', decryptId($request->dashboard_unit));
+        if ($request->filled('dashboard_unit')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_plant_id', $this->decodeFilterId($request->dashboard_unit));
         }
-        if ($request->has('dashboard_department') && $request->dashboard_department) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_dept_id', decryptId($request->dashboard_department));
+        if ($request->filled('dashboard_department')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_dept_id', $this->decodeFilterId($request->dashboard_department));
         }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', $request->dashboard_status);
+        if ($request->has('dashboard_status') && ($request->dashboard_status !== null && $request->dashboard_status !== '') && !$request->filled('document_appr_status')) {
+            $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', $this->decodeFilterId($request->dashboard_status));
         }
-        if ($request->has('dashboard_month') && $request->dashboard_month) {
-
-            $query->whereMonth(
-                DOCMT_MAIN_FLOW . '.created_at',
-                (int)$request->dashboard_month
-            );
+        if ($request->filled('dashboard_month')) {
+            $query->whereMonth(DOCMT_MAIN_FLOW . '.created_at', (int) $request->dashboard_month);
         }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse($request->dashboard_start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '>=', $startDate);
+        if ($request->filled('dashboard_start_date')) {
+            $query->where(DOCMT_MAIN_FLOW . '.created_at', '>=', Carbon::parse($request->dashboard_start_date)->startOfDay()->format('Y-m-d H:i:s'));
+        }
+        if ($request->filled('dashboard_end_date')) {
+            $query->where(DOCMT_MAIN_FLOW . '.created_at', '<=', Carbon::parse($request->dashboard_end_date)->endOfDay()->format('Y-m-d H:i:s'));
         }
 
-        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse($request->dashboard_end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
+        return $query;
+    }
 
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '<=', $endDate);
+    /**
+     * Populates status badges and formatted Reviewer / Verifier / Approver values.
+     */
+    private function formatListRows($data)
+    {
+        foreach ($data as $row) {
+            $row->status_text = getDocStatus($row->document_appr_status);
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
         }
+        return $data;
+    }
+
+    public function list()
+    {
+        $request = request();
+        $query = $this->applyDocumentScope($this->documentBaseQuery());
+        $this->applyDocumentFilters($query, $request, $request->search['value'] ?? '');
 
         $org_total_counts = $query->count();
         $query->orderBy('document_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
-        $data = $query->get();
-        // dd($query->toSql($data));
-        foreach ($data as $row) {
-            $row->status_text = getDocStatus($row->document_appr_status);
-        }
-        $datas = array(
+        $data = $this->formatListRows($query->get());
+        return [
             'data' => $data,
             'total_records' => $org_total_counts,
             'filter_records' => $org_total_counts,
-        );
-        return $datas;
+        ];
     }
     public function deleterecord($id)
     {
@@ -211,7 +314,7 @@ class Document_Manage_Model extends Model
             'document_reporter_id' => $request->user_id,
             'document_reporter_type_id' => $request->obs_reporter_role_id,
             'document_reporter_desg_id' => $request->designation_id,
-            'document_report_datetime' => DBdatetimeformat($request->reported_date),
+            'document_report_datetime' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'document_comp_id' => decryptId($request->cont_company),
             'document_plant_id' => decryptId($request->cont_unit),
             'document_spec_loc_id' => decryptId($request->cont_location),
@@ -233,12 +336,12 @@ class Document_Manage_Model extends Model
             'document_reporter_id' => $request->user_id,
             'document_reporter_type_id' => $request->obs_reporter_role_id,
             'document_reporter_desg_id' => $request->designation_id,
-            'document_report_datetime' => DBdatetimeformat($request->reported_date),
+            'document_report_datetime' => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
             'document_comp_id' => decryptId($request->cont_company),
             'document_plant_id' => decryptId($request->cont_unit),
             'document_spec_loc_id' => decryptId($request->cont_location),
             'document_dept_id' => decryptId($request->cont_dept),
-            'document_doc_type' => decryptId($request->document_doc_type),
+            'document_doc_type' => $request->document_doc_type ? decryptId($request->document_doc_type) : null,
             'document_desc' => $request->document_desc,
             'document_doc_name' => $request->document_doc_name,
             'document_new_doc' => $request->document_new_doc,
@@ -252,143 +355,34 @@ class Document_Manage_Model extends Model
     public function ManageDocumentstatus($id)
     {
         $request = request();
-        // dd($id);
-        if ($request->approve == "Approve") {
-            $update_array = array(
-                'document_appr_status' => 2,
-                'doc_appr_desc' => $request->doc_appr_desc,
-                'updated_by' => Auth::id()
-            );
-        } elseif ($request->reject == "Reject") {
-            $update_array = array(
-                'document_appr_status' => 3,
-                'doc_appr_desc' => $request->doc_appr_desc,
-                'updated_by' => Auth::id()
-            );
-        }
-        $createdRecord = $this->where('document_auto_id', $id)->update($update_array);
-        return $createdRecord;
+        $isApprove = ($request->approve == "Approve" || strtolower((string) $request->approve) === DOC_ACTION['APPROVE']);
+        return $this->where('document_auto_id', $id)->update([
+            'document_appr_status' => $isApprove ? DOC_STATUS['APPROVED'] : DOC_STATUS['APPROVER_REJECTED'],
+            'doc_appr_desc' => $request->doc_appr_desc,
+            'updated_by' => Auth::id(),
+        ]);
     }
+
+    /**
+     * Transitions the document approval status for a single workflow stage.
+     */
+    public function applyApprovalAction($id, $stage, $isApproved, $remarks = null)
+    {
+        $nextStatus = DOC_FLOW[$stage][$isApproved ? 'approved' : 'rejected'];
+        return $this->where('document_auto_id', $id)->update([
+            'document_appr_status' => $nextStatus,
+            'doc_appr_desc' => $remarks,
+            'updated_by' => Auth::id(),
+        ]);
+    }
+
     public function exportdata()
     {
         $request = request();
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
-        $search = '';
-        $userid =   $user->id;
-        $Permission = PERMIS;
-        $query = $this->select(
-            DOCMT_MAIN_FLOW . '.*',
-            DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
-            DB::raw("CASE WHEN " . LOC . ".status = '0' THEN NULL ELSE " . LOC . ".location_name END AS location_name"),
-            DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
-            DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
-            DB::raw("CASE WHEN " . DOC_TYP_MAS . ".doc_document_status = '0' THEN NULL ELSE " . DOC_TYP_MAS . ".doc_document_type END AS doc_document_type"),
-            DB::raw("CASE WHEN " . MAS_EMP . ".status = '0' THEN NULL ELSE " . MAS_EMP . ".emp_name END AS emp_name"),
-        );
-        $query = $query->leftJoin(MAS_EMP, DOCMT_MAIN_FLOW . '.document_reporter_id', '=', MAS_EMP . '.id');
-        $query = $query->leftJoin(COMP, DOCMT_MAIN_FLOW . '.document_comp_id', '=', COMP . '.id');
-        $query = $query->leftJoin(LOC, DOCMT_MAIN_FLOW . '.document_plant_id', '=', LOC . '.id');
-        $query = $query->leftJoin(DEPT, DOCMT_MAIN_FLOW . '.document_dept_id', '=', DEPT . '.id');
-        $query = $query->leftJoin(UNT, DOCMT_MAIN_FLOW . '.document_spec_loc_id', '=', UNT . '.id');
-        $query = $query->leftJoin(DOC_TYP_MAS, DOCMT_MAIN_FLOW . '.document_doc_type', '=', DOC_TYP_MAS . '.doc_document_id');
-        $today = date('Y-m-d');
-        if (in_array($user_type, $Permission['view_supadmin']) || (in_array($user_type, $Permission['view_ad']))) {
-            $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
-        } elseif (in_array($user_type, $Permission['approve'])) {
-            $query->where(DOCMT_MAIN_FLOW . '.document_status', '1');
-            $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', $user_clid);
-            // $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', '!=', 2);
-        } elseif (!in_array($user_type, $Permission['view_supadmin']) && !in_array($user_type, $Permission['view_ad'])) {
-            $query->leftJoin(DOC_MAIN_FLOW . ' as assign', 'assign.doc_assign_docname_id', '=', DOCMT_MAIN_FLOW . '.document_auto_id')
-                ->whereRaw("FIND_IN_SET(?, assign.doc_assign_emp_id)", [$userid])
-                ->whereDate('assign.doc_assign_end_date', '>=', $today);
-        }
-        if (!empty($request->search)) {
-            $search = $request->search;
-            $query->where(function ($query) use ($search) {
-                $query
-                    ->orWhere(DOCMT_MAIN_FLOW . '.document_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DOCMT_MAIN_FLOW . '.document_doc_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(COMP . '.company_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(LOC . '.location_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(UNT . '.unit_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
-                    ->orWhere(DEPT . '.department_name', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DOC_TYP_MAS . '.doc_document_type', 'LIKE', '%' . $search . '%')
-                    ->orWhere(DOCMT_MAIN_FLOW . '.document_report_datetime', 'LIKE', '%' . DBdatetimeformat($search) . '%');
-            });
-        }
-        if ($request->has('cont_company') && $request->cont_company) {
-            $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', decryptId($request->cont_company));
-        }
-        if ($request->has('cont_unit') && $request->cont_unit) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_plant_id', decryptId($request->cont_unit));
-        }
-        if ($request->has('cont_location') && $request->cont_location) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_spec_loc_id', decryptId($request->cont_location));
-        }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_dept_id', decryptId($request->cont_dept));
-        }
-        if ($request->has('document_doc_type') && $request->document_doc_type) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_doc_type', decryptId($request->document_doc_type));
-        }
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s');
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '>=', $startDate);
-        }
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s');
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '<=', $endDate);
-        }
-        if ($request->has('document_appr_status') && $request->document_appr_status || $request->document_appr_status == '0') {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', decryptId($request->document_appr_status));
-        }
-
-        //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', decryptId($request->dashboard_comp));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_spec_loc_id', decryptId($request->dashboard_loc));
-        }
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_plant_id', decryptId($request->dashboard_unit));
-        }
-        if ($request->has('dashboard_department') && $request->dashboard_department) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_dept_id', decryptId($request->dashboard_department));
-        }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(DOCMT_MAIN_FLOW . '.document_appr_status', $request->dashboard_status);
-        }
-        if ($request->has('dashboard_month') && $request->dashboard_month) {
-
-            $query->whereMonth(
-                DOCMT_MAIN_FLOW . '.created_at',
-                (int)$request->dashboard_month
-            );
-        }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse($request->dashboard_start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '>=', $startDate);
-        }
-
-        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse($request->dashboard_end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(DOCMT_MAIN_FLOW . '.created_at', '<=', $endDate);
-        }
-
+        $query = $this->applyDocumentScope($this->documentBaseQuery());
+        $this->applyDocumentFilters($query, $request, $request->search ?? '');
         $query->orderBy(DOCMT_MAIN_FLOW . '.document_auto_id', 'DESC');
-        $data = $query->get();
-        return $data;
+        return $this->formatListRows($query->get());
     }
 
 
@@ -449,7 +443,7 @@ class Document_Manage_Model extends Model
     {
 
         $query = self::query()
-            ->where(DOCMT_MAIN_FLOW . '.document_status', '!=', 0);
+            ->where(DOCMT_MAIN_FLOW . '.document_status', 1);
 
         if (!empty($company_id)) {
             $query->where(DOCMT_MAIN_FLOW . '.document_comp_id', decryptId($company_id));
@@ -495,7 +489,7 @@ class Document_Manage_Model extends Model
     public function getDocumentStatusCount($company_id = null, $location_id = null, $unit_id = null, $department_id = null, $start_date = null, $end_date = null)
     {
         $query = self::query()
-            ->where(DOCMT_MAIN_FLOW . '.document_status', '!=', 0);
+            ->where(DOCMT_MAIN_FLOW . '.document_status', 1);
 
         // Filters
 
@@ -541,10 +535,14 @@ class Document_Manage_Model extends Model
             ->toArray();
 
         $statusList = [
-            0 => __('document.status_drafted'),
-            1 => __('document.status_new_document'),
-            2 => __('document.status_document_approved'),
-            3 => __('document.status_document_rejected'),
+            DOC_STATUS['DRAFT']             => __('document.status_drafted'),
+            DOC_STATUS['WAITING_REVIEWER']  => __('document.waiting_for_reviewer_approval'),
+            DOC_STATUS['WAITING_VERIFIER']  => __('document.waiting_for_verifier_approval'),
+            DOC_STATUS['WAITING_APPROVER']  => __('document.waiting_for_approver_approval'),
+            DOC_STATUS['APPROVED']          => __('document.status_document_approved'),
+            DOC_STATUS['REVIEWER_REJECTED'] => __('document.reviewer_rejected'),
+            DOC_STATUS['VERIFIER_REJECTED'] => __('document.verifier_rejected'),
+            DOC_STATUS['APPROVER_REJECTED'] => __('document.approver_rejected'),
         ];
 
         $data = [];
@@ -553,7 +551,7 @@ class Document_Manage_Model extends Model
             $data[] = [
                 'status'      => $label,
                 'status_code' => $key,
-                'count'       => $results[$key] ?? 0,
+                'count'       => (int) ($results[$key] ?? 0),
             ];
         }
 

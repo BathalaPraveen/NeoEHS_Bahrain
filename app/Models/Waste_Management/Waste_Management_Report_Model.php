@@ -171,8 +171,8 @@ class Waste_Management_Report_Model extends Model
         // Total Count Before Pagination
         $org_total_counts = $query->count();
         $query->orderBy('disposal_report_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         foreach ($data as $row) {

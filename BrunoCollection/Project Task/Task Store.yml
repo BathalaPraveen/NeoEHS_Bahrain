@@ -1,0 +1,31 @@
+info:
+  name: Task Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/task/store"
+  body:
+    type: json
+    data: |-
+      {
+          "project_id":  1,
+          "company":  1,
+          "unit":  1,
+          "location":  1,
+          "department":  1,
+          "title":  "Inspect Fire Extinguishers",
+          "task_details":  "Check pressure gauges and expiry tags",
+          "assigned_to":  1,
+          "target_date":  "2026-06-30"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

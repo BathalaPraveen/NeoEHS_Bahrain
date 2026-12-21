@@ -20,7 +20,7 @@ return [
     'dashboard_inspection_link' => 'Inspection',
     'dashboard_general_permit_link' => 'Permis général',
     'dashboard_policy_link' => 'politique',
-    'dashboard_safety_equipment_stock_link' => "Stock d'équipements de sécurité",
+    'dashboard_safety_equipment_stock_link' => "Stock d'équipements",
     'dashboard_chemical_stock_link' => 'Stock de produits chimiques',
     'dashboard_waste_management_link' => 'gestion des déchets',
     'dashboard_machine_link' => 'machine',
@@ -30,9 +30,9 @@ return [
 
     // Static (non-masterLink) card labels
     'project_card_label' => 'Projet',
-    'hira_card_label' => 'Hira',
+    'hira_card_label' => 'Risque',
     'incident_card_label' => 'Incident',
-    'hse_induction_card_label' => 'Total Induction HSE Total',
+    'hse_induction_card_label' => 'Total Induction HSE',
     'visitor_induction_card_label' => 'Total Induction des visiteurs',
     'hse_training_card_label' => 'Total Formation HSE',
     'toolbox_talk_card_label' => 'Total réunion Toolbox Talk',
@@ -40,7 +40,7 @@ return [
 
     // Chart card titles
     'project_report_month_title' => 'Rapport de projet - Par mois',
-    'hira_report_month_title' => 'HIRA - Par mois',
+    'hira_report_month_title' => 'Risque - Par mois',
     'observation_report_month_title' => "Rapport d'observation - Par mois",
     'incident_report_month_title' => "Rapport d'incidents - Par mois",
     'training_calendar_title' => 'Calendrier de formation',
@@ -48,7 +48,7 @@ return [
     'inspection_report_month_title' => "Rapport d'inspection - Par mois",
     'general_permit_report_month_title' => 'Permis général - Par mois',
     'policy_report_month_title' => 'Rapport de politique - Par mois',
-    'ppe_stock_report_month_title' => 'Rapport de stock EPI - Par mois',
+    'ppe_stock_report_month_title' => 'Rapport de stock d\'équipements - Par mois',
     'chemical_stock_report_month_title' => 'Rapport de stock de produits chimiques - Par mois',
     'waste_stoke_report_month_title' => 'Rapport de stock de déchets - Par mois',
     'safety_meeting_report_month_title' => 'Réunion de sécurité - Par mois',
@@ -72,7 +72,7 @@ return [
     'waste_stoke_monthwise_filename' => 'Waste_Stoke_Monthwise',
     'meeting_monthwise_filename' => 'Meeting_Monthwise',
     'machine_monthwise_filename' => 'Machine_Monthwise',
-    'hira_monthwise_filename' => 'Hira_Monthwise',
+    'hira_monthwise_filename' => 'Risk_Monthwise',
     'legal_monthwise_filename' => 'Legal_Monthwise',
     'document_monthwise_filename' => 'Document_Monthwise',
     'emergency_report_filename' => 'Emergency_Report',
@@ -88,7 +88,7 @@ return [
     'waste_label' => 'Déchets',
     'meeting_count_label' => 'Nombre de réunions',
     'machine_label' => 'Machine',
-    'hira_count_label' => 'Nombre Hira',
+    'hira_count_label' => 'Nombre de risques',
     'legal_label' => 'Juridique',
     'document_label' => 'Document',
 

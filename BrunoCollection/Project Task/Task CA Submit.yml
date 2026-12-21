@@ -1,0 +1,29 @@
+info:
+  name: Task CA Submit
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/task/saveca"
+  body:
+    type: multipart-form
+    data:
+      - name: task_id
+        type: text
+        value: "1"
+      - name: assigner_desc
+        type: text
+        value: "Corrective action completed"
+      - name: useeafterfix[]
+        type: file
+        value: []
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

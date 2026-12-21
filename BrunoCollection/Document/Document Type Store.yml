@@ -1,0 +1,23 @@
+info:
+  name: Document Type Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/document/type/store"
+  body:
+    type: json
+    data: |-
+      {
+          "doc_document_type":  "SOP"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

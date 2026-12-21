@@ -486,16 +486,24 @@
                         );
                         return;
                     }
-                    let hiraStatusLabels = {
-                        'Waiting to perform HIRA': "{{ __('hira.waiting_to_perform_hira') }}",
-                        'Waiting for Reviewer Approval': "{{ __('hira.waiting_for_reviewer_approval') }}",
-                        'Reviewer Approved': "{{ __('hira.reviewer_approved') }}",
-                        'HIRA Completed': "{{ __('hira.hira_completed') }}",
-                        'Reviewer Rejected': "{{ __('hira.reviewer_rejected') }}",
-                        'HIRA Rejected': "{{ __('hira.hira_rejected') }}"
+                    const hiraColorMap = {
+                        0: '#f39c12',   // Drafted
+                        1: '#3498db',   // Waiting to Perform Risk
+                        2: '#00bcd4',   // Waiting for Reviewer Approval
+                        6: '#17a2b8',   // Waiting for Verifier Approval
+                        11: '#536bf5',  // Waiting for Approver Approval
+                        3: '#2ecc71',   // Approver Approved
+                        4: '#27ae60',   // Risk Completed
+                        7: '#e74c3c',   // Reviewer Rejected
+                        10: '#d35400',  // Verifier Rejected
+                        12: '#a93226',  // Approver Rejected
+                        '-3': '#c0392b',// Reviewer Rejected (legacy)
+                        '-4': '#2c3e50' // Risk Rejected (legacy)
                     };
-                    let labels = data.map(item => hiraStatusLabels[item.status] || item.status);
+                    let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
+                    let codes = data.map(item => item.status_code);
+                    let colors = codes.map(c => hiraColorMap[c] || '#6c757d');
                     let container = document.querySelector("#hiraStatus");
                     if (!container) {
                         console.error("Chart container not found");
@@ -527,18 +535,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-                                    let selectedStatus =
-                                        chartContext.w.globals.labels[config.dataPointIndex];
-                                    let statusMap = {
-                                        "{{ __('hira.waiting_to_perform_hira') }}": 1,
-                                        "{{ __('hira.waiting_for_reviewer_approval') }}": 2,
-                                        "{{ __('hira.reviewer_approved') }}": 3,
-                                        "{{ __('hira.hira_completed') }}": 4,
-                                        "{{ __('hira.reviewer_rejected') }}": -3,
-                                        "{{ __('hira.hira_rejected') }}": -4,
-                                    };
-                                    let hira_status = statusMap[selectedStatus];
-                                    if (hira_status === undefined) return;
+                                    let hira_status = codes[config.dataPointIndex];
+                                    if (hira_status === undefined || hira_status === '') return;
                                      let params = new URLSearchParams({
                                         hira_status: hira_status,
                                         company: company_id,
@@ -560,15 +558,7 @@
                         legend: {
                             position: 'bottom'
                         },
-                        colors: [
-                            '#f39c12', // Drafted (Orange)
-                            '#3498db', // Waiting to perform HIRA (Blue)
-                            '#2ecc71', // Waiting for Reviewer Approval (Green)
-                            '#e74c3c', // Reviewer Approved (Red)
-                            '#8e44ad', // HIRA Completed (Purple)
-                            '#c0392b', // Reviewer Rejected (Dark Red)
-                            '#2c3e50' // HIRA Rejected (Dark Gray/Black)
-                        ]
+                        colors: colors
                     });
                     hiraStatuschart.render();
                 },
@@ -1070,8 +1060,8 @@
                                         let params = new URLSearchParams({
                                             month: chartData.months[index],
                                             company: company_id,
-                                            location_id: location_id,
-                                            unit_id: unit_id,
+                                            location: location_id,
+                                            unit: unit_id,
                                             department: department_id,
                                             // fk_project_id: fk_project_id,
                                             start_date: start_date,
@@ -1161,18 +1151,24 @@
                         );
                         return;
                     }
-                    let atarStatusLabels = {
-                        'Pending': "{{ __('hira.pending') }}",
-                        'Irrelevant': "{{ __('hira.irrelevant') }}",
-                        'Approved & Closed': "{{ __('hira.approved_closed') }}",
-                        'CA Pending': "{{ __('hira.ca_pending') }}",
-                        'Waiting For Approval': "{{ __('hira.waiting_for_approval') }}",
-                        'Rejected': "{{ __('hira.rejected') }}",
-                        'Overdue': "{{ __('hira.overdue') }}",
-                        'Closed': "{{ __('hira.closed') }}"
+                    const atarColorMap = {
+                        1: '#f39c12',  // Pending
+                        2: '#9b59b6',  // Irrelevant
+                        4: '#e67e22',  // CA Pending
+                        5: '#3498db',  // Waiting for Reviewer Approval
+                        6: '#17a2b8',  // Waiting for Verifier Approval
+                        11: '#536bf5', // Waiting for Approver Approval
+                        3: '#2ecc71',  // Approved & Closed
+                        7: '#e74c3c',  // Reviewer Rejected
+                        10: '#d35400', // Verifier Rejected
+                        12: '#a93226', // Approver Rejected
+                        8: '#c0392b',  // Overdue
+                        9: '#27ae60',  // Closed
                     };
-                    let labels = data.map(item => atarStatusLabels[item.status] || item.status);
+                    let labels = data.map(item => item.status);
                     let values = data.map(item => Number(item.count));
+                    let codes = data.map(item => item.status_code);
+                    let colors = codes.map(c => atarColorMap[c] || '#6c757d');
                     let container = document.querySelector("#atarStatus");
                     if (!container) {
                         console.error("Chart container not found");
@@ -1204,21 +1200,8 @@
                             },
                             events: {
                                 dataPointSelection: function(event, chartContext, config) {
-                                    let selectedStatus =
-                                        chartContext.w.globals.labels[config.dataPointIndex];
-                                    // ✅ Correct ATAR status mapping
-                                    let statusMap = {
-                                        "{{ __('hira.pending') }}": 1,
-                                        "{{ __('hira.irrelevant') }}": 2,
-                                        "{{ __('hira.approved_closed') }}": 3,
-                                        "{{ __('hira.ca_pending') }}": 4,
-                                        "{{ __('hira.waiting_for_approval') }}": 5,
-                                        "{{ __('hira.rejected') }}": 7,
-                                        "{{ __('hira.overdue') }}": 8,
-                                        "{{ __('hira.closed') }}": 9,
-                                    };
-                                    let atar_status = statusMap[selectedStatus];
-                                    if (!atar_status) return;
+                                    let atar_status = codes[config.dataPointIndex];
+                                    if (atar_status === undefined || atar_status === '') return;
                                     let params = new URLSearchParams({
                                         atar_status: atar_status,
                                         company: company_id,
@@ -1228,7 +1211,6 @@
                                         start_date: start_date,
                                         end_date: end_date
                                     });
-                                    // ✅ Redirect to ATAR list (change if your route is different)
                                     window.location.href =
                                         "{{ admin_url('hira_atar/list') }}?" +
                                         params.toString();
@@ -1240,16 +1222,7 @@
                         legend: {
                             position: 'bottom'
                         },
-                        colors: [
-                            '#f39c12',
-                            '#3498db',
-                            '#2ecc71',
-                            '#e74c3c',
-                            '#c0392b',
-                            '#ff9800',
-                            '#2980b9',
-                            '#27ae60'
-                        ]
+                        colors: colors
                     });
                     atarstatuschart.render();
                 },

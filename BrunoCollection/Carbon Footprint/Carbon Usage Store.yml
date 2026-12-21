@@ -1,0 +1,25 @@
+info:
+  name: Carbon Usage Store
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/carbon/usage/store"
+  body:
+    type: json
+    data: |-
+      {
+          "category_id":  1,
+          "subcategory_id":  1,
+          "activity_value":  250
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

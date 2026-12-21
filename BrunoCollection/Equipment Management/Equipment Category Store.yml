@@ -1,0 +1,23 @@
+info:
+  name: Equipment Category Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/safety/category/store"
+  body:
+    type: json
+    data: |-
+      {
+          "category":  "Head Protection"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

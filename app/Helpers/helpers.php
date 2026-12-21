@@ -862,6 +862,22 @@ if (!function_exists('getUseremail')) {
 
     function getUseremail($userid)
     {
+        if (empty($userid)) {
+            return is_array($userid) ? [] : '';
+        }
+        if (is_array($userid) || str_contains((string) $userid, ',')) {
+            $ids = is_array($userid) ? $userid : explode(',', (string) $userid);
+            $ids = array_values(array_unique(array_filter(array_map('trim', array_map('strval', $ids)))));
+            if (empty($ids)) {
+                return [];
+            }
+            return DB::table('users')
+                ->whereIn('id', $ids)
+                ->where('trash', 'NO')
+                ->whereNotNull('email')
+                ->pluck('email')
+                ->toArray();
+        }
 
         $user = DB::table('users')->select('email')->where('id', $userid)->where('trash', 'NO')->first();
 
@@ -1303,8 +1319,10 @@ if (!function_exists('getUserRoleName')) {
 
     function getUserRoleName($userid)
     {
-        $user =  User::find($userid);
-        // dd($user);
+        $user = User::find($userid);
+        if (empty($user)) {
+            return '';
+        }
 
         $userroleid = string_to_array($user->role);
         $roleName = array_to_string(UserRole::whereIn('id', $userroleid)->pluck('role_name')->toArray(), ", ");
@@ -5194,20 +5212,6 @@ if (!function_exists('getObsStatus')) {
         }
     }
 }
-if (!function_exists('getPolicyStatus')) {
-
-    function getPolicyStatus($userid)
-    {
-
-        $Poli_status = DB::table(POLI_STS)->select('status_text')->where('status_id', $userid)->where('trash', 'NO')->first();
-
-        if ($Poli_status == null) {
-            return '';
-        } else {
-            return $Poli_status->status_text;
-        }
-    }
-}
 
 
 if (!function_exists('getCompanyname')) {
@@ -5235,20 +5239,6 @@ if (!function_exists('getLocationname')) {
             return '';
         } else {
             return $location_name->location_name;
-        }
-    }
-}
-
-if (!function_exists('getEmgcyDisastername')) {
-
-    function getEmgcyDisastername($disaster_id)
-    {
-
-        $disaster = DB::table(EMG_TYP_DISA)->select('typeof_disasters')->where('id', $disaster_id)->where('trash', 'NO')->first();
-        if ($disaster == null) {
-            return '';
-        } else {
-            return $disaster->typeof_disasters;
         }
     }
 }
@@ -5674,64 +5664,6 @@ if (!function_exists('alertUnitDays')) {
     }
 }
 
-if (!function_exists('getpolicytype')) {
-
-    function getpolicytype($userid)
-    {
-
-        $policy_type = DB::table(POLI_TYP)->select('policy_type')->where('id', $userid)->where('trash', 'NO')->first();
-
-        if ($policy_type == null) {
-            return '';
-        } else {
-            return $policy_type->policy_type;
-        }
-    }
-}
-
-if (!function_exists('getpolcat')) {
-
-    function getpolcat($userid)
-    {
-
-        $category = DB::table(POLI_CAT)->select('category')->where('id', $userid)->where('trash', 'NO')->first();
-
-        if ($category == null) {
-            return '';
-        } else {
-            return $category->category;
-        }
-    }
-}
-
-if (!function_exists('getpolname')) {
-
-    function getpolname($userid)
-    {
-
-        $polname = DB::table(POLI_MAIN)->select('policy_name')->where('id', $userid)->where('trash', 'NO')->first();
-
-        if ($polname == null) {
-            return '';
-        } else {
-            return $polname->policy_name;
-        }
-    }
-}
-if (!function_exists('getpolversion')) {
-
-    function getpolversion($userid)
-    {
-
-        $version = DB::table(POLI_VERS)->select('version')->where('id', $userid)->where('trash', 'NO')->first();
-
-        if ($version == null) {
-            return '';
-        } else {
-            return $version->version;
-        }
-    }
-}
 }
     if (!function_exists('getAuditReportStatus')) {
 
@@ -5870,20 +5802,6 @@ if (!function_exists('getMulUserRoleIds')) {
 
 
 
-     if (!function_exists('getMeetingTaskStatus')) {
-
-        function getMeetingTaskStatus($userid)
-        {
-
-            $Meetingtask_status = DB::table(TASK_STUS)->select('status_text')->where('status_id', $userid)->where('trash', 'NO')->first();
-
-            if ($Meetingtask_status == null) {
-                return '';
-            } else {
-                return $Meetingtask_status->status_text;
-            }
-        }
-    }
     if (!function_exists('getinductionempdetails')) {
 
         function getinductionempdetails($id)
@@ -6037,6 +5955,16 @@ if (!function_exists('getFinancialYear')) {
         $endYear = substr($startYear + 1, -2);
 
         return 'FY ' . $startYear . '-' . $endYear;
+    }
+}
+if (!function_exists('streamSimpleXlsxDownload')) {
+    function streamSimpleXlsxDownload(array $rows, string $filename)
+    {
+        $safeFilename = str_replace(["\0", "\r", "\n", "\t", '"'], '', $filename);
+        return response((string) \Shuchkin\SimpleXLSXGen::fromArray($rows), 200, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition' => 'attachment; filename="' . $safeFilename . '"',
+        ]);
     }
 }
 }

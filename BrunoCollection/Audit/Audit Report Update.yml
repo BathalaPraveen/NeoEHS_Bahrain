@@ -1,0 +1,124 @@
+info:
+  name: Audit Report Update
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/audit/report-edit/update"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"audit_plan_auto_id\": 1,\r
+
+      \  \"checkaccOptin\": 1,\r
+
+      \  \"action_type\": 2,\r
+
+      \r
+
+      \  \"overall\": {\r
+
+      \    \"desc\": \"Updated overall audit comments\"\r
+
+      \  },\r
+
+      \r
+
+      \  \"imgup_inj\": [\r
+
+      \    \"storage/audit/capa/oldimage1.jpg\",\r
+
+      \    \"storage/audit/capa/oldimage2.jpg\"\r
+
+      \  ],\r
+
+      \r
+
+      \  \"corrective_preventive\": [\r
+
+      \    {\r
+
+      \      \"id\": 1,\r
+
+      \      \"nc_description\": \"Updated NC description\",\r
+
+      \      \"correction_action\": \"Updated correction action\",\r
+
+      \      \"root_cause\": \"Updated root cause\",\r
+
+      \      \"corrective_action\": \"Updated corrective action\",\r
+
+      \      \"preventive_action\": \"Updated preventive action\",\r
+
+      \      \"action_by\": 5,\r
+
+      \      \"target_date\": \"2026-05-25\",\r
+
+      \      \"status\": \"Open\"\r
+
+      \    },\r
+
+      \    {\r
+
+      \      \"id\": 2,\r
+
+      \      \"nc_description\": \"Second NC updated\",\r
+
+      \      \"correction_action\": \"Second correction\",\r
+
+      \      \"root_cause\": \"Second root cause\",\r
+
+      \      \"corrective_action\": \"Second corrective action\",\r
+
+      \      \"preventive_action\": \"Second preventive action\",\r
+
+      \      \"action_by\": 6,\r
+
+      \      \"target_date\": \"2026-05-30\",\r
+
+      \      \"status\": \"Open\"\r
+
+      \    }\r
+
+      \  ],\r
+
+      \r
+
+      \  \"recommendation_report\": [\r
+
+      \    {\r
+
+      \      \"id\": 1,\r
+
+      \      \"recommendation\": \"Updated recommendation\"\r
+
+      \    }\r
+
+      \  ],\r
+
+      \r
+
+      \  \"followup_report\": [\r
+
+      \    {\r
+
+      \      \"id\": 1,\r
+
+      \      \"followup\": \"Updated followup details\"\r
+
+      \    }\r
+
+      \  ]\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

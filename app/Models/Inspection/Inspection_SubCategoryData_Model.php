@@ -47,8 +47,8 @@ class Inspection_SubCategoryData_Model extends Model
         $query->orderBy('master_insp_subcategory.id', 'DESC');
         $query->where('master_insp_subcategory.trash', 'NO');
         $query->where('master_insp_category.trash', 'NO');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         $data = $query->get();

@@ -1,0 +1,6 @@
+name: NeoEHS_Server
+variables:
+  - name: baseUrl
+    value: https://devproducts.neoehs.com/KBL/Development/public
+  - name: NeoKey
+    value: ""

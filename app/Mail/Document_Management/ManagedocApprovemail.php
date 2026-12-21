@@ -30,7 +30,8 @@ class ManagedocApprovemail extends Mailable implements ShouldQueue
      */
     public function envelope(): Envelope
     {
-        $subject = ($this->details['document_appr_status'] == 2)
+        $status = (int) ($this->details['document_appr_status'] ?? DOC_STATUS['APPROVED']);
+        $subject = ($status === DOC_STATUS['APPROVED'])
             ? __('document.manage_document_approved_subject')
             : __('document.manage_document_rejected_subject');
 

@@ -1,0 +1,32 @@
+info:
+  name: Project Store
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/project/store"
+  body:
+    type: json
+    data: |-
+      {
+          "company_id":  1,
+          "location_id":  1,
+          "plant_id":  1,
+          "department":  1,
+          "project_title":  1,
+          "project_description":  "Safety Upgrade Project",
+          "sdate":  "2026-01-01",
+          "edate":  "2026-06-30",
+          "team_members":  [1],
+          "department_groups":  [1]
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

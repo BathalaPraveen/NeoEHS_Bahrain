@@ -1,0 +1,23 @@
+info:
+  name: Waste Update
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/waste/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "disposal_quantity":  120
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

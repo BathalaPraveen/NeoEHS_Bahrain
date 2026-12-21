@@ -31,7 +31,7 @@ class HiraAtarEmail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ('New HIRA ATAR has been created, details are as follows :'),
+            subject: __('hira.hira_atar_created_notification'),
         );
     }
 

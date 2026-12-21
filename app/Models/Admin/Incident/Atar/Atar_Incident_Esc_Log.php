@@ -44,17 +44,19 @@ class Atar_Incident_Esc_Log extends Model
     {
         $request = request();
         $user = Auth::user();
-        $givenDate = DBdateformat($request->atar_hsse_date);
+        $givenDate = !empty($request->atar_hsse_date) ? DBdateformat($request->atar_hsse_date) : null;
         $currenttime = currenttime();
         $currentdate = todayDbdate();
-        $timestamp1 = strtotime($givenDate);
-        $timestamp2 = strtotime($currentdate);
-        if ($timestamp1 === $timestamp2) {
-            $finalTargetDateTime = $givenDate . " 23:59:00";
-        } else {
-            $finalTargetDateTime = $givenDate . " " . $currenttime;
+        $finalTargetDateTime = null;
+        if (!empty($givenDate)) {
+            $timestamp1 = strtotime($givenDate);
+            $timestamp2 = strtotime($currentdate);
+            if ($timestamp1 === $timestamp2) {
+                $finalTargetDateTime = $givenDate . " 23:59:00";
+            } else {
+                $finalTargetDateTime = $givenDate . " " . $currenttime;
+            }
         }
-        $cronDate = todayDbdate();
         $prevStatus = $request->atar_app_status;
 
         $atar_assigned_type_id = ($prevStatus == 8) ? 2 : 1;
@@ -64,11 +66,11 @@ class Atar_Incident_Esc_Log extends Model
             'fk_atar_hsse_assigner_login_id' => $user->id,
             'fk_atar_hsse_assigner_role_id' => $request->atar_hsse_type_id,
             'fk_atar_hsse_assigner_des_id' => $user->id,
-            "fk_new_assign_hod_id" => decryptId( $request->atar_assign_unit_id),
+            "fk_new_assign_hod_id" => !empty($request->atar_assign_unit_id) ? decryptId($request->atar_assign_unit_id) : null,
             'fk_new_hod_unithead_man_logid' => Auth::id(),
             'fk_atar_hsse_assigner_desc' => $request->atar_hsse_descr,
-            'fk_atar_new_target_date' => DBdateformat($request->atar_hsse_date),
-            'fk_atar_man_new_target_datetime' => DBdateformat($finalTargetDateTime),
+            'fk_atar_new_target_date' => $givenDate,
+            'fk_atar_man_new_target_datetime' => !empty($finalTargetDateTime) ? DBdateformat($finalTargetDateTime) : null,
             'atar_assigned_type_id' => $atar_assigned_type_id,
             'created_by' => Auth::id()
         ];

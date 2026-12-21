@@ -76,12 +76,12 @@
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
                             valign="top"> {{ getDepartment($details['document_dept_id']) }}</td>
-                    </tr> <tr>
+                    </tr>                     <tr>
                         <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;" valign="top">
                             <b>{{ __('document.document_type') }}</b>
                         </td>
                         <td colspan="3" style="font-family: sans-serif; font-size: 14px; vertical-align: top;"
-                            valign="top"> {{ $details['document_doc_type'] }}</td>
+                            valign="top"> {{ $details['document_doc_type'] ?? '-' }}</td>
                     </tr>
                 </tbody>
             </table>

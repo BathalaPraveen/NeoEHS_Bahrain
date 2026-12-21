@@ -115,7 +115,7 @@
                                                 </select>
                                                 <span class="text-danger cont_company_error"
                                                     style="font-size: 12px;"></span>
-                                                    <input type="hidden" id="cont_company" name="cont_company" value="{{ $hiraData->main_auto_id }}">
+                                                    <input type="hidden" id="cont_company_hidden" name="cont_company" value="{{ encryptId($hiraData->fk_company_id) }}">
                                             </div>
                                             <div class="col-md-4 form-input">
                                                 <label class="form-label require">{{ __('common.loc_name') }}</label>
@@ -125,7 +125,7 @@
                                                 </select>
                                                 <span class="text-danger cont_location_error"
                                                     style="font-size: 12px;"></span>
-                                                <input type="hidden" id="cont_location" name="cont_location" value="{{ $hiraData->fk_company_id }}">
+                                                <input type="hidden" id="cont_location_hidden" name="cont_location" value="{{ encryptId($hiraData->fk_location_id) }}">
                                             </div>
                                             <div class="col-md-4 form-input">
                                                 <label class="form-label require">{{ __('common.unit_name') }}</label>
@@ -134,7 +134,7 @@
                                                     <option value="">{{ __('common.select_unit') }}</option>
                                                 </select>
                                                 <span class="text-danger cont_unit_error" style="font-size: 12px;"></span>
-                                                <input type="hidden" id="cont_unit" name="cont_unit" value="{{ $hiraData->fk_unit_id }}">
+                                                <input type="hidden" id="cont_unit_hidden" name="cont_unit" value="{{ encryptId($hiraData->fk_unit_id) }}">
                                             </div>
                                             <div class="col-md-4 form-input">
                                                 <label class="form-label require">{{ __('common.dept_name') }}</label>
@@ -553,7 +553,6 @@
         </div>
         <!--end row-->
     </div>
-  </div>
 @stop
 @push('script')
     <script type="text/javascript" nonce="projectcab">

@@ -26,32 +26,35 @@ class Document_Manage_App_Model extends Model
         'status' => '1',
         'trash' => 'NO',
     ];
+    /**
+     * Records a workflow stage approval or rejection entry in doc_approval_log.
+     */
+    public function addStageLog($documentId, $approvalTypeId, $remarks)
+    {
+        return $this->create([
+            'doc_app_fk_id' => $documentId,
+            'approval_type_id' => $approvalTypeId,
+            'doc_appr_desc' => $remarks,
+            'approver_log_id' => Auth::id(),
+        ]);
+    }
+
     public function ManageDocumentapproval($id)
     {
         $request = request();
-        if ($request->approve == "Approve") {
-            $update_array = array(
-                'doc_app_fk_id' => $id,
-                'approval_type_id' => 2,
-                'doc_appr_desc' => $request->doc_appr_desc,
-                'approver_log_id' => Auth::id()
-            );
-        } elseif ($request->reject == "Reject") {
-            $update_array = array(
-                'doc_app_fk_id' => $id,
-                'approval_type_id' => 3,
-                'doc_appr_desc' => $request->doc_appr_desc,
-                'approver_log_id' => Auth::id()
-            );
-        }
-        // dd($update_array);
-        $createdRecord = $this->create($update_array);
-        return $createdRecord;
+        $isApprove = ($request->approve == "Approve" || strtolower((string) $request->approve) === DOC_ACTION['APPROVE']);
+        return $this->addStageLog(
+            $id,
+            $isApprove ? DOC_LOG_TYPE['APPROVER_APPROVED'] : DOC_LOG_TYPE['APPROVER_REJECTED'],
+            $request->doc_appr_desc
+        );
     }
+
     public function Documentapproval_data($id)
     {
-        $records = $this->where('doc_app_fk_id', $id)->get();
-        return $records;
+        return $this->where('doc_app_fk_id', $id)
+            ->orderBy('doc_app_id', 'asc')
+            ->get();
     }
 
     protected static function booted()

@@ -43,7 +43,7 @@ class Safety_Ppe_Stock_Model extends Model
         $unit = decryptId($request->cont_unit);
         $location = decryptId($request->cont_location);
         $dept = decryptId($request->cont_dept);
-        $reported_date =DBdateformat( $request->reported_date);
+        $reported_date = !empty($request->reported_date) ? DBdateformat($request->reported_date) : todayDbdate();
         $reported_by = $request->stock_report_id;
         $stockid = $request->stock_id;
 

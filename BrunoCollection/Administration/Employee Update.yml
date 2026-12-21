@@ -1,0 +1,23 @@
+info:
+  name: Employee Update
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/employee/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "emp_name":  "John Doe Updated"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

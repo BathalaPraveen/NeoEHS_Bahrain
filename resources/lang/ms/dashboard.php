@@ -20,7 +20,7 @@ return [
     'dashboard_inspection_link' => 'Pemeriksaan',
     'dashboard_general_permit_link' => 'Permit Am',
     'dashboard_policy_link' => 'polisi',
-    'dashboard_safety_equipment_stock_link' => 'Stok Peralatan Keselamatan',
+    'dashboard_safety_equipment_stock_link' => 'Stok Peralatan',
     'dashboard_chemical_stock_link' => 'Stok Kimia',
     'dashboard_waste_management_link' => 'pengurusan sisa',
     'dashboard_machine_link' => 'mesin',
@@ -30,9 +30,9 @@ return [
 
     // Static (non-masterLink) card labels
     'project_card_label' => 'Projek',
-    'hira_card_label' => 'Hira',
+    'hira_card_label' => 'Risiko',
     'incident_card_label' => 'Insiden',
-    'hse_induction_card_label' => 'Jumlah Induksi HSE Jumlah',
+    'hse_induction_card_label' => 'Jumlah Induksi HSE',
     'visitor_induction_card_label' => 'Jumlah Induksi Pelawat',
     'hse_training_card_label' => 'Jumlah Latihan HSE',
     'toolbox_talk_card_label' => 'Jumlah Mesyuarat Toolbox Talk',
@@ -40,7 +40,7 @@ return [
 
     // Chart card titles
     'project_report_month_title' => 'Laporan Projek - Berdasarkan Bulan',
-    'hira_report_month_title' => 'HIRA - Berdasarkan Bulan',
+    'hira_report_month_title' => 'Risiko - Berdasarkan Bulan',
     'observation_report_month_title' => 'Laporan Pemerhatian - Berdasarkan Bulan',
     'incident_report_month_title' => 'Laporan Insiden - Berdasarkan Bulan',
     'training_calendar_title' => 'Kalendar Latihan',
@@ -48,7 +48,7 @@ return [
     'inspection_report_month_title' => 'Laporan Pemeriksaan - Berdasarkan Bulan',
     'general_permit_report_month_title' => 'Permit Am - Berdasarkan Bulan',
     'policy_report_month_title' => 'Laporan Polisi - Berdasarkan Bulan',
-    'ppe_stock_report_month_title' => 'Laporan Stok PPE - Berdasarkan Bulan',
+    'ppe_stock_report_month_title' => 'Laporan Stok Peralatan - Berdasarkan Bulan',
     'chemical_stock_report_month_title' => 'Laporan Stok Kimia - Berdasarkan Bulan',
     'waste_stoke_report_month_title' => 'Laporan Stok Sisa - Berdasarkan Bulan',
     'safety_meeting_report_month_title' => 'Mesyuarat Keselamatan - Berdasarkan Bulan',
@@ -72,7 +72,7 @@ return [
     'waste_stoke_monthwise_filename' => 'Waste_Stoke_Monthwise',
     'meeting_monthwise_filename' => 'Meeting_Monthwise',
     'machine_monthwise_filename' => 'Machine_Monthwise',
-    'hira_monthwise_filename' => 'Hira_Monthwise',
+    'hira_monthwise_filename' => 'Risk_Monthwise',
     'legal_monthwise_filename' => 'Legal_Monthwise',
     'document_monthwise_filename' => 'Document_Monthwise',
     'emergency_report_filename' => 'Emergency_Report',
@@ -88,7 +88,7 @@ return [
     'waste_label' => 'Sisa',
     'meeting_count_label' => 'Kiraan Mesyuarat',
     'machine_label' => 'Mesin',
-    'hira_count_label' => 'Kiraan Hira',
+    'hira_count_label' => 'Kiraan Risiko',
     'legal_label' => 'Undang-undang',
     'document_label' => 'Dokumen',
 

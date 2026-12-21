@@ -30,7 +30,9 @@ class ScheApprovalEmail extends Mailable implements ShouldQueue
      */
    public function envelope(): Envelope
 {
-    $subject = ($this->details['approve'] === 'Approve')
+    $isApproved = ($this->details['approve'] ?? '') === 'Approve'
+        || strtolower((string) ($this->details['approve'] ?? '')) === MACH_SCHE_ACTION['APPROVE'];
+    $subject = $isApproved
         ? __('machinery.schedule_approved_closed_email_subject')
         : __('machinery.schedule_rejected_email_subject');
 

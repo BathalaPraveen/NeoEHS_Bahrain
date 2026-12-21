@@ -109,10 +109,13 @@ class Carbon_SubCategory_Data_Controller extends Controller
             $rules = [
                 'category' => 'required',
                 'subcategory' => 'required',
+                'subcategorydata' => 'required|array|min:1',
+                'subcategorydata.*' => 'required',
             ];
             $messages = [
                 'category.required' => __('carbon.category_required'),
                 'subcategory.required' => __('carbon.subcategory_required'),
+                'subcategorydata.required' => __('carbon.subcategory_data_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -177,10 +180,13 @@ class Carbon_SubCategory_Data_Controller extends Controller
             $rules = [
                 'category' => 'required',
                 'subcategory' => 'required',
+                'subcategorydata' => 'required|array|min:1',
+                'subcategorydata.*' => 'required',
             ];
             $messages = [
                 'category.required' => __('carbon.category_required'),
                 'subcategory.required' => __('carbon.subcategory_required'),
+                'subcategorydata.required' => __('carbon.subcategory_data_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {

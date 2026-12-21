@@ -701,7 +701,6 @@
         </div>
         <!--end row-->
     </div>
-    </div>
 @stop
 @push('script')
 @endpush

@@ -91,7 +91,6 @@
             </div>
         </div>
     </div>
-    </div>
 @stop
 @push('script')
     <script>

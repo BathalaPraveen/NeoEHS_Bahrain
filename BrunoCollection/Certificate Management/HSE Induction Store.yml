@@ -1,0 +1,24 @@
+info:
+  name: HSE Induction Store
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/training/induction/store"
+  body:
+    type: json
+    data: |-
+      {
+          "tr_title":  "New Hire Induction",
+          "tr_comp_id":  1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

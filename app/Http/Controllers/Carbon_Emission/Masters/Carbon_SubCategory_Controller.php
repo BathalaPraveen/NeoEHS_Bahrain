@@ -76,9 +76,12 @@ class Carbon_SubCategory_Controller extends Controller
         try {
             $rules = [
                 'cat_id' => 'required',
+                'sub_cat' => 'required|array|min:1',
+                'sub_cat.*' => 'required',
             ];
             $messages = [
-                'cat_id' => __('carbon.category_required'),
+                'cat_id.required' => __('carbon.category_required'),
+                'sub_cat.required' => __('carbon.subcategory_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -122,9 +125,12 @@ class Carbon_SubCategory_Controller extends Controller
         try {
             $rules = [
                 'cat_id' => 'required',
+                'sub_cat' => 'required|array|min:1',
+                'sub_cat.*' => 'required',
             ];
             $messages = [
                 'cat_id.required' => __('carbon.category_required'),
+                'sub_cat.required' => __('carbon.subcategory_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {

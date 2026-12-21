@@ -145,8 +145,8 @@ class Safety_Ppe_Return_Model extends Model
             $query->where(RETURN_DETAILS . '.created_at', '<=', $endDate);
         }
         $query->orderBy(RETURN_DETAILS . '.emp_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // Dashboard Filters
@@ -213,7 +213,7 @@ class Safety_Ppe_Return_Model extends Model
                         "returned_by" => $request->return_reporter_id,
                         "isdamage" => $is_damage,
                         "isusable" => $is_usable,
-                        "returned_date" => DBdatetimeformat($request->reported_date),
+                        "returned_date" => !empty($request->reported_date) ? DBdatetimeformat($request->reported_date) : now(),
                         "created_by" => Auth::id(),
                     ];
                     $this->create($insert_array);
@@ -480,8 +480,8 @@ class Safety_Ppe_Return_Model extends Model
             $query->where(RETURN_DETAILS . '.created_at', '<=', $endDate);
         }
         $query->orderBy(RETURN_DETAILS . '.emp_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // Dashboard Filters

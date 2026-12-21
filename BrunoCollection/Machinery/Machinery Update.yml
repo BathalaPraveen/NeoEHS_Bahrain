@@ -1,0 +1,23 @@
+info:
+  name: Machinery Update
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/machinery/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "machine_name":  "CNC Lathe Updated"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

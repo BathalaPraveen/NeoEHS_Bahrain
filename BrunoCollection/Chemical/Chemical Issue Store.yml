@@ -1,0 +1,25 @@
+info:
+  name: Chemical Issue Store
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/chemical/issue/store"
+  body:
+    type: json
+    data: |-
+      {
+          "chem_id":  1,
+          "emp_id":  1,
+          "quantity_issued":  5
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

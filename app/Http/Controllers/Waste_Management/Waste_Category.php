@@ -114,7 +114,7 @@ class Waste_Category extends Controller
         } catch (Exception $ex) {
             report($ex);
             Session::flash('error', __('common.message_error'));
-            return redirect(admin_url('waste_managementwaste_category/list'));
+            return redirect(admin_url('waste_category/list'));
         }
     }
     public function Delete(Request $request)

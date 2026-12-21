@@ -662,7 +662,7 @@
                                                             $summary = $details['incidentTeamSummary']->first();
                                                         @endphp
 
-                                                        @if ($summary->investigation_team_summary)
+                                                        @if (!empty($summary?->investigation_team_summary))
                                                             <textarea class="form-control innvesticationSum" name="innvesticationSum" id="innvesticationSum" ckedit="ckeditor">
                                                                             {!! $summary->investigation_team_summary !!}
                                                                         </textarea>
@@ -2096,14 +2096,127 @@
                                     </div>
                                 </form>
 
+                                @php
+                                    $uRoles = $userRoles ?? getUserRoleId($user_id);
+                                    $isSupAdminRole = !empty(array_intersect($uRoles, $IncidentPermission['view_supadmin'] ?? []));
+                                    $isReviewerRole = $isSupAdminRole || !empty(array_intersect($uRoles, $IncidentPermission['reviewer'] ?? []));
+                                    $isVerifierRole = $isSupAdminRole || !empty(array_intersect($uRoles, $IncidentPermission['verifier'] ?? []));
+                                    $isApproverRole = $isSupAdminRole || !empty(array_intersect($uRoles, array_merge($IncidentPermission['approve'] ?? [], $IncidentPermission['approve_final'] ?? [])));
+                                @endphp
+
+                                @if (!empty($review_data) && count($review_data) > 0)
+                                    <div class="card p-3 my-2 border rounded">
+                                        <div class="container-bg p-9">
+                                            <h5>{{ __('incident.inv_sec_reviewed_log') }}</h5>
+                                        </div>
+                                        <div class="card-body p-0">
+                                            @foreach ($review_data as $data)
+                                                <div class="table-responsive table-bordered">
+                                                    <table class="table mb-2">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.name') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ getUserName($data->approver_log_id) ?? 'N/A' }}</td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.reviewed_date_time') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($data->approval_date_time) }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.remark') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ $data->app_description }}</td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.review_status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ $data->approval_type_id == 1 ? __('incident.approval') : ($data->approval_type_id == 2 ? __('incident.reject') : __('incident.pending')) }}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+                                @if (!empty($verified_data) && count($verified_data) > 0)
+                                    <div class="card p-3 my-2 border rounded">
+                                        <div class="container-bg p-9">
+                                            <h5>{{ __('incident.inv_sec_verified_log') }}</h5>
+                                        </div>
+                                        <div class="card-body p-0">
+                                            @foreach ($verified_data as $data)
+                                                <div class="table-responsive table-bordered">
+                                                    <table class="table mb-2">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.name') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ getUserName($data->approver_log_id) ?? 'N/A' }}</td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.verified_date_time') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($data->approval_date_time) }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.remark') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ $data->app_description }}</td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.verify_status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ $data->approval_type_id == 3 ? __('incident.approval') : ($data->approval_type_id == 4 ? __('incident.reject') : __('incident.pending')) }}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+                                @if (!empty($approved_data) && count($approved_data) > 0)
+                                    <div class="card p-3 my-2 border rounded">
+                                        <div class="container-bg p-9">
+                                            <h5>{{ __('incident.inv_sec_approved_log') }}</h5>
+                                        </div>
+                                        <div class="card-body p-0">
+                                            @foreach ($approved_data as $data)
+                                                <div class="table-responsive table-bordered">
+                                                    <table class="table mb-2">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.name') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ getUserName($data->approver_log_id) ?? 'N/A' }}</td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_date_time') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($data->approval_date_time) }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.remark') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">{{ $data->app_description }}</td>
+                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approve_status') }}</b></td>
+                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                <td style="width: 25%; text-align: left;">
+                                                                    {{ $data->approval_type_id == 5 ? __('incident.approval') : ($data->approval_type_id == 6 ? __('incident.reject') : __('incident.pending')) }}
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @endif
+
                                 @if (
                                     ($inc_nodif_data->ins_app_status != 7 &&
                                         $inc_nodif_data->ins_app_status != 5 &&
                                         $inc_nodif_data->ins_app_status != 12 &&
-                                        in_array((int) $user_type, $IncidentPermission['reviewer'])) ||
-                                        in_array((int) $user_type, $IncidentPermission['verifier']) ||
-                                        in_array((int) $user_type, $IncidentPermission['approve_final']) ||
-                                        in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                        $isReviewerRole) ||
+                                        $isVerifierRole ||
+                                        $isApproverRole)
                                     <form method="POST" id="atarview"
                                         action="{{ admin_url('incident/investigation/investSaveReview') }}"
                                         enctype="multipart/form-data">
@@ -2113,8 +2226,7 @@
                                         <input type="hidden" name="incident_investigation_id"
                                             id="incident_investigation_id" class="form-control"
                                             value="{{ $incident_investigation_id }}">
-                                        @if (in_array((int) $user_type, $IncidentPermission['reviewer']) ||
-                                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                        @if ($isReviewerRole)
                                             <div>
                                                 <div class="card reviewed row g-3 border rounded m-2 p-2 pb-4 d-none">
                                                     <div class="container-bg p-9">
@@ -2186,8 +2298,7 @@
                                                 </div>
                                             </div>
                                         @endif
-                                        @if (in_array((int) $user_type, $IncidentPermission['verifier']) ||
-                                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                        @if ($isVerifierRole)
                                             <div>
                                                 <div class="card verified row g-3 border rounded m-2 p-2 pb-4 d-none">
                                                     <div class="container-bg p-9">
@@ -2260,8 +2371,7 @@
                                                 </div>
                                             </div>
                                         @endif
-                                        @if (in_array((int) $user_type, $IncidentPermission['approve_final']) ||
-                                                in_array((int) $user_type, $IncidentPermission['view_supadmin']))
+                                        @if ($isApproverRole)
                                             <div>
                                                 <div class="card approved row g-3 border rounded m-2 p-2 pb-4 d-none">
                                                     <div class="container-bg p-9">
@@ -4658,20 +4768,6 @@
                     $(this).removeClass('is-invalid');
                 }
             });
-            $('#verifiedBy').on('input', function() {
-                $(this).nextAll('.text-danger').remove();
-                $(this).removeClass('is-invalid');
-            });
-
-            $('#reviewdBy').on('input', function() {
-                $(this).nextAll('.text-danger').remove();
-                $(this).removeClass('is-invalid');
-            });
-
-            $('#approvedBy').on('input', function() {
-                $(this).nextAll('.text-danger').remove();
-                $(this).removeClass('is-invalid');
-            });
 
             $('input[name="VerifiedAcpRej"]').on('change', function() {
                 $('.eventVerifiedAcceptError').empty();
@@ -4685,7 +4781,7 @@
                 $('.evenApprovedAcceptError').empty();
             });
 
-            $("#review_save").off('click').on("click", function(e) {
+            $(document).off('click', '#review_save').on("click", '#review_save', function(e) {
                 e.preventDefault();
 
                 $('.eventReviewAcceptError, .eventVerifiedAcceptError, .evenApprovedAcceptError').empty();

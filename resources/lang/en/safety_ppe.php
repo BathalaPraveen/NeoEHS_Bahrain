@@ -3,10 +3,10 @@
 return [
 
     // Dashboard master links
-    'safety_equipment_stock' => 'Safety Equipment Stock',
-    'safety_equipment_issue' => 'Safety Equipment Issue',
-    'safety_equipment_return' => 'Safety Equipment Return',
-    'safety_equipment_unusable' => 'Safety Equipment Unusable',
+    'safety_equipment_stock' => 'Equipment Stock',
+    'safety_equipment_issue' => 'Equipment Issue',
+    'safety_equipment_return' => 'Equipment Return',
+    'safety_equipment_unusable' => 'Equipment Unusable',
     'equipment_stock_chart_series' => 'Equipment Stock',
 
     // Category
@@ -64,10 +64,10 @@ return [
     'expiry_date' => 'Expiry Date',
     'expiry_date_required' => 'Expiry date is required.',
     'total_quantity' => 'Total Quantity',
-    'safety_equipment_deleted_success' => 'Safety Equipment deleted successfully',
-    'stock_excel_filename' => 'Safety Equipment.xlsx',
-    'equipment_report_pdf_title' => 'Safety/PPE Equipment Report',
-    'equipment_report_pdf_filename' => 'Safety/PPE Equipment.pdf',
+    'safety_equipment_deleted_success' => 'Equipment deleted successfully',
+    'stock_excel_filename' => 'Equipment.xlsx',
+    'equipment_report_pdf_title' => 'Equipment Report',
+    'equipment_report_pdf_filename' => 'Equipment.pdf',
 
     // Issue
     'issue_excel_filename' => 'Equipment Issue Details.xlsx',
@@ -93,8 +93,8 @@ return [
     'something_went_wrong_try_again' => 'Something went wrong, Please try again later!',
 
     // Root / shared breadcrumbs
-    'safety_ppe_root' => 'Safety /PPE Equipments',
-    'safety_equipments_dashboard' => 'Safety Equipments Dashboard',
+    'safety_ppe_root' => 'Equipment Management',
+    'safety_equipments_dashboard' => 'Equipment Dashboard',
 
     // Category
     'category_list' => 'Category List',
@@ -142,8 +142,8 @@ return [
     'unusable_label' => 'Unusable',
 
     // Issue
-    'issue_title' => 'Safety Equipment Issue',
-    'issue_list_title' => 'Safety Equipment Issue List',
+    'issue_title' => 'Equipment Issue',
+    'issue_list_title' => 'Equipment Issue List',
     'add_issue_equipment' => 'Add Issue Equipment',
     'view_issued_equipment' => 'View Issued Equipment',
     'issue_export_pdf_title' => 'Equipments Issue Details PDF',
@@ -156,8 +156,8 @@ return [
     'please_enter_value_lte_balance' => 'Please enter value less than or equal to Balance Quantity',
 
     // Return
-    'return_title' => 'Safety Equipment Return',
-    'return_list_title' => 'Safety Equipment Return List',
+    'return_title' => 'Equipment Return',
+    'return_list_title' => 'Equipment Return List',
     'add_return_equipment' => 'Add Return Equipment',
     'view_return_equipment' => 'View Return Equipment',
     'return_export_pdf_title' => 'Equipments Return Details PDF',
@@ -171,23 +171,23 @@ return [
     'please_enter_value_lt_issued' => 'Please enter value less than Quantity Issued',
 
     // Unusable
-    'unusable_list_title' => 'Safety Equipment Unusable List',
+    'unusable_list_title' => 'Equipment Unusable List',
     'unusable_pdf_title' => 'Unusable Equipment PDF',
     'view_unusable_equipment' => 'View Unusable Equipment',
     'unusable_export_pdf_title' => 'Unusable Equipments Details PDF',
 
     // Stock
-    'stock_add_title' => 'Safety Equipment Add',
-    'stock_edit_title' => 'Safety Equipment Edit',
-    'add_safety_equipment_breadcrumb' => 'Add Safety Equipment',
-    'edit_safety_equipment_breadcrumb' => 'Edit Safety Equipment',
-    'safety_equipment' => 'Safety Equipment',
-    'safety_equipment_list' => 'Safety Equipment List',
-    'stock_list_title' => 'Safety Equipment Stock List',
-    'stock_pdf_title' => 'Safety Equipments PDF',
+    'stock_add_title' => 'Equipment Add',
+    'stock_edit_title' => 'Equipment Edit',
+    'add_safety_equipment_breadcrumb' => 'Add Equipment',
+    'edit_safety_equipment_breadcrumb' => 'Edit Equipment',
+    'safety_equipment' => 'Equipment',
+    'safety_equipment_list' => 'Equipment List',
+    'stock_list_title' => 'Equipment Stock List',
+    'stock_pdf_title' => 'Equipments PDF',
     'stock_report_title' => 'Equipment Stock Report',
-    'view_safety_equipment_stock' => 'View Safety Equipment Stock',
-    'safety_equipment_stock_header' => 'Safety Equipment Stock',
+    'view_safety_equipment_stock' => 'View Equipment Stock',
+    'safety_equipment_stock_header' => 'Equipment Stock',
     'stock_id_label' => 'Stock ID',
     'stock_reported_by' => 'Stock Reported By',
     'stock_reported_date' => 'Stock Reported Date',

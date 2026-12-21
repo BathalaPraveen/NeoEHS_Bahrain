@@ -52,12 +52,12 @@
         <table>
             <thead>
                 <tr>
-                    <th colspan="2">{{ __('trng.toolbox_meeting_details_title') }}</th>
+                    <th colspan="2">{{ __('training.toolbox_meeting_details_title') }}</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>{{ __('trng.meeting_id') }}:</strong></td>
+                    <td><strong>{{ __('training.meeting_id') }}:</strong></td>
                     <td>{{ $details['tr_uni_id'] }}</td>
                 </tr>
                     <tr>
@@ -69,15 +69,15 @@
                         <td>{{ getUserdesignation($details['tr_reporter_desg_id']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>{{ __('trng.reported_date_time_short') }}:</strong></td>
+                        <td><strong>{{ __('training.reported_date_time_short') }}:</strong></td>
                         <td>{{ Displaydatetimeformat($details['tr_report_datetime']) }}</td>
                     </tr>
                     <tr>
-                        <td><strong>{{ __('trng.company') }}:</strong></td>
+                        <td><strong>{{ __('training.company') }}:</strong></td>
                         <td>{{ getCompanyname($details['tr_comp_id']) }}</td>
                     </tr>
                 <tr>
-                    <td><strong>{{ __('trng.location') }}:</strong></td>
+                    <td><strong>{{ __('training.location') }}:</strong></td>
                     <td>{{ getLocationname($details['tr_area_id']) ?? '' }}</td>
                 </tr>
                 <tr>
@@ -85,7 +85,7 @@
                     <td>{{ getUnitname($details['tr_unit_id']) ?? '' }}</td>
                 </tr>
                 <tr>
-                    <td><strong>{{ __('trng.department') }}:</strong></td>
+                    <td><strong>{{ __('training.department') }}:</strong></td>
                     <td>{{ getDepartment($details['tr_dept_id']) ?? '' }}</td>
                 </tr>
             </tbody>

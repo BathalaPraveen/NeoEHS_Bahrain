@@ -337,7 +337,7 @@ class RiskApiController extends Controller
                             );
                         if ((int) $request->action_type !== 0) {
                             $message =
-                                'New HIRA ATAR has been created - ' .
+                                'New Risk ATAR has been created - ' .
                                 ($atar->atar_id ?? '');
                             $img = url(
                                 'assets/images/notifcation.png'
@@ -346,9 +346,9 @@ class RiskApiController extends Controller
                                 'title' =>
                                 $message,
                                 'message' => (getUsername($user->id) ?? '') .
-                                    ' created a HIRA ATAR on ' .
+                                    ' created a Risk ATAR on ' .
                                     displaydateformat(now()) .
-                                    ' (HIRA: ' .
+                                    ' (Risk: ' .
                                     ($id->hirarc_unique_id ?? '') .
                                     ')',
                                 'icon' =>
@@ -486,7 +486,7 @@ class RiskApiController extends Controller
                 $employeeId =
                     $details['review_by'];
                 $message =
-                    'New Hira has been created - ' .
+                    'New Risk has been created - ' .
                     ($details['hirarc_unique_id'] ?? '');
                 $img =
                     url(
@@ -496,7 +496,7 @@ class RiskApiController extends Controller
                     'title' =>
                     $message,
                     'message' => (getUsername($details['reporter_id']) ?? '') .
-                        ' has created a New Hira on ' .
+                        ' has created a New Risk on ' .
                         displaydateformat(
                             $details['created_at']
                         ) .
@@ -549,8 +549,8 @@ class RiskApiController extends Controller
                 'status' => true,
                 'message' =>
                 $request->action_type != 0
-                    ? 'HIRA Submitted Successfully'
-                    : 'HIRA Saved as Draft Successfully',
+                    ? 'Risk Submitted Successfully'
+                    : 'Risk Saved as Draft Successfully',
                 'data' => $id
             ], 200);
         } catch (\Exception $ex) {
@@ -649,7 +649,7 @@ class RiskApiController extends Controller
             });
             return response()->json([
                 'status' => true,
-                'message' => 'HIRA List',
+                'message' => 'Risk List',
                 'total_records' =>
                 $data['total_records'] ?? 0,
                 'filter_records' =>
@@ -683,7 +683,7 @@ class RiskApiController extends Controller
             if (!$hiraData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA Data Not Found'
+                    'message' => 'Risk Data Not Found'
                 ], 404);
             }
             $risks = $this->Hira_risk_flow
@@ -801,7 +801,7 @@ class RiskApiController extends Controller
             return response()->json([
                 'status' => true,
                 'message' =>
-                'HIRA Edit Data',
+                'Risk Edit Data',
                 'data' =>
                 $data
             ], 200);
@@ -833,7 +833,7 @@ class RiskApiController extends Controller
             if (!$hiraData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA not found'
+                    'message' => 'Risk not found'
                 ], 404);
             }
             $actionType = $request->action_type;
@@ -1064,7 +1064,7 @@ class RiskApiController extends Controller
             DB::commit();
             return response()->json([
                 'status' => true,
-                'message' => 'HIRA updated successfully',
+                'message' => 'Risk updated successfully',
                 'data' => $hiraMain
             ], 200);
         } catch (\Exception $error) {
@@ -1090,7 +1090,7 @@ class RiskApiController extends Controller
             if (empty($request->id)) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA ID is required'
+                    'message' => 'Risk ID is required'
                 ], 400);
             }
             $id = $request->id;
@@ -1098,14 +1098,14 @@ class RiskApiController extends Controller
             if (!$hira) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA not found'
+                    'message' => 'Risk not found'
                 ], 404);
             }
             $delete = $this->hira->deleterecord($id);
             if ($delete) {
                 return response()->json([
                     'status' => true,
-                    'message' => 'HIRA deleted successfully'
+                    'message' => 'Risk deleted successfully'
                 ], 200);
             }
             return response()->json([
@@ -1146,7 +1146,7 @@ class RiskApiController extends Controller
             if (!$hiraData) {
                 return response()->json([
                     'status' => false,
-                    'message' => 'HIRA not found'
+                    'message' => 'Risk not found'
                 ], 404);
             }
             $approvolData = $this->Hira_main_log
@@ -1219,7 +1219,7 @@ class RiskApiController extends Controller
             ];
             return response()->json([
                 'status' => true,
-                'message' => 'HIRA View',
+                'message' => 'Risk View',
                 'data' => [
                     'user' => $user,
                     'user_id' => $user_id,
@@ -1377,26 +1377,13 @@ class RiskApiController extends Controller
                 $hiradata->atar_department_id,
             ];
             $notfid = $id;
-            // Get Verifier Users
-            $employeeId =
-                $this->getHiraVerifier(
-                    $details['atar_company_id']
-                );
-            $assignedUsers =
-                is_array($employeeId)
-                ? implode(
-                    ',',
-                    array_filter(
-                        array_map(
-                            'strval',
-                            $employeeId
-                        )
-                    )
-                )
-                : (string) $employeeId;
+            // Get Reviewer Users
+            $HiraPermission = HIRA_PER;
+            $employeeId = getMulEmpIds($HiraPermission['review']);
+            $assignedUsersArray = array_values(array_unique(array_filter(array_map('strval', (array) $employeeId))));
+            $assignedUsers = implode(',', $assignedUsersArray);
             // Mail
-            $officer_email =
-                getUseremail($assignedUsers);
+            $officer_email = !empty($assignedUsersArray) ? getMultiUseremail($assignedUsersArray) : [];
             if (!empty($officer_email)) {
                 Mail::to($officer_email)
                     ->queue(
@@ -1404,27 +1391,18 @@ class RiskApiController extends Controller
                     );
             }
             // Notification
-            $message =
-                'Waiting for Verifier approve';
+            $message = __('hira.waiting_for_reviewer_approval');
             $img =
                 asset(
                     'assets/images/notifcation.png'
                 );
             $mobileData = [
                 'title' => $message,
-                'message' =>
-                getUsername(
-                    $details['atar_hsse_id']
-                ) .
-                    ' has been assigned CA to ' .
-                    getUsername(
-                        $details['atar_assign_unit_id']
-                    ) .
-                    ' and Target Date to complete CA ' .
-                    Displaydatetimeformat(
-                        $details['atar_assign_target_date']
-                    ) .
-                    ' Verifier has been waiting to approve',
+                'message' => __('hira.reviewer_waiting_message', [
+                    'assigner' => getUsername($details['atar_hsse_id']),
+                    'assignee' => getUsername($details['atar_assign_unit_id']),
+                    'date' => Displaydatetimeformat($details['atar_assign_target_date']),
+                ]),
                 'icon' => $img,
                 'module' => 1,
                 'style' =>

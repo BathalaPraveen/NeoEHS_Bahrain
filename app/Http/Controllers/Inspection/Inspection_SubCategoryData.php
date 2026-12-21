@@ -81,6 +81,8 @@ class Inspection_SubCategoryData extends Controller
             $rules = [
                 'category' => 'required',
                 'subcategory' => 'required',
+                'subcategorydata' => 'required|array|min:1',
+                'subcategorydata.*' => 'required|string|max:255',
             ];
             $messages = [
                 'category.required' => __('safety_inspection_management.please_select_category'),
@@ -146,6 +148,8 @@ class Inspection_SubCategoryData extends Controller
             $rules = [
                 'category' => 'required',
                 'subcategory' => 'required',
+                'subcategorydata' => 'required|array|min:1',
+                'subcategorydata.*' => 'required|string|max:255',
             ];
             $messages = [
                 'category.required' => __('safety_inspection_management.please_select_category'),

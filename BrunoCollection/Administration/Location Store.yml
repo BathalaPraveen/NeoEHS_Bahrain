@@ -1,0 +1,24 @@
+info:
+  name: Location Store
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/admin/location/store"
+  body:
+    type: json
+    data: |-
+      {
+          "location_name":  "Main Plant",
+          "company_id":  1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

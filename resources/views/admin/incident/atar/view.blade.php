@@ -98,12 +98,14 @@
                                 <div class="row">
                                     @php
                                         $atarPermission = INCPERM;
+                                        $userRoles = $userRoles ?? getUserRoleId($user_id);
+                                        $isSupAdmin = !empty(array_intersect($userRoles, $atarPermission['view_supadmin'] ?? []));
+                                        $canAtarReviewer = isset($AtarIncdata) && in_array((int)$AtarIncdata->atar_app_status, [5, 10], true) && ($isSupAdmin || !empty(array_intersect($userRoles, $atarPermission['reviewer'] ?? [])));
+                                        $canAtarVerifier = isset($AtarIncdata) && in_array((int)$AtarIncdata->atar_app_status, [6, 12], true) && ($isSupAdmin || !empty(array_intersect($userRoles, $atarPermission['verifier'] ?? [])));
+                                        $canAtarApprover = isset($AtarIncdata) && ((int)$AtarIncdata->atar_app_status === 11) && ($isSupAdmin || !empty(array_intersect($userRoles, $atarPermission['approve'] ?? [])));
+
                                         $url = '';
-                                        if (
-                                            isset($AtarIncdata) &&
-                                            ($AtarIncdata->atar_assign_unit_id == $user_type ||
-                                                !empty($atarPermission['view_ad']))
-                                        ) {
+                                        if (isset($AtarIncdata)) {
                                             if (
                                                 $AtarIncdata->atar_app_status == 1 ||
                                                 $AtarIncdata->atar_app_status == 8
@@ -114,11 +116,12 @@
                                                 $AtarIncdata->atar_app_status == 7
                                             ) {
                                                 $url = 'incident/atar/saveCADetails';
-                                            } elseif (
-                                                $AtarIncdata->atar_app_status == 3 ||
-                                                $AtarIncdata->atar_app_status == 5
-                                            ) {
-                                                $url = 'incident/atar/saveApproveDetails';
+                                            } elseif ($canAtarReviewer) {
+                                                $url = 'incident/atar/reviewer_approve';
+                                            } elseif ($canAtarVerifier) {
+                                                $url = 'incident/atar/verifier_approve';
+                                            } elseif ($canAtarApprover) {
+                                                $url = 'incident/atar/approver_approve';
                                             }
                                         }
                                     @endphp
@@ -287,14 +290,19 @@
                                                                             <td style="width: 25%; text-align: left;">
                                                                                 @php
                                                                                     $statusLabels = [
-                                                                                        4 => 'Accept',
-                                                                                        5 => 'Accept',
-                                                                                        3 => 'Accept',
-                                                                                        9 => 'Close',
-                                                                                        2 => 'Irrelevant',
+                                                                                        3 => __('incident.accept'),
+                                                                                        4 => __('incident.accept'),
+                                                                                        5 => __('incident.accept'),
+                                                                                        6 => __('incident.accept'),
+                                                                                        7 => __('incident.accept'),
+                                                                                        10 => __('incident.accept'),
+                                                                                        11 => __('incident.accept'),
+                                                                                        12 => __('incident.accept'),
+                                                                                        9 => __('incident.close'),
+                                                                                        2 => __('incident.irrelevant'),
                                                                                     ];
                                                                                 @endphp
-                                                                                {{ $statusLabels[$AtarIncdata->atar_app_status] ?? 'N/A' }}
+                                                                                {{ $statusLabels[$AtarIncdata->atar_app_status] ?? __('incident.na') }}
                                                                             </td>
 
                                                                         </tr>
@@ -425,122 +433,151 @@
                                                     </div>
                                                 </div>
                                             @endif
-                                            @if ($approval_log_data->isNotEmpty())
+                                            @php
+                                                $caCompletedUser = (isset($actiontaken_log_data) && $actiontaken_log_data->isNotEmpty())
+                                                    ? (getUsername($actiontaken_log_data->last()->fk_emp_id ?? $actiontaken_log_data->last()->created_by ?? null) ?: '-')
+                                                    : '-';
+                                            @endphp
+
+                                            @if (isset($reviewer_log_data) && $reviewer_log_data->isNotEmpty())
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>{{ __('incident.approval_log_details') }}</h5>
+                                                        <h5>{{ __('incident.reviewer_approval') }}</h5>
                                                     </div>
                                                     <div class="card-body p-0">
-                                                        <div class="table-responsive table-bordered">
-                                                            @foreach ($approval_log_data as $approval)
-                                                                <div
-                                                                    class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
-                                                                    <div class="table-responsive table-bordered">
-                                                                        <table class="table "
-                                                                            style="width: 100%; margin-bottom: 0;">
-                                                                            <tbody>
-                                                                                <tr>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('common.status') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        @if ($approval->approval_type_id == 3)
-                                                                                            <span
-                                                                                                class="badge bg-success">{{ __('incident.approved') }}</span>
-                                                                                        @else
-                                                                                            <span
-                                                                                                class="badge bg-danger">{{ __('incident.rejected') }}</span>
-                                                                                        @endif
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('incident.approved_rejected_date_time') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        {{ Displaydatetimeformat($approval->fk_uh_datetime) }}
-                                                                                        <input type="hidden"
-                                                                                            id="supperviser_reporter_id"
-                                                                                            name="supperviser_reporter_id"
-                                                                                            value="{{ $AtarIncdata->atar_reporter_id }}">
-                                                                                    </td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('incident.approved_rejected_by') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        {{ getUsername($approval->fk_uh_login_id) }}
-                                                                                        <input type="hidden"
-                                                                                            id="fk_insp_supervisor_des_id"
-                                                                                            name="fk_insp_supervisor_des_id"
-                                                                                            value="{{ $AtarIncdata->atar_reporter_desg_id }}">
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 20%; text-align: left;">
-                                                                                        <b>{{ __('incident.ca_completed_by') }}</b>
-                                                                                    </td>
-                                                                                    <td
-                                                                                        style="width: 5%; text-align: center;">
-                                                                                        :</td>
-                                                                                    <td
-                                                                                        style="width: 25%; text-align: left;">
-                                                                                        {{ getUsername($approval->fk_uh_login_id) }}
-
-                                                                                    </td>
-                                                                                </tr>
-                                                                                @if ($approval->approval_type_id == 4)
-                                                                                    <tr>
-                                                                                        <td
-                                                                                            style="width: 20%; text-align: left;">
-                                                                                            <b>{{ __('incident.rejected_for_reason') }}</b>
-                                                                                        </td>
-                                                                                        <td
-                                                                                            style="width: 5%; text-align: center;">
-                                                                                            :
-                                                                                        </td>
-                                                                                        <td style="width: 75%; text-align: left;"
-                                                                                            colspan="5">
-                                                                                            {{ $approval->fk_uh_app_desc }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                @endif
-
-                                                                                @if ($approval->approval_type_id == 3)
-                                                                                    <tr>
-                                                                                        <td
-                                                                                            style="width: 20%; text-align: left;">
-                                                                                            <b>{{ __('incident.approved_reason') }}</b>
-                                                                                        </td>
-                                                                                        <td
-                                                                                            style="width: 5%; text-align: center;">
-                                                                                            :
-                                                                                        </td>
-                                                                                        <td style="width: 75%; text-align: left;"
-                                                                                            colspan="5">
-                                                                                            {{ $approval->fk_uh_app_desc }}
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                @endif
-                                                                            </tbody>
-                                                                        </table>
-                                                                    </div>
+                                                        @foreach ($reviewer_log_data as $revLog)
+                                                            <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
+                                                                <div class="table-responsive table-bordered">
+                                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">
+                                                                                    @if ($revLog->approval_type_id == 6)
+                                                                                        <span class="badge bg-success">{{ __('incident.approved') }}</span>
+                                                                                    @else
+                                                                                        <span class="badge bg-danger">{{ __('incident.rejected') }}</span>
+                                                                                    @endif
+                                                                                </td>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_rejected_date_time') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($revLog->fk_uh_datetime) }}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_rejected_by') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ getUsername($revLog->fk_uh_login_id) ?: '-' }}</td>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.ca_completed_by') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ $caCompletedUser }}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;">
+                                                                                    <b>{{ $revLog->approval_type_id == 6 ? __('incident.approved_reason') : __('incident.rejected_for_reason') }}</b>
+                                                                                </td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 75%; text-align: left;" colspan="4">
+                                                                                    {{ $revLog->approval_type_id == 6 ? ($revLog->fk_uh_app_desc ?? '-') : ($revLog->fk_uh_rej_desc ?? $revLog->fk_uh_app_desc ?? '-') }}
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
                                                                 </div>
-                                                            @endforeach
-                                                        </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
+
+                                            @if (isset($verifier_log_data) && $verifier_log_data->isNotEmpty())
+                                                <div class="card p-3">
+                                                    <div class="container-bg p-9">
+                                                        <h5>{{ __('incident.verifier_approval') }}</h5>
+                                                    </div>
+                                                    <div class="card-body p-0">
+                                                        @foreach ($verifier_log_data as $verLog)
+                                                            <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
+                                                                <div class="table-responsive table-bordered">
+                                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">
+                                                                                    @if ($verLog->approval_type_id == 11)
+                                                                                        <span class="badge bg-success">{{ __('incident.approved') }}</span>
+                                                                                    @else
+                                                                                        <span class="badge bg-danger">{{ __('incident.rejected') }}</span>
+                                                                                    @endif
+                                                                                </td>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_rejected_date_time') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($verLog->fk_uh_datetime) }}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_rejected_by') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ getUsername($verLog->fk_uh_login_id) ?: '-' }}</td>
+                                                                                <td style="width: 20%; text-align: left;">
+                                                                                    <b>{{ $verLog->approval_type_id == 11 ? __('incident.approved_reason') : __('incident.rejected_for_reason') }}</b>
+                                                                                </td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">
+                                                                                    {{ $verLog->approval_type_id == 11 ? ($verLog->fk_uh_app_desc ?? '-') : ($verLog->fk_uh_rej_desc ?? $verLog->fk_uh_app_desc ?? '-') }}
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                </div>
+                                            @endif
+
+                                            @if (isset($approver_log_data) && $approver_log_data->isNotEmpty())
+                                                <div class="card p-3">
+                                                    <div class="container-bg p-9">
+                                                        <h5>{{ __('incident.approver_approval') }}</h5>
+                                                    </div>
+                                                    <div class="card-body p-0">
+                                                        @foreach ($approver_log_data as $appLog)
+                                                            <div class="card-body p-0 {{ $loop->first ? '' : 'mt-2' }}">
+                                                                <div class="table-responsive table-bordered">
+                                                                    <table class="table" style="width: 100%; margin-bottom: 0;">
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('common.status') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">
+                                                                                    @if ($appLog->approval_type_id == 3)
+                                                                                        <span class="badge bg-success">{{ __('incident.approved') }}</span>
+                                                                                    @else
+                                                                                        <span class="badge bg-danger">{{ __('incident.rejected') }}</span>
+                                                                                    @endif
+                                                                                </td>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_rejected_date_time') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ Displaydatetimeformat($appLog->fk_uh_datetime) }}</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td style="width: 20%; text-align: left;"><b>{{ __('incident.approved_rejected_by') }}</b></td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">{{ getUsername($appLog->fk_uh_login_id) ?: '-' }}</td>
+                                                                                <td style="width: 20%; text-align: left;">
+                                                                                    <b>{{ $appLog->approval_type_id == 3 ? __('incident.approved_reason') : __('incident.rejected_for_reason') }}</b>
+                                                                                </td>
+                                                                                <td style="width: 5%; text-align: center;">:</td>
+                                                                                <td style="width: 25%; text-align: left;">
+                                                                                    {{ $appLog->approval_type_id == 3 ? ($appLog->fk_uh_app_desc ?? '-') : ($appLog->fk_uh_rej_desc ?? $appLog->fk_uh_app_desc ?? '-') }}
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
                                                     </div>
                                                 </div>
                                             @endif
@@ -654,11 +691,10 @@
                                             @endif
                                             {{-- @dd( $AtarIncdata); --}}
                                             @if (
-                                                ((in_array((int) $user_type, $atarPermission['view_ad']) ||
+                                                (in_array((int) $user_type, $atarPermission['view_ad']) ||
                                                     in_array((int) $user_type, $atarPermission['view_supadmin']) ||
                                                     (int) $user_id === (int) $AtarIncdata->atar_assign_hod_id) &&
-                                                    $AtarIncdata->atar_app_status == 7) ||
-                                                    $AtarIncdata->atar_app_status == 4)
+                                                    in_array((int) $AtarIncdata->atar_app_status, [4, 7], true))
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
                                                         <h5>{{ __('incident.action_taken') }}</h5>
@@ -737,81 +773,66 @@
                                                 </div>
                                             @endif
 
-                                            @if (
-                                                $AtarIncdata->atar_app_status == 5 &&
-                                                    (in_array((int) $user_type, $atarPermission['view_ad']) ||
-                                                        in_array((int) $user_type, $atarPermission['view_supadmin']) ||
-                                                        in_array((int) $user_type, $atarPermission['approve'])))
+                                            @if ($canAtarReviewer || $canAtarVerifier || $canAtarApprover)
                                                 <div class="card p-3">
                                                     <div class="container-bg p-9">
-                                                        <h5>{{ __('incident.approve_details') }}</h5>
+                                                        <h5>
+                                                            @if ($canAtarReviewer)
+                                                                {{ __('incident.reviewer_details') }}
+                                                            @elseif ($canAtarVerifier)
+                                                                {{ __('incident.verifier_details') }}
+                                                            @else
+                                                                {{ __('incident.approver_details') }}
+                                                            @endif
+                                                        </h5>
                                                     </div>
                                                     <div class="card-body">
+                                                        <input type="hidden" id="user_id" name="user_id" value="{{ $user_id }}">
+                                                        <input type="hidden" id="role_id" name="role_id" value="{{ $user->role }}">
+                                                        <input type="hidden" id="atar_auto_id" name="atar_auto_id" value="{{ $AtarIncdata->atar_auto_id }}">
+                                                        <input type="hidden" id="designation_id" name="designation_id" value="{{ $user->designation_id }}">
+                                                        <input type="hidden" name="datetime" value="{{ Displaydatetimeformat(now()) }}" />
+                                                        <input type="hidden" id="fk_assigner_login_id" name="fk_assigner_login_id" value="{{ $AtarIncdata->atar_assign_hod_id }}">
+                                                        <input type="hidden" id="atar_assign_hod_id" name="atar_assign_hod_id" value="{{ $AtarIncdata->atar_assign_hod_id }}">
                                                         <div class="row">
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label">{{ __('incident.name') }}</label>
-                                                                    <input type="text" readonly name="so_name"
-                                                                        id='so_name' class="form-control"
-                                                                        value="{{ getUsername($user_id) }}">
+                                                                    <input type="text" readonly name="so_name" id="so_name" class="form-control" value="{{ getUsername($user_id) }}">
                                                                 </div>
-                                                                <input type="hidden" id="user_id" name="user_id"
-                                                                    value="{{ $user_id }}">
-                                                                <input type="hidden" id="role_id" name="role_id"
-                                                                    value="{{ $user->role }}">
-                                                                <input type="hidden" id="atar_auto_id"
-                                                                    name="atar_auto_id"
-                                                                    value="{{ $AtarIncdata->atar_auto_id }}">
-                                                                <input type="hidden" id="designation_id"
-                                                                    name="designation_id"
-                                                                    value="{{ $user->designation_id }}">
-                                                                <input type="hidden" name="datetime"
-                                                                    value="{{ Displaydatetimeformat(now()) }}" />
-                                                                <input type="hidden" id="fk_assiner_login_id"
-                                                                    name="fk_assiner_login_id"
-                                                                    value="{{ $AtarIncdata->action_by }}">
-                                                                <input type="hidden" id="dept_head"
-                                                                name="dept_head"
-                                                                value="{{$AtarIncdata->atar_assign_hod_id}}">
                                                             </div>
-                                                            {{-- @dd($AtarIncdata->atar_assign_hod_id); --}}
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label">{{ __('common.des') }}</label>
-                                                                    <input type="text" readonly name="desg_name"
-                                                                        id='desg_name' class="form-control"
-                                                                        value="{{ getDesignationname($user->designation_id) }}">
+                                                                    <input type="text" readonly name="desg_name" id="desg_name" class="form-control" value="{{ getDesignationname($user->designation_id) }}">
                                                                 </div>
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label">{{ __('incident.date_and_time') }}</label>
-                                                                    <input type="text" id="planthd_so_datetime"
-                                                                        name="planthd_so_datetime"
-                                                                        value="{{ Displaydatetimeformat(now()) }}"
-                                                                        disabled class="form-control datepicker">
+                                                                    <input type="text" id="planthd_so_datetime" name="planthd_so_datetime" value="{{ Displaydatetimeformat(now()) }}" disabled class="form-control">
                                                                 </div>
                                                             </div>
+                                                            @php
+                                                                $reasonField = $canAtarReviewer ? 'atar_reviewer_res' : ($canAtarVerifier ? 'atar_verifier_res' : 'atar_approver_res');
+                                                            @endphp
                                                             <div class="col-md-12 mt-2">
                                                                 <div class="form-group form-input">
                                                                     <label class="form-label require">{{ __('incident.reason') }}</label>
-                                                                    <textarea id="atar_approve_res" class="form-control" name='atar_approve_res' rows="4" cols="4"></textarea>
-                                                                    <span class="text-danger atar_approve_res"
-                                                                        style="font-size: 12px;"></span>
+                                                                    <textarea id="{{ $reasonField }}" class="form-control" name="{{ $reasonField }}" rows="4" cols="4"></textarea>
+                                                                    <span class="text-danger {{ $reasonField }}" style="font-size: 12px;"></span>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="form-group m-t-10" style="text-align: center;">
                                                         <div class="col-sm-offset-2 col-sm-12 submit-button">
-                                                            <input type="submit" class="btn btn-success submit-buttons" name="approve"
-                                                                value="Approve" />
-                                                            <input type="submit" class="btn btn-danger submit-buttons" name="reject"
-                                                                value="Reject" />
+                                                            <button type="submit" class="btn btn-success submit-buttons" name="approve" value="Approve">{{ __('incident.approve') }}</button>
+                                                            <button type="submit" class="btn btn-danger submit-buttons" name="approve" value="Reject">{{ __('incident.reject') }}</button>
                                                         </div>
                                                     </div>
-                                        </div>
-                                        @endif
+                                                </div>
+                                            @endif
 
                                 </div>
                             </div>
@@ -867,7 +888,7 @@
         });
        $(function() {
     $('#incidentAtarView').validate({
-        ignore: [],
+        ignore: ':hidden:not(.select2-hidden-accessible), [disabled]',
         rules: {
             atar_app_statusS: {
                 required: true,
@@ -885,8 +906,20 @@
                 minlength: 3,
                 maxlength: 255
             },
-            atar_approve_res: {
-                required: true,
+            atar_reviewer_res: {
+                required: function() { return $('#atar_reviewer_res').length > 0; },
+                normalizer: function(value) { return $.trim(value); },
+                minlength: 3,
+                maxlength: 255
+            },
+            atar_verifier_res: {
+                required: function() { return $('#atar_verifier_res').length > 0; },
+                normalizer: function(value) { return $.trim(value); },
+                minlength: 3,
+                maxlength: 255
+            },
+            atar_approver_res: {
+                required: function() { return $('#atar_approver_res').length > 0; },
                 normalizer: function(value) { return $.trim(value); },
                 minlength: 3,
                 maxlength: 255
@@ -906,10 +939,20 @@
                 minlength: "{{ __('Description must be at least 3 characters') }}",
                 maxlength: "{{ __('Description cannot exceed 255 characters') }}"
             },
-            atar_approve_res: {
-                required: "{{ __('Reason is required') }}",
-                minlength: "{{ __('Reason must be at least 3 characters') }}",
-                maxlength: "{{ __('Reason cannot exceed 255 characters') }}"
+            atar_reviewer_res: {
+                required: "{{ __('common.reason_req') }}",
+                minlength: "{{ __('incident.reason_minlength') }}",
+                maxlength: "{{ __('incident.reason_maxlength') }}"
+            },
+            atar_verifier_res: {
+                required: "{{ __('common.reason_req') }}",
+                minlength: "{{ __('incident.reason_minlength') }}",
+                maxlength: "{{ __('incident.reason_maxlength') }}"
+            },
+            atar_approver_res: {
+                required: "{{ __('common.reason_req') }}",
+                minlength: "{{ __('incident.reason_minlength') }}",
+                maxlength: "{{ __('incident.reason_maxlength') }}"
             },
         },
         errorElement: 'span',

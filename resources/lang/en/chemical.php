@@ -164,4 +164,6 @@ return [
     'chem_stock_month_csv_file' => 'Chemical_Stock_Month',
     'chem_stock_month_svg_file' => 'Chemical_Stock_Month',
     'chem_stock_month_png_file' => 'Chemical_Stock_Month',
+    'confirm_delete_stock' => 'You want to delete this Chemical Stock?',
+    'unable_delete_chem' => 'Unable to delete chemical.',
 ];

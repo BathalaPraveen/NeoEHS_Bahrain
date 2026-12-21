@@ -1,0 +1,26 @@
+info:
+  name: login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/login"
+  body:
+    type: json
+    data: "{\r
+
+      \    \"username\": \"superadmin\",\r
+
+      \    \"password\": \"asdF@1234567\",\r
+
+      \    \"fcm_token\": \"12345\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -41,6 +41,16 @@ class Hira_Model extends Model
         'reported_hsse_id',
         'hsse_reason',
         'hsse_reported_datetime',
+        'hira_verifier_id',
+        'hira_verifier_type_id',
+        'hira_verifier_appr_rej_desc',
+        'hira_verifier_datetime',
+        'hira_approver_id',
+        'hira_approver_type_id',
+        'hira_approver_appr_rej_desc',
+        'hira_approver_datetime',
+        'is_closed',
+        'closed_date',
         'hirarc_flow_status',
         'hirarc_status',
         'is_rejected',
@@ -64,6 +74,36 @@ class Hira_Model extends Model
         $Permission = PERMIS;
         $Hira_status = Hira_status;
 
+        $revSub = DB::table(HIRA_MAIN_LOG . ' as l1')
+            ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_hir_main_id) as m1'), 'l1.hir_app_auto_id', '=', 'm1.max_id')
+            ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', DB::raw('COALESCE(l1.approver_login_id, l1.exec_login_id)'))
+            ->select(
+                'l1.fk_hir_main_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_login_id, l1.exec_login_id) ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.action_datetime, l1.exec_report_dt) ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
+
+        $verSub = DB::table(HIRA_MAIN_LOG . ' as l2')
+            ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_hir_main_id) as m2'), 'l2.hir_app_auto_id', '=', 'm2.max_id')
+            ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', DB::raw('COALESCE(l2.approver_login_id, l2.exec_login_id)'))
+            ->select(
+                'l2.fk_hir_main_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_login_id, l2.exec_login_id) ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.action_datetime, l2.exec_report_dt) ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
+
+        $appSub = DB::table(HIRA_MAIN_LOG . ' as l3')
+            ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_hir_main_id) as m3'), 'l3.hir_app_auto_id', '=', 'm3.max_id')
+            ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', DB::raw('COALESCE(l3.approver_login_id, l3.exec_login_id)'))
+            ->select(
+                'l3.fk_hir_main_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_login_id, l3.exec_login_id) ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.action_datetime, l3.exec_report_dt) ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
+
         $query = $this->select(
             HIRA_MAIN . '.*',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
@@ -71,6 +111,12 @@ class Hira_Model extends Model
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
             DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.approved_by',
+            'app_log.approve_datetime',
         );
 
         $query = $query->leftJoin(COMP, HIRA_MAIN . '.fk_company_id', '=', COMP . '.id');
@@ -78,6 +124,9 @@ class Hira_Model extends Model
         $query = $query->leftJoin(DEPT, HIRA_MAIN . '.fk_department_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, HIRA_MAIN . '.fk_unit_id', '=', UNT . '.id');
         $query = $query->leftJoin(PRO, HIRA_MAIN . '.fk_project_id', '=', PRO . '.id');
+        $query = $query->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_hir_main_id', '=', HIRA_MAIN . '.main_auto_id');
+        $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_hir_main_id', '=', HIRA_MAIN . '.main_auto_id');
+        $query = $query->leftJoinSub($appSub, 'app_log', 'app_log.fk_hir_main_id', '=', HIRA_MAIN . '.main_auto_id');
         $query->leftJoin(HIRA_RISK . ' as hr', function ($join) {
             $join->on(HIRA_MAIN . '.main_auto_id', '=', 'hr.fk_hirarc_main_id')
                 ->whereRaw('hr.rp_auto_id = (
@@ -89,15 +138,15 @@ class Hira_Model extends Model
 
 
         // Permission-based filters
-        if (in_array($user_type, $Permission['view_supadmin'])) {
+        $userRoleIds = getUserRoleId($userid);
+        if (
+            !empty(array_intersect($userRoleIds, $Permission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $Permission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['approve'] ?? []))
+        ) {
             $query->where(HIRA_MAIN . '.hirarc_status', '1');
-        } elseif (in_array($user_type, $Permission['view_ad'])) {
-            $query->where(HIRA_MAIN . '.hirarc_status', '1');
-            $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
-        } elseif (in_array($user_type, $Permission['reviewer'])) {
-            $query->where(HIRA_MAIN . '.hirarc_status', '1');
-            $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
-        } elseif (in_array($user_type, $Permission['verifier'])) {
+        } elseif (!empty(array_intersect($userRoleIds, $Permission['view_ad']))) {
             $query->where(HIRA_MAIN . '.hirarc_status', '1');
             $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
         } else {
@@ -119,68 +168,74 @@ class Hira_Model extends Model
         }
 
 
-        // Filters
-
-        if ($request->has('cont_company') && $request->cont_company) {
-            $query->where(HIRA_MAIN . '.fk_company_id', decryptId($request->cont_company));
+        // Filters (Manual filter has priority over dashboard filter)
+        $compFilter = !empty($request->cont_company) ? $request->cont_company : (!empty($request->dashboard_comp) ? $request->dashboard_comp : null);
+        if (!empty($compFilter)) {
+            $query->where(HIRA_MAIN . '.fk_company_id', decryptId($compFilter));
         }
 
-        if ($request->has('cont_location') && $request->cont_location) {
-            $query->where(HIRA_MAIN . '.fk_location_id', decryptId($request->cont_location));
-        }
-        if ($request->has('cont_unit') && $request->cont_unit) {
-            $query->where(HIRA_MAIN . '.fk_unit_id', decryptId($request->cont_unit));
-        }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query->where(HIRA_MAIN . '.fk_department_id', decryptId($request->cont_dept));
-        }
-        if ($request->has('fk_project_id') && $request->fk_project_id) {
-            $query->where(HIRA_MAIN . '.fk_project_id', decryptId($request->fk_project_id));
+        $locFilter = !empty($request->cont_location) ? $request->cont_location : (!empty($request->dashboard_loc) ? $request->dashboard_loc : null);
+        if (!empty($locFilter)) {
+            $query->where(HIRA_MAIN . '.fk_location_id', decryptId($locFilter));
         }
 
+        $unitFilter = !empty($request->cont_unit) ? $request->cont_unit : (!empty($request->dashboard_unit) ? $request->dashboard_unit : null);
+        if (!empty($unitFilter)) {
+            $query->where(HIRA_MAIN . '.fk_unit_id', decryptId($unitFilter));
+        }
+
+        $deptFilter = !empty($request->cont_dept) ? $request->cont_dept : (!empty($request->dashboard_department) ? $request->dashboard_department : null);
+        if (!empty($deptFilter)) {
+            $query->where(HIRA_MAIN . '.fk_department_id', decryptId($deptFilter));
+        }
+
+        $projFilter = !empty($request->fk_project_id) ? $request->fk_project_id : (!empty($request->dashboard_project) ? $request->dashboard_project : null);
+        if (!empty($projFilter)) {
+            $query->where(HIRA_MAIN . '.fk_project_id', decryptId($projFilter));
+        }
+
+        if ($request->has('reviewer_id') && !empty($request->reviewer_id)) {
+            $rId = is_numeric($request->reviewer_id) ? $request->reviewer_id : decryptId($request->reviewer_id);
+            $query->where('rev_log.rev_user_id', $rId);
+        }
+        if ($request->has('verifier_id') && !empty($request->verifier_id)) {
+            $vId = is_numeric($request->verifier_id) ? $request->verifier_id : decryptId($request->verifier_id);
+            $query->where('ver_log.ver_user_id', $vId);
+        }
+        if ($request->has('approver_id') && !empty($request->approver_id)) {
+            $aId = is_numeric($request->approver_id) ? $request->approver_id : decryptId($request->approver_id);
+            $query->where('app_log.app_user_id', $aId);
+        }
 
         // Date filters
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '>=', $startDate);
+        $startDateVal = !empty($request->start_date) ? $request->start_date : (!empty($request->dashboard_start_date) ? $request->dashboard_start_date : null);
+        if (!empty($startDateVal)) {
+            try {
+                $startDate = (strpos($startDateVal, '-') !== false && strlen(explode('-', $startDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $startDateVal)->startOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($startDateVal)->startOfDay()->format('Y-m-d H:i:s');
+                $query->where(HIRA_MAIN . '.created_at', '>=', $startDate);
+            } catch (\Exception $e) {}
         }
 
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '<=', $endDate);
+        $endDateVal = !empty($request->end_date) ? $request->end_date : (!empty($request->dashboard_end_date) ? $request->dashboard_end_date : null);
+        if (!empty($endDateVal)) {
+            try {
+                $endDate = (strpos($endDateVal, '-') !== false && strlen(explode('-', $endDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $endDateVal)->endOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($endDateVal)->endOfDay()->format('Y-m-d H:i:s');
+                $query->where(HIRA_MAIN . '.created_at', '<=', $endDate);
+            } catch (\Exception $e) {}
         }
 
         // Status filters
-        if ($request->has('hirarc_flow_status') && ($request->hirarc_flow_status || $request->hirarc_flow_status == '0')) {
-            $query->where(HIRA_MAIN . '.hirarc_flow_status', decryptId($request->hirarc_flow_status));
-        }
-
-
-        //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(HIRA_MAIN . '.fk_company_id', decryptId($request->dashboard_comp));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(HIRA_MAIN . '.fk_location_id', decryptId($request->dashboard_loc));
-        }
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(HIRA_MAIN . '.fk_unit_id', decryptId($request->dashboard_unit));
-        }
-
-        if ($request->has('dashboard_department') && $request->dashboard_department) {
-            $query = $query->where(HIRA_MAIN . '.fk_department_id', decryptId($request->dashboard_department));
-        }
-        if ($request->has('dashboard_project') && $request->dashboard_project) {
-            $query = $query->where(HIRA_MAIN . '.fk_project_id', decryptId($request->dashboard_project));
-        }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(HIRA_MAIN . '.hirarc_flow_status', $request->dashboard_status);
+        $statusFilter = ($request->has('hirarc_flow_status') && ($request->hirarc_flow_status !== '' && $request->hirarc_flow_status !== null))
+            ? decryptId($request->hirarc_flow_status)
+            : (($request->has('dashboard_status') && $request->dashboard_status !== '' && $request->dashboard_status !== null)
+                ? (is_numeric($request->dashboard_status) ? $request->dashboard_status : decryptId($request->dashboard_status))
+                : null);
+        if ($statusFilter !== null && $statusFilter !== '') {
+            $query->where(HIRA_MAIN . '.hirarc_flow_status', $statusFilter);
         }
 
         if ($request->has('dashboard_likelihood') && $request->dashboard_likelihood) {
@@ -196,40 +251,30 @@ class Hira_Model extends Model
         }
 
         if ($request->has('dashboard_month') && $request->dashboard_month) {
-
             $query->whereMonth(
                 HIRA_MAIN . '.created_at',
                 (int)$request->dashboard_month
             );
         }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse($request->dashboard_start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '>=', $startDate);
-        }
-
-        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse($request->dashboard_end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '<=', $endDate);
-        }
 
         $org_total_counts = $query->count();
 
         $query->orderBy(HIRA_MAIN . '.main_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) ($request->start ?? 0))->limit((int) $request->length);
         }
 
         $data = $query->get();
 
 
         foreach ($data as $row) {
-            $row->status_text = $Hira_status[$row->hirarc_flow_status];
+            $row->status_text = $Hira_status[$row->hirarc_flow_status] ?? '';
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
         }
         return [
             'data' => $data,
@@ -330,6 +375,36 @@ class Hira_Model extends Model
         $Permission = PERMIS;
         $Hira_status = Hira_status;
 
+        $revSub = DB::table(HIRA_MAIN_LOG . ' as l1')
+            ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (6, 7) AND trash = "NO" GROUP BY fk_hir_main_id) as m1'), 'l1.hir_app_auto_id', '=', 'm1.max_id')
+            ->leftJoin(MAS_EMP . ' as emp1', 'emp1.user_id', '=', DB::raw('COALESCE(l1.approver_login_id, l1.exec_login_id)'))
+            ->select(
+                'l1.fk_hir_main_id',
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.approver_login_id, l1.exec_login_id) ELSE NULL END as rev_user_id'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN COALESCE(l1.action_datetime, l1.exec_report_dt) ELSE NULL END as review_datetime'),
+                DB::raw('CASE WHEN l1.approval_type_id = 6 THEN emp1.emp_name ELSE NULL END as reviewed_by')
+            );
+
+        $verSub = DB::table(HIRA_MAIN_LOG . ' as l2')
+            ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (10, 11) AND trash = "NO" GROUP BY fk_hir_main_id) as m2'), 'l2.hir_app_auto_id', '=', 'm2.max_id')
+            ->leftJoin(MAS_EMP . ' as emp2', 'emp2.user_id', '=', DB::raw('COALESCE(l2.approver_login_id, l2.exec_login_id)'))
+            ->select(
+                'l2.fk_hir_main_id',
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.approver_login_id, l2.exec_login_id) ELSE NULL END as ver_user_id'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN COALESCE(l2.action_datetime, l2.exec_report_dt) ELSE NULL END as verifier_datetime'),
+                DB::raw('CASE WHEN l2.approval_type_id = 11 THEN emp2.emp_name ELSE NULL END as verified_by')
+            );
+
+        $appSub = DB::table(HIRA_MAIN_LOG . ' as l3')
+            ->join(DB::raw('(SELECT fk_hir_main_id, MAX(hir_app_auto_id) as max_id FROM ' . HIRA_MAIN_LOG . ' WHERE approval_type_id IN (3, 12) AND trash = "NO" GROUP BY fk_hir_main_id) as m3'), 'l3.hir_app_auto_id', '=', 'm3.max_id')
+            ->leftJoin(MAS_EMP . ' as emp3', 'emp3.user_id', '=', DB::raw('COALESCE(l3.approver_login_id, l3.exec_login_id)'))
+            ->select(
+                'l3.fk_hir_main_id',
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.approver_login_id, l3.exec_login_id) ELSE NULL END as app_user_id'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN COALESCE(l3.action_datetime, l3.exec_report_dt) ELSE NULL END as approve_datetime'),
+                DB::raw('CASE WHEN l3.approval_type_id = 3 THEN emp3.emp_name ELSE NULL END as approved_by')
+            );
+
         $query = $this->select(
             HIRA_MAIN . '.*',
             DB::raw("CASE WHEN " . COMP . ".status = '0' THEN NULL ELSE " . COMP . ".company_name END AS company_name"),
@@ -337,6 +412,12 @@ class Hira_Model extends Model
             DB::raw("CASE WHEN " . UNT . ".status = '0' THEN NULL ELSE " . UNT . ".unit_name END AS unit_name"),
             DB::raw("CASE WHEN " . DEPT . ".status = '0' THEN NULL ELSE " . DEPT . ".department_name END AS department_name"),
             DB::raw("CASE WHEN " . PRO . ".status = '0' THEN NULL ELSE " . PRO . ".project_name END AS project_name"),
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.approved_by',
+            'app_log.approve_datetime',
         );
 
         $query = $query->leftJoin(COMP, HIRA_MAIN . '.fk_company_id', '=', COMP . '.id');
@@ -344,6 +425,9 @@ class Hira_Model extends Model
         $query = $query->leftJoin(DEPT, HIRA_MAIN . '.fk_department_id', '=', DEPT . '.id');
         $query = $query->leftJoin(UNT, HIRA_MAIN . '.fk_unit_id', '=', UNT . '.id');
         $query = $query->leftJoin(PRO, HIRA_MAIN . '.fk_project_id', '=', PRO . '.id');
+        $query = $query->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_hir_main_id', '=', HIRA_MAIN . '.main_auto_id');
+        $query = $query->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_hir_main_id', '=', HIRA_MAIN . '.main_auto_id');
+        $query = $query->leftJoinSub($appSub, 'app_log', 'app_log.fk_hir_main_id', '=', HIRA_MAIN . '.main_auto_id');
         $query->leftJoin(HIRA_RISK . ' as hr', function ($join) {
             $join->on(HIRA_MAIN . '.main_auto_id', '=', 'hr.fk_hirarc_main_id')
                 ->whereRaw('hr.rp_auto_id = (
@@ -355,15 +439,15 @@ class Hira_Model extends Model
 
 
         // Permission-based filters
-        if (in_array($user_type, $Permission['view_supadmin'])) {
+        $userRoleIds = getUserRoleId($userid);
+        if (
+            !empty(array_intersect($userRoleIds, $Permission['view_supadmin'])) ||
+            !empty(array_intersect($userRoleIds, $Permission['reviewer'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['verifier'] ?? [])) ||
+            !empty(array_intersect($userRoleIds, $Permission['approve'] ?? []))
+        ) {
             $query->where(HIRA_MAIN . '.hirarc_status', '1');
-        } elseif (in_array($user_type, $Permission['view_ad'])) {
-            $query->where(HIRA_MAIN . '.hirarc_status', '1');
-            $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
-        } elseif (in_array($user_type, $Permission['view_assigner'])) {
-            $query->where(HIRA_MAIN . '.hirarc_status', '1');
-            $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
-        } elseif (in_array($user_type, $Permission['plant_head'])) {
+        } elseif (!empty(array_intersect($userRoleIds, $Permission['view_ad']))) {
             $query->where(HIRA_MAIN . '.hirarc_status', '1');
             $query->where(HIRA_MAIN . '.fk_company_id', $user_clid);
         } else {
@@ -385,67 +469,74 @@ class Hira_Model extends Model
         }
 
 
-        // Filters
-
-        if ($request->has('cont_company') && $request->cont_company) {
-            $query->where(HIRA_MAIN . '.fk_company_id', decryptId($request->cont_company));
+        // Filters (Manual filter has priority over dashboard filter)
+        $compFilter = !empty($request->cont_company) ? $request->cont_company : (!empty($request->dashboard_comp) ? $request->dashboard_comp : null);
+        if (!empty($compFilter)) {
+            $query->where(HIRA_MAIN . '.fk_company_id', decryptId($compFilter));
         }
 
-        if ($request->has('cont_location') && $request->cont_location) {
-            $query->where(HIRA_MAIN . '.fk_location_id', decryptId($request->cont_location));
-        }
-        if ($request->has('cont_unit') && $request->cont_unit) {
-            $query->where(HIRA_MAIN . '.fk_unit_id', decryptId($request->cont_unit));
-        }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query->where(HIRA_MAIN . '.fk_department_id', decryptId($request->cont_dept));
-        }
-        if ($request->has('fk_project_id') && $request->obs_project_id) {
-            $query->where(HIRA_MAIN . '.fk_project_id', decryptId($request->obs_project_id));
+        $locFilter = !empty($request->cont_location) ? $request->cont_location : (!empty($request->dashboard_loc) ? $request->dashboard_loc : null);
+        if (!empty($locFilter)) {
+            $query->where(HIRA_MAIN . '.fk_location_id', decryptId($locFilter));
         }
 
+        $unitFilter = !empty($request->cont_unit) ? $request->cont_unit : (!empty($request->dashboard_unit) ? $request->dashboard_unit : null);
+        if (!empty($unitFilter)) {
+            $query->where(HIRA_MAIN . '.fk_unit_id', decryptId($unitFilter));
+        }
+
+        $deptFilter = !empty($request->cont_dept) ? $request->cont_dept : (!empty($request->dashboard_department) ? $request->dashboard_department : null);
+        if (!empty($deptFilter)) {
+            $query->where(HIRA_MAIN . '.fk_department_id', decryptId($deptFilter));
+        }
+
+        $projFilter = !empty($request->fk_project_id) ? $request->fk_project_id : (!empty($request->dashboard_project) ? $request->dashboard_project : null);
+        if (!empty($projFilter)) {
+            $query->where(HIRA_MAIN . '.fk_project_id', decryptId($projFilter));
+        }
+
+        if ($request->has('reviewer_id') && !empty($request->reviewer_id)) {
+            $rId = is_numeric($request->reviewer_id) ? $request->reviewer_id : decryptId($request->reviewer_id);
+            $query->where('rev_log.rev_user_id', $rId);
+        }
+        if ($request->has('verifier_id') && !empty($request->verifier_id)) {
+            $vId = is_numeric($request->verifier_id) ? $request->verifier_id : decryptId($request->verifier_id);
+            $query->where('ver_log.ver_user_id', $vId);
+        }
+        if ($request->has('approver_id') && !empty($request->approver_id)) {
+            $aId = is_numeric($request->approver_id) ? $request->approver_id : decryptId($request->approver_id);
+            $query->where('app_log.app_user_id', $aId);
+        }
 
         // Date filters
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '>=', $startDate);
+        $startDateVal = !empty($request->start_date) ? $request->start_date : (!empty($request->dashboard_start_date) ? $request->dashboard_start_date : null);
+        if (!empty($startDateVal)) {
+            try {
+                $startDate = (strpos($startDateVal, '-') !== false && strlen(explode('-', $startDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $startDateVal)->startOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($startDateVal)->startOfDay()->format('Y-m-d H:i:s');
+                $query->where(HIRA_MAIN . '.created_at', '>=', $startDate);
+            } catch (\Exception $e) {}
         }
 
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '<=', $endDate);
+        $endDateVal = !empty($request->end_date) ? $request->end_date : (!empty($request->dashboard_end_date) ? $request->dashboard_end_date : null);
+        if (!empty($endDateVal)) {
+            try {
+                $endDate = (strpos($endDateVal, '-') !== false && strlen(explode('-', $endDateVal)[0]) == 2)
+                    ? Carbon::createFromFormat('d-m-Y', $endDateVal)->endOfDay()->format('Y-m-d H:i:s')
+                    : Carbon::parse($endDateVal)->endOfDay()->format('Y-m-d H:i:s');
+                $query->where(HIRA_MAIN . '.created_at', '<=', $endDate);
+            } catch (\Exception $e) {}
         }
 
         // Status filters
-        if ($request->has('hirarc_flow_status') && ($request->hirarc_flow_status || $request->hirarc_flow_status == '0')) {
-            $query->where(HIRA_MAIN . '.hirarc_flow_status', decryptId($request->hirarc_flow_status));
-        }
-
-
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(HIRA_MAIN . '.fk_company_id', decryptId($request->dashboard_comp));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(HIRA_MAIN . '.fk_location_id', decryptId($request->dashboard_loc));
-        }
-        if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(HIRA_MAIN . '.fk_unit_id', decryptId($request->dashboard_unit));
-        }
-
-        if ($request->has('dashboard_department') && $request->dashboard_department) {
-            $query = $query->where(HIRA_MAIN . '.fk_department_id', decryptId($request->dashboard_department));
-        }
-        if ($request->has('dashboard_project') && $request->dashboard_project) {
-            $query = $query->where(HIRA_MAIN . '.fk_project_id', decryptId($request->dashboard_project));
-        }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(HIRA_MAIN . '.hirarc_flow_status', $request->dashboard_status);
+        $statusFilter = ($request->has('hirarc_flow_status') && ($request->hirarc_flow_status !== '' && $request->hirarc_flow_status !== null))
+            ? decryptId($request->hirarc_flow_status)
+            : (($request->has('dashboard_status') && $request->dashboard_status !== '' && $request->dashboard_status !== null)
+                ? (is_numeric($request->dashboard_status) ? $request->dashboard_status : decryptId($request->dashboard_status))
+                : null);
+        if ($statusFilter !== null && $statusFilter !== '') {
+            $query->where(HIRA_MAIN . '.hirarc_flow_status', $statusFilter);
         }
 
         if ($request->has('dashboard_likelihood') && $request->dashboard_likelihood) {
@@ -461,26 +552,10 @@ class Hira_Model extends Model
         }
 
         if ($request->has('dashboard_month') && $request->dashboard_month) {
-
             $query->whereMonth(
                 HIRA_MAIN . '.created_at',
                 (int)$request->dashboard_month
             );
-        }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse($request->dashboard_start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '>=', $startDate);
-        }
-
-        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse($request->dashboard_end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(HIRA_MAIN . '.created_at', '<=', $endDate);
         }
 
 
@@ -490,6 +565,15 @@ class Hira_Model extends Model
 
 
         $data = $query->get();
+
+        foreach ($data as $row) {
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
+        }
 
         //  dd(last_query());
         return $data;
@@ -541,6 +625,116 @@ class Hira_Model extends Model
         }
         $createdRecord = $this->where('main_auto_id', $id)->update($update_array);
         return $createdRecord;
+    }
+
+    public function mainReviewerApprove($id)
+    {
+        $request = request();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        $remarks = $request->main_reviewer_res ?? $request->hira_approval_reason;
+        if ($isApprove) {
+            $update = [
+                'hirarc_flow_status'    => 6,
+                'reported_hod_id'       => Auth::id(),
+                'hod_reason'            => $remarks,
+                'hod_reported_datetime' => now(),
+                'updated_by'            => Auth::id(),
+            ];
+        } else {
+            $update = [
+                'hirarc_flow_status'    => 7,
+                'reported_hod_id'       => Auth::id(),
+                'hod_reason'            => $remarks,
+                'hod_reported_datetime' => now(),
+                'updated_by'            => Auth::id(),
+            ];
+        }
+        return $this->where('main_auto_id', $id)->update($update);
+    }
+
+    public function mainVerifierApprove($id)
+    {
+        $request = request();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        $user = Auth::user();
+        $remarks = $request->main_verifier_res ?? $request->hira_approval_reason;
+        if ($isApprove) {
+            $update = [
+                'hirarc_flow_status'          => 11,
+                'hira_verifier_id'            => $user->id ?? Auth::id(),
+                'hira_verifier_type_id'       => $user->role ?? null,
+                'hira_verifier_appr_rej_desc' => $remarks,
+                'hira_verifier_datetime'      => now(),
+                'updated_by'                  => Auth::id(),
+            ];
+        } else {
+            $update = [
+                'hirarc_flow_status'          => 10,
+                'hira_verifier_id'            => $user->id ?? Auth::id(),
+                'hira_verifier_type_id'       => $user->role ?? null,
+                'hira_verifier_appr_rej_desc' => $remarks,
+                'hira_verifier_datetime'      => now(),
+                'updated_by'                  => Auth::id(),
+            ];
+        }
+        return $this->where('main_auto_id', $id)->update($update);
+    }
+
+    public function mainApproverApprove($id)
+    {
+        $request = request();
+        $isApprove = strtolower((string)($request->approve ?? '')) === 'approve';
+        $user = Auth::user();
+        $remarks = $request->main_approver_res ?? $request->hira_approval_reason;
+        if ($isApprove) {
+            $openAtarExists = DB::table(ATAR_FLOW_HIRA)
+                ->where('atar_main_hira_id', $id)
+                ->where('trash', 'NO')
+                ->where(function ($q) {
+                    $q->where('is_closed', '!=', '1')
+                        ->orWhereNull('is_closed');
+                })
+                ->where('atar_app_status', '!=', 3)
+                ->exists();
+
+            if (!$openAtarExists) {
+                $update = [
+                    'hirarc_flow_status'          => 4,
+                    'is_closed'                   => '1',
+                    'closed_date'                 => now(),
+                    'hira_approver_id'            => $user->id ?? Auth::id(),
+                    'hira_approver_type_id'       => $user->role ?? null,
+                    'hira_approver_appr_rej_desc' => $remarks,
+                    'hira_approver_datetime'      => now(),
+                    'reported_hsse_id'            => $user->id ?? Auth::id(),
+                    'hsse_reason'                 => $remarks,
+                    'hsse_reported_datetime'      => now(),
+                    'updated_by'                  => Auth::id(),
+                ];
+            } else {
+                $update = [
+                    'hirarc_flow_status'          => 3,
+                    'hira_approver_id'            => $user->id ?? Auth::id(),
+                    'hira_approver_type_id'       => $user->role ?? null,
+                    'hira_approver_appr_rej_desc' => $remarks,
+                    'hira_approver_datetime'      => now(),
+                    'reported_hsse_id'            => $user->id ?? Auth::id(),
+                    'hsse_reason'                 => $remarks,
+                    'hsse_reported_datetime'      => now(),
+                    'updated_by'                  => Auth::id(),
+                ];
+            }
+        } else {
+            $update = [
+                'hirarc_flow_status'          => 12,
+                'hira_approver_id'            => $user->id ?? Auth::id(),
+                'hira_approver_type_id'       => $user->role ?? null,
+                'hira_approver_appr_rej_desc' => $remarks,
+                'hira_approver_datetime'      => now(),
+                'updated_by'                  => Auth::id(),
+            ];
+        }
+        return $this->where('main_auto_id', $id)->update($update);
     }
 
 
@@ -698,32 +892,34 @@ class Hira_Model extends Model
             ->pluck('total', 'hirarc_flow_status')
             ->toArray();
 
-        return [
-            [
-                'status' => 'Waiting to perform HIRA',
-                'count'  => $results[1] ?? 0
-            ],
-            [
-                'status' => 'Waiting for Reviewer Approval',
-                'count'  => $results[2] ?? 0
-            ],
-            [
-                'status' => 'Reviewer Approved',
-                'count'  => $results[3] ?? 0
-            ],
-            [
-                'status' => 'HIRA Completed',
-                'count'  => $results[4] ?? 0
-            ],
-            [
-                'status' => 'Reviewer Rejected',
-                'count'  => $results[-3] ?? 0
-            ],
-            [
-                'status' => 'HIRA Rejected',
-                'count'  => $results[-4] ?? 0
-            ],
+        $statusList = [
+            0   => __('hira.drafted'),
+            1   => __('hira.waiting_to_perform_hira'),
+            2   => __('hira.waiting_for_reviewer_approval'),
+            6   => __('hira.waiting_for_verifier_approval'),
+            11  => __('hira.waiting_for_approver_approval'),
+            3   => __('hira.approver_approved'),
+            4   => __('hira.hira_completed'),
+            7   => __('hira.reviewer_rejected'),
+            10  => __('hira.verifier_rejected'),
+            12  => __('hira.approver_rejected'),
+            -3  => __('hira.reviewer_rejected'),
+            -4  => __('hira.hira_rejected'),
         ];
+
+        $data = [];
+        foreach ($statusList as $code => $label) {
+            $count = (int) ($results[$code] ?? 0);
+            if ($count > 0) {
+                $data[] = [
+                    'status'      => $label,
+                    'status_code' => $code,
+                    'count'       => $count,
+                ];
+            }
+        }
+
+        return $data;
     }
 
     protected static function booted()

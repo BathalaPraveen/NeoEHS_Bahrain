@@ -49,6 +49,10 @@ class Incident_Fishbone_Analysis extends Model
     'created_at',
     'user_role',
 ];
+    protected $attributes = [
+        'status' => '1',
+        'trash' => 'NO',
+    ];
 
   public function store(Request $request)
     {
@@ -124,5 +128,10 @@ class Incident_Fishbone_Analysis extends Model
         );
         return $this->create($data);
 
+    }
+
+    protected static function booted()
+    {
+        static::addGlobalScope(new TrashScope(FISHBONE));
     }
 }

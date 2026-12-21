@@ -1,0 +1,26 @@
+info:
+  name: Task Update
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/task/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "task_title":  "Updated Task",
+          "task_description":  "Updated task description",
+          "assigned_to":  1,
+          "target_date":  "2026-06-30"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

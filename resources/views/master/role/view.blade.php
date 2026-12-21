@@ -85,7 +85,6 @@
     </div>
     <!--end row-->
 </div>
-</div>
 
 @stop
 

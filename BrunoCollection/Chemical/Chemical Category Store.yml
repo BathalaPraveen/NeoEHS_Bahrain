@@ -1,0 +1,23 @@
+info:
+  name: Chemical Category Store
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/chemical/category/store"
+  body:
+    type: json
+    data: |-
+      {
+          "category":  "Solvents"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

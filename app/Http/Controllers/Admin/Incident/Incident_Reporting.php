@@ -15,10 +15,13 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\Incident\IncReportEmail;
 use App\Models\Admin\Master\Location;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Validator;
 
 use Spatie\SimpleExcel\SimpleExcelWriter;
 use App\Mail\Incident\IncReportUpdateEmail;
 use App\Mail\Incident\InvrequireEmail;
+use App\Mail\Incident\CriticalIncidentReviewerEmail;
+use App\Mail\Incident\CriticalIncidentReviewResultEmail;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Incident\Incident_Emp_Details;
 use App\Models\Admin\Incident\Incident_Body_Parts;
@@ -34,6 +37,7 @@ use App\Models\Admin\Incident\Notification\Incident_Notification;
 use App\Models\Admin\Incident\Notification\Incident_Notif_Attachment;
 use App\Models\Admin\Incident\Notification\Incident_Notif_Contractor;
 use App\Models\Admin\Incident\Notification\Incident_Notification_Status_Master;
+use App\Models\Admin\Incident\Notification\Incident_Reviewer_Log;
 
 class Incident_Reporting extends Controller
 {
@@ -98,7 +102,7 @@ class Incident_Reporting extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-                            if (CheckUserPermission('edit') && $row->ins_app_status == '1') {
+                            if (CheckUserPermission('edit') && in_array((int)$row->ins_app_status, [1, 15])) {
                                 $btn .= '<a href="' . admin_url('incident/reporting/edit/' . encryptId($row->incident_id)) . '" class=" " title="Edit"><i class="fa-solid fa-pen-to-square text-info"></i> ';
                             }
                             // if (CheckUserPermission('view')) {
@@ -220,6 +224,30 @@ class Incident_Reporting extends Controller
 }
     public function store(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'eventDate' => 'required',
+            'eventTime' => 'required',
+            'cont_company' => 'required',
+            'cont_unit' => 'required',
+            'cont_location' => 'required',
+            'cont_dept' => 'required',
+            'eventType' => 'required|array|min:1',
+            'eventRelatedTo' => 'required|array|min:1',
+            'description' => 'required|string|max:255',
+        ], [
+            'eventDate.required' => __('incident.event_date_required'),
+            'eventTime.required' => __('incident.event_time_required'),
+            'cont_company.required' => __('incident.company_required'),
+            'cont_unit.required' => __('incident.unit_required'),
+            'cont_location.required' => __('incident.location_required'),
+            'cont_dept.required' => __('incident.department_required'),
+            'eventType.required' => __('incident.event_type_required'),
+            'eventRelatedTo.required' => __('incident.event_related_to_required'),
+            'description.required' => __('incident.description_required'),
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
         try {
             $incdata = $this->inc_notif->store($request);
             $employee = $this->inc_notf_person->store($request,$incdata);
@@ -337,6 +365,30 @@ class Incident_Reporting extends Controller
     }
     public function update(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'eventDate' => 'required',
+            'eventTime' => 'required',
+            'cont_company' => 'required',
+            'cont_unit' => 'required',
+            'cont_location' => 'required',
+            'cont_dept' => 'required',
+            'eventType' => 'required|array|min:1',
+            'eventRelatedTo' => 'required|array|min:1',
+            'description' => 'required|string|max:255',
+        ], [
+            'eventDate.required' => __('incident.event_date_required'),
+            'eventTime.required' => __('incident.event_time_required'),
+            'cont_company.required' => __('incident.company_required'),
+            'cont_unit.required' => __('incident.unit_required'),
+            'cont_location.required' => __('incident.location_required'),
+            'cont_dept.required' => __('incident.department_required'),
+            'eventType.required' => __('incident.event_type_required'),
+            'eventRelatedTo.required' => __('incident.event_related_to_required'),
+            'description.required' => __('incident.description_required'),
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
         try {
             $incdata = $this->inc_notif->ins_rep_update($request);
             $employee = $this->inc_notf_person->inc_emp_update($request,$incdata);
@@ -399,6 +451,7 @@ class Incident_Reporting extends Controller
         try {
             $user = Auth::user();
             $user_type = $user->role;
+            $userRoles = getUserRoleId($user->id);
             $DeptHeadRole=ROLE_DEPT_HEAD;
             $IncidentPermission = INCPERM;
             $notif_main_id = decryptId($request->incident_id);
@@ -412,6 +465,10 @@ class Incident_Reporting extends Controller
             $NotReqEmpDetails = $this->inc_emp_details->getempdetails($notif_main_id);
             $DeptHead = getDeptHead($NotificationDetails->dept_id, $DeptHeadRole);
             $DeptHeadIds = array_column($DeptHead, 'user_id');
+            $ReviewerLogs = Incident_Reviewer_Log::where('incident_id', $notif_main_id)
+                ->where('trash', 'NO')
+                ->orderBy('id', 'desc')
+                ->get();
 
             $data = array(
                 'NotificationDetails' => $NotificationDetails,
@@ -423,7 +480,9 @@ class Incident_Reporting extends Controller
                 'Empdetailswithdept' => $Empdetailswithdept,
                 'NotReqEmpDetails' => $NotReqEmpDetails,
                 'user_type' => $user_type,
+                'userRoles' => $userRoles,
                 'DeptHeadIds' => $DeptHeadIds,
+                'ReviewerLogs' => $ReviewerLogs,
                 'IncidentPermission' => $IncidentPermission,
                 'user' => $user,
             );
@@ -520,11 +579,16 @@ class Incident_Reporting extends Controller
             $EmployeeDetails = $this->inc_notf_person->getpersondetails($notif_main_id);
             $ContractorDetails = $this->inc_notf_contr->getcontdetails($notif_main_id);
             $Attachments=$this->inc_notf_attach->getattachments($notif_main_id);
+            $ReviewerLogs = Incident_Reviewer_Log::where('incident_id', $notif_main_id)
+                ->where('trash', 'NO')
+                ->orderBy('id', 'desc')
+                ->get();
             $data = array(
                 'NotificationDetails' => $NotificationDetails,
                 'EmployeeDetails' => $EmployeeDetails,
                 'ContractorDetails' => $ContractorDetails,
                 'Attachments' => $Attachments,
+                'ReviewerLogs' => $ReviewerLogs,
                 'pagetitle' => __('incident.incident_report'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
@@ -635,6 +699,271 @@ class Incident_Reporting extends Controller
         } catch (Exception $ex) {
             report($ex);
             dd($ex);
+        }
+    }
+
+    /**
+     * Handle Critical or Non-Critical incident type selection by Dept Head or Superadmin.
+     */
+    public function identifyIncidentType(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'incident_id' => 'required',
+            'identify_incident_type' => 'required|in:critical,non_critical',
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+        try {
+
+            $incidentId = decryptId($request->incident_id);
+            $incident = $this->inc_notif->find($incidentId);
+            if (!$incident || (int) $incident->ins_app_status !== 1) {
+                Session::flash('error', __('incident.something_wrong_later'));
+                return redirect(admin_url('incident/reporting/list'));
+            }
+
+            $IncidentPermission = INCPERM;
+            $user = Auth::user();
+            $userRoles = getUserRoleId($user->id);
+            $deptHeadIds = [];
+            foreach ($IncidentPermission['dept_head'] ?? [] as $deptHeadRole) {
+                $deptHeadIds = array_merge(
+                    $deptHeadIds,
+                    array_map('intval', array_column(getDeptHead($incident->dept_id, $deptHeadRole), 'user_id'))
+                );
+            }
+            $isAuthorized = in_array((int) $user->id, $deptHeadIds) || !empty(array_intersect($userRoles, $IncidentPermission['view_supadmin'] ?? []));
+            if (!$isAuthorized) {
+                Session::flash('error', __('incident.something_wrong_later'));
+                return redirect(admin_url('incident/reporting/list'));
+            }
+
+            if ($request->identify_incident_type === 'non_critical') {
+                $incident->update([
+                    'incident_type' => 'non_critical',
+                    'incident_type_selected_by' => Auth::id(),
+                    'incident_type_selected_at' => now(),
+                    'ins_app_status' => 17,
+                    'updated_by' => Auth::id(),
+                ]);
+
+                Session::flash('success', __('incident.non_critical_incident_saved'));
+                return redirect(admin_url('incident/reporting/list'));
+            }
+
+            $incident->update([
+                'incident_type' => 'critical',
+                'incident_type_selected_by' => Auth::id(),
+                'incident_type_selected_at' => now(),
+                'ins_app_status' => 14,
+                'updated_by' => Auth::id(),
+            ]);
+
+            $reviewers = [];
+            foreach ($IncidentPermission['reviewer'] ?? [] as $reviewerRole) {
+                $reviewers = array_merge($reviewers, getReviewers($reviewerRole));
+            }
+            $reviewerIds = [];
+            $reviewerEmails = [];
+            foreach ($reviewers as $rev) {
+                if (!empty($rev->user_id)) {
+                    $reviewerIds[] = (int) $rev->user_id;
+                }
+                if (!empty($rev->email)) {
+                    $reviewerEmails[] = trim($rev->email);
+                }
+            }
+            $reviewerIds = array_values(array_unique($reviewerIds));
+            $reviewerEmails = array_values(array_unique($reviewerEmails));
+
+            $details = [
+                'incident_id' => $incident->incident_id,
+                'incident_notify_id' => $incident->incident_notify_id,
+                'location_id' => $incident->location_id,
+                'specific_location_id' => $incident->specific_location_id,
+                'dept_id' => $incident->dept_id,
+                'event_reported_by' => $incident->event_reported_by,
+                'selected_by' => Auth::id(),
+            ];
+
+            if (!empty($reviewerEmails)) {
+                Mail::to($reviewerEmails)->queue(new CriticalIncidentReviewerEmail($details));
+            }
+            if (!empty($reviewerIds)) {
+                $message = __('incident.critical_incident_reviewer_notification', ['id' => $incident->incident_notify_id]);
+                notificationSave([
+                    'notification_type' => 1,
+                    'module_type' => 8,
+                    'notification_message' => $message,
+                    'mobile_notification' => json_encode([
+                        'title' => __('incident.critical_incident_pending_review'),
+                        'message' => $message,
+                        'icon' => asset('assets/images/notifcation.png'),
+                        'module' => 8,
+                        'style' => 'font-size: 1rem;',
+                    ]),
+                    'web_link' => admin_url('incident/reporting/view/' . encryptId($incident->incident_id)),
+                    'assigned_user' => implode(',', $reviewerIds),
+                    'created_by' => Auth::id(),
+                ]);
+            }
+
+            Session::flash('success', __('incident.critical_incident_sent_to_reviewer'));
+            return redirect(admin_url('incident/reporting/list'));
+        } catch (Exception $ex) {
+            Log::error('Error in identifyIncidentType: ' . $ex->getMessage());
+            Session::flash('error', __('incident.something_wrong_later'));
+            return redirect(admin_url('incident/reporting/list'));
+        }
+    }
+
+    /**
+     * Handle Reviewer / Superadmin Approve or Reject for a Critical incident.
+     */
+    public function reviewerAction(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'incident_id' => 'required',
+            'reviewer_action' => 'required|in:approve,reject',
+            'reviewer_remarks' => 'required|string',
+        ], [
+            'reviewer_remarks.required' => __('incident.reviewer_remarks_required'),
+        ]);
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+        try {
+
+            $incidentId = decryptId($request->incident_id);
+            $incident = $this->inc_notif->find($incidentId);
+            if (!$incident || (int) $incident->ins_app_status !== 14 || $incident->incident_type !== 'critical') {
+                Session::flash('error', __('incident.something_wrong_later'));
+                return redirect(admin_url('incident/reporting/list'));
+            }
+
+            $IncidentPermission = INCPERM;
+            $user = Auth::user();
+            $userRoles = getUserRoleId($user->id);
+            $allowedReviewerRoles = array_merge($IncidentPermission['reviewer'] ?? [], $IncidentPermission['view_supadmin'] ?? []);
+            if (empty(array_intersect($userRoles, $allowedReviewerRoles))) {
+                Session::flash('error', __('incident.something_wrong_later'));
+                return redirect(admin_url('incident/reporting/list'));
+            }
+
+            $isApproved = $request->reviewer_action === 'approve';
+            $reviewerStatus = $isApproved ? 1 : 2;
+            $newAppStatus = $isApproved ? 16 : 15;
+
+            $incident->update([
+                'reviewer_status' => $reviewerStatus,
+                'reviewer_id' => Auth::id(),
+                'reviewer_remarks' => $request->reviewer_remarks,
+                'reviewed_at' => now(),
+                'ins_app_status' => $newAppStatus,
+                'updated_by' => Auth::id(),
+            ]);
+
+            Incident_Reviewer_Log::create([
+                'incident_id' => $incident->incident_id,
+                'incident_notify_id' => $incident->incident_notify_id,
+                'incident_type' => $incident->incident_type,
+                'reviewer_status' => $reviewerStatus,
+                'reviewer_id' => Auth::id(),
+                'reviewer_role_id' => (string) $user->role,
+                'reviewer_remarks' => $request->reviewer_remarks,
+                'reviewed_at' => now(),
+                'created_by' => Auth::id(),
+                'updated_by' => Auth::id(),
+            ]);
+
+            $details = [
+                'incident_id' => $incident->incident_id,
+                'incident_notify_id' => $incident->incident_notify_id,
+                'location_id' => $incident->location_id,
+                'specific_location_id' => $incident->specific_location_id,
+                'dept_id' => $incident->dept_id,
+                'event_reported_by' => $incident->event_reported_by,
+                'reviewer_status' => $reviewerStatus,
+                'reviewer_id' => Auth::id(),
+                'reviewer_remarks' => $request->reviewer_remarks,
+            ];
+
+            if ($isApproved) {
+                $combined = [];
+                foreach ($IncidentPermission['dept_head'] ?? [] as $deptHeadRole) {
+                    $combined = array_merge($combined, getDeptHead($incident->dept_id, $deptHeadRole));
+                }
+                foreach ($IncidentPermission['view_supadmin'] ?? [] as $superAdminRole) {
+                    $combined = array_merge($combined, getReviewers($superAdminRole));
+                }
+                $ids = [];
+                $emails = [];
+                foreach ($combined as $u) {
+                    if (!empty($u->user_id)) {
+                        $ids[] = (int) $u->user_id;
+                    }
+                    if (!empty($u->email)) {
+                        $emails[] = trim($u->email);
+                    }
+                }
+                $ids = array_values(array_unique($ids));
+                $emails = array_values(array_unique($emails));
+
+                if (!empty($emails)) {
+                    Mail::to($emails)->queue(new CriticalIncidentReviewResultEmail($details));
+                }
+                if (!empty($ids)) {
+                    $message = __('incident.critical_incident_approved_notification', ['id' => $incident->incident_notify_id]);
+                    notificationSave([
+                        'notification_type' => 1,
+                        'module_type' => 8,
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
+                            'title' => __('incident.critical_incident_approved'),
+                            'message' => $message,
+                            'icon' => asset('assets/images/notifcation.png'),
+                            'module' => 8,
+                            'style' => 'font-size: 1rem;',
+                        ]),
+                        'web_link' => admin_url('incident/reporting/view/' . encryptId($incident->incident_id)),
+                        'assigned_user' => implode(',', $ids),
+                        'created_by' => Auth::id(),
+                    ]);
+                }
+                Session::flash('success', __('incident.critical_incident_approved_success'));
+            } else {
+                $applicantId = $incident->event_reported_by ?: $incident->created_by;
+                $applicantEmail = !empty($applicantId) ? getsingleUseremail($applicantId) : null;
+                if (!empty($applicantEmail)) {
+                    Mail::to($applicantEmail)->queue(new CriticalIncidentReviewResultEmail($details));
+                }
+                if (!empty($applicantId)) {
+                    $message = __('incident.critical_incident_rejected_notification', ['id' => $incident->incident_notify_id]);
+                    notificationSave([
+                        'notification_type' => 1,
+                        'module_type' => 8,
+                        'notification_message' => $message,
+                        'mobile_notification' => json_encode([
+                            'title' => __('incident.critical_incident_rejected'),
+                            'message' => $message,
+                            'icon' => asset('assets/images/notifcation.png'),
+                            'module' => 8,
+                            'style' => 'font-size: 1rem;',
+                        ]),
+                        'web_link' => admin_url('incident/reporting/edit/' . encryptId($incident->incident_id)),
+                        'assigned_user' => (string) $applicantId,
+                        'created_by' => Auth::id(),
+                    ]);
+                }
+                Session::flash('success', __('incident.critical_incident_rejected_success'));
+            }
+
+            return redirect(admin_url('incident/reporting/list'));
+        } catch (Exception $ex) {
+            Log::error('Error in reviewerAction: ' . $ex->getMessage());
+            Session::flash('error', __('incident.something_wrong_later'));
+            return redirect(admin_url('incident/reporting/list'));
         }
     }
 

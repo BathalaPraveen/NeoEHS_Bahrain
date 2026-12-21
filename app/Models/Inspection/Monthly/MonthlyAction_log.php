@@ -32,9 +32,9 @@ class MonthlyAction_log extends Model
  
         $action_log = [
             'fk_insp_auto_main_id' => $id,
-            'fk_insp_assigner_login_id' => $request->user_id,
-            'fk_insp_assigner_role_id' => $request->user_type,
-            'fk_insp_assigner_des_id' =>$request->user_des,
+            'fk_insp_assigner_login_id' => $request->user_id ?? Auth::id(),
+            'fk_insp_assigner_role_id' => $request->user_type ?? Auth::user()?->role,
+            'fk_insp_assigner_des_id' => $request->user_des ?: null,
             'fk_insp_ca_desc' => $request->insp_assigner_desc,
             'fk_insp_emp_role_id' => $request->insp_reporter_id,
             'fk_insp_ca_datetime' =>now(),

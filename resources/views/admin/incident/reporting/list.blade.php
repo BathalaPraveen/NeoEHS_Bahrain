@@ -447,7 +447,7 @@ $(function () {
                                         '&dashboard_status=' + dashboard_status +
                                         '&dashboard_comp=' + dashboard_comp +
                                         '&dashboard_loc=' + dashboard_loc +
-                                        '&dashboard_unit=' + dashboard_dept +
+                                        '&dashboard_unit=' + dashboard_unit +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
                                         '&dashboard_dept=' + dashboard_dept;
@@ -470,23 +470,13 @@ $(function () {
                 table.draw();
             });
             $(document).on('click', '#resetform', function() {
-                $('#formsearch .single-select').val('');
-                $('#formsearch .single-select').trigger('change');
+                $('#formsearch .single-select, #formsearch .select2').val('').trigger('change');
                 setTimeout(function() {
                     table.draw();
                 }, 150);
             });
 
         });
-
-    $(document).on('click', '#searchform', function () {
-        $('.datatable-list').DataTable().draw();
-    });
-
-    $(document).on('click', '#resetform', function () {
-        $('#formsearch .select2').val('').trigger('change');
-        $('.datatable-list').DataTable().draw();
-    });
 
         $(document).ready(function () {
             $('.start_date').datepicker({

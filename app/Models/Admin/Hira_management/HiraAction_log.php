@@ -32,19 +32,20 @@ class HiraAction_log extends Model
     public function HiraActionstatus($id)
     {
         $request = request();
+        $user = Auth::user();
         $action_log = [
-            'fk_atar_auto_main_id' => $id,
-            'fk_atar_assigner_login_id' => $request->atar_reporter_id,
-            'fk_atar_assigner_role_id' => $request->atar_reporter_role_id,
-            'fk_atar_assigner_des_id' =>$request->atar_reporter_des_id,
-            'fk_atar_ca_desc' => $request->atar_assigner_desc,
-            'fk_atar_emp_role_id' => $request->atar_reporter_id,
-            'fk_atar_ca_datetime' =>now(),
-            'created_by' => Auth::id()
+            'fk_atar_auto_main_id'      => $id,
+            'fk_atar_assigner_login_id' => $request->atar_reporter_id ?? ($user?->id),
+            'fk_atar_assigner_role_id'  => $request->atar_reporter_role_id ?? ($user?->role),
+            'fk_atar_assigner_des_id'   => $request->atar_reporter_des_id ?? ($user?->designation_id),
+            'fk_atar_ca_desc'           => $request->atar_assigner_desc,
+            'fk_atar_emp_role_id'       => $request->atar_reporter_id ?? ($user?->id),
+            'fk_atar_ca_datetime'       => now(),
+            'created_by'                => Auth::id(),
         ];
         $action = $this->create($action_log);
         return $action->ca_log_id;
-       }
+    }
 
     public function selectOne($legal_auto_id)
     {

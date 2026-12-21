@@ -274,7 +274,6 @@
     </div>
     <!--end row-->
 </div>
-</div>
 @stop
 @push('script')
 <script type="text/javascript"></script>

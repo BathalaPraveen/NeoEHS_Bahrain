@@ -133,27 +133,6 @@ class AppServiceProvider extends ServiceProvider
         defined('PERMIS') or define('PERMIS', $Permission);
 
 
-        $PTWMasterPermission = [
-            'view_supadmin' => [1, 4],
-            'view_ad' => [4],
-            'view_assigner' => [5, 4, 1], //auditee,auditor
-            'dept_head' => [6],
-            'listadd' => [1, 2, 3, 4, 5, 7],
-            'view_filter' => [1, 2, 3, 4, 5, 7],
-
-            'fix' => [3],
-            'approve' => [3],
-            'approve_final' => [5],
-
-            //Log
-            'view_approval_log' => [3, 4, 5, 7],
-            'view_approve_final_log' =>  [3, 4, 5, 7],
-            'view_action_log' =>  [3, 4, 5, 7],
-
-            'reviewer' => [7],
-
-        ];
-        defined('PTWMASTPERMIS') or define('PTWMASTPERMIS', $PTWMasterPermission);
         $IncidentPermission = [
             'view_supadmin' => [1],
             'view_ad' => [4],
@@ -196,17 +175,9 @@ class AppServiceProvider extends ServiceProvider
         defined('MAS_EMP') or define('MAS_EMP', 'master_employee');
         defined('EMP_TYP') or define('EMP_TYP', 'employee_type');
 
-        //Observation
-        defined('OBS_MAIN') or define('OBS_MAIN', 'obs_main_flow');
-        defined('OBS_IMG') or define('OBS_IMG', 'obs_image_upload');
-        defined('OBS_ACT_LOG') or define('OBS_ACT_LOG', 'obs_action_taken_log');
-        defined('OBS_APP_ESC') or define('OBS_APP_ESC', 'obs_approval_escalation_log');
+        // Shared status/master constants (used by Training_Management and Legal_Compliance)
         defined('MAS_HSE') or define('MAS_HSE', 'master_hse_activities');
-        defined('MAS_HSE_CAT') or define('MAS_HSE_CAT', 'master_hse_category');
-        defined('OBS_ESC_LOG') or define('OBS_ESC_LOG', 'obs_escalation_log');
-        defined('OBS_RSK_LOG') or define('OBS_RSK_LOG', 'obs_risk_log');
         defined('OBS_MAN_STUS') or define('OBS_MAN_STUS', 'obs_main_status');
-        defined('SAFE_OBS') or define('SAFE_OBS', '3');
         defined('HSSE_APPR') or define('HSSE_APPR', '9');
 
 
@@ -259,16 +230,7 @@ class AppServiceProvider extends ServiceProvider
         defined('TASK_CA_ACT_LOG') or define('TASK_CA_ACT_LOG', 'project_task_log');
         defined('PRO_TAS_UPL') or define('PRO_TAS_UPL', 'project_task_upload');
         defined('TASK_STUS') or define('TASK_STUS', 'task_main_status');
-
-        // meeting and task
-        defined('MEET_TASK') or define('MEET_TASK', 'safety_meeting_task');
-        defined('SAFETY_MEET') or define('SAFETY_MEET', 'safety_meeting');
         defined('TRA_STAS') or define('TRA_STAS', 'training_main_status');
-        defined('MEET_EMP') or define('MEET_EMP', 'meeting_employee');
-        defined('MEET_EVENT') or define('MEET_EVENT', 'safety_meeting_event');
-        defined('MEET_TASK_IMAGE') or define('MEET_TASK_IMAGE', 'task_image_upload');
-        defined('TASK_APP_LOG') or define('TASK_APP_LOG', 'task_approval_escalation_log');
-        defined('TASK_CA_LOG') or define('TASK_CA_LOG', 'task_action_taken_log');
 
         // Waste Management System
 
@@ -280,13 +242,7 @@ class AppServiceProvider extends ServiceProvider
         defined('WAS_VEN_MAIN_FLOW') or define('WAS_VEN_MAIN_FLOW', 'was_vendor_main_flow');
         defined('WAS_REP_MAIN_FLOW') or define('WAS_REP_MAIN_FLOW', 'was_disposal_report_main_flow');
         defined('WAS_UOM_MAS') or define('WAS_UOM_MAS', 'was_uom_master');
-        // Legal Management
-        defined('LEG_TYP_MAS') or define('LEG_TYP_MAS', 'hmp_legal_type_master');
-        defined('LEG_IMG') or define('LEG_IMG', 'atar_image_upload_legal');
-        defined('LEG_MAIN_FLOW') or define('LEG_MAIN_FLOW', 'atar_main_flow_legal');
-        defined('LEG_COM_ACT') or define('LEG_COM_ACT', 'legal_compliance_action_taken_log');
-        defined('LEG_APP_ESC') or define('LEG_APP_ESC', 'atar_approval_escalation_log_legal');
-        defined('LEG_ESC_LOG') or define('LEG_ESC_LOG', 'atar_escalation_log_legal');
+        // Shared ATAR status constant (used by Chemical, Equipment, and Waste Management via getAtarStatus)
         defined('LEG_STUS') or define('LEG_STUS', 'atar_main_status_legal');
         // Audit Management
         defined('MAS_AUD_TYP') or define('MAS_AUD_TYP', 'master_audit_type');
@@ -316,18 +272,64 @@ class AppServiceProvider extends ServiceProvider
         defined('MACH_SCHE_STS') or define('MACH_SCHE_STS', 'mach_sche_main_status');
         defined('MACH_SCHE_LOG') or define('MACH_SCHE_LOG', 'sche_approval_log');
 
-        //Policy Management
-        defined('POLI_CAT') or define('POLI_CAT', 'policy_category_master');
-        defined('POLI_TYP') or define('POLI_TYP', 'policy_type_master');
-        defined('POLI_VERS') or define('POLI_VERS', 'policy_version_master');
-        defined('POLI_MAIN') or define('POLI_MAIN', 'policy_main_table');
-        defined('POLI_REF_UPL') or define('POLI_REF_UPL', 'policy_ref_image_upload');
-        defined('POLI_VER_UPL') or define('POLI_VER_UPL', 'policy_versi_image_upload');
-        defined('POLI_APP_LOG') or define('POLI_APP_LOG', 'policy_approval_log');
-        defined('POLI_STS') or define('POLI_STS', 'policy_main_status');
-        defined('POLI_ASSIGN') or define('POLI_ASSIGN', 'policy_assign_table');
-        // defined('ASS_STUS') or define('ASS_STUS', 'document_assign_status');
+        // Machinery Schedule 3-level approval constants
+        $mach_sche_status = [
+            'SCHEDULED'         => 1,
+            'IN_PROGRESS'       => 2,
+            'WAITING_REVIEWER'  => 3,
+            'COMPLETED'         => 4,
+            'OVERDUE'           => 5,
+            'REVIEWER_REJECTED' => 6,
+            'WAITING_VERIFIER'  => 7,
+            'VERIFIER_REJECTED' => 8,
+            'WAITING_APPROVER'  => 9,
+            'APPROVER_REJECTED' => 10,
+        ];
+        defined('MACH_SCHE_STATUS') or define('MACH_SCHE_STATUS', $mach_sche_status);
 
+        $mach_sche_log_type = [
+            'APPROVER_APPROVED' => 1,
+            'APPROVER_REJECTED' => 2,
+            'OVERDUE_CRON'      => 3,
+            'ALERT_CRON'        => 4,
+            'REVIEWER_APPROVED' => 5,
+            'REVIEWER_REJECTED' => 6,
+            'VERIFIER_APPROVED' => 7,
+            'VERIFIER_REJECTED' => 8,
+        ];
+        defined('MACH_SCHE_LOG_TYPE') or define('MACH_SCHE_LOG_TYPE', $mach_sche_log_type);
+
+        defined('MACH_SCHE_ACTION') or define('MACH_SCHE_ACTION', ['APPROVE' => 'approve', 'REJECT' => 'reject']);
+
+        defined('MACH_SCHE_STAGE') or define('MACH_SCHE_STAGE', [
+            'reviewer' => ['role' => 'reviewer', 'prev' => null,       'next' => 'verifier'],
+            'verifier' => ['role' => 'verifier', 'prev' => 'reviewer', 'next' => 'approver'],
+            'approver' => ['role' => 'approve',  'prev' => 'verifier', 'next' => null],
+        ]);
+
+        defined('MACH_SCHE_FLOW') or define('MACH_SCHE_FLOW', [
+            'reviewer' => [
+                'statuses'    => [$mach_sche_status['WAITING_REVIEWER'], $mach_sche_status['VERIFIER_REJECTED']],
+                'approved'    => $mach_sche_status['WAITING_VERIFIER'],
+                'rejected'    => $mach_sche_status['REVIEWER_REJECTED'],
+                'approve_log' => $mach_sche_log_type['REVIEWER_APPROVED'],
+                'reject_log'  => $mach_sche_log_type['REVIEWER_REJECTED'],
+            ],
+            'verifier' => [
+                'statuses'    => [$mach_sche_status['WAITING_VERIFIER'], $mach_sche_status['APPROVER_REJECTED']],
+                'approved'    => $mach_sche_status['WAITING_APPROVER'],
+                'rejected'    => $mach_sche_status['VERIFIER_REJECTED'],
+                'approve_log' => $mach_sche_log_type['VERIFIER_APPROVED'],
+                'reject_log'  => $mach_sche_log_type['VERIFIER_REJECTED'],
+            ],
+            'approver' => [
+                'statuses'    => [$mach_sche_status['WAITING_APPROVER']],
+                'approved'    => $mach_sche_status['COMPLETED'],
+                'rejected'    => $mach_sche_status['APPROVER_REJECTED'],
+                'approve_log' => $mach_sche_log_type['APPROVER_APPROVED'],
+                'reject_log'  => $mach_sche_log_type['APPROVER_REJECTED'],
+            ],
+        ]);
 
         // Safety Management
         // Master's
@@ -350,6 +352,61 @@ class AppServiceProvider extends ServiceProvider
         defined('DOC_TYP_MAS') or define('DOC_TYP_MAS', 'doc_document_type_master');
         defined('DOC_MAIN_STUS') or define('DOC_MAIN_STUS', 'document_main_status');
         defined('DOC_ASS_STUS') or define('DOC_ASS_STUS', 'document_assign_status');
+
+        // Manage Document 3-level approval constants
+        $doc_status = [
+            'DRAFT'             => 0,
+            'WAITING_REVIEWER'  => 1,
+            'APPROVED'          => 2,
+            'REVIEWER_REJECTED' => 3,
+            'WAITING_VERIFIER'  => 4,
+            'VERIFIER_REJECTED' => 5,
+            'WAITING_APPROVER'  => 6,
+            'APPROVER_REJECTED' => 7,
+        ];
+        defined('DOC_STATUS') or define('DOC_STATUS', $doc_status);
+
+        $doc_log_type = [
+            'APPROVER_APPROVED' => 2,
+            'APPROVER_REJECTED' => 3,
+            'REVIEWER_APPROVED' => 4,
+            'REVIEWER_REJECTED' => 5,
+            'VERIFIER_APPROVED' => 6,
+            'VERIFIER_REJECTED' => 7,
+        ];
+        defined('DOC_LOG_TYPE') or define('DOC_LOG_TYPE', $doc_log_type);
+
+        defined('DOC_ACTION') or define('DOC_ACTION', ['APPROVE' => 'approve', 'REJECT' => 'reject']);
+
+        defined('DOC_STAGE') or define('DOC_STAGE', [
+            'reviewer' => ['role' => 'reviewer', 'prev' => null,       'next' => 'verifier'],
+            'verifier' => ['role' => 'verifier', 'prev' => 'reviewer', 'next' => 'approver'],
+            'approver' => ['role' => 'approve',  'prev' => 'verifier', 'next' => null],
+        ]);
+
+        defined('DOC_FLOW') or define('DOC_FLOW', [
+            'reviewer' => [
+                'statuses'    => [$doc_status['WAITING_REVIEWER'], $doc_status['VERIFIER_REJECTED']],
+                'approved'    => $doc_status['WAITING_VERIFIER'],
+                'rejected'    => $doc_status['REVIEWER_REJECTED'],
+                'approve_log' => $doc_log_type['REVIEWER_APPROVED'],
+                'reject_log'  => $doc_log_type['REVIEWER_REJECTED'],
+            ],
+            'verifier' => [
+                'statuses'    => [$doc_status['WAITING_VERIFIER'], $doc_status['APPROVER_REJECTED']],
+                'approved'    => $doc_status['WAITING_APPROVER'],
+                'rejected'    => $doc_status['VERIFIER_REJECTED'],
+                'approve_log' => $doc_log_type['VERIFIER_APPROVED'],
+                'reject_log'  => $doc_log_type['VERIFIER_REJECTED'],
+            ],
+            'approver' => [
+                'statuses'    => [$doc_status['WAITING_APPROVER']],
+                'approved'    => $doc_status['APPROVED'],
+                'rejected'    => $doc_status['APPROVER_REJECTED'],
+                'approve_log' => $doc_log_type['APPROVER_APPROVED'],
+                'reject_log'  => $doc_log_type['APPROVER_REJECTED'],
+            ],
+        ]);
 
 
         // chemical Management
@@ -385,59 +442,89 @@ class AppServiceProvider extends ServiceProvider
         defined('INS_MON_ITEMS') or define('INS_MON_ITEMS', 'insp_monthly_items_main_flow');
         defined('INS_MON_STATUS') or define('INS_MON_STATUS', 'insp_monthly_main_status_flow');
         defined('INS_MON_RISK') or define('INS_MON_RISK', 'insp_monthly_risk_log_flow');
+        defined('INS_MON_MAIN_APP_LOG') or define('INS_MON_MAIN_APP_LOG', 'insp_monthly_main_approval_log_flow');
         defined('MAS_PROJ') or define('MAS_PROJ', 'master_project');
 
-        //PTW MASTERS
-        defined('PTW_CAT') or define('PTW_CAT', 'excavation_category_master');
-        defined('PTW_SUB_CAT') or define('PTW_SUB_CAT', 'excavation_subcategorydata_master');
-        defined('PTW_GTP') or define('PTW_GTP', 'ptw_gwp_master');
-        defined('PTW_HWP') or define('PTW_HWP', 'ptw_hwp_master');
-        defined('PTW_HIWT') or define('PTW_HIWT', 'ptw_hiwp_master');
-        defined('PTW_LWT') or define('PTW_LWT', 'ptw_lwp_master');
-        defined('PTW_HIRA') or define('PTW_HIRA', 'ptw_hira_master');
-        defined('PTW_HIRA_LOG') or define('PTW_HIRA_LOG', 'ptw_hira_approval_esc_log');
-        //PTW GENERAL
-        defined('PTW_GENERAL_FLOW_SEE') or define('PTW_GENERAL_FLOW_SEE', 'ptw_general_main_flow');
-        defined('PTW_GENERAL_ITEMS') or define('PTW_GENERAL_ITEMS', 'ptw_general_items_main_flow');
-        defined('PTW_GEN_IMG') or define('PTW_GEN_IMG', 'ptw_general_image_upload_flow');
-        defined('PTW_GEN_IMG_OTH') or define('PTW_GEN_IMG_OTH', 'ptw_general_image_upload_others');
-        defined('PTW_GEN_APP') or define('PTW_GEN_APP', 'ptw_general_approval_esc_log');
-        defined('PTW_GEN_IMG_APP') or define('PTW_GEN_IMG_APP', 'ptw_general_image_upload_approval');
-        //PTW HOT
-        defined('PTW_HOT_FLOW_SEE') or define('PTW_HOT_FLOW_SEE', 'ptw_hot_main_flow');
-        defined('PTW_HOT_ITEMS') or define('PTW_HOT_ITEMS', 'ptw_hot_items_main_flow');
-        defined('PTW_HOT_IMG') or define('PTW_HOT_IMG', 'ptw_hot_image_upload_flow');
-        defined('PTW_HOT_IMG_OTH') or define('PTW_HOT_IMG_OTH', 'ptw_hot_image_upload_others');
-        defined('PTW_HOT_APP') or define('PTW_HOT_APP', 'ptw_hot_approval_esc_log');
-        defined('PTW_HOT_IMG_APP') or define('PTW_HOT_IMG_APP', 'ptw_hot_image_upload_approval');
-        //PTW HEIGHT
-        defined('PTW_HEIGHT_FLOW_SEE') or define('PTW_HEIGHT_FLOW_SEE', 'ptw_height_main_flow');
-        defined('PTW_HEIGHT_ITEMS') or define('PTW_HEIGHT_ITEMS', 'ptw_height_items_main_flow');
-        defined('PTW_HEIGHT_IMG') or define('PTW_HEIGHT_IMG', 'ptw_height_image_upload_flow');
-        defined('PTW_HEIGHT_IMG_OTH') or define('PTW_HEIGHT_IMG_OTH', 'ptw_height_image_upload_others');
-        defined('PTW_HEIGHT_APP') or define('PTW_HEIGHT_APP', 'ptw_height_approval_esc_log');
-        defined('PTW_HEIGHT_IMG_APP') or define('PTW_HEIGHT_IMG_APP', 'ptw_height_image_upload_approval');
-        //PTW LIFTING
-        defined('PTW_LIFTING_FLOW_SEE') or define('PTW_LIFTING_FLOW_SEE', 'ptw_lifting_main_flow');
-        defined('PTW_LIFTING_ITEMS') or define('PTW_LIFTING_ITEMS', 'ptw_lifting_items_main_flow');
-        defined('PTW_LIFTING_IMG') or define('PTW_LIFTING_IMG', 'ptw_lifting_image_upload_flow');
-        defined('PTW_LIFTING_IMG_OTH') or define('PTW_LIFTING_IMG_OTH', 'ptw_lifting_image_upload_others');
-        defined('PTW_LIFTING_APP') or define('PTW_LIFTING_APP', 'ptw_lifting_approval_esc_log');
-        defined('PTW_LIFTING_IMG_APP') or define('PTW_LIFTING_IMG_APP', 'ptw_lifting_image_upload_approval');
-        //PTW NIGHT
-        defined('PTW_NIGHT_FLOW_SEE') or define('PTW_NIGHT_FLOW_SEE', 'ptw_night_main_flow');
-        defined('PTW_NIGHT_ITEMS') or define('PTW_NIGHT_ITEMS', 'ptw_night_items_main_flow');
-        defined('PTW_NIGHT_IMG_OTH') or define('PTW_NIGHT_IMG_OTH', 'ptw_night_image_upload_others');
-        defined('PTW_NIGHT_APP') or define('PTW_NIGHT_APP', 'ptw_night_approval_esc_log');
-        defined('PTW_NIGHT_IMG_APP') or define('PTW_NIGHT_IMG_APP', 'ptw_night_image_upload_approval');
+        // Inspection 3-level approval (Reviewer -> Verifier -> Approver).
+        // Status ids are shared by the main inspection (ins_app_status) and ATAR items (insp_app_status)
+        // and match the rows in INS_MON_STATUS.
+        $inspection_status = [
+            'DRAFT'             => 0,
+            'SUBMITTED'         => 1, // Main inspection: legacy "Submitted" (no reviewer selected)
+            'WAITING_CA_ASSIGN' => 1, // ATAR item
+            'APPROVED_CLOSED'   => 3,
+            'CA_PENDING'        => 4,
+            'WAITING_REVIEWER'  => 5,
+            'WAITING_VERIFIER'  => 6,
+            'REVIEWER_REJECTED' => 7,
+            'OVERDUE'           => 8,
+            'VERIFIER_REJECTED' => 10,
+            'WAITING_APPROVER'  => 11,
+            'APPROVER_REJECTED' => 12,
+            'INSPECTION_CLOSED' => 13, // Main inspection approved and every ATAR item closed
+        ];
+        defined('INSP_STATUS') or define('INSP_STATUS', $inspection_status);
 
-        //PTW EXCAVATION
-        defined('PTW_EXCAVATION_FLOW_SEE') or define('PTW_EXCAVATION_FLOW_SEE', 'ptw_excavation_main_flow');
-        defined('PTW_EXCAVATION_ITEMS') or define('PTW_EXCAVATION_ITEMS', 'ptw_excavation_items_main_flow');
-        defined('PTW_EXCAVATION_IMG') or define('PTW_EXCAVATION_IMG', 'ptw_excavation_image_upload_flow');
-        defined('PTW_EXCAVATION_IMG_OTH') or define('PTW_EXCAVATION_IMG_OTH', 'ptw_excavation_image_upload_others');
-        defined('PTW_EXCAVATION_APP') or define('PTW_EXCAVATION_APP', 'ptw_excavation_approval_esc_log');
-        defined('PTW_EXCAVATION_IMG_APP') or define('PTW_EXCAVATION_IMG_APP', 'ptw_excavation_image_upload_approval');
+        // approval_type_id values written to INS_MON_MAIN_APP_LOG and INS_MON_APP_LOG
+        $inspection_log_type = [
+            'LEGACY_APPROVED'   => 1, // Single-level ATAR approval (before 3-level flow)
+            'LEGACY_REJECTED'   => 2,
+            'REVIEWER_APPROVED' => 6,
+            'REVIEWER_REJECTED' => 7,
+            'VERIFIER_APPROVED' => 11,
+            'VERIFIER_REJECTED' => 10,
+            'APPROVER_APPROVED' => 3,
+            'APPROVER_REJECTED' => 12,
+        ];
+        defined('INSP_LOG_TYPE') or define('INSP_LOG_TYPE', $inspection_log_type);
+
+        // Values posted by the approve / reject buttons on the approval forms
+        $inspection_action = [
+            'APPROVE' => 'approve',
+            'REJECT'  => 'reject',
+        ];
+        defined('INSP_ACTION') or define('INSP_ACTION', $inspection_action);
+
+        // Approval stage => PERMIS role key allowed to act on that stage
+        $inspection_stage_role = [
+            'reviewer' => 'reviewer',
+            'verifier' => 'verifier',
+            'approver' => 'approve',
+        ];
+        defined('INSP_STAGE_ROLE') or define('INSP_STAGE_ROLE', $inspection_stage_role);
+
+        // Approval stage => statuses in which that stage can act (a rejection by the next stage
+        // returns the record to the previous one)
+        $inspection_stage_status = [
+            'reviewer' => [$inspection_status['WAITING_REVIEWER'], $inspection_status['VERIFIER_REJECTED']],
+            'verifier' => [$inspection_status['WAITING_VERIFIER'], $inspection_status['APPROVER_REJECTED']],
+            'approver' => [$inspection_status['WAITING_APPROVER']],
+        ];
+        defined('INSP_STAGE_STATUS') or define('INSP_STAGE_STATUS', $inspection_stage_status);
+
+        // Approval stage => log types and the next / previous stage. Who may act on a stage and who
+        // is notified comes from the stage role in PERMIS (same as Project Management).
+        $inspection_stage = [
+            'reviewer' => [
+                'approve_log' => $inspection_log_type['REVIEWER_APPROVED'],
+                'reject_log'  => $inspection_log_type['REVIEWER_REJECTED'],
+                'next'        => 'verifier',
+                'prev'        => null,
+            ],
+            'verifier' => [
+                'approve_log' => $inspection_log_type['VERIFIER_APPROVED'],
+                'reject_log'  => $inspection_log_type['VERIFIER_REJECTED'],
+                'next'        => 'approver',
+                'prev'        => 'reviewer',
+            ],
+            'approver' => [
+                'approve_log' => $inspection_log_type['APPROVER_APPROVED'],
+                'reject_log'  => $inspection_log_type['APPROVER_REJECTED'],
+                'next'        => null,
+                'prev'        => 'verifier',
+            ],
+        ];
+        defined('INSP_STAGE') or define('INSP_STAGE', $inspection_stage);
 
         //Carbon  Emission
         defined('CAR_CAT_MAS') or define('CAR_CAT_MAS', 'carbon_category_master');
@@ -453,52 +540,6 @@ class AppServiceProvider extends ServiceProvider
         defined('CAR_LCA_REP') or define('CAR_LCA_REP', 'tialoc_lca_footprint');
         defined('CAR_PAT_MAS') or define('CAR_PAT_MAS', 'carbon_particular_master');
         defined('CAR_USA_MAIN') or define('CAR_USA_MAIN', 'carbon_usage_master');
-
-        //Emergency
-        defined('EMG_TYP_DISA') or define('EMG_TYP_DISA', 'emergency_typeof_disasters_master');
-        defined('EMG_EQU_TYP') or define('EMG_EQU_TYP', 'emergency_equipment_type_master');
-        defined('EMG_PRO_EQU') or define('EMG_PRO_EQU', 'emergency_protective_equipment_master');
-        defined('EMG_USE_EQU') or define('EMG_USE_EQU', 'emergency_steps_using_equ');
-        defined('EMG_PRO_FOL') or define('EMG_PRO_FOL', 'emergency_procedure_to_follow');
-        defined('EMG_CONT') or define('EMG_CONT', 'emergency_contact');
-        defined('EMG_ALERT') or define('EMG_ALERT', 'emergency_alert');
-
-        $equip_type = [
-            '1' => 'Excavator',
-            '2' => 'Dumber',
-            '3' => 'JCB',
-            '4' => 'Hydra',
-            '5' => ' F15',
-            '6' => 'Crane',
-            '7' => 'Other',
-
-        ];
-        defined('EXC_EQUIP_TYPE') or define('EXC_EQUIP_TYPE', $equip_type);
-
-        $probable_hazard = [
-            '1' => 'Falls into trenches or excavations',
-            '2' => 'Tripping over equipment, debris and spoil',
-            '3' => 'Excavated material or other objects falling on workers',
-            '4' => 'Unstable adjacent structures',
-            '5' => 'Mishandled or poorly placed materials',
-            '6' => 'Exposure to underground services or overhead electrical cables',
-            '7' => 'Hazardous atmosphere (noxious gases/lack of oxygen)',
-            '8' => 'Toxic, irritating, flammable or explosive gases',
-            '9' => 'Incidents involving vehicles and other mobile equipment'
-        ];
-
-        defined('EXC_PRO_HAZ') or define('EXC_PRO_HAZ', $probable_hazard);
-
-
-        $allpermit = [
-            '1' => 'General Work Permit',
-            '2' => 'Hot Work Permit',
-            '3' => 'Height Work Permit',
-            '4' => 'Lifting Work Permit',
-            '5' => 'Night Work Permit',
-            '6' => 'Excavation Work Permit',
-        ];
-        defined('ALL_PERMIT_DROP') or define('ALL_PERMIT_DROP', $allpermit);
 
         $AuditPermission = [
             'view_supadmin' => [1, 4], //sup,admin
@@ -521,6 +562,120 @@ class AppServiceProvider extends ServiceProvider
         ];
 
         defined('AUDITPERM') or define('AUDITPERM', $AuditPermission);
+
+        // Audit 3-level approval (Reviewer -> Verifier -> Approver), same flow as Inspection.
+        // Audit Report: audit_plan.audit_plan_app_status, labels in AUD_STAUS (audit_plan_status).
+        $audit_report_status = [
+            'WAITING_REPORT'    => 6,
+            'DRAFTED'           => 7,
+            'WAITING_VERIFIER'  => 8,
+            'WAITING_APPROVER'  => 9,
+            'VERIFIER_REJECTED' => 10,
+            'COMPLETED'         => 11,
+            'APPROVER_REJECTED' => 12,
+            'WAITING_REVIEWER'  => 13,
+            'REVIEWER_REJECTED' => 14, // Back with the auditor / auditee for correction
+        ];
+        defined('AUDIT_REPORT_STATUS') or define('AUDIT_REPORT_STATUS', $audit_report_status);
+
+        // Audit ATAR: audit_ca.audit_app_status, labels in AUD_ATAR_STAUS (atar_main_status).
+        $audit_atar_status = [
+            'CA_PENDING'        => 1,
+            'WAITING_REVIEWER'  => 2,
+            'CA_CLOSED'         => 3,
+            'REVIEWER_REJECTED' => 4, // Back with the CA owner (action_by)
+            'OVERDUE'           => 5,
+            'WAITING_VERIFIER'  => 6,
+            'WAITING_APPROVER'  => 7,
+            'VERIFIER_REJECTED' => 8,
+            'APPROVER_REJECTED' => 9,
+        ];
+        defined('AUDIT_ATAR_STATUS') or define('AUDIT_ATAR_STATUS', $audit_atar_status);
+
+        // approval_type_id written to AUD_REP_ESC_LOG (1-4 kept from the former 2-level flow)
+        $audit_report_log_type = [
+            'VERIFIER_APPROVED' => 1,
+            'VERIFIER_REJECTED' => 2,
+            'APPROVER_APPROVED' => 3,
+            'APPROVER_REJECTED' => 4,
+            'REVIEWER_APPROVED' => 6,
+            'REVIEWER_REJECTED' => 7,
+        ];
+        defined('AUDIT_REPORT_LOG_TYPE') or define('AUDIT_REPORT_LOG_TYPE', $audit_report_log_type);
+
+        // approval_type_id written to AUD_CA_LOG (3-4 kept from the former single-level flow)
+        $audit_atar_log_type = [
+            'APPROVER_APPROVED' => 3,
+            'APPROVER_REJECTED' => 4,
+            'REVIEWER_APPROVED' => 5,
+            'REVIEWER_REJECTED' => 6,
+            'VERIFIER_APPROVED' => 7,
+            'VERIFIER_REJECTED' => 8,
+        ];
+        defined('AUDIT_ATAR_LOG_TYPE') or define('AUDIT_ATAR_LOG_TYPE', $audit_atar_log_type);
+
+        // Values posted by the approve / reject buttons on the approval forms
+        defined('AUDIT_ACTION') or define('AUDIT_ACTION', ['APPROVE' => 'approve', 'REJECT' => 'reject']);
+
+        // Approval stage => PERMIS role key, previous / next stage
+        $audit_stage = [
+            'reviewer' => ['role' => 'reviewer', 'prev' => null,       'next' => 'verifier'],
+            'verifier' => ['role' => 'verifier', 'prev' => 'reviewer', 'next' => 'approver'],
+            'approver' => ['role' => 'approve',  'prev' => 'verifier', 'next' => null],
+        ];
+        defined('AUDIT_STAGE') or define('AUDIT_STAGE', $audit_stage);
+
+        // Per record type: statuses in which a stage can act, the status after approve / reject
+        // and the log types. A rejection by the next stage returns the record to the previous one.
+        $audit_flow = [
+            'report' => [
+                'reviewer' => [
+                    'statuses'    => [$audit_report_status['WAITING_REVIEWER'], $audit_report_status['VERIFIER_REJECTED']],
+                    'approved'    => $audit_report_status['WAITING_VERIFIER'],
+                    'rejected'    => $audit_report_status['REVIEWER_REJECTED'],
+                    'approve_log' => $audit_report_log_type['REVIEWER_APPROVED'],
+                    'reject_log'  => $audit_report_log_type['REVIEWER_REJECTED'],
+                ],
+                'verifier' => [
+                    'statuses'    => [$audit_report_status['WAITING_VERIFIER'], $audit_report_status['APPROVER_REJECTED']],
+                    'approved'    => $audit_report_status['WAITING_APPROVER'],
+                    'rejected'    => $audit_report_status['VERIFIER_REJECTED'],
+                    'approve_log' => $audit_report_log_type['VERIFIER_APPROVED'],
+                    'reject_log'  => $audit_report_log_type['VERIFIER_REJECTED'],
+                ],
+                'approver' => [
+                    'statuses'    => [$audit_report_status['WAITING_APPROVER']],
+                    'approved'    => $audit_report_status['COMPLETED'],
+                    'rejected'    => $audit_report_status['APPROVER_REJECTED'],
+                    'approve_log' => $audit_report_log_type['APPROVER_APPROVED'],
+                    'reject_log'  => $audit_report_log_type['APPROVER_REJECTED'],
+                ],
+            ],
+            'atar' => [
+                'reviewer' => [
+                    'statuses'    => [$audit_atar_status['WAITING_REVIEWER'], $audit_atar_status['VERIFIER_REJECTED']],
+                    'approved'    => $audit_atar_status['WAITING_VERIFIER'],
+                    'rejected'    => $audit_atar_status['REVIEWER_REJECTED'],
+                    'approve_log' => $audit_atar_log_type['REVIEWER_APPROVED'],
+                    'reject_log'  => $audit_atar_log_type['REVIEWER_REJECTED'],
+                ],
+                'verifier' => [
+                    'statuses'    => [$audit_atar_status['WAITING_VERIFIER'], $audit_atar_status['APPROVER_REJECTED']],
+                    'approved'    => $audit_atar_status['WAITING_APPROVER'],
+                    'rejected'    => $audit_atar_status['VERIFIER_REJECTED'],
+                    'approve_log' => $audit_atar_log_type['VERIFIER_APPROVED'],
+                    'reject_log'  => $audit_atar_log_type['VERIFIER_REJECTED'],
+                ],
+                'approver' => [
+                    'statuses'    => [$audit_atar_status['WAITING_APPROVER']],
+                    'approved'    => $audit_atar_status['CA_CLOSED'],
+                    'rejected'    => $audit_atar_status['APPROVER_REJECTED'],
+                    'approve_log' => $audit_atar_log_type['APPROVER_APPROVED'],
+                    'reject_log'  => $audit_atar_log_type['APPROVER_REJECTED'],
+                ],
+            ],
+        ];
+        defined('AUDIT_FLOW') or define('AUDIT_FLOW', $audit_flow);
         $frequency = [
             '1' => 'Monthly',
             '2' => 'Bi-Monthly',
@@ -535,21 +690,6 @@ class AppServiceProvider extends ServiceProvider
 
 
         defined('FREQUENCY') or define('FREQUENCY', $frequency);
-
-        $ptw_status_label = [
-            ''  => 'Select Status',
-            '0' => "<label class='btn btn-xs btn-warning'>Drafted</label>",
-            '1' => "<label class='btn btn-xs btn-success'>Reviewer Pending</label>",
-            '2' => "<label class='btn btn-xs btn-danger'>Permit Reopen/Stopped</label>",
-            '3' => "<label class='btn btn-xs btn-success'>Permit Closed</label>",
-            '4' => "<label class='btn btn-xs btn-warning'>Approver - Approval Pending</label>",
-            '5' => "<label class='btn btn-xs btn-danger'>Permit Rejected By Reviewer</label>",
-            '6' => "<label class='btn btn-xs btn-warning'>Permit Approved By Approver</label>",
-            '7' => "<label class='btn btn-xs btn-danger'>Permit Rejected By Approver</label>",
-            '8' => "<label class='btn btn-xs btn-warning'>Reopen - Reviewer Not Reviewed</label>",
-            '9' => "<label class='btn btn-xs btn-warning'>Reopen - Approver Not Approved</label>",
-        ];
-        defined('PTW_STATUS') or define('PTW_STATUS', $ptw_status_label);
 
         $shift_drop = [
             '' => 'Select Shift',
@@ -623,10 +763,15 @@ class AppServiceProvider extends ServiceProvider
 
         $hira_flow_status_label = [
             '0' => '<label class="btn btn-xs btn-warning">Drafted</label>',
-            '1' => '<label class="btn btn-xs btn-info">Waiting to perform HIRA </label>',
+            '1' => '<label class="btn btn-xs btn-info">Waiting for Reviewer Approval</label>',
             '2' => '<label class="btn btn-xs btn-warning">Waiting for Reviewer Approval</label>',
-            '3' => '<label class="btn btn-xs btn-success">Reviewer Approved</label>',
+            '3' => '<label class="btn btn-xs btn-success">Approver Approved</label>',
             '4' => '<label class="btn btn-xs btn-success">HIRA Completed</label>',
+            '6' => '<label class="btn btn-xs btn-info">Waiting for Verifier Approval</label>',
+            '7' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
+            '10' => '<label class="btn btn-xs btn-danger">Verifier Rejected</label>',
+            '11' => '<label class="btn btn-xs btn-primary">Waiting for Approver Approval</label>',
+            '12' => '<label class="btn btn-xs btn-danger">Approver Rejected</label>',
             '-3' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
             '-4' => '<label class="btn btn-xs btn-danger">HIRA Rejected</label>',
         ];
@@ -639,10 +784,14 @@ class AppServiceProvider extends ServiceProvider
             '2' => '<label class="btn btn-xs btn-info">Irrelevant</label>',
             '3' => '<label class="btn btn-xs btn-success">Approved & Closed</label>',
             '4' => '<label class="btn btn-xs btn-warning">CA Pending</label>',
-            '5' => '<label class="btn btn-xs btn-primary">Waiting For Approval</label>',
-            '7' => '<label class="btn btn-xs btn-danger">Rejected</label>',
+            '5' => '<label class="btn btn-xs btn-primary">Waiting for Reviewer Approval</label>',
+            '6' => '<label class="btn btn-xs btn-info">Waiting for Verifier Approval</label>',
+            '7' => '<label class="btn btn-xs btn-danger">Reviewer Rejected</label>',
             '8' => '<label class="btn btn-xs btn-dark">Overdue</label>',
             '9' => '<label class="btn btn-xs btn-dark">Closed</label>', // Status Details dropdown closed
+            '10' => '<label class="btn btn-xs btn-danger">Verifier Rejected</label>',
+            '11' => '<label class="btn btn-xs btn-primary">Waiting for Approver Approval</label>',
+            '12' => '<label class="btn btn-xs btn-danger">Approver Rejected</label>',
         ];
 
         defined('Hira_atar_status') or define('Hira_atar_status', $status_label_hir);

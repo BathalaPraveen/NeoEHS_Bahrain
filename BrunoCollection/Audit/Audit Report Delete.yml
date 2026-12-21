@@ -1,0 +1,20 @@
+info:
+  name: Audit Report Delete
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/audit/report/delete"
+  body:
+    type: json
+    data: "{\r\n  \"id\": 2\r\n}"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

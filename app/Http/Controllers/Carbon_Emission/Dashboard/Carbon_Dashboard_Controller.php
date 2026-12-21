@@ -8,8 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\Master\Company;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Admin\Master\Location;
-use App\Models\Policy_Management\Policy\Policy_Main_Model;
-use App\Models\Policy_Management\Policy\Policy_Assign_Model;
 use App\Models\Carbon_Emission\Masters\Carbon_Production_Model;
 use App\Models\Carbon_Emission\Carbon_Usage_Model;
 class Carbon_Dashboard_Controller extends Controller
@@ -18,8 +16,6 @@ class Carbon_Dashboard_Controller extends Controller
     private $unit;
     private $location;
     private $company;
-    private $policy;
-    private $assignpolicy;
     private $carbonproduction;
     private $usage;
     public function __construct()
@@ -27,8 +23,6 @@ class Carbon_Dashboard_Controller extends Controller
         $this->User = new User();
         $this->company = new Company();
         $this->location = new Location();
-        $this->policy = new Policy_Main_Model();
-        $this->assignpolicy = new Policy_Assign_Model();
         $this->carbonproduction = new Carbon_Production_Model();
         $this->usage = new Carbon_Usage_Model();
     }
@@ -49,13 +43,6 @@ class Carbon_Dashboard_Controller extends Controller
                         'link' => 'carbon/production/list',
                         'name' => __('carbon.total_production'),
                         'count' => gettotalCount('carbonproduction'),
-                        'icon' => 'bx bx-message-square-detail',
-                        'icon_color' => 'text-primary',
-                    ],
-                    [
-                        'link' => 'machinary/schedule',
-                        'name' => __('carbon.assign_policy'),
-                        'count' => gettotalCount('assignpolicy'),
                         'icon' => 'bx bx-message-square-detail',
                         'icon_color' => 'text-primary',
                     ]

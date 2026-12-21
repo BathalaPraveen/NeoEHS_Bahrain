@@ -41,16 +41,34 @@ class Mach_Machinery_Model extends Model
         'trash' => 'NO',
     ];
 
+    /**
+     * Role-based visibility scope for machinery master records.
+     */
+    private function applyMachineScope($query)
+    {
+        $user = Auth::user();
+        $userid = $user->id;
+        $user_clid = $user->company_id;
+        $userRoleIds = getUserRoleId($userid);
+        $MachinePermission = PERMIS;
+        $hasRole = function ($key) use ($userRoleIds, $MachinePermission) {
+            return !empty(array_intersect($userRoleIds, $MachinePermission[$key] ?? []));
+        };
+
+        $query->where(MACH_MACHINE . '.status', '1');
+        if ($hasRole('view_supadmin') || $hasRole('view_assigner') || $hasRole('dept_head') || $hasRole('reviewer') || $hasRole('verifier') || $hasRole('approve')) {
+            return $query;
+        }
+        if ($hasRole('view_ad')) {
+            return $query->where(MACH_MACHINE . '.company_id', $user_clid);
+        }
+        return $query->where(MACH_MACHINE . '.reported_by', $userid);
+    }
+
 public function list()
     {
         $request = request();
-        // dd($request);
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
         $search = '';
-        $userid = $user->id;
-        $MachinePermission = PERMIS;
 
         $query = $this->select(
             MACH_MACHINE . '.*',
@@ -67,23 +85,10 @@ public function list()
         $query = $query->leftJoin(UNT, MACH_MACHINE . '.unit_id', '=', UNT . '.id');
         $query = $query->leftJoin(MACH_SUP_MAS, MACH_MACHINE . '.supplier', '=', MACH_SUP_MAS . '.id');
 
-        // Permission-based filters
-        if (in_array($user_type, $MachinePermission['view_supadmin'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['view_ad'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-            $query->where(MACH_MACHINE . '.company_id', $user_clid);
-        } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-        }  else {
-            $query->where(MACH_MACHINE . '.status', '1')
-                ->where(MACH_MACHINE . '.reported_by', $userid);
-        }
+        $this->applyMachineScope($query);
 
         // Search
-        if ($request->search['value'] != null || $request->search['value'] != '') {
+        if (!empty($request->search['value'])) {
             $search = $request->search['value'];
             $query->where(function ($query) use ($search) {
                 $query->orWhere(MACH_MACHINE . '.mach_unique_id', 'LIKE', '%' . $search . '%')
@@ -156,8 +161,8 @@ public function list()
         $org_total_counts = $query->count();
 
         $query->orderBy(MACH_MACHINE . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         // foreach ($data as $row) {
@@ -199,13 +204,7 @@ public function list()
      public function exportdata()
     {
         $request = request();
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
         $search = '';
-        $userid =   $user->id;
-        $MachinePermission = PERMIS;
-
 
         $query = $this->select(
             MACH_MACHINE . '.*',
@@ -222,21 +221,7 @@ public function list()
         $query = $query->leftJoin(UNT, MACH_MACHINE . '.unit_id', '=', UNT . '.id');
         $query = $query->leftJoin(MACH_SUP_MAS, MACH_MACHINE . '.supplier', '=', MACH_SUP_MAS . '.id');
 
-
-        // Permission-based filters
-          if (in_array($user_type, $MachinePermission['view_supadmin'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['view_ad'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-            $query->where(MACH_MACHINE . '.company_id', $user_clid);
-        } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
-            $query->where(MACH_MACHINE . '.status', '1');
-        }  else {
-            $query->where(MACH_MACHINE . '.status', '1')
-                ->where(MACH_MACHINE . '.reported_by', $userid);
-        }
+        $this->applyMachineScope($query);
 
 
         // Search
@@ -414,7 +399,7 @@ public function list()
      public function getmachinemonthwise( $company_id = null, $location_id = null,$unit_id = null,$department_id=null,$start_date= null,$end_date= null) {
 
         $query = self::query()
-            ->where(MACH_MACHINE . '.status', '!=', 0);
+            ->where(MACH_MACHINE . '.status', 1);
 
         if (!empty($company_id)) {
             $query->where(MACH_MACHINE . '.company_id', decryptId($company_id));

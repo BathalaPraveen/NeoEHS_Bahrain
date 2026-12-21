@@ -39,154 +39,230 @@ class Mach_Schedule_Model extends Model
         'trash' => 'NO',
     ];
 
-    public function list()
+    /**
+     * Whether the logged in user may act on a workflow stage for a schedule record.
+     */
+    public static function canActOnStage($stage, $status, $userId = null)
     {
-        $request = request();
-        // dd( $request );
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
-        $search = '';
-        $userid = $user->id;
-        $MachinePermission = PERMIS;
+        if (!isset(MACH_SCHE_FLOW[$stage]) || !in_array((int) $status, MACH_SCHE_FLOW[$stage]['statuses'], true)) {
+            return false;
+        }
+        $userId = $userId ?? Auth::id();
+        $userRoleIds = getUserRoleId($userId);
+        $permission = PERMIS;
+        if (!empty(array_intersect($userRoleIds, $permission['view_supadmin'] ?? []))) {
+            return true;
+        }
+        $roleKey = MACH_SCHE_STAGE[$stage]['role'] ?? '';
+        return !empty(array_intersect($userRoleIds, $permission[$roleKey] ?? []));
+    }
 
-        $query = $this->select(
+    /**
+     * Latest approval action of one stage per schedule (actor id, name and date/time).
+     */
+    private function stageLogSub(array $approvalTypes, $alias, $userCol, $dateCol, $nameCol)
+    {
+        $types = implode(',', array_map('intval', $approvalTypes));
+        $approvedType = (int) $approvalTypes[0];
+        return DB::table(MACH_SCHE_LOG . ' as ' . $alias)
+            ->join(
+                DB::raw('(SELECT fk_schemain_id, MAX(sche_app_auto_id) as max_id FROM ' . MACH_SCHE_LOG . ' WHERE CAST(approval_type_id AS UNSIGNED) IN (' . $types . ') AND trash = "NO" GROUP BY fk_schemain_id) as ' . $alias . '_max'),
+                $alias . '.sche_app_auto_id',
+                '=',
+                $alias . '_max.max_id'
+            )
+            ->leftJoin(MAS_EMP . ' as ' . $alias . '_emp', $alias . '_emp.user_id', '=', $alias . '.fk_uh_login_id')
+            ->select(
+                $alias . '.fk_schemain_id',
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.fk_uh_login_id ELSE NULL END as ' . $userCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '.fk_uh_datetime ELSE NULL END as ' . $dateCol),
+                DB::raw('CASE WHEN CAST(' . $alias . '.approval_type_id AS UNSIGNED) = ' . $approvedType . ' THEN ' . $alias . '_emp.emp_name ELSE NULL END as ' . $nameCol)
+            );
+    }
+
+    /**
+     * Decodes either an encrypted filter parameter or a plain numeric id cleanly.
+     */
+    private function decodeFilterId($value)
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+        return is_numeric($value) ? (int) $value : decryptId($value);
+    }
+
+    /**
+     * Role-based visibility scope for machinery schedules.
+     */
+    private function applyScheduleScope($query)
+    {
+        $user = Auth::user();
+        $userid = $user->id;
+        $user_clid = $user->company_id;
+        $userRoleIds = getUserRoleId($userid);
+        $MachinePermission = PERMIS;
+        $hasRole = function ($key) use ($userRoleIds, $MachinePermission) {
+            return !empty(array_intersect($userRoleIds, $MachinePermission[$key] ?? []));
+        };
+
+        $query->where(MACH_SCHE . '.status', '1');
+        if ($hasRole('view_supadmin') || $hasRole('view_assigner') || $hasRole('dept_head') || $hasRole('reviewer') || $hasRole('verifier') || $hasRole('approve')) {
+            return $query;
+        }
+        if ($hasRole('view_ad')) {
+            return $query->where(MACH_MACHINE . '.company_id', $user_clid);
+        }
+        return $query->where(function ($q) use ($userid) {
+            $q->where(MACH_SCHE . '.reported_by', $userid)
+                ->orWhere(MACH_SCHE . '.engineer_name', $userid);
+        });
+    }
+
+    /**
+     * Base query for schedule list & export, including Reviewer / Verifier / Approver latest log columns.
+     */
+    private function scheduleBaseQuery()
+    {
+        $logType = MACH_SCHE_LOG_TYPE;
+        $revSub = $this->stageLogSub([$logType['REVIEWER_APPROVED'], $logType['REVIEWER_REJECTED']], 'rl', 'rev_user_id', 'review_datetime', 'reviewed_by');
+        $verSub = $this->stageLogSub([$logType['VERIFIER_APPROVED'], $logType['VERIFIER_REJECTED']], 'vl', 'ver_user_id', 'verifier_datetime', 'verified_by');
+        $appSub = $this->stageLogSub([$logType['APPROVER_APPROVED'], $logType['APPROVER_REJECTED']], 'al', 'app_user_id', 'approve_datetime', 'approved_by');
+
+        return $this->select(
             MACH_SCHE . '.*',
             DB::raw("CASE WHEN " . MACH_MAINT_TYP . ".maintenance_status = '0' THEN NULL ELSE " . MACH_MAINT_TYP . ".maintenance_type END AS maintenance_type"),
             DB::raw("CASE WHEN " . MACH_MACHINE . ".status = '0' THEN NULL ELSE " . MACH_MACHINE . ".machine_name END AS machine_name"),
-        );
+            'rev_log.rev_user_id',
+            'rev_log.reviewed_by',
+            'rev_log.review_datetime',
+            'ver_log.ver_user_id',
+            'ver_log.verified_by',
+            'ver_log.verifier_datetime',
+            'app_log.app_user_id',
+            'app_log.approved_by',
+            'app_log.approve_datetime'
+        )
+            ->leftJoin(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id')
+            ->leftJoin(MACH_MAINT_TYP, MACH_SCHE . '.maintenance_type', '=', MACH_MAINT_TYP . '.id')
+            ->leftJoin(MAS_EMP, MACH_SCHE . '.engineer_name', '=', MAS_EMP . '.user_id')
+            ->leftJoinSub($revSub, 'rev_log', 'rev_log.fk_schemain_id', '=', MACH_SCHE . '.id')
+            ->leftJoinSub($verSub, 'ver_log', 'ver_log.fk_schemain_id', '=', MACH_SCHE . '.id')
+            ->leftJoinSub($appSub, 'app_log', 'app_log.fk_schemain_id', '=', MACH_SCHE . '.id');
+    }
 
-        $query = $query->leftJoin(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id');
-        $query = $query->leftJoin(MACH_MAINT_TYP, MACH_SCHE . '.maintenance_type', '=', MACH_MAINT_TYP . '.id');
-        $query = $query->leftJoin(MAS_EMP, MACH_SCHE . '.engineer_name', '=', MAS_EMP . '.user_id');
-
-        // Permission-based filters
-        if (in_array($user_type, $MachinePermission['view_supadmin'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['view_ad'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-            $query->where(MACH_SCHE . '.company_id', $user_clid);
-        } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['approve'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } else {
-
-            $query->where(MACH_SCHE . '.status', '1')
-                ->where(function ($q) use ($userid) {
-
-                    $q->where(MACH_SCHE . '.reported_by', $userid)
-                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
-
-                });
-        }
-
-        // Search
-        if (!empty($request->search['value'])) {
-            $search = $request->search['value'];
-            $query->where(function ($query) use ($search) {
-                $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', '%' . $search . '%')
+    /**
+     * Applies search keyword, standard form filters, stage approver filters, and dashboard drill-down filters.
+     */
+    private function applyScheduleFilters($query, $request, $search)
+    {
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', '%' . $search . '%')
                     ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%$search%")
                     ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%$search%")
-                    ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%$search%");
+                    ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%$search%")
+                    ->orWhere('rev_log.reviewed_by', 'LIKE', "%$search%")
+                    ->orWhere('ver_log.verified_by', 'LIKE', "%$search%")
+                    ->orWhere('app_log.approved_by', 'LIKE', "%$search%")
+                    ->orWhere(MACH_SCHE . '.maintenance_date', DBdateformat($search))
+                    ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
             });
-            $query->orWhere(MACH_SCHE . '.maintenance_date', DBdateformat($search));
-            $query->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
         }
 
-        // Filters
-
-        if ($request->has('machine_name') && $request->machine_name) {
-            $query->where(MACH_SCHE . '.machine_name', decryptId($request->machine_name));
+        if ($request->filled('machine_name')) {
+            $query->where(MACH_SCHE . '.machine_name', $this->decodeFilterId($request->machine_name));
         }
-
-        if ($request->has('engineer_name') && $request->engineer_name) {
-            $query->where(MACH_SCHE . '.engineer_name', decryptId($request->engineer_name));
+        if ($request->filled('engineer_name')) {
+            $query->where(MACH_SCHE . '.engineer_name', $this->decodeFilterId($request->engineer_name));
         }
-        if ($request->has('maintenance_type') && $request->maintenance_type) {
-            $query->where(MACH_SCHE . '.maintenance_type', decryptId($request->maintenance_type));
+        if ($request->filled('maintenance_type')) {
+            $query->where(MACH_SCHE . '.maintenance_type', $this->decodeFilterId($request->maintenance_type));
         }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query->where(MACH_SCHE . '.department_id', decryptId($request->cont_dept));
+        if ($request->filled('cont_dept')) {
+            $query->where(MACH_MACHINE . '.department_id', $this->decodeFilterId($request->cont_dept));
         }
-        if ($request->has('maintanace_date') && $request->maintanace_date) {
+        if ($request->filled('maintanace_date')) {
             $query->where(MACH_SCHE . '.maintenance_date', DBdateformat($request->maintanace_date));
         }
-
-
-
-        // Date filters
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '>=', $startDate);
+        if ($request->filled('start_date')) {
+            $query->where(MACH_SCHE . '.created_at', '>=', Carbon::parse($request->start_date)->startOfDay()->format('Y-m-d H:i:s'));
+        }
+        if ($request->filled('end_date')) {
+            $query->where(MACH_SCHE . '.created_at', '<=', Carbon::parse($request->end_date)->endOfDay()->format('Y-m-d H:i:s'));
+        }
+        if ($request->has('status') && ($request->status || $request->status === '0')) {
+            $query->where(MACH_SCHE . '.opertional_status', $this->decodeFilterId($request->status));
         }
 
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '<=', $endDate);
-        }
-        if ($request->has('status') && ($request->status || $request->status == '0')) {
-            $query->where(MACH_SCHE . '.opertional_status', decryptId($request->status));
-        }
-
-
-
-          //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(MACH_MACHINE .'.company_id', decryptId($request->dashboard_comp));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(MACH_MACHINE .'.location_id', decryptId($request->dashboard_loc));
-        }
-         if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(MACH_MACHINE .'.unit_id', decryptId($request->dashboard_unit));
-        }
-        if ($request->has('dashboard_department') && $request->dashboard_department) {
-            $query = $query->where(MACH_MACHINE .'.department_id', decryptId($request->dashboard_department));
-        }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(MACH_SCHE .'.opertional_status', $request->dashboard_status);
-        }
-        if ($request->has('dashboard_month') && $request->dashboard_month) {
-
-            $query->whereMonth(
-                MACH_SCHE . '.created_at',
-                (int)$request->dashboard_month
-            );
-        }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse( $request->dashboard_start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '>=', $startDate);
+        $stageFilters = [
+            'reviewer_id' => 'rev_log.rev_user_id',
+            'verifier_id' => 'ver_log.ver_user_id',
+            'approver_id' => 'app_log.app_user_id',
+        ];
+        foreach ($stageFilters as $param => $col) {
+            if ($request->filled($param)) {
+                $query->where($col, $this->decodeFilterId($request->{$param}));
+            }
         }
 
-        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse( $request->dashboard_end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '<=', $endDate);
+        if ($request->filled('dashboard_comp')) {
+            $query->where(MACH_MACHINE . '.company_id', $this->decodeFilterId($request->dashboard_comp));
         }
+        if ($request->filled('dashboard_loc')) {
+            $query->where(MACH_MACHINE . '.location_id', $this->decodeFilterId($request->dashboard_loc));
+        }
+        if ($request->filled('dashboard_unit')) {
+            $query->where(MACH_MACHINE . '.unit_id', $this->decodeFilterId($request->dashboard_unit));
+        }
+        if ($request->filled('dashboard_department')) {
+            $query->where(MACH_MACHINE . '.department_id', $this->decodeFilterId($request->dashboard_department));
+        }
+        if ($request->filled('dashboard_status') && !$request->filled('status')) {
+            $query->where(MACH_SCHE . '.opertional_status', $this->decodeFilterId($request->dashboard_status));
+        }
+        if ($request->filled('dashboard_month')) {
+            $query->whereMonth(MACH_SCHE . '.created_at', (int) $request->dashboard_month);
+        }
+        if ($request->filled('dashboard_start_date')) {
+            $query->where(MACH_SCHE . '.created_at', '>=', Carbon::parse($request->dashboard_start_date)->startOfDay()->format('Y-m-d H:i:s'));
+        }
+        if ($request->filled('dashboard_end_date')) {
+            $query->where(MACH_SCHE . '.created_at', '<=', Carbon::parse($request->dashboard_end_date)->endOfDay()->format('Y-m-d H:i:s'));
+        }
+
+        return $query;
+    }
+
+    /**
+     * Populates formatted status HTML and Reviewer/Verifier/Approver columns for rows.
+     */
+    private function formatListRows($data)
+    {
+        foreach ($data as $row) {
+            $row->status_text = getMachScheStatus($row->opertional_status);
+            $row->reviewed_by = !empty($row->reviewed_by) ? $row->reviewed_by : '-';
+            $row->review_datetime = !empty($row->review_datetime) ? Displaydatetimeformat($row->review_datetime) : '-';
+            $row->verified_by = !empty($row->verified_by) ? $row->verified_by : '-';
+            $row->verifier_datetime = !empty($row->verifier_datetime) ? Displaydatetimeformat($row->verifier_datetime) : '-';
+            $row->approved_by = !empty($row->approved_by) ? $row->approved_by : '-';
+            $row->approve_datetime = !empty($row->approve_datetime) ? Displaydatetimeformat($row->approve_datetime) : '-';
+        }
+        return $data;
+    }
+
+    public function list()
+    {
+        $request = request();
+        $query = $this->applyScheduleScope($this->scheduleBaseQuery());
+        $search = $request->search['value'] ?? '';
+        $this->applyScheduleFilters($query, $request, $search);
 
         $org_total_counts = $query->count();
         $query->orderBy(MACH_SCHE . '.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
-        $data = $query->get();
-        foreach ($data as $row) {
-            $row->status_text = getMachScheStatus($row->opertional_status);
-        }
+        $data = $this->formatListRows($query->get());
         return [
             'data' => $data,
             'total_records' => $org_total_counts,
@@ -203,7 +279,7 @@ class Mach_Schedule_Model extends Model
             'reported_by' => $request->reported_by,
             'machine_name' => decryptId($request->machine_name),
             'maintenance_type' => decryptId($request->maintenance_type),
-            'maintenance_date' => DBdateformat($request->maintenance_date),
+            'maintenance_date' => !empty($request->maintenance_date) ? DBdateformat($request->maintenance_date) : todayDbdate(),
             'engineer_name' => decryptId($request->engineer_name),
             'alert_before' => $request->alert_before,
             'alert_before_type' => $request->alert_before_type,
@@ -224,7 +300,7 @@ class Mach_Schedule_Model extends Model
             'reported_by' => $request->reported_by,
             'machine_name' => decryptId($request->machine_name),
             'maintenance_type' => decryptId($request->maintenance_type),
-            'maintenance_date' => DBdateformat($request->maintenance_date),
+            'maintenance_date' => !empty($request->maintenance_date) ? DBdateformat($request->maintenance_date) : todayDbdate(),
             'engineer_name' => decryptId($request->engineer_name),
             'alert_before' => $request->alert_before,
             'alert_before_type' => $request->alert_before_type,
@@ -243,137 +319,10 @@ class Mach_Schedule_Model extends Model
     public function exportdata()
     {
         $request = request();
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
-        $search = '';
-        $userid = $user->id;
-        $MachinePermission = PERMIS;
-        $query = $this->select(
-            MACH_SCHE . '.*',
-            DB::raw("CASE WHEN " . MACH_MAINT_TYP . ".maintenance_status = '0' THEN NULL ELSE " . MACH_MAINT_TYP . ".maintenance_type END AS maintenance_type"),
-            DB::raw("CASE WHEN " . MACH_MACHINE . ".status = '0' THEN NULL ELSE " . MACH_MACHINE . ".machine_name END AS machine_name"),
-        );
-
-        $query = $query->leftJoin(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id');
-        $query = $query->leftJoin(MACH_MAINT_TYP, MACH_SCHE . '.maintenance_type', '=', MACH_MAINT_TYP . '.id');
-        $query = $query->leftJoin(MAS_EMP, MACH_SCHE . '.engineer_name', '=', MAS_EMP . '.user_id');
-
-        // Permission-based filters
-        if (in_array($user_type, $MachinePermission['view_supadmin'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['view_ad'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-            $query->where(MACH_SCHE . '.company_id', $user_clid);
-        } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } elseif (in_array($user_type, $MachinePermission['approve'])) {
-            $query->where(MACH_SCHE . '.status', '1');
-        } else {
-
-            $query->where(MACH_SCHE . '.status', '1')
-                ->where(function ($q) use ($userid) {
-
-                    $q->where(MACH_SCHE . '.reported_by', $userid)
-                        ->orWhere(MACH_SCHE . '.engineer_name', $userid);
-
-                });
-        }
-
-        // Search
-       if (!empty($request->search)) {
-                $search = $request->search;
-                $query->where(function ($query) use ($search) {
-                $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', '%' . $search . '%')
-                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%$search%")
-                    ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%$search%")
-                    ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%$search%");
-            });
-            $query->orWhere(MACH_SCHE . '.maintenance_date', DBdateformat($search));
-            $query->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
-        }
-
-        if ($request->has('machine_name') && $request->machine_name) {
-            $query->where(MACH_SCHE . '.machine_name', decryptId($request->machine_name));
-        }
-
-        if ($request->has('engineer_name') && $request->engineer_name) {
-            $query->where(MACH_SCHE . '.engineer_name', decryptId($request->engineer_name));
-        }
-        if ($request->has('maintenance_type') && $request->maintenance_type) {
-            $query->where(MACH_SCHE . '.maintenance_type', decryptId($request->maintenance_type));
-        }
-        if ($request->has('cont_dept') && $request->cont_dept) {
-            $query->where(MACH_SCHE . '.department_id', decryptId($request->cont_dept));
-        }
-        if ($request->has('maintanace_date') && $request->maintanace_date) {
-            $query->where(MACH_SCHE . '.maintenance_date', DBdateformat($request->maintanace_date));
-        }
-
-
-          //dashboard filters
-        if ($request->has('dashboard_comp') && $request->dashboard_comp) {
-            $query = $query->where(MACH_MACHINE .'.company_id', decryptId($request->dashboard_comp));
-        }
-        if ($request->has('dashboard_loc') && $request->dashboard_loc) {
-            $query = $query->where(MACH_MACHINE .'.location_id', decryptId($request->dashboard_loc));
-        }
-         if ($request->has('dashboard_unit') && $request->dashboard_unit) {
-            $query = $query->where(MACH_MACHINE .'.unit_id', decryptId($request->dashboard_unit));
-        }
-        if ($request->has('dashboard_department') && $request->dashboard_department) {
-            $query = $query->where(MACH_MACHINE .'.department_id', decryptId($request->dashboard_department));
-        }
-        if ($request->has('dashboard_status') && $request->dashboard_status) {
-            $query = $query->where(MACH_SCHE .'.opertional_status', $request->dashboard_status);
-        }
-        if ($request->has('dashboard_month') && $request->dashboard_month) {
-
-            $query->whereMonth(
-                MACH_SCHE . '.created_at',
-                (int)$request->dashboard_month
-            );
-        }
-        if ($request->has('dashboard_start_date') && !empty($request->dashboard_start_date)) {
-            $startDate = Carbon::parse( $request->dashboard_start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '>=', $startDate);
-        }
-
-        if ($request->has('dashboard_end_date') && !empty($request->dashboard_end_date)) {
-            $endDate = Carbon::parse( $request->dashboard_end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '<=', $endDate);
-        }
-
-        // Date filters
-        if ($request->has('start_date') && !empty($request->start_date)) {
-            $startDate = Carbon::parse($request->start_date)
-                ->startOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '>=', $startDate);
-        }
-
-        if ($request->has('end_date') && !empty($request->end_date)) {
-            $endDate = Carbon::parse($request->end_date)
-                ->endOfDay()
-                ->format('Y-m-d H:i:s');
-
-            $query->where(MACH_SCHE . '.created_at', '<=', $endDate);
-        }
-        if ($request->has('status') && ($request->status || $request->status == '0')) {
-            $query->where(MACH_SCHE . '.opertional_status', decryptId($request->status));
-        }
+        $query = $this->applyScheduleScope($this->scheduleBaseQuery());
+        $this->applyScheduleFilters($query, $request, $request->search ?? '');
         $query->orderBy(MACH_SCHE . '.id', 'DESC');
-        $data = $query->get();
-        return $data;
+        return $this->formatListRows($query->get());
     }
 
     public function deleterecord($id)
@@ -408,16 +357,26 @@ class Mach_Schedule_Model extends Model
     {
         $request = request();
         $id = $request->sche_main_id;
-        $status = ($request->approve === 'Approve') ? 4 : 6;
+        $status = ($request->approve === 'Approve' || strtolower((string) $request->approve) === MACH_SCHE_ACTION['APPROVE'])
+            ? MACH_SCHE_STATUS['COMPLETED']
+            : MACH_SCHE_STATUS['APPROVER_REJECTED'];
 
-        $data = [
+        return $this->where('id', $id)->update([
             'opertional_status' => $status,
             'updated_by' => Auth::id(),
-        ];
+        ]);
+    }
 
-        $this->where('id', $id)->update($data);
-
-        return response()->json(['status' => 'success']);
+    /**
+     * Transitions the schedule's operational approval status for one workflow stage.
+     */
+    public function applyApprovalAction($id, $stage, $isApproved)
+    {
+        $nextStatus = MACH_SCHE_FLOW[$stage][$isApproved ? 'approved' : 'rejected'];
+        return $this->where('id', $id)->update([
+            'opertional_status' => $nextStatus,
+            'updated_by' => Auth::id(),
+        ]);
     }
 
 
@@ -439,22 +398,11 @@ class Mach_Schedule_Model extends Model
             ]);
     }
 
-     public function reportlist()
+    /**
+     * Shared query for completed machinery schedule report list & export.
+     */
+    private function reportBaseQuery($search = '')
     {
-        $request = request();
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
-        $userid = $user->id;
-        $MachinePermission = PERMIS;
-
-        /*
-        |--------------------------------------------------------------------------
-        | Spare Parts Subquery (IMPORTANT FIX)
-        |--------------------------------------------------------------------------
-        | This avoids GROUP BY issue in main query
-        */
-
         $sparePartsSub = DB::table(MACH_SCHE_REP)
             ->select(
                 MACH_SCHE_REP . '.fk_main_id',
@@ -468,15 +416,7 @@ class Mach_Schedule_Model extends Model
             )
             ->groupBy(MACH_SCHE_REP . '.fk_main_id');
 
-        /*
-        |--------------------------------------------------------------------------
-        | Main Query
-        |--------------------------------------------------------------------------
-        */
-
         $query = $this->select(
-
-            // Explicit Columns (NO *)
             MACH_SCHE . '.id',
             MACH_SCHE . '.schedule_un_id',
             MACH_SCHE . '.machine_name as machine_id',
@@ -484,117 +424,51 @@ class Mach_Schedule_Model extends Model
             MACH_SCHE . '.engineer_name',
             MACH_SCHE . '.maintenance_date',
             MACH_SCHE . '.created_at',
-
-            // Maintenance Type
-            DB::raw("
-                CASE
-                    WHEN " . MACH_MAINT_TYP . ".maintenance_status = '0'
-                    THEN NULL
-                    ELSE " . MACH_MAINT_TYP . ".maintenance_type
-                END AS maintenance_type
-            "),
-
-            // Machine Name
-            DB::raw("
-                CASE
-                    WHEN " . MACH_MACHINE . ".status = '0'
-                    THEN NULL
-                    ELSE " . MACH_MACHINE . ".machine_name
-                END AS machine_name
-            "),
-
-            // Spare Parts from Subquery
+            DB::raw("CASE WHEN " . MACH_MAINT_TYP . ".maintenance_status = '0' THEN NULL ELSE " . MACH_MAINT_TYP . ".maintenance_type END AS maintenance_type"),
+            DB::raw("CASE WHEN " . MACH_MACHINE . ".status = '0' THEN NULL ELSE " . MACH_MACHINE . ".machine_name END AS machine_name"),
             DB::raw("sp.spare_parts")
+        )
+            ->leftJoin(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id')
+            ->leftJoin(MACH_MAINT_TYP, MACH_SCHE . '.maintenance_type', '=', MACH_MAINT_TYP . '.id')
+            ->leftJoin(MAS_EMP, MACH_SCHE . '.engineer_name', '=', MAS_EMP . '.user_id')
+            ->leftJoinSub($sparePartsSub, 'sp', function ($join) {
+                $join->on('sp.fk_main_id', '=', MACH_SCHE . '.id');
+            });
 
-        );
+        $this->applyScheduleScope($query);
+        $query->where(MACH_SCHE . '.opertional_status', MACH_SCHE_STATUS['COMPLETED']);
 
-        // Joins
-        $query->leftJoin(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id');
-        $query->leftJoin(MACH_MAINT_TYP, MACH_SCHE . '.maintenance_type', '=', MACH_MAINT_TYP . '.id');
-        $query->leftJoin(MAS_EMP, MACH_SCHE . '.engineer_name', '=', MAS_EMP . '.user_id');
-
-        // Join Subquery
-        $query->leftJoinSub($sparePartsSub, 'sp', function ($join) {
-            $join->on('sp.fk_main_id', '=', MACH_SCHE . '.id');
-        });
-
-        /*
-        |--------------------------------------------------------------------------
-        | Permission Filters
-        |--------------------------------------------------------------------------
-        */
-
-        if (in_array($user_type, $MachinePermission['view_supadmin'])) {
-
-            $query->where(MACH_SCHE . '.status', 1);
-
-        } elseif (in_array($user_type, $MachinePermission['view_ad'])) {
-
-            $query->where(MACH_SCHE . '.status', 1)
-                ->where(MACH_SCHE . '.company_id', $user_clid);
-
-        } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
-
-            $query->where(MACH_SCHE . '.status', 1);
-
-        } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
-
-            $query->where(MACH_SCHE . '.status', 1);
-
-        } else {
-
-            $query->where(MACH_SCHE . '.status', 1)
-                ->where(MACH_SCHE . '.reported_by', $userid);
-        }
-
-        $query->where(MACH_SCHE . '.opertional_status', 4);
-
-        /*
-        |--------------------------------------------------------------------------
-        | Search
-        |--------------------------------------------------------------------------
-        */
-
-        if (!empty($request->search['value'])) {
-
-            $search = trim($request->search['value']);
-
+        if (!empty(trim((string) $search))) {
+            $search = trim((string) $search);
             $query->where(function ($q) use ($search) {
-
                 $q->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', "%{$search}%")
-                ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
-                ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
-                ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
-                 ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
-                ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
-                ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
+                    ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
+                    ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
+                    ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
+                    ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
+                    ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
+                    ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
             });
         }
 
-        /*
-        |--------------------------------------------------------------------------
-        | Count (IMPORTANT: Clone before limit)
-        |--------------------------------------------------------------------------
-        */
+        return $query;
+    }
+
+     public function reportlist()
+    {
+        $request = request();
+        $query = $this->reportBaseQuery($request->search['value'] ?? '');
 
         $countQuery = clone $query;
         $org_total_counts = $countQuery->count();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Pagination
-        |--------------------------------------------------------------------------
-        */
-
-        if ($request->length != -1) {
-            $query->offset($request->start)
-                ->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)
+                ->limit((int)$request->length);
         }
 
-        $data = $query->get();
-
         return [
-            'data' => $data,
+            'data' => $query->get(),
             'total_records' => $org_total_counts,
             'filter_records' => $org_total_counts,
         ];
@@ -602,113 +476,8 @@ class Mach_Schedule_Model extends Model
     public function reportexportdata()
     {
         $request = request();
-        $user = Auth::user();
-        $user_type = $user->role;
-        $user_clid = $user->company_id;
-        $userid = $user->id;
-        $MachinePermission = PERMIS;
-
-        /*
-        |--------------------------------------------------------------------------
-        | Spare Parts Subquery (FIX FOR GROUP_CONCAT)
-        |--------------------------------------------------------------------------
-        */
-
-        $sparePartsSub = DB::table(MACH_SCHE_REP)
-            ->select(
-                MACH_SCHE_REP . '.fk_main_id',
-                DB::raw("GROUP_CONCAT(" . MACH_SPARE_PART . ".sparepart_name SEPARATOR ', ') as spare_parts")
-            )
-            ->leftJoin(
-                MACH_SPARE_PART,
-                DB::raw("FIND_IN_SET(" . MACH_SPARE_PART . ".id, " . MACH_SCHE_REP . ".spare_part)"),
-                '>',
-                DB::raw('0')
-            )
-            ->groupBy(MACH_SCHE_REP . '.fk_main_id');
-
-        $query = $this->select(
-
-            MACH_SCHE . '.id',
-            MACH_SCHE . '.schedule_un_id',
-            MACH_SCHE . '.machine_name as machine_id',
-            MACH_SCHE . '.maintenance_type as maintenance_id',
-            MACH_SCHE . '.engineer_name',
-            MACH_SCHE . '.maintenance_date',
-            MACH_SCHE . '.created_at',
-
-            DB::raw("
-                CASE
-                    WHEN " . MACH_MAINT_TYP . ".maintenance_status = '0'
-                    THEN NULL
-                    ELSE " . MACH_MAINT_TYP . ".maintenance_type
-                END AS maintenance_type
-            "),
-
-            DB::raw("
-                CASE
-                    WHEN " . MACH_MACHINE . ".status = '0'
-                    THEN NULL
-                    ELSE " . MACH_MACHINE . ".machine_name
-                END AS machine_name
-            "),
-
-            DB::raw("sp.spare_parts")
-        );
-
-        // Joins
-        $query->leftJoin(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id');
-        $query->leftJoin(MACH_MAINT_TYP, MACH_SCHE . '.maintenance_type', '=', MACH_MAINT_TYP . '.id');
-        $query->leftJoin(MAS_EMP, MACH_SCHE . '.engineer_name', '=', MAS_EMP . '.user_id');
-
-        $query->leftJoinSub($sparePartsSub, 'sp', function ($join) {
-            $join->on('sp.fk_main_id', '=', MACH_SCHE . '.id');
-        });
-
-
-        if (in_array($user_type, $MachinePermission['view_supadmin'])) {
-
-            $query->where(MACH_SCHE . '.status', 1);
-
-        } elseif (in_array($user_type, $MachinePermission['view_ad'])) {
-
-            $query->where(MACH_SCHE . '.status', 1)
-                ->where(MACH_SCHE . '.company_id', $user_clid);
-
-        } elseif (in_array($user_type, $MachinePermission['view_assigner'])) {
-
-            $query->where(MACH_SCHE . '.status', 1);
-
-        } elseif (in_array($user_type, $MachinePermission['plant_head'])) {
-
-            $query->where(MACH_SCHE . '.status', 1);
-
-        } else {
-
-            $query->where(MACH_SCHE . '.status', 1)
-                ->where(MACH_SCHE . '.reported_by', $userid);
-        }
-
-        $query->where(MACH_SCHE . '.opertional_status', 4);
-
-        if (!empty($request->search)) {
-                $search = $request->search;
-                $query->where(function ($query) use ($search) {
-
-                $query->orWhere(MACH_SCHE . '.schedule_un_id', 'LIKE', "%{$search}%")
-                ->orWhere(MAS_EMP . '.emp_name', 'LIKE', "%{$search}%")
-                ->orWhere(MACH_MACHINE . '.machine_name', 'LIKE', "%{$search}%")
-                ->orWhere(MACH_MAINT_TYP . '.maintenance_type', 'LIKE', "%{$search}%")
-                 ->orWhere('sp.spare_parts', 'LIKE', "%{$search}%")
-                ->orWhereDate(MACH_SCHE . '.maintenance_date', DBdateformat($search))
-                ->orWhereDate(MACH_SCHE . '.created_at', DBdatetimeformat($search));
-            });
-        }
-
-        $data = $query->get();
-
-        return $data;
-}
+        return $this->reportBaseQuery($request->search ?? '')->get();
+    }
 public function getscheByMonth($company = null, $location = null, $unit = null, $department = null,$start_date= null,$end_date= null)
 {
 
@@ -716,7 +485,9 @@ public function getscheByMonth($company = null, $location = null, $unit = null, 
     $query = DB::table(MACH_SCHE)
         ->join(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id')
         ->where(MACH_SCHE . '.status', 1)
-        ->where(MACH_MACHINE . '.status', 1);
+        ->where(MACH_SCHE . '.trash', 'NO')
+        ->where(MACH_MACHINE . '.status', 1)
+        ->where(MACH_MACHINE . '.trash', 'NO');
 
     if (!empty($company)) {
         $query->where(MACH_MACHINE . '.company_id', decryptId($company));
@@ -762,7 +533,9 @@ public function getscheByMonth($company = null, $location = null, $unit = null, 
     $query = DB::table(MACH_SCHE)
         ->join(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id')
         ->where(MACH_SCHE . '.status', 1)
-        ->where(MACH_MACHINE . '.status', 1);
+        ->where(MACH_SCHE . '.trash', 'NO')
+        ->where(MACH_MACHINE . '.status', 1)
+        ->where(MACH_MACHINE . '.trash', 'NO');
 
     // Filters
 
@@ -807,22 +580,27 @@ public function getscheByMonth($company = null, $location = null, $unit = null, 
         ->pluck('total', 'opertional_status')
         ->toArray();
 
-    // Updated Status List
+    // All 3-level workflow statuses matching MACH_SCHE_STATUS
     $statusList = [
-        1 => 'Scheduled',
-        2 => 'In Progress',
-        3 => 'Waiting For Approval',
-        4 => 'Completed',
-        5 => 'Over Due',
-        6 => 'Rejected',
+        MACH_SCHE_STATUS['SCHEDULED']         => 'Scheduled',
+        MACH_SCHE_STATUS['IN_PROGRESS']       => 'In Progress',
+        MACH_SCHE_STATUS['WAITING_REVIEWER']  => 'Waiting For Reviewer Approval',
+        MACH_SCHE_STATUS['WAITING_VERIFIER']  => 'Waiting For Verifier Approval',
+        MACH_SCHE_STATUS['WAITING_APPROVER']  => 'Waiting For Approver Approval',
+        MACH_SCHE_STATUS['COMPLETED']         => 'Completed',
+        MACH_SCHE_STATUS['OVERDUE']           => 'Over Due',
+        MACH_SCHE_STATUS['REVIEWER_REJECTED'] => 'Reviewer Rejected',
+        MACH_SCHE_STATUS['VERIFIER_REJECTED'] => 'Verifier Rejected',
+        MACH_SCHE_STATUS['APPROVER_REJECTED'] => 'Approver Rejected',
     ];
 
     $data = [];
 
     foreach ($statusList as $key => $label) {
         $data[] = [
-            'status' => $label,
-            'count'  => $results[$key] ?? 0
+            'status_id' => $key,
+            'status'    => $label,
+            'count'     => $results[$key] ?? 0,
         ];
     }
 
@@ -834,7 +612,9 @@ public function getscheByMonth($company = null, $location = null, $unit = null, 
         $query = DB::table(MACH_SCHE)
         ->join(MACH_MACHINE, MACH_SCHE . '.machine_name', '=', MACH_MACHINE . '.id')
         ->where(MACH_SCHE . '.status', 1)
-        ->where(MACH_MACHINE . '.status', 1);
+        ->where(MACH_SCHE . '.trash', 'NO')
+        ->where(MACH_MACHINE . '.status', 1)
+        ->where(MACH_MACHINE . '.trash', 'NO');
 
         if (!empty($company_id)) {
             $query->where(MACH_MACHINE . '.company_id', decryptId($company_id));

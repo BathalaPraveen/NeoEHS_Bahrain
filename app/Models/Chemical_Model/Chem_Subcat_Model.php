@@ -46,8 +46,8 @@ class Chem_Subcat_Model extends Model
             )
             ->groupBy(CHE_CAT.'.category', CHE_CAT.'.id', CHE_CAT.'.category_status');
         $query->orderBy(CHE_CAT.'.id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
         $data = $query->get();
         $org_total_counts = $data->count();

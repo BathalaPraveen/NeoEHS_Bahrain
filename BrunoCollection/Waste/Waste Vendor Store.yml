@@ -1,0 +1,23 @@
+info:
+  name: Waste Vendor Store
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/waste/vendor/store"
+  body:
+    type: json
+    data: |-
+      {
+          "was_vendor_name":  "Green Disposal Co"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

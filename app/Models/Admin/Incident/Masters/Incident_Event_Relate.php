@@ -35,8 +35,8 @@ class Incident_Event_Relate extends Model
         $data_count = $query;
         $total_records = $data_count->count();
         $query->orderBy('incident_event_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && (int) $request->length !== -1) {
+            $query->offset((int) $request->input('start', 0))->limit((int) $request->length);
         }
         $data = $query->get();
         $datas = array(

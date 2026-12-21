@@ -283,7 +283,7 @@
                             '0.00';
                         $('#project_total').html(projectTotal);
                         $('#project_pending_count').html(
-                            'Closure Percentage <span class="text-success font-14">' +
+                            '{{ __("common.cls_perc") }} <span class="text-success font-14">' +
                             projectClosure +
                             '</span>%'
                         );
@@ -298,7 +298,7 @@
                             '0.00';
                         $('#task_total').html(taskTotal);
                         $('#task_pending_count').html(
-                            'Closure Percentage <span class="text-success font-14">' +
+                            '{{ __("common.cls_perc") }} <span class="text-success font-14">' +
                             taskClosure +
                             '</span>%'
                         );
@@ -371,8 +371,8 @@
                                     end_date: end_date,
                                 });
                                 window.location.href =
-                                    "{{ admin_url('project_management/project/list') }}" +
-                                    info.event.id + '?' + params.toString();
+                                    "{{ admin_url('project_management/project/list') }}?" +
+                                    params.toString();
                             }
                         }
                     );
@@ -381,7 +381,7 @@
                 error: function(xhr) {
                     console.error("Calendar error:", xhr.responseText);
                     $('#projectCalendar').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -438,8 +438,8 @@
                                     export: {
                                         csv: {
                                             filename: "{{ __('project.project_month_csv_file') }}",
-                                            headerCategory: "Status",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerCategory: "{{ __('project.month') }}",
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.project_month_svg_file') }}"
@@ -502,7 +502,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#projectMonth').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -550,12 +550,7 @@
                         statusLabels[item.status] || item.status
                     );
                     let values = response.status_data.map(item => Number(item.count));
-                    let statusMap = {
-                        'Scheduled': 1,
-                        'In Progress': 2,
-                        'Completed': 3,
-                        'Overdue': 4
-                    };
+                    let codes = response.status_data.map(item => item.status_code ?? '');
                     projectStatusChart = new ApexCharts(
                         document.querySelector("#projectStatus"), {
                             chart: {
@@ -571,7 +566,7 @@
                                         csv: {
                                             filename: "{{ __('project.project_status_csv_file') }}",
                                             headerCategory:  "{{ __('common.status') }}",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.project_status_svg_file') }}"
@@ -583,9 +578,8 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        let selectedStatus =
-                                            chartContext.w.globals.labels[config.dataPointIndex];
-                                        let project_status = statusMap[selectedStatus] ?? '';
+                                        let project_status = codes[config.dataPointIndex] ?? '';
+                                        if (project_status === '') return;
                                         let params = new URLSearchParams({
                                             project_status: project_status,
                                             company: company_id,
@@ -620,7 +614,7 @@
                 error: function(xhr, status, error) {
                     console.error("Error fetching status chart:", error);
                     $('#projectStatus').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -677,8 +671,8 @@
                                     export: {
                                         csv: {
                                             filename: "{{ __('project.task_month_csv_file') }}",
-                                            headerCategory:  "{{ __('common.month') }}",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerCategory:  "{{ __('project.month') }}",
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.task_month_svg_file') }}"
@@ -741,7 +735,7 @@
                 error: function(xhr) {
                     console.error("AJAX error:", xhr.responseText);
                     $('#taskMonthChart').html(
-                        "<div class='text-danger fw-bold text-center'>Failed to load data</div>"
+                        "<div class='text-danger fw-bold text-center'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -778,31 +772,24 @@
                         );
                         return;
                     }
-                    const taskStatusLabels = {
-                        'Pending': "{{ __('project.task_status_pending') }}",
-                        'Irrelevant': "{{ __('project.task_status_irrelevant') }}",
-                        'Approved & Closed': "{{ __('project.task_status_approved_closed') }}",
-                        'CA Pending': "{{ __('project.task_status_ca_pending') }}",
-                        'Waiting for Approval': "{{ __('project.task_status_waiting_approval') }}",
-                        'Rejected': "{{ __('project.task_status_rejected') }}",
-                        'Overdue': "{{ __('project.task_status_overdue') }}",
-                        'Closed': "{{ __('project.task_status_closed') }}"
+                    const taskColorMap = {
+                        1: '#f39c12',  // Pending
+                        2: '#9b59b6',  // Irrelevant
+                        4: '#e67e22',  // CA Pending
+                        5: '#3498db',  // Waiting For Reviewer
+                        6: '#17a2b8',  // Waiting For Verifier
+                        11: '#536bf5', // Waiting For Approval
+                        3: '#2ecc71',  // Approved & Closed
+                        7: '#e74c3c',  // Reviewer Rejected
+                        10: '#d35400', // Verifier Rejected
+                        12: '#a93226', // Approver Rejected
+                        8: '#c0392b',  // Overdue
+                        9: '#27ae60',  // Closed
                     };
-                    let labels = response.status_data.map(v =>
-                        taskStatusLabels[v.status] || v.status
-                    );
+                    let labels = response.status_data.map(v => v.status);
                     let values = response.status_data.map(v => Number(v.count));
-                    // Task status mapping (based on your system)
-                    let statusMap = {
-                        'Pending': 1,
-                        'Irrelevant': 2,
-                        'Approved & Closed': 3,
-                        'CA Pending': 4,
-                        'Waiting for Approval': 5,
-                        'Rejected': 7,
-                        'Overdue': 8,
-                        'Closed': 9
-                    };
+                    let codes = response.status_data.map(v => v.status_code ?? '');
+                    let colors = codes.map(c => taskColorMap[c] || '#6c757d');
                     taskStatusChart = new ApexCharts(
                         document.querySelector("#taskStatus"), {
                             chart: {
@@ -818,7 +805,7 @@
                                         csv: {
                                             filename:  "{{ __('project.task_status_csv_file') }}",
                                             headerCategory: "{{ __('common.status') }}",
-                                            headerValue: "{{ __('common.total') }}"
+                                            headerValue: "{{ __('project.total') }}"
                                         },
                                         svg: {
                                             filename: "{{ __('project.task_status_svg_file') }}"
@@ -830,9 +817,8 @@
                                 },
                                 events: {
                                     dataPointSelection: function(event, chartContext, config) {
-                                        let selectedStatus =
-                                            chartContext.w.globals.labels[config.dataPointIndex];
-                                        let task_status = statusMap[selectedStatus] ?? '';
+                                        let task_status = codes[config.dataPointIndex] ?? '';
+                                        if (task_status === '') return;
                                         let params = new URLSearchParams({
                                             task_status: task_status,
                                             company: company_id,
@@ -855,16 +841,7 @@
                                 fontSize: '13px',
                                 inverseOrder: window.isRtl
                             },
-                            colors: [
-                                '#f39c12', // Pending
-                                '#9b59b6', // Irrelevant
-                                '#2ecc71', // Approved & Closed
-                                '#e67e22', // CA Pending
-                                '#3498db', // Waiting
-                                '#e74c3c', // Rejected
-                                '#c0392b', // Overdue
-                                '#27ae60' // Closed
-                            ],
+                            colors: colors,
                             tooltip: {
                                 y: {
                                     formatter: val => val + " {{ __('project.pro_task') }}"
@@ -877,7 +854,7 @@
                 error: function(xhr) {
                     console.error("Task status error:", xhr.responseText);
                     $('#taskStatus').html(
-                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>Failed to load data</div>"
+                        "<div class='d-flex justify-content-center align-items-center h-100 text-danger'>{{ __('common.failed_load_data') }}</div>"
                     );
                 }
             });
@@ -898,7 +875,7 @@
                         $('#location_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert(__('common.er_fet_loc'));
+                        alert("{{ __('common.er_fet_loc') }}");
                     }
                 });
             } else {
@@ -922,7 +899,7 @@
                         $('#unit_id').trigger('change.');
                     },
                     error: function(xhr) {
-                        alert(__('common.er_fet_unit'));
+                        alert("{{ __('common.er_fet_unit') }}");
                     }
                 });
             } else {
@@ -950,7 +927,7 @@
                     },
                     error: function(xhr, status, error) {
                         console.error("Error fetching departments:", status, error);
-                        alert(__('common.er_fet_dep'));
+                        alert("{{ __('common.er_fet_dep') }}");
                     },
                 });
             } else {

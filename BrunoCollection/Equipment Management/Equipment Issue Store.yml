@@ -1,0 +1,25 @@
+info:
+  name: Equipment Issue Store
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/safety/issue/store"
+  body:
+    type: json
+    data: |-
+      {
+          "quantity_issued":  2,
+          "emp_id":  1,
+          "equip_id":  1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

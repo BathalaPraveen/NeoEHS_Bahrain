@@ -1,0 +1,23 @@
+info:
+  name: Waste Report Delete
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/waste/report/delete"
+  body:
+    type: json
+    data: |-
+      {
+          "id":  1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

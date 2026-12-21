@@ -1,0 +1,7 @@
+info:
+  name: Project Task
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit

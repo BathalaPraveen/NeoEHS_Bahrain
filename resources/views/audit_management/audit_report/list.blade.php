@@ -167,6 +167,25 @@
                                                 </select>
                                             </div>
                                         </div>
+                                        {{-- Reviewer / Verifier / Approver filters --}}
+                                        @foreach ([
+                                                'reviewer' => $reviewerEmployees,
+                                                'verifier' => $verifierEmployees,
+                                                'approver' => $approverEmployees,
+                                            ] as $filterStage => $filterEmployees)
+                                            <div class="col-md-3 mb-3 form-input">
+                                                <div class="form-group form-input">
+                                                    <label class="form-label">{{ __('common.' . $filterStage) }}</label>
+                                                    <select name="{{ $filterStage }}_id" id="{{ $filterStage }}_id" class="form-control select2"
+                                                        style="width: 100%">
+                                                        <option value="">{{ __('common.select_' . $filterStage) }}</option>
+                                                        @foreach ($filterEmployees as $emp)
+                                                            <option value="{{ encryptId($emp->user_id) }}">{{ $emp->emp_name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        @endforeach
 
                                         <div class="col-md-12">
                                             <x-button-search></x-button-search>
@@ -193,6 +212,12 @@
                                         <th>{{ __('common.dept_name') }}</th>
                                         <th>{{ __('common.start_date') }}</th>
                                         <th>{{ __('common.end_date') }}</th>
+                                        <th>{{ __('common.reviewer') }}</th>
+                                        <th>{{ __('audit.reviewer_date_time') }}</th>
+                                        <th>{{ __('common.verifier') }}</th>
+                                        <th>{{ __('audit.verifier_date_time') }}</th>
+                                        <th>{{ __('common.approver') }}</th>
+                                        <th>{{ __('audit.approver_date_time') }}</th>
                                         <th>{{ __('common.status') }}</th>
                                         <th>{{ __('common.action') }}</th>
                                     </tr>
@@ -315,6 +340,9 @@
                         d.start_date = $('#start_date').val();
                         d.end_date = $('#end_date').val();
                         d.audit_status = $('#audit_status').val();
+                        d.reviewer_id = $('#reviewer_id').val();
+                        d.verifier_id = $('#verifier_id').val();
+                        d.approver_id = $('#approver_id').val();
                         d.audit_app_status = $('#audit_app_status').val();
                         d.dashboard_comp = $('#dashboard_comp').val();
                         d.dashboard_unit = $('#dashboard_unit').val();
@@ -363,6 +391,12 @@
                         data: 'end_date',
                         name: 'end_date',
                     },
+                    { data: 'reviewed_by', name: 'reviewed_by', orderable: false },
+                    { data: 'review_datetime', name: 'review_datetime', orderable: false },
+                    { data: 'verified_by', name: 'verified_by', orderable: false },
+                    { data: 'verifier_datetime', name: 'verifier_datetime', orderable: false },
+                    { data: 'approved_by', name: 'approved_by', orderable: false },
+                    { data: 'approve_datetime', name: 'approve_datetime', orderable: false },
                     {
                         data: 'status_text',
                         name: 'status_text',
@@ -429,7 +463,10 @@
                                         '&dashboard_status=' + dashboard_status +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
-                                        '&dashboard_month=' + dashboard_month;
+                                        '&dashboard_month=' + dashboard_month +
+                                        '&reviewer_id=' + ($('#reviewer_id').val() || '') +
+                                        '&verifier_id=' + ($('#verifier_id').val() || '') +
+                                        '&approver_id=' + ($('#approver_id').val() || '');
                                 }
                             },
                             {
@@ -470,7 +507,10 @@
                                         '&dashboard_status=' + dashboard_status +
                                         '&dashboard_start_date=' + dashboard_start_date +
                                         '&dashboard_end_date=' + dashboard_end_date +
-                                        '&dashboard_month=' + dashboard_month;
+                                        '&dashboard_month=' + dashboard_month +
+                                        '&reviewer_id=' + ($('#reviewer_id').val() || '') +
+                                        '&verifier_id=' + ($('#verifier_id').val() || '') +
+                                        '&approver_id=' + ($('#approver_id').val() || '');
                                 }
                             },
                         ]
@@ -495,6 +535,7 @@
                 $('#formsearch .select2').trigger('change');
                 $('#formsearch .dates').val('');
                 $('#formsearch .dates').trigger('change');
+                $('#dashboard_comp, #dashboard_unit, #dashboard_loc, #dashboard_month, #dashboard_status, #dashboard_start_date, #dashboard_end_date').val('');
 
                 setTimeout(function() {
                     table.draw();

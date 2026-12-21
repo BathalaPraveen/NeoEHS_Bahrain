@@ -271,7 +271,7 @@
                                 export: {
                                     csv: {
                                         filename: "{{ __('safety_inspection_management.filename_inspection_monthwise') }}",
-                                        headerCategory: "{{ __('common.month') }}",
+                                        headerCategory: "{{ __('safety_inspection_management.month') }}",
                                         headerValue: "{{ __('safety_inspection_management.inspection_count') }}"
                                     },
                                     svg: {
@@ -384,6 +384,20 @@
                 }
                 let labels = data.map(item => item.status);
                 let values = data.map(item => Number(item.count));
+                let statusCodes = data.map(item => item.status_code);
+                let inspStatusColorMap = {
+                    0: '#6c757d',
+                    1: '#0d6efd',
+                    5: '#f39c12',
+                    6: '#17a2b8',
+                    11: '#6f42c1',
+                    7: '#e74c3c',
+                    10: '#c0392b',
+                    12: '#991b1b',
+                    3: '#2ecc71',
+                    13: '#198754'
+                };
+                let chartColors = statusCodes.map(code => inspStatusColorMap[code] || '#6c757d');
                 let container = document.querySelector("#general_permit_status");
                 if (!container) {
                     console.error("Chart container not found");
@@ -422,16 +436,10 @@
                         },
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
-                                let selectedStatus =
-                                    chartContext.w.globals.labels[config.dataPointIndex];
-                                let statusMap = {
-                                    'Open': 0,
-                                    'Closed': 1
-                                };
-                                let is_closed = statusMap[selectedStatus];
-                                if (is_closed === undefined) return;
+                                let insp_app_status = statusCodes[config.dataPointIndex];
+                                if (insp_app_status === undefined || insp_app_status === null) return;
                                 let params = new URLSearchParams({
-                                    is_closed: is_closed,
+                                    insp_app_status: insp_app_status,
                                     company: company_id,
                                     location: location_id,
                                     unit: unit_id,
@@ -450,10 +458,7 @@
                     legend: {
                         position: 'bottom'
                     },
-                    colors: [
-                        '#f39c12', // Open (orange)
-                        '#2ecc71' // Closed (green)
-                    ],
+                    colors: chartColors,
                     dataLabels: {
                         enabled: true,
                         formatter: function(val) {
@@ -502,6 +507,7 @@
                 let labels = data.map(item => item.status);
                 // alert(labels);
                 let values = data.map(item => Number(item.count));
+                let statusCodes = data.map(item => item.status_code);
                 let container = document.querySelector("#Inspection_atar_report_open_closed");
                 if (!container) {
                     console.error("Chart container not found");
@@ -540,14 +546,8 @@
                         },
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
-                                let selectedStatus =
-                                    chartContext.w.globals.labels[config.dataPointIndex];
-                                let statusMap = {
-                                    'Open': 0,
-                                    'Closed': 1
-                                };
-                                let is_closed = statusMap[selectedStatus];
-                                if (is_closed === undefined) return;
+                                let is_closed = statusCodes[config.dataPointIndex];
+                                if (is_closed === undefined || is_closed === null) return;
                                 let params = new URLSearchParams({
                                     is_closed: is_closed,
                                     company: company_id,
@@ -626,6 +626,7 @@
                 }
                 let labels = data.map(item => item.status);
                 let values = data.map(item => Number(item.count));
+                let statusCodes = data.map(item => item.status_code);
                 let container = document.querySelector("#Inspection_atar_report_risk_rating");
                 if (!container) {
                     console.error("Chart container not found");
@@ -661,16 +662,8 @@
                         },
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
-                                let selectedStatus =
-                                    chartContext.w.globals.labels[config.dataPointIndex];
-                                // 🔥 Risk Mapping
-                                let riskMap = {
-                                    'Low': 1,
-                                    'Medium': 2,
-                                    'High': 3
-                                };
-                                let risk_id = riskMap[selectedStatus];
-                                if (risk_id === undefined) return;
+                                let risk_id = statusCodes[config.dataPointIndex];
+                                if (risk_id === undefined || risk_id === null) return;
                                 let params = new URLSearchParams({
                                     dashboard_insp_supervisor_risk_id: risk_id,
                                     company: company_id,
@@ -750,6 +743,20 @@
                 }
                 let labels = data.map(item => item.status);
                 let values = data.map(item => Number(item.count));
+                let statusCodes = data.map(item => item.status_code);
+                let atarStatusColorMap = {
+                    1: '#f39c12',
+                    4: '#3498db',
+                    5: '#9b59b6',
+                    6: '#17a2b8',
+                    11: '#6f42c1',
+                    7: '#e74c3c',
+                    10: '#c0392b',
+                    12: '#991b1b',
+                    3: '#2ecc71',
+                    8: '#d35400'
+                };
+                let chartColors = statusCodes.map(code => atarStatusColorMap[code] || '#6c757d');
                 let container = document.querySelector("#Inspection_atar_report_status");
                 if (!container) {
                     console.error("Chart container not found");
@@ -785,19 +792,8 @@
                         },
                         events: {
                             dataPointSelection: function(event, chartContext, config) {
-                                let selectedStatus =
-                                    chartContext.w.globals.labels[config.dataPointIndex];
-                                // 🔥 Status Mapping
-                                let statusMap = {
-                                    'Waiting for CA Assign': 1,
-                                    'Inspection Closed': 3,
-                                    'CA Pending': 4,
-                                    'Waiting for Approval': 5,
-                                    'CA Rejected': 7,
-                                    'Overdue': 8
-                                };
-                                let insp_app_status = statusMap[selectedStatus];
-                                if (insp_app_status === undefined) return;
+                                let insp_app_status = statusCodes[config.dataPointIndex];
+                                if (insp_app_status === undefined || insp_app_status === null) return;
                                 let params = new URLSearchParams({
                                     insp_app_status,
                                     company: company_id,
@@ -818,14 +814,7 @@
                     legend: {
                         position: 'bottom'
                     },
-                    colors: [
-                        '#f39c12', // Waiting for CA Assign
-                        '#2ecc71', // Inspection Closed
-                        '#3498db', // CA Pending
-                        '#9b59b6', // Waiting for Approval
-                        '#e74c3c', // CA Rejected
-                        '#d35400' // Overdue
-                    ],
+                    colors: chartColors,
                     dataLabels: {
                         enabled: true,
                         formatter: function(val) {

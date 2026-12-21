@@ -1,0 +1,23 @@
+info:
+  name: Carbon Usage Update
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/carbon/usage/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "activity_value":  300
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

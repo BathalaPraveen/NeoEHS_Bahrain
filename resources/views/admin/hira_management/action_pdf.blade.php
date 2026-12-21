@@ -292,103 +292,128 @@
                 @endforelse
             </tbody>
         </table>
-        {{--  Approval Log Details --}}
-        @if ($approvolData->isNotEmpty())
+        @php
+            $rLogs = $reviewerApprovalData ?? collect();
+            $vLogs = $verifierApprovalData ?? collect();
+            $aLogs = $approverApprovalData ?? collect();
+        @endphp
+
+        {{-- Reviewer Approval Log --}}
+        @if ($rLogs->isNotEmpty())
             <table class="info-table" style="margin-top:15px;">
                 <tr>
-                    <td colspan="4" class="section-header">
-                        {{ __('hira.reviewer_approval_details') }}
-                    </td>
+                    <td colspan="4" class="section-header">{{ __('hira.reviewer_log_details') }}</td>
                 </tr>
-                @foreach ($approvolData as $approval)
-                    @if (!$loop->first)
-                        <tr>
-                            <td colspan="4" style="border: none; height: 15px;"></td>
-                        </tr>
-                    @endif
-                    <tr>
-                        <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
-                        <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
-                        <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
-                        <td class="value-cell">{{ getRoleName($approval->exec_role_id) }}</td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
-                        <td class="value-cell">{{ getUserdesignation($approval->exec_des_id) }}</td>
-                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
-                        <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
-                    </tr>
+                @foreach ($rLogs as $rLog)
+                    @php
+                        $isRevAppr = ((int) $rLog->approval_type_id === 6);
+                        $rRemarks = $rLog->remarks ?? $rLog->reason;
+                    @endphp
                     <tr>
                         <td class="label-cell">{{ __('common.status') }}</td>
-                        <td class="value-cell" colspan="3">
-                            @if ($approval->hir_type_id == 2)
-                                <span class="status-approved">{{ __('common.approved') }}</span>
-                            @else
-                                <span class="status-rejected">{{ __('common.rejected') }}</span>
-                            @endif
-                        </td>
+                        <td class="value-cell">{{ $isRevAppr ? __('hira.reviewed') : __('common.rejected') }}</td>
+                        <td class="label-cell">{{ __('hira.rev_rej_DT') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($rLog->action_datetime ?? $rLog->exec_report_dt) }}</td>
                     </tr>
-                    @if ($approval->hir_type_id == 3)
+                    <tr>
+                        <td class="label-cell">{{ __('hira.rev_rej_by') }}</td>
+                        <td class="value-cell">{{ getUsername($rLog->approver_login_id ?? $rLog->exec_login_id) ?? '-' }}</td>
+                        <td class="label-cell">{{ __('common.reporter_name') }}</td>
+                        <td class="value-cell">{{ getUsername($hiraData->reporter_id) ?? '-' }}</td>
+                    </tr>
+                    @if (!$isRevAppr)
                         <tr>
                             <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
+                            <td class="value-cell" colspan="3">{!! $rRemarks ?: '-' !!}</td>
                         </tr>
-                    @endif
-                    @if ($approval->hir_type_id == 2)
+                    @elseif (!empty($rRemarks))
                         <tr>
-                            <td class="label-cell">{{ __('common.app_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
+                            <td class="label-cell">{{ __('hira.rev_res') }}</td>
+                            <td class="value-cell" colspan="3">{!! $rRemarks !!}</td>
                         </tr>
                     @endif
                 @endforeach
             </table>
         @endif
-        {{--  Approval Log Details --}}
-        @if ($finalapprovaldata->isNotEmpty())
+
+        {{-- Verifier Approval Log --}}
+        @if ($vLogs->isNotEmpty())
+            @php
+                $revApprovedLog = $rLogs->where('approval_type_id', 6)->last();
+                $revByName = $revApprovedLog ? getUsername($revApprovedLog->approver_login_id ?? $revApprovedLog->exec_login_id) : '-';
+            @endphp
             <table class="info-table" style="margin-top:15px;">
                 <tr>
-                    <td colspan="4" class="section-header">
-                        {{ __('hira.final_approval_details') }}
-                    </td>
+                    <td colspan="4" class="section-header">{{ __('hira.verifier_log_details') }}</td>
                 </tr>
-                @foreach ($finalapprovaldata as $approval)
-                    @if (!$loop->first)
-                        <tr>
-                            <td colspan="4" style="border: none; height: 15px;"></td>
-                        </tr>
-                    @endif
-                    <tr>
-                        <td class="label-cell">{{ __('hira.label_approved_rejected_by') }}</td>
-                        <td class="value-cell">{{ getUsername($approval->exec_login_id) }}</td>
-                        <td class="label-cell">{{ __('hira.label_approved_reject_role_by') }}</td>
-                        <td class="value-cell">{{ getRoleName($approval->exec_role_id) }}</td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">{{ __('hira.label_approved_reject_designation_by') }}</td>
-                        <td class="value-cell">{{ getUserdesignation($approval->exec_des_id) }}</td>
-                        <td class="label-cell">{{ __('hira.label_approved_rejected_date_time') }}</td>
-                        <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
-                    </tr>
+                @foreach ($vLogs as $vLog)
+                    @php
+                        $isVerAppr = ((int) $vLog->approval_type_id === 11);
+                        $vRemarks = $vLog->remarks ?? $vLog->reason;
+                    @endphp
                     <tr>
                         <td class="label-cell">{{ __('common.status') }}</td>
-                        <td class="value-cell" colspan="3">
-                            @if ($approval->hir_type_id == 4)
-                                <span class="status-approved">{{ __('common.approved') }}</span>
-                            @else
-                                <span class="status-rejected">{{ __('common.rejected') }}</span>
-                            @endif
-                        </td>
+                        <td class="value-cell">{{ $isVerAppr ? __('hira.verified') : __('common.rejected') }}</td>
+                        <td class="label-cell">{{ __('hira.ver_rej_DT') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($vLog->action_datetime ?? $vLog->exec_report_dt) }}</td>
                     </tr>
-                    @if ($approval->hir_type_id == 5)
+                    <tr>
+                        <td class="label-cell">{{ __('hira.ver_rej_by') }}</td>
+                        <td class="value-cell">{{ getUsername($vLog->approver_login_id ?? $vLog->exec_login_id) ?? '-' }}</td>
+                        <td class="label-cell">{{ __('hira.reviewed_by') }}</td>
+                        <td class="value-cell">{{ $revByName }}</td>
+                    </tr>
+                    @if (!$isVerAppr)
                         <tr>
                             <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
+                            <td class="value-cell" colspan="3">{!! $vRemarks ?: '-' !!}</td>
+                        </tr>
+                    @elseif (!empty($vRemarks))
+                        <tr>
+                            <td class="label-cell">{{ __('hira.ver_res') }}</td>
+                            <td class="value-cell" colspan="3">{!! $vRemarks !!}</td>
                         </tr>
                     @endif
-                    @if ($approval->hir_type_id == 4)
+                @endforeach
+            </table>
+        @endif
+
+        {{-- Approver Approval Log --}}
+        @if ($aLogs->isNotEmpty())
+            @php
+                $verApprovedLog = $vLogs->where('approval_type_id', 11)->last();
+                $verByName = $verApprovedLog ? getUsername($verApprovedLog->approver_login_id ?? $verApprovedLog->exec_login_id) : '-';
+            @endphp
+            <table class="info-table" style="margin-top:15px;">
+                <tr>
+                    <td colspan="4" class="section-header">{{ __('hira.approver_log_details') }}</td>
+                </tr>
+                @foreach ($aLogs as $aLog)
+                    @php
+                        $isApproverAppr = ((int) $aLog->approval_type_id === 3);
+                        $aRemarks = $aLog->remarks ?? $aLog->reason;
+                    @endphp
+                    <tr>
+                        <td class="label-cell">{{ __('common.status') }}</td>
+                        <td class="value-cell">{{ $isApproverAppr ? __('common.approved') : __('common.rejected') }}</td>
+                        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
+                        <td class="value-cell">{{ Displaydatetimeformat($aLog->action_datetime ?? $aLog->exec_report_dt) }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-cell">{{ __('common.app_rej_by') }}</td>
+                        <td class="value-cell">{{ getUsername($aLog->approver_login_id ?? $aLog->exec_login_id) ?? '-' }}</td>
+                        <td class="label-cell">{{ __('hira.verified_by') }}</td>
+                        <td class="value-cell">{{ $verByName }}</td>
+                    </tr>
+                    @if (!$isApproverAppr)
+                        <tr>
+                            <td class="label-cell">{{ __('common.rej_for_res') }}</td>
+                            <td class="value-cell" colspan="3">{!! $aRemarks ?: '-' !!}</td>
+                        </tr>
+                    @elseif (!empty($aRemarks))
                         <tr>
                             <td class="label-cell">{{ __('common.app_res') }}</td>
-                            <td class="full-value-cell" colspan="3">{{ $approval->reason }}</td>
+                            <td class="value-cell" colspan="3">{!! $aRemarks !!}</td>
                         </tr>
                     @endif
                 @endforeach

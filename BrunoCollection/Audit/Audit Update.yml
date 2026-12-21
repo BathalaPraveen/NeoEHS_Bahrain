@@ -1,0 +1,32 @@
+info:
+  name: Audit Update
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/audit/update/11"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"action_type\": 1,\r
+
+      \  \"cont_unit\": 1,\r
+
+      \  \"cont_location\": 1,\r
+
+      \  \"audit_type\": 1,\r
+
+      \  \"standards\": \"ISO 45001\"\r
+
+      }"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -106,13 +106,13 @@
             <td class="label-cell">{{ __('hira.assignee_name') }}</td>
             <td class="value-cell">{{ getUsername($status->fk_atar_assigner_login_id) }}</td>
             <td class="label-cell">{{ __('hira.assignee_role') }}</td>
-            <td class="value-cell">{{ getUserRoleName($status->fk_atar_assigner_role_id) }}</td>
+            <td class="value-cell">{{ !empty($status->fk_atar_assigner_role_id) ? getUserrole($status->fk_atar_assigner_role_id) : (!empty($status->fk_atar_assigner_login_id) ? getUserRoleName($status->fk_atar_assigner_login_id) : '-') }}</td>
         </tr>
         <tr>
             <td class="label-cell">{{ __('hira.submitted_date') }}</td>
             <td class="value-cell">{{ Displaydateformat($status->fk_atar_ca_datetime) }}</td>
             <td class="label-cell">{{ __('common.unit_name') }}</td>
-            <td class="value-cell">{{ getDepartment($atarData->atar_dept_id ?? '-') }}</td>
+            <td class="value-cell">{{ getDepartment($atarData->atar_department_id ?? '-') }}</td>
         </tr>
         <tr>
             <td class="label-cell">{{ __('common.description') }}</td>
@@ -140,34 +140,99 @@
     @endforeach
 </table>
 @endif
-@if ($atarData->atar_app_status == 3 || $atarData->atar_app_status == 7)
+@if (isset($reviewerLog) && $reviewerLog->isNotEmpty())
 <table class="info-table">
-    <tr><td colspan="4" class="section-header">{{ __('hira.approval_details') }}</td></tr>
-   @foreach ($gethirafinalApproval as $approval)
+    <tr><td colspan="4" class="section-header">{{ __('hira.reviewer_log_details') }}</td></tr>
+    @php
+        $caCompletedUser = (isset($hiracastatus) && $hiracastatus->isNotEmpty() ? $hiracastatus->last()->exec_login_id : null) ?? ($atarData->atar_assign_hod_id ?? $atarData->atar_assign_unit_id);
+    @endphp
+    @foreach ($reviewerLog as $rlog)
     <tr>
         <td class="label-cell">{{ __('common.status') }}</td>
         <td class="value-cell">
-            @if ($approval->approval_type_id == 1)
+            @if ($rlog->approval_type_id == 6)
+                <span style="color:green;">{{ __('hira.reviewed') }}</span>
+            @else
+                <span style="color:red;">{{ __('common.rejected') }}</span>
+            @endif
+        </td>
+        <td class="label-cell">{{ __('hira.rev_rej_DT') }}</td>
+        <td class="value-cell">{{ Displaydatetimeformat($rlog->approver_report_dt ?? $rlog->fk_uh_datetime ?? $rlog->exec_report_dt) }}</td>
+    </tr>
+    <tr>
+        <td class="label-cell">{{ __('hira.rev_rej_by') }}</td>
+        <td class="value-cell">{{ getUsername($rlog->approver_login_id ?? $rlog->fk_uh_login_id) }}</td>
+        <td class="label-cell">{{ __('common.ca_com_by') }}</td>
+        <td class="value-cell">{{ getUsername($caCompletedUser) ?? '-' }}</td>
+    </tr>
+    <tr>
+        <td class="label-cell">{{ $rlog->approval_type_id == 7 ? __('common.rej_for_res') : __('hira.rev_res') }}</td>
+        <td class="full-value-cell" colspan="3">{{ $rlog->approval_type_id == 6 ? ($rlog->fk_approver_app_desc ?? $rlog->fk_uh_app_desc) : ($rlog->fk_approver_rej_desc ?? $rlog->fk_uh_rej_desc) }}</td>
+    </tr>
+    @endforeach
+</table>
+@endif
+@if (isset($verifierLog) && $verifierLog->isNotEmpty())
+<table class="info-table">
+    <tr><td colspan="4" class="section-header">{{ __('hira.verifier_log_details') }}</td></tr>
+    @php
+        $lastReviewer = isset($reviewerLog) ? ($reviewerLog->where('approval_type_id', 6)->last() ?? $reviewerLog->last()) : null;
+    @endphp
+    @foreach ($verifierLog as $vlog)
+    <tr>
+        <td class="label-cell">{{ __('common.status') }}</td>
+        <td class="value-cell">
+            @if ($vlog->approval_type_id == 11)
+                <span style="color:green;">{{ __('hira.verified') }}</span>
+            @else
+                <span style="color:red;">{{ __('common.rejected') }}</span>
+            @endif
+        </td>
+        <td class="label-cell">{{ __('hira.ver_rej_DT') }}</td>
+        <td class="value-cell">{{ Displaydatetimeformat($vlog->approver_report_dt ?? $vlog->fk_uh_datetime ?? $vlog->exec_report_dt) }}</td>
+    </tr>
+    <tr>
+        <td class="label-cell">{{ __('hira.ver_rej_by') }}</td>
+        <td class="value-cell">{{ getUsername($vlog->approver_login_id ?? $vlog->fk_uh_login_id) }}</td>
+        <td class="label-cell">{{ __('hira.reviewed_by') }}</td>
+        <td class="value-cell">{{ $lastReviewer ? getUsername($lastReviewer->approver_login_id ?? $lastReviewer->fk_uh_login_id) : '-' }}</td>
+    </tr>
+    <tr>
+        <td class="label-cell">{{ $vlog->approval_type_id == 10 ? __('common.rej_for_res') : __('hira.ver_res') }}</td>
+        <td class="full-value-cell" colspan="3">{{ $vlog->approval_type_id == 11 ? ($vlog->fk_approver_app_desc ?? $vlog->fk_uh_app_desc) : ($vlog->fk_approver_rej_desc ?? $vlog->fk_uh_rej_desc) }}</td>
+    </tr>
+    @endforeach
+</table>
+@endif
+@if (isset($approverLog) && $approverLog->isNotEmpty())
+<table class="info-table">
+    <tr><td colspan="4" class="section-header">{{ __('hira.approver_log_details') }}</td></tr>
+    @php
+        $lastVerifier = isset($verifierLog) ? ($verifierLog->where('approval_type_id', 11)->last() ?? $verifierLog->last()) : null;
+    @endphp
+    @foreach ($approverLog as $alog)
+    <tr>
+        <td class="label-cell">{{ __('common.status') }}</td>
+        <td class="value-cell">
+            @if ($alog->approval_type_id == 3)
                 <span style="color:green;">{{ __('common.approved') }}</span>
             @else
                 <span style="color:red;">{{ __('common.rejected') }}</span>
             @endif
         </td>
-        <td class="label-cell">{{ __('common.appr_rej_date') }}</td>
-        <td class="value-cell">{{ Displaydatetimeformat($approval->exec_report_dt) }}</td>
+        <td class="label-cell">{{ __('common.app_rej_DT') }}</td>
+        <td class="value-cell">{{ Displaydatetimeformat($alog->approver_report_dt ?? $alog->fk_uh_datetime ?? $alog->exec_report_dt) }}</td>
     </tr>
     <tr>
         <td class="label-cell">{{ __('common.app_rej_by') }}</td>
-        <td class="value-cell">{{ getUsername($approval->fk_uh_login_id) }}</td>
-    @if ($approval->approval_type_id == 2)
-        <td class="label-cell">{{ __('common.rej_for_res') }}</td>
-        <td class="full-value-cell" colspan="3">{{ $approval->fk_uh_rej_desc }}</td>
-    @endif
-    @if ($approval->approval_type_id == 1)
-        <td class="label-cell">{{ __('common.app_res') }}</td>
-        <td class="full-value-cell" colspan="3">{{ $approval->fk_uh_app_desc }}</td>
-    @endif
-</tr>
+        <td class="value-cell">{{ getUsername($alog->approver_login_id ?? $alog->fk_uh_login_id) }}</td>
+        <td class="label-cell">{{ __('hira.verified_by') }}</td>
+        <td class="value-cell">{{ $lastVerifier ? getUsername($lastVerifier->approver_login_id ?? $lastVerifier->fk_uh_login_id) : '-' }}</td>
+    </tr>
+    <tr>
+        <td class="label-cell">{{ $alog->approval_type_id == 12 ? __('common.rej_for_res') : __('common.app_res') }}</td>
+        <td class="full-value-cell" colspan="3">{{ $alog->approval_type_id == 3 ? ($alog->fk_approver_app_desc ?? $alog->fk_uh_app_desc) : ($alog->fk_approver_rej_desc ?? $alog->fk_uh_rej_desc) }}</td>
+    </tr>
     @endforeach
 </table>
 @endif

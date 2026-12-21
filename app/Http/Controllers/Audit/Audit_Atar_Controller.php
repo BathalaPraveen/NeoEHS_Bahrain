@@ -24,12 +24,16 @@ use App\Models\Audit\Audit_CA_Model;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Audit\Audit_report\Audit_Report_Escalation_log;
 use App\Mail\Audit\CronAtarEmail;
-use App\Mail\Audit\ATARCAEmail;
-use App\Mail\Audit\ATARApprovalEmail;
 use App\Models\Admin\Master\Unit;
 use App\Models\Admin\Master\Location;
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Department;
+use App\Mail\Audit\AuditAtarReviewerEmail;
+use App\Mail\Audit\AuditAtarVerifierEmail;
+use App\Mail\Audit\AuditAtarApproverEmail;
+use App\Mail\Audit\AuditAtarApprovalEmail;
+use App\Mail\Audit\AuditAtarRejectEmail;
+use Illuminate\Support\Facades\DB;
 class Audit_Atar_Controller extends Controller
 {
     private $audit_plan;
@@ -143,6 +147,9 @@ class Audit_Atar_Controller extends Controller
             'AuditPlanStatus' => $AuditStatus,
             'unitList' => $unitList,
             'conformity_type' => $conformity_type,
+            'reviewerEmployees' => $this->stageEmployees('reviewer'),
+            'verifierEmployees' => $this->stageEmployees('verifier'),
+            'approverEmployees' => $this->stageEmployees('approver'),
             'month' => $request->get('month'),
             'audit_plan_app_status' => $request->get('audit_app_status'),
             'company' => $request->get('company'),
@@ -171,6 +178,12 @@ class Audit_Atar_Controller extends Controller
                 __('common.type'),
                 __('common.target_date'),
                 __('audit.reported_date_time'),
+                __('common.reviewer'),
+                __('audit.reviewer_date_time'),
+                __('common.verifier'),
+                __('audit.verifier_date_time'),
+                __('common.approver'),
+                __('audit.approver_date_time'),
                 __('common.status'),
             ];
             if (app()->getLocale() == 'ar') {
@@ -197,6 +210,12 @@ class Audit_Atar_Controller extends Controller
                 $export[] =   strip_tags($text);
                 $export[] =   Displaydateformat($data->target_date);
                 $export[] =   Displaydatetimeformat($data->created_at);
+                $export[] = $data->reviewed_by;
+                $export[] = $data->review_datetime;
+                $export[] = $data->verified_by;
+                $export[] = $data->verifier_datetime;
+                $export[] = $data->approved_by;
+                $export[] = $data->approve_datetime;
                 $export[] =  strip_tags(getAuditAtarStatus($data->audit_app_status));
                 if (app()->getLocale() == 'ar') {
                     $export = array_reverse($export);
@@ -230,6 +249,12 @@ class Audit_Atar_Controller extends Controller
                 __('common.type'),
                 __('common.target_date'),
                 __('audit.reported_date_time'),
+                __('common.reviewer'),
+                __('audit.reviewer_date_time'),
+                __('common.verifier'),
+                __('audit.verifier_date_time'),
+                __('common.approver'),
+                __('audit.approver_date_time'),
                 __('common.status'),
             ];
             $data = array(
@@ -265,7 +290,7 @@ class Audit_Atar_Controller extends Controller
             $AuditReportData = $this->audit_report->find($AuditMainid);
             $log_data = $this->atar_act_log->CaActionget($ca_id);
             $image = $this->atar_img->imageget($ca_id);
-            $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
+            $stageLogs = $this->splitStageLogs($this->auditca_log->getApprovalLogs($ca_id));
             $user_id = Auth::id();
             $user = Auth::user();
             $username = getUserRoleName($user_id);
@@ -280,7 +305,7 @@ class Audit_Atar_Controller extends Controller
                 'Designation' => $Designation,
                 'log_data' => $log_data,
                 'image' => $image,
-                'PlantApprovalDetails' => $PlantApprovalDetails,
+                'stageLogs' => $stageLogs,
                 'pagetitle' => __('audit.ca_report_pagetitle'),
             );
             $mpdf = \App\Services\Pdf\PdfService::make([
@@ -311,13 +336,11 @@ class Audit_Atar_Controller extends Controller
             $AuditReportData = $this->audit_report->find($AuditMainid);
             $log_data = $this->atar_act_log->CaActionget($ca_id);
             $image = $this->atar_img->imageget($ca_id);
-            $PlantApprovalDetails = $this->auditca_log->getCAapprovaldata($ca_id);
             $employee  = $this->employee->getEmployeesByRole();
-            $approverrole = $Permission['approve'];
-            $approvers = getApprovers($approverrole);
-            $approver_ids = array_map(function ($approvers) {
-                return $approvers->user_id;
-            }, $approvers);
+            $atarStatus = $AatarCaData->audit_app_status;
+            $stageLogs = $this->splitStageLogs($this->auditca_log->getApprovalLogs($ca_id));
+            $stageAccess = $this->stageAccess($atarStatus);
+            $pendingStage = $this->pendingStage($atarStatus);
             $user_id = Auth::id();
             $user = Auth::user();
             $user_type = $user->role;
@@ -335,8 +358,9 @@ class Audit_Atar_Controller extends Controller
                 'log_data' => $log_data,
                 'image' => $image,
                 'user_type' => $user_type,
-                'approver_ids' => $approver_ids,
-                'PlantApprovalDetails' => $PlantApprovalDetails,
+                'stageLogs' => $stageLogs,
+                'stageAccess' => $stageAccess,
+                'pendingStage' => $pendingStage,
             );
             return view('audit_management.atar.view', $data);
         } catch (Exception $error) {
@@ -356,6 +380,19 @@ class Audit_Atar_Controller extends Controller
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
+            }
+            // Action can be taken while the CA is pending or after the Reviewer sent it back.
+            // Same rule as the view: the assignee, admins or super admins.
+            $caItem = $this->atar->find($request->ca_id);
+            $actor = Auth::user();
+            $canTakeAction = $caItem && (
+                (int) $caItem->action_by === (int) $actor->id
+                || in_array((int) $actor->role, AUDITPERM['view_ad'])
+                || in_array((int) $actor->role, AUDITPERM['view_supadmin'])
+            );
+            if (!$canTakeAction || !in_array((int) $caItem->audit_app_status, [AUDIT_ATAR_STATUS['CA_PENDING'], AUDIT_ATAR_STATUS['REVIEWER_REJECTED']], true)) {
+                Session::flash('error', __('audit.stage_not_allowed'));
+                return redirect(admin_url('audit/atar/list'));
             }
             $data = $this->atar_act_log->CaActionSave();
             $ca_statusupd = $this->atar->actstatusupdate();
@@ -380,41 +417,7 @@ class Audit_Atar_Controller extends Controller
                     throw new Exception(__('audit.no_images_uploaded'));
                 }
             }
-            $notifyto = $this->audit_plan->find($request->main_id);
-            $approver_role = ROLE_APPROVAL;
-            $approver = getApprovers($approver_role);
-            $ids = array_map(function ($item) {
-                return $item->user_id;
-            }, $approver);
-            $notid = $request['ca_id'];
-            $message = __('audit.atar_waiting_plant_head_mail_msg');
-            $assigned_user = implode(',', $ids);
-            $details = [
-                'fk_audit_assigner_login_id' => $data['fk_audit_assigner_login_id'],
-                'fk_audit_assigner_des_id' => $data['fk_audit_assigner_des_id'],
-                'fk_audit_ca_desc' => $data['fk_audit_ca_desc'],
-                'fk_audit_ca_datetime' => $data['fk_audit_ca_datetime'],
-            ];
-            $officer_email = getUseremail([$assigned_user]);
-            Mail::to($officer_email)->queue(new ATARCAEmail($details));
-            $img = asset('assets/images/notifcation.png');
-            $notificationMessage = __('audit.atar_waiting_plant_head_notif_msg');
-            $notificationData = [
-                'notification_type' => 1,
-                'module_type' => 6,
-                'notification_message' => $message,
-                'mobile_notification' => json_encode([
-                    'title' => $message,
-                    'message' => $notificationMessage,
-                    'icon' => $img,
-                    'module' => 1,
-                    'style' => 'font-size: 1rem;',
-                ]),
-                'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
-                'assigned_user' => $assigned_user,
-                'created_by' => Auth::id(),
-            ];
-            notificationSave($notificationData);
+            $this->notifyAtarReviewers($request->ca_id);
             Session::flash('success', __('common.updated_success_msg'));
             return redirect(admin_url('audit/atar/list'));
         } catch (Exception $ex) {
@@ -424,76 +427,283 @@ class Audit_Atar_Controller extends Controller
             return redirect(admin_url('audit/atar/list'));
         }
     }
-    public function savePlantHeadApprove(Request $request)
+    public function saveReviewerApprove(Request $request)
     {
-        $id = $request->ca_id;
-        try {
-            $rules = [
-                'atar_plant_hd_approve_res' => 'required|string|max:255',
-            ];
-            $messages = [
-                'atar_plant_hd_approve_res.required' => __('audit.remarks_required'),
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            try {
-                $data = $this->auditca_log->plantheadapproval($id);
-                $dataReport = $this->atar->plantheadappr_rejstatus($id);
-                // Notification
-                $getCaData = $this->atar->find($id);
-                $notid = $id;
-                if ($request->approve == "Approve") {
-                    $message = __('audit.approver_approved_closed_mail_msg');
-                    $assigned_user = $getCaData['nc_created_by'];
-                } else {
-                    $message = __('audit.approver_rejected_mail_msg');
-                    $assigned_user = $getCaData['action_by'];
-                }
-                $details = [
-                    'approval_type_id' => $data['approval_type_id'],
-                    'fk_uh_login_id' => $data['fk_uh_login_id'], //aprovaldoneby
-                    'fk_uh_datetime' => $data['fk_uh_datetime'],
-                    'fk_uh_app_desc' => $data['fk_uh_app_desc'],
-                    'fk_assigner_login_id' => $data['fk_assigner_login_id'], //Actiontakendoneby
-                ];
-                $officer_email = getUseremail([$assigned_user]);
-                Mail::to($officer_email)->queue(new ATARApprovalEmail($details));
-                $img = asset('assets/images/notifcation.png');
-                $notificationMessage = getUsername($request['user_id']) . ' ' . __('audit.notif_was') . ' ';
-                if ($request->approve == "Approve") {
-                    $notificationMessage .= __('audit.notif_closed_ca');
-                } else {
-                    $notificationMessage .= __('audit.notif_rejected_ca_details');
-                }
-                $notificationData = [
-                    'notification_type' => 1,
-                    'module_type' => 6,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode([
-                        'title' => $message,
-                        'message' => $notificationMessage,
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;',
-                    ]),
-                    'web_link' => admin_url('audit/atar/report/' . encryptId($notid)),
-                    'assigned_user' => $assigned_user,
-                    'updated_by' => Auth::id(),
-                ];
-                notificationSave($notificationData);
-                Session::flash('success', __('common.updated_success_msg'));
-            } catch (Exception $ex) {
-                dd($ex);
-                Session::flash('error', __('common.something_went_wrong'));
-            }
+        return $this->handleAtarApproval($request, 'reviewer');
+    }
+    public function saveVerifierApprove(Request $request)
+    {
+        return $this->handleAtarApproval($request, 'verifier');
+    }
+    public function saveApproverApprove(Request $request)
+    {
+        return $this->handleAtarApproval($request, 'approver');
+    }
+    /**
+     * Reviewer -> Verifier -> Approver decision on an ATAR item.
+     * Only the stage the item waits on can act, and only holders of that stage role (or super admin).
+     */
+    private function handleAtarApproval(Request $request, string $stage)
+    {
+        $id = (int) $request->ca_id;
+        $ca = $this->atar->find($id);
+        if (!$ca || !Audit_CA_Model::canActOnStage($stage, $ca->audit_app_status)) {
+            Session::flash('error', __('audit.stage_not_allowed'));
             return redirect(admin_url('audit/atar/list'));
+        }
+        $decision = $this->validateStageDecision($request, 'atar_' . $stage . '_res');
+        if (!is_array($decision)) {
+            return $decision;
+        }
+        [$isApproved, $remarks] = $decision;
+        $config = AUDIT_FLOW['atar'][$stage];
+        try {
+            DB::transaction(function () use ($ca, $id, $stage, $config, $isApproved, $remarks) {
+                $this->auditca_log->addStageLog($ca, $isApproved ? $config['approve_log'] : $config['reject_log'], $remarks, $isApproved);
+                $this->atar->applyApprovalAction($id, $stage, $isApproved, $remarks);
+            });
         } catch (Exception $ex) {
-            dd($ex);
+            report($ex);
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('audit/atar/list'));
         }
+        try {
+            $this->notifyAtarDecision($id, $stage, $isApproved, $remarks);
+        } catch (Exception $ex) {
+            // The decision is saved; a mail / notification failure must not undo it.
+            report($ex);
+        }
+        $params = ['record' => __('audit.record_atar')];
+        Session::flash('success', $isApproved ? __('audit.stage_approved_success', $params) : __('audit.stage_rejected_success', $params));
+        return redirect(admin_url('audit/atar/list'));
+    }
+
+    /**
+     * The stage the ATAR item waits on (reviewer | verifier | approver), or null.
+     */
+    private function pendingStage($status)
+    {
+        foreach (AUDIT_FLOW['atar'] as $stage => $config) {
+            if (in_array((int) $status, $config['statuses'], true)) {
+                return $stage;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Stage => whether the logged in user can act on it now, for the approval forms.
+     */
+    private function stageAccess($status)
+    {
+        $access = [];
+        foreach (array_keys(AUDIT_STAGE) as $stage) {
+            $access[$stage] = Audit_CA_Model::canActOnStage($stage, $status);
+        }
+        return $access;
+    }
+
+    /**
+     * Active employees holding the stage role (PERMIS), for the list filters.
+     */
+    private function stageEmployees($stage)
+    {
+        $roles = array_map('strval', (array) (PERMIS[AUDIT_STAGE[$stage]['role']] ?? []));
+        return $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->orderBy('emp_name')->get()
+            ->filter(function ($emp) use ($roles) {
+                return !empty(array_intersect(array_map('trim', explode(',', (string) $emp->user_role)), $roles));
+            })->values();
+    }
+
+    /**
+     * Validates the stage decision form. Returns [isApproved, remarks] or a redirect.
+     */
+    private function validateStageDecision(Request $request, $remarksField)
+    {
+        $validator = Validator::make(
+            $request->all(),
+            [
+                'approve' => 'required|in:' . AUDIT_ACTION['APPROVE'] . ',' . AUDIT_ACTION['REJECT'],
+                $remarksField => 'required|string|max:1000',
+            ],
+            [
+                'approve.required' => __('audit.stage_decision_required'),
+                'approve.in' => __('audit.stage_decision_required'),
+                $remarksField . '.required' => __('common.reason_req'),
+            ]
+        );
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+        $isApproved = strtolower((string) $request->approve) === AUDIT_ACTION['APPROVE'];
+        return [$isApproved, trim((string) $request->input($remarksField))];
+    }
+
+    /**
+     * Approval logs grouped by stage: ['reviewer' => [...], 'verifier' => [...], 'approver' => [...]],
+     * each entry {approved, by, datetime, remarks, assignee}.
+     */
+    private function splitStageLogs($logs)
+    {
+        $groups = ['reviewer' => collect(), 'verifier' => collect(), 'approver' => collect()];
+        foreach ($logs as $log) {
+            $typeId = (int) $log->approval_type_id;
+            foreach (AUDIT_FLOW['atar'] as $stage => $config) {
+                if ($typeId !== $config['approve_log'] && $typeId !== $config['reject_log']) {
+                    continue;
+                }
+                $groups[$stage]->push((object) [
+                    'approved' => $typeId === $config['approve_log'],
+                    'by' => $log->fk_uh_login_id,
+                    'datetime' => $log->fk_uh_datetime ?: $log->created_at,
+                    'remarks' => $log->fk_uh_app_desc ?: $log->fk_uh_rej_desc,
+                    'assignee' => $log->fk_assigner_login_id,
+                ]);
+            }
+        }
+        return $groups;
+    }
+
+    /**
+     * Employees to notify for a stage: every active holder of the stage role in PERMIS.
+     */
+    private function stageRecipients($stage)
+    {
+        return getMulEmpIds((array) (PERMIS[AUDIT_STAGE[$stage]['role']] ?? []));
+    }
+
+    /**
+     * Queues the mail and saves the web/mobile notification for the given employees only.
+     */
+    private function sendAuditNotification(array $userIds, $mailable, $message, $body, $webLink)
+    {
+        $userIds = array_values(array_unique(array_filter(array_map('intval', $userIds))));
+        if (empty($userIds)) {
+            return;
+        }
+        $emails = array_values(array_unique(array_filter(getMultiUseremail($userIds))));
+        if (!empty($emails) && $mailable) {
+            Mail::to($emails)->queue($mailable);
+        }
+        notificationSave([
+            'notification_type' => 1,
+            'module_type' => 6,
+            'notification_message' => $message,
+            'mobile_notification' => json_encode([
+                'title' => $message,
+                'message' => $body,
+                'icon' => asset('assets/images/notifcation.png'),
+                'module' => 1,
+                'style' => 'font-size: 1rem;',
+            ]),
+            'web_link' => $webLink,
+            'assigned_user' => implode(',', $userIds),
+            'created_by' => Auth::id(),
+        ]);
+    }
+
+    /**
+     * ATAR item details for the stage mails, with its audit (company / unit / location).
+     */
+    private function atarMailDetails($caId)
+    {
+        $row = DB::table(AUD_CA)
+            ->leftJoin(AUD_MAIN_FLOW, AUD_CA . '.audit_plan_id', '=', AUD_MAIN_FLOW . '.audit_auto_id')
+            ->where(AUD_CA . '.nc_id', $caId)
+            ->select(
+                AUD_CA . '.nc_id',
+                AUD_CA . '.audit_app_status',
+                AUD_CA . '.ca_reference_no',
+                AUD_CA . '.nc_description',
+                AUD_CA . '.target_date',
+                AUD_CA . '.dept_id',
+                AUD_CA . '.action_by',
+                AUD_CA . '.nc_created_by',
+                AUD_MAIN_FLOW . '.audit_id',
+                AUD_MAIN_FLOW . '.audit_com_id',
+                AUD_MAIN_FLOW . '.audit_loc_id',
+                AUD_MAIN_FLOW . '.audit_spec_loc_id'
+            )
+            ->first();
+        if (!$row) {
+            return null;
+        }
+        return [
+            'ca_id' => $row->nc_id,
+            'ref_no' => $row->ca_reference_no,
+            'audit_id' => $row->audit_id,
+            'comp_id' => $row->audit_com_id,
+            'unit_id' => $row->audit_loc_id,
+            'loc_id' => $row->audit_spec_loc_id,
+            'dept_id' => $row->dept_id,
+            'nc_description' => $row->nc_description,
+            'action_by_id' => $row->action_by,
+            'created_by_id' => $row->nc_created_by,
+            'target_date' => $row->target_date,
+            'status_label' => strip_tags((string) getAuditAtarStatus($row->audit_app_status)),
+        ];
+    }
+
+    /**
+     * Notifies the Reviewer role holders (PERMIS) when the action taken is submitted for approval.
+     */
+    private function notifyAtarReviewers($caId)
+    {
+        try {
+            $details = $this->atarMailDetails($caId);
+            if (!$details) {
+                return;
+            }
+            $message = __('audit.stage_waiting_notif_msg', ['record' => __('audit.record_atar'), 'stage' => __('common.reviewer')]);
+            $this->sendAuditNotification(
+                $this->stageRecipients('reviewer'),
+                new AuditAtarReviewerEmail($details),
+                $message,
+                $details['ref_no'] . ' - ' . $message,
+                admin_url('audit/atar/report/' . encryptId($caId))
+            );
+        } catch (Exception $ex) {
+            // The action taken is saved; a mail / notification failure must not undo it.
+            report($ex);
+        }
+    }
+
+    /**
+     * After a stage decision: approval notifies the next stage (or, after the Approver, the
+     * ATAR creator and the action-by employee); rejection returns the item to the previous stage
+     * and notifies it (the action-by employee for a Reviewer rejection).
+     */
+    private function notifyAtarDecision($caId, $stage, $isApproved, $remarks)
+    {
+        $details = $this->atarMailDetails($caId);
+        if (!$details) {
+            return;
+        }
+        $details += [
+            'stage_label' => __('common.' . $stage),
+            'action_by' => Auth::id(),
+            'action_datetime' => now()->format('Y-m-d H:i:s'),
+            'remarks' => $remarks,
+        ];
+        $next = AUDIT_STAGE[$stage]['next'];
+        $prev = AUDIT_STAGE[$stage]['prev'];
+        $record = __('audit.record_atar');
+        $webLink = admin_url('audit/atar/report/' . encryptId($caId));
+
+        if ($isApproved && $next) {
+            $recipients = $this->stageRecipients($next);
+            $mailable = $next === 'verifier' ? new AuditAtarVerifierEmail($details) : new AuditAtarApproverEmail($details);
+            $message = __('audit.stage_waiting_notif_msg', ['record' => $record, 'stage' => __('common.' . $next)]);
+        } elseif ($isApproved) {
+            $recipients = [$details['created_by_id'], $details['action_by_id']];
+            $mailable = new AuditAtarApprovalEmail($details);
+            $message = __('audit.stage_completed_notif_msg', ['record' => $record]);
+        } else {
+            $recipients = $prev ? $this->stageRecipients($prev) : [$details['action_by_id']];
+            $mailable = new AuditAtarRejectEmail($details);
+            $message = __('audit.stage_rejected_notif_msg', ['record' => $record, 'stage' => __('common.' . $stage)]);
+        }
+        $this->sendAuditNotification($recipients, $mailable, $message, $details['ref_no'] . ' - ' . $message, $webLink);
     }
     public function overdue_update(Request $request)
     {

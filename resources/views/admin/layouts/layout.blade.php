@@ -23,7 +23,7 @@
     </script>
     <!-- Bootstrap Css -->
     {{-- <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet"> --}}
-    @if ($currentlanguage->short_name == 'ar')
+    @if (($currentlanguage?->short_name ?? app()->getLocale()) == 'ar')
         <link id="style" href="{{ asset('assets/admin/libs/bootstrap/css/bootstrap.rtl.min.css') }}"
             rel="stylesheet">
     @else

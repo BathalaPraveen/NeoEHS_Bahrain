@@ -3,10 +3,10 @@
 return [
 
     // Dashboard master links
-    'safety_equipment_stock' => "Stock d'équipements de sécurité",
-    'safety_equipment_issue' => "Délivrance d'équipements de sécurité",
-    'safety_equipment_return' => "Retour d'équipements de sécurité",
-    'safety_equipment_unusable' => "Équipements de sécurité inutilisables",
+    'safety_equipment_stock' => 'Stock d\'équipements',
+    'safety_equipment_issue' => 'Délivrance d\'équipements',
+    'safety_equipment_return' => 'Retour d\'équipements',
+    'safety_equipment_unusable' => 'Équipements inutilisables',
     'equipment_stock_chart_series' => "Stock d'équipements",
 
     // Category
@@ -64,10 +64,10 @@ return [
     'expiry_date' => "Date d'expiration",
     'expiry_date_required' => "La date d'expiration est requise.",
     'total_quantity' => 'Quantité totale',
-    'safety_equipment_deleted_success' => 'Équipement de sécurité supprimé avec succès',
-    'stock_excel_filename' => 'Safety Equipment.xlsx',
-    'equipment_report_pdf_title' => "Rapport d'équipement Safety/PPE",
-    'equipment_report_pdf_filename' => 'Safety-PPE Equipment.pdf',
+    'safety_equipment_deleted_success' => 'Équipement supprimé avec succès',
+    'stock_excel_filename' => 'Equipment.xlsx',
+    'equipment_report_pdf_title' => 'Rapport d\'équipement',
+    'equipment_report_pdf_filename' => 'Equipment.pdf',
 
     // Issue
     'issue_excel_filename' => 'Equipment Issue Details.xlsx',
@@ -93,8 +93,8 @@ return [
     'something_went_wrong_try_again' => 'Une erreur est survenue, veuillez réessayer plus tard !',
 
     // Root / shared breadcrumbs
-    'safety_ppe_root' => 'Équipements Safety / PPE',
-    'safety_equipments_dashboard' => 'Tableau de bord des équipements de sécurité',
+    'safety_ppe_root' => 'Gestion des équipements',
+    'safety_equipments_dashboard' => 'Tableau de bord des équipements',
 
     // Category
     'category_list' => 'Liste des catégories',
@@ -142,8 +142,8 @@ return [
     'unusable_label' => 'Inutilisable',
 
     // Issue
-    'issue_title' => "Délivrance d'équipement de sécurité",
-    'issue_list_title' => "Liste des délivrances d'équipement de sécurité",
+    'issue_title' => 'Délivrance d\'équipement',
+    'issue_list_title' => 'Liste des délivrances d\'équipement',
     'add_issue_equipment' => 'Ajouter un équipement à délivrer',
     'view_issued_equipment' => 'Voir l\'équipement délivré',
     'issue_export_pdf_title' => "PDF des détails de délivrance d'équipements",
@@ -156,8 +156,8 @@ return [
     'please_enter_value_lte_balance' => 'Veuillez saisir une valeur inférieure ou égale à la quantité restante',
 
     // Return
-    'return_title' => "Retour d'équipement de sécurité",
-    'return_list_title' => "Liste des retours d'équipement de sécurité",
+    'return_title' => 'Retour d\'équipement',
+    'return_list_title' => 'Liste des retours d\'équipement',
     'add_return_equipment' => 'Ajouter un équipement à retourner',
     'view_return_equipment' => "Voir l'équipement retourné",
     'return_export_pdf_title' => "PDF des détails de retour d'équipements",
@@ -171,23 +171,23 @@ return [
     'please_enter_value_lt_issued' => 'Veuillez saisir une valeur inférieure à la quantité délivrée',
 
     // Unusable
-    'unusable_list_title' => 'Liste des équipements de sécurité inutilisables',
+    'unusable_list_title' => 'Liste des équipements inutilisables',
     'unusable_pdf_title' => 'PDF des équipements inutilisables',
     'view_unusable_equipment' => "Voir l'équipement inutilisable",
     'unusable_export_pdf_title' => 'PDF des détails des équipements inutilisables',
 
     // Stock
-    'stock_add_title' => "Ajout d'équipement de sécurité",
-    'stock_edit_title' => "Modification d'équipement de sécurité",
-    'add_safety_equipment_breadcrumb' => 'Ajouter un équipement de sécurité',
-    'edit_safety_equipment_breadcrumb' => 'Modifier un équipement de sécurité',
-    'safety_equipment' => 'Équipement de sécurité',
-    'safety_equipment_list' => 'Liste des équipements de sécurité',
-    'stock_list_title' => 'Liste du stock des équipements de sécurité',
-    'stock_pdf_title' => 'PDF des équipements de sécurité',
+    'stock_add_title' => 'Ajout d\'équipement',
+    'stock_edit_title' => 'Modification d\'équipement',
+    'add_safety_equipment_breadcrumb' => 'Ajouter un équipement',
+    'edit_safety_equipment_breadcrumb' => 'Modifier un équipement',
+    'safety_equipment' => 'Équipement',
+    'safety_equipment_list' => 'Liste des équipements',
+    'stock_list_title' => 'Liste du stock des équipements',
+    'stock_pdf_title' => 'PDF des équipements',
     'stock_report_title' => "Rapport de stock d'équipement",
-    'view_safety_equipment_stock' => 'Voir le stock des équipements de sécurité',
-    'safety_equipment_stock_header' => 'Stock des équipements de sécurité',
+    'view_safety_equipment_stock' => 'Voir le stock des équipements',
+    'safety_equipment_stock_header' => 'Stock des équipements',
     'stock_id_label' => 'ID Stock',
     'stock_reported_by' => 'Stock signalé par',
     'stock_reported_date' => 'Date de signalement du stock',

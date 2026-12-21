@@ -2,10 +2,14 @@
 namespace App\Http\Controllers\Machinery_Management;
 use App\Http\Controllers\Controller;
 use App\Mail\Audit\CronAtarEmail;
-use App\Mail\Machinary_Management\ScheApprovalEmail;
-use App\Mail\Machinary_Management\ScheduleReportEmail;
-use App\Mail\Machinary_Management\ScheduleStoreAndUpdateEmail;
 use App\Mail\Machinary_Management\CronScheEmail;
+use App\Mail\Machinary_Management\ScheApprovalEmail;
+use App\Mail\Machinary_Management\ScheduleApproverEmail;
+use App\Mail\Machinary_Management\ScheduleRejectEmail;
+use App\Mail\Machinary_Management\ScheduleReportEmail;
+use App\Mail\Machinary_Management\ScheduleReviewerEmail;
+use App\Mail\Machinary_Management\ScheduleStoreAndUpdateEmail;
+use App\Mail\Machinary_Management\ScheduleVerifierEmail;
 use App\Models\Admin\EmployeeManagement\Employee;
 use App\Models\Admin\Master\Company;
 use App\Models\Admin\Master\Department;
@@ -25,6 +29,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Session;
@@ -88,7 +93,7 @@ class Machinery_Schedule_Controller extends Controller
                         })
                         ->addColumn('action', function ($row) {
                             $btn = '';
-                            if (CheckUserPermission('edit') && $row->opertional_status == 5) {
+                            if (CheckUserPermission('edit') && (int) $row->opertional_status === MACH_SCHE_STATUS['OVERDUE']) {
                                 $btn .= '<a href="' . admin_url('machinary/schedule/edit/' . encryptId($row->id)) . '"
                                     title="' . __('common.edit') . '">
                                     <i class="fa-solid fa-pen-to-square text-info"></i>
@@ -100,6 +105,7 @@ class Machinery_Schedule_Controller extends Controller
                             if (CheckUserPermission('delete')) {
                                 $btn .= '<a href="javascript:void(0);"  data-id="' . encryptId($row->id) .  '" class="recordDelete1" title="' . __('common.delete') . '"><i class="fa-solid fa-trash text-danger" ></i></i></a> ';
                             }
+                            $btn .= '<a href="' . admin_url('machinary/schedule/pdf/' . encryptId($row->id)) . '" class="" title="' . __('common.pdf') . '"><i class="fas fa-file-pdf"></i></a>';
                             return $btn;
                         })
                         ->rawColumns(['action', 'created_date', 'maintenance_date', 'engineer_name', 'status_text'])
@@ -125,11 +131,17 @@ class Machinery_Schedule_Controller extends Controller
                 $item->status_text = strip_tags($item->status_text);
                 return $item;
             });
+        $reviewerEmployees = $this->stageEmployees('reviewer');
+        $verifierEmployees = $this->stageEmployees('verifier');
+        $approverEmployees = $this->stageEmployees('approver');
         $data = array(
             'MachineList' => $MachineList,
             'EmployeeList' => $EmployeeList,
             'MantenacetypeList' => $MantenacetypeList,
             'schedule_status' => $schedule_status,
+            'reviewerEmployees' => $reviewerEmployees,
+            'verifierEmployees' => $verifierEmployees,
+            'approverEmployees' => $approverEmployees,
             'company' => $request->get('company'),
             'location' => $request->get('location'),
             'unit' => $request->get('unit'),
@@ -193,7 +205,7 @@ class Machinery_Schedule_Controller extends Controller
                     'maintenance_date' => $id->maintenance_date,
                     'schedule_desc' => $id->schedule_desc,
                     'created_at' => $id->created_at,
-                    'UpdateorCreate' == 1,
+                    'UpdateorCreate' => 1,
                     'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
                 ];
                 $officer_email = getUseremail($id->engineer_name);
@@ -276,18 +288,19 @@ class Machinery_Schedule_Controller extends Controller
             }
             $this->schedule->updates();
             $notfid = $request->main_id;
+            $updatedSchedule = $this->schedule->getscheduledata($notfid);
             $details = [
                 'id' => $request->main_id,
-                'schedule_un_id' => $request->schedule_un_id,
-                'reported_by' => $request->reported_by,
-                'machine_name' => $request->machine_name,
-                'maintenance_type' => $request->maintenance_type,
-                'maintenance_date' => $request->maintenance_date,
+                'schedule_un_id' => $updatedSchedule->schedule_un_id ?? $request->schedule_un_id,
+                'reported_by' => $updatedSchedule->reported_by ?? $request->reported_by,
+                'machine_name' => $updatedSchedule->machine_name ?? decryptId($request->machine_name),
+                'maintenance_type' => $updatedSchedule->maintenance_type ?? decryptId($request->maintenance_type),
+                'maintenance_date' => $updatedSchedule->maintenance_date ?? DBdateformat($request->maintenance_date),
                 'schedule_desc' => $request->schedule_desc,
-                'UpdateorCreate' == 2,
+                'UpdateorCreate' => 2,
                 'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
             ];
-            $officer_email = getUseremail($request->engineer_name);
+            $officer_email = getUseremail($updatedSchedule->engineer_name ?? decryptId($request->engineer_name));
             Mail::to($officer_email)->queue(new ScheduleStoreAndUpdateEmail($details));
             // Notification
             $message = __('machinery.schedule_updated_notif');
@@ -304,7 +317,7 @@ class Machinery_Schedule_Controller extends Controller
                     'style' => 'font-size: 1rem;'
                 )),
                 'web_link' => ('machinary/schedule/view/' . encryptId($notfid)),
-                'assigned_user' => $request->engineer_name,
+                'assigned_user' => $updatedSchedule->engineer_name ?? decryptId($request->engineer_name),
                 'created_by' => Auth::id(),
             );
             notificationSave($notificationData);
@@ -316,6 +329,57 @@ class Machinery_Schedule_Controller extends Controller
             return redirect(admin_url('machinary/schedule'));
         }
     }
+    /**
+     * Generates and downloads a detailed PDF report for a single machinery schedule row.
+     */
+    public function Pdf($id)
+    {
+        try {
+            $scheduleId = decryptId($id);
+            $listScheduledata = $this->schedule->getscheduledata($scheduleId);
+            if (!$listScheduledata) {
+                return redirect()->back()->with('error', __('common.data_not_found'));
+            }
+            $ScheduleReportdata = $this->schedulereport->getschedulereportdata($scheduleId);
+            $ApprovalLogData = $this->approvallog->approvelogdata($scheduleId);
+            [$reviewerLogs, $verifierLogs, $approverLogs] = $this->splitStageLogs($ApprovalLogData);
+            $warrantyTypes = [
+                1 => __('machinery.days'),
+                2 => __('machinery.week'),
+                3 => __('machinery.month'),
+                4 => __('machinery.year'),
+            ];
+            $AlertFormate = [
+                1 => __('machinery.e_mail'),
+                2 => __('machinery.sms'),
+            ];
+            $data = [
+                'listScheduledata' => $listScheduledata,
+                'ScheduleReportdata' => $ScheduleReportdata,
+                'reviewerLogs' => $reviewerLogs,
+                'verifierLogs' => $verifierLogs,
+                'approverLogs' => $approverLogs,
+                'warrantyTypes' => $warrantyTypes,
+                'AlertFormate' => $AlertFormate,
+                'pagetitle' => __('machinery.schedule_details'),
+            ];
+            $mpdf = \App\Services\Pdf\PdfService::make([
+                'directionality' => app()->getLocale() == 'ar' ? 'rtl' : 'ltr',
+            ]);
+            $mpdf->setAutoTopMargin = 'stretch';
+            $view = view('machinery_management.schedule.action_pdf', $data);
+            $html = $view->render();
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
+            $mpdf->WriteHTML($html);
+            $filename = ($listScheduledata->schedule_un_id ?: __('machinery.schedule')) . '.pdf';
+            $mpdf->Output($filename, 'D');
+        } catch (Exception $ex) {
+            report($ex);
+            return redirect()->back()->with('error', __('common.tryafter'));
+        }
+    }
+
     public function exportPdf(Request $request)
     {
         try {
@@ -330,6 +394,12 @@ class Machinery_Schedule_Controller extends Controller
                 __("machinery.engineer_name"),
                 __("machinery.maintenance_date"),
                 __("machinery.maintenance_type"),
+                __("common.reviewer"),
+                __("machinery.reviewed_date_time"),
+                __("common.verifier"),
+                __("machinery.verified_date_time"),
+                __("common.approver"),
+                __("machinery.approved_date_time"),
                 __("common.status"),
                 __("common.created_date")
             ];
@@ -372,6 +442,12 @@ class Machinery_Schedule_Controller extends Controller
                 __("machinery.engineer_name"),
                 __("machinery.maintenance_date"),
                 __("machinery.maintenance_type"),
+                __("common.reviewer"),
+                __("machinery.reviewed_date_time"),
+                __("common.verifier"),
+                __("machinery.verified_date_time"),
+                __("common.approver"),
+                __("machinery.approved_date_time"),
                 __("common.status"),
                 __("common.created_date")
             ];
@@ -384,6 +460,12 @@ class Machinery_Schedule_Controller extends Controller
                 $export[] = getUsername($data->engineer_name) ?? '-';
                 $export[] = $data->maintenance_date ? Displaydateformat($data->maintenance_date) : '-';
                 $export[] = $data->maintenance_type ?? '-';
+                $export[] = $data->reviewed_by ?? '-';
+                $export[] = $data->review_datetime ?? '-';
+                $export[] = $data->verified_by ?? '-';
+                $export[] = $data->verifier_datetime ?? '-';
+                $export[] = $data->approved_by ?? '-';
+                $export[] = $data->approve_datetime ?? '-';
                 $export[] = strip_tags(getMachScheStatus($data->opertional_status) ?? '-');
                 $export[] = $data->created_at ? Displaydateformat($data->created_at) : '-';
                 if (app()->getLocale() == 'ar') {
@@ -423,6 +505,8 @@ class Machinery_Schedule_Controller extends Controller
             $user_type = $user->role;
             $ScheduleReportdata = $this->schedulereport->getschedulereportdata($id);
             $ApprovalLogData = $this->approvallog->approvelogdata($id);
+            [$reviewerLogs, $verifierLogs, $approverLogs] = $this->splitStageLogs($ApprovalLogData);
+            $stageAccess = $this->stageAccess($listScheduledata->opertional_status ?? null);
             $warrantyTypes = [
                 1 => __('machinery.days'),
                 2 => __('machinery.week'),
@@ -442,6 +526,10 @@ class Machinery_Schedule_Controller extends Controller
                 'user' => $user,
                 'user_type' => $user_type,
                 'ApprovalLogData' => $ApprovalLogData,
+                'reviewerLogs' => $reviewerLogs,
+                'verifierLogs' => $verifierLogs,
+                'approverLogs' => $approverLogs,
+                'stageAccess' => $stageAccess,
                 'ScheduleReportdata' => $ScheduleReportdata,
             );
             return view('machinery_management.schedule.view', $data);
@@ -450,221 +538,349 @@ class Machinery_Schedule_Controller extends Controller
             report($error->getMessage());
         }
     }
+
+    /**
+     * Submits initial spare parts report; transitions to In Progress or Waiting For Reviewer Approval.
+     */
     public function Report(Request $request)
     {
-        try {
-            $rules = [
-                'spare_part'   => 'required|array',
-                'spare_part.*' => 'required',
-                'status' => 'required',
-                // 'schedule_desc' => 'required|string|max:255',
-            ];
-            $messages = [
-                'spare_part.required' => __('machinery.spare_part_required'),
-                'status.required' => __('machinery.status_required'),
-                // 'schedule_desc.required' => 'Description is required.',
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
-            if ($validator->fails()) {
-                return redirect()->back()->withErrors($validator)->withInput();
-            }
-            try {
-                $id = $this->schedule->statusupdate();
-                $schedulereport = $this->schedulereport->store();
-                $notfid = $request->sche_main_id;
-                $spareParts = array_map(
-                    'decryptId',
-                    $request->spare_part ?? []
-                );
-                $data['spare_part'] = implode(',', $spareParts);
-                $details = [
-                    'id' => $request->sche_main_id,
-                    'reported_by' =>  $request->reported_by,
-                    'spare_part'    => $data['spare_part'],
-                    'scheduled_by' => $request->scheduled_by,
-                    'status' => $request->status,
-                    'schedule_desc' => $request->schedule_desc,
-                    'UpdateorCreate' => 1,
-                    'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
-                ];
-                $Approver = PERMIS;
-                $officer = getemailbyrole($Approver['approve']);
-                $officer_email = array_values($officer);
-                $assigned_user = implode(',', array_keys($officer));
-                Mail::to($officer_email)->queue(new ScheduleReportEmail($details));
-                // // Notification
-                $message = __('machinery.spare_part_listed_notif');
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = array(
-                    'notification_type' => 1,
-                    'module_type' => 11,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode(value: array(
-                        'title' => $message,
-                        'message' => getUsername($details['reported_by']) . __('machinery.listed_spare_parts_text'),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    )),
-                    'web_link' => ('machinary/schedule/view/' . encryptId($notfid)),
-                    'assigned_user' =>   $assigned_user,
-                    'created_by' => Auth::id(),
-                );
-                notificationSave($notificationData);
-                Session::flash('success', __('common.created_success_msg'));
-            } catch (Exception $ex) {
-                dd($ex);
-                Session::flash('error', __('common.something_went_wrong'));
-            }
-            return redirect(admin_url('machinary/schedule'));
-        } catch (Exception $ex) {
-            dd($ex);
-            Session::flash('error', __('common.something_went_wrong'));
-            return redirect(admin_url('machinary/schedule'));
-        }
+        return $this->submitSparePartsReport($request, false);
     }
+
+    /**
+     * Updates spare parts report on an In Progress or Reviewer-Rejected schedule.
+     */
     public function ReportUpdate(Request $request)
     {
+        return $this->submitSparePartsReport($request, true);
+    }
+
+    /**
+     * Shared handler for Engineer spare parts submission / resubmission.
+     */
+    private function submitSparePartsReport(Request $request, $isUpdate)
+    {
         try {
             $rules = [
                 'spare_part'   => 'required|array',
                 'spare_part.*' => 'required',
-                // 'schedule_desc' => 'required|string|max:255',
+                'status'       => 'required|in:' . MACH_SCHE_STATUS['IN_PROGRESS'] . ',' . MACH_SCHE_STATUS['WAITING_REVIEWER'],
             ];
             $messages = [
                 'spare_part.required' => __('machinery.spare_part_required'),
-                'status.required' => __('machinery.status_required'),
-                // 'schedule_desc.required' => 'Description is required.',
+                'status.required'     => __('machinery.status_required'),
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            try {
-                $id = $this->schedule->statusupdate();
-                $schedulereport = $this->schedulereport->reportupdate();
-                $notfid = $request->sche_main_id;
-                $spareParts = array_map(
-                    'decryptId',
-                    $request->spare_part ?? []
+
+            $scheduleId = $request->sche_main_id;
+            $schedule = $this->schedule->getscheduledata($scheduleId);
+            if (!$schedule) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect(admin_url('machinary/schedule'));
+            }
+            $allowedReportStatuses = [
+                MACH_SCHE_STATUS['SCHEDULED'],
+                MACH_SCHE_STATUS['IN_PROGRESS'],
+                MACH_SCHE_STATUS['REVIEWER_REJECTED'],
+            ];
+            $userRoleIds = getUserRoleId(Auth::id());
+            $isEngineerOrSuper = (int) $schedule->engineer_name === (int) Auth::id()
+                || !empty(array_intersect($userRoleIds, PERMIS['view_supadmin'] ?? []));
+            if (!$isEngineerOrSuper || !in_array((int) $schedule->opertional_status, $allowedReportStatuses, true)) {
+                Session::flash('error', __('master.unauthorized'));
+                return redirect(admin_url('machinary/schedule'));
+            }
+
+            DB::transaction(function () use ($isUpdate) {
+                $this->schedule->statusupdate();
+                if ($isUpdate && $this->schedulereport->getschedulereportdata(request()->sche_main_id)) {
+                    $this->schedulereport->reportupdate();
+                } else {
+                    $this->schedulereport->store();
+                }
+            });
+
+            $spareParts = array_map('decryptId', $request->spare_part ?? []);
+            $sparePartCsv = implode(',', $spareParts);
+            $updatedSchedule = $this->schedule->getscheduledata($scheduleId);
+            $webLink = admin_url('machinary/schedule/view/' . encryptId($scheduleId));
+
+            if ((int) $request->status === MACH_SCHE_STATUS['WAITING_REVIEWER']) {
+                $recipients = $this->stageRecipients('reviewer');
+                $details = $this->buildStageMailDetails($updatedSchedule, $sparePartCsv, 'reviewer', $request->schedule_desc ?? '');
+                $body = ($updatedSchedule->schedule_un_id ?? '') . ' - ' . __('machinery.waiting_for_reviewer_approval') . ' (' . getUsername(Auth::id()) . ')';
+                $this->sendMachineryNotification(
+                    $recipients,
+                    new ScheduleReviewerEmail($details),
+                    __('machinery.notif_waiting_reviewer_approval'),
+                    $body,
+                    $webLink
                 );
-                $data['spare_part'] = implode(',', $spareParts);
+            } else {
                 $details = [
-                    'id' => $request->sche_main_id,
-                    'reported_by' =>  $request->reported_by,
-                    'spare_part'    => $data['spare_part'],
+                    'id' => $scheduleId,
+                    'reported_by' => $request->reported_by,
+                    'spare_part' => $sparePartCsv,
                     'scheduled_by' => $request->scheduled_by,
                     'status' => $request->status,
                     'schedule_desc' => $request->schedule_desc,
-                    'UpdateorCreate' == 2,
-                    'web_link' => admin_url('machinary/schedule/view/' . encryptId($notfid)),
+                    'UpdateorCreate' => $isUpdate ? 2 : 1,
+                    'web_link' => $webLink,
                 ];
-                $Approver = PERMIS;
-                $officer = getemailbyrole($Approver['approve']);
-                $officer_email = array_values($officer);
-                $assigned_user = implode(',', array_keys($officer));
-                Mail::to($officer_email)->queue(new ScheduleReportEmail($details));
-                // // Notification
-                $message = __('machinery.spare_part_listed_notif');
-                $img = asset('assets/images/notifcation.png');
-                $notificationData = array(
-                    'notification_type' => 1,
-                    'module_type' => 11,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode(value: array(
-                        'title' => $message,
-                        'message' => getUsername($details['reported_by']) . __('machinery.listed_spare_parts_text'),
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;'
-                    )),
-                    'web_link' => ('machinary/schedule/view/' . encryptId($notfid)),
-                    'assigned_user' =>   $assigned_user,
-                    'created_by' => Auth::id(),
+                $this->sendMachineryNotification(
+                    [$schedule->reported_by],
+                    new ScheduleReportEmail($details),
+                    __('machinery.spare_part_listed_notif'),
+                    getUsername($request->reported_by) . __('machinery.listed_spare_parts_text'),
+                    $webLink
                 );
-                notificationSave($notificationData);
-                Session::flash('success', __('common.created_success_msg'));
-            } catch (Exception $ex) {
-                dd($ex);
-                Session::flash('error', __('common.something_went_wrong'));
             }
+            Session::flash('success', $isUpdate ? __('common.updated_success_msg') : __('common.created_success_msg'));
             return redirect(admin_url('machinary/schedule'));
         } catch (Exception $ex) {
-            dd($ex);
+            report($ex);
             Session::flash('error', __('common.something_went_wrong'));
             return redirect(admin_url('machinary/schedule'));
         }
     }
+
     public function Approve(Request $request)
     {
+        $schedule = $this->schedule->getscheduledata($request->sche_main_id);
+        $status = $schedule ? (int) $schedule->opertional_status : 0;
+        if (in_array($status, MACH_SCHE_FLOW['reviewer']['statuses'], true)) {
+            return $this->handleStageApproval($request, 'reviewer');
+        }
+        if (in_array($status, MACH_SCHE_FLOW['verifier']['statuses'], true)) {
+            return $this->handleStageApproval($request, 'verifier');
+        }
+        return $this->handleStageApproval($request, 'approver');
+    }
+
+    public function saveReviewerApprove(Request $request)
+    {
+        return $this->handleStageApproval($request, 'reviewer');
+    }
+
+    public function saveVerifierApprove(Request $request)
+    {
+        return $this->handleStageApproval($request, 'verifier');
+    }
+
+    public function saveApproverApprove(Request $request)
+    {
+        return $this->handleStageApproval($request, 'approver');
+    }
+
+    /**
+     * Groups schedule approval logs into [reviewerLogs, verifierLogs, approverLogs].
+     */
+    private function splitStageLogs($logs)
+    {
+        $type = MACH_SCHE_LOG_TYPE;
+        $groups = [
+            [$type['REVIEWER_APPROVED'], $type['REVIEWER_REJECTED']],
+            [$type['VERIFIER_APPROVED'], $type['VERIFIER_REJECTED']],
+            [$type['APPROVER_APPROVED'], $type['APPROVER_REJECTED']],
+        ];
+        return array_map(function ($types) use ($logs) {
+            return $logs->filter(fn ($log) => in_array((int) $log->approval_type_id, $types, true))->values();
+        }, $groups);
+    }
+
+    /**
+     * Stage => whether the logged in user can act on the schedule right now.
+     */
+    private function stageAccess($status)
+    {
+        $access = [];
+        foreach (array_keys(MACH_SCHE_STAGE) as $stage) {
+            $access[$stage] = Mach_Schedule_Model::canActOnStage($stage, $status);
+        }
+        return $access;
+    }
+
+    /**
+     * Active employees holding a stage role in PERMIS for the list filter dropdowns.
+     */
+    private function stageEmployees($stage)
+    {
+        $roles = (array) (PERMIS[MACH_SCHE_STAGE[$stage]['role']] ?? []);
+        return $this->employee->select('user_id', 'emp_name', 'user_role')->where('status', '2')->get()
+            ->filter(function ($emp) use ($roles) {
+                return !empty(array_intersect(array_map('trim', explode(',', (string) $emp->user_role)), $roles));
+            })->values();
+    }
+
+    /**
+     * Employees to notify for a workflow stage (active role holders in PERMIS).
+     */
+    private function stageRecipients($stage)
+    {
+        return getMulEmpIds((array) (PERMIS[MACH_SCHE_STAGE[$stage]['role']] ?? []));
+    }
+
+    /**
+     * Queues email and saves web/mobile notifications for target employees.
+     */
+    private function sendMachineryNotification(array $userIds, $mailable, $message, $body, $webLink)
+    {
+        $userIds = array_values(array_unique(array_filter(array_map('intval', $userIds))));
+        if (empty($userIds)) {
+            return;
+        }
+        $emails = array_values(array_unique(array_filter(getMultiUseremail($userIds))));
+        if (!empty($emails) && $mailable) {
+            Mail::to($emails)->queue($mailable);
+        }
+        notificationSave([
+            'notification_type' => 1,
+            'module_type' => 11,
+            'notification_message' => $message,
+            'mobile_notification' => json_encode([
+                'title' => $message,
+                'message' => $body,
+                'icon' => asset('assets/images/notifcation.png'),
+                'module' => 1,
+                'style' => 'font-size: 1rem;',
+            ]),
+            'web_link' => $webLink,
+            'assigned_user' => implode(',', $userIds),
+            'created_by' => Auth::id(),
+        ]);
+    }
+
+    /**
+     * Builds email payload details for Machinery schedule stage & decision emails.
+     */
+    private function buildStageMailDetails($schedule, $sparePartCsv, $stage, $remarks = '')
+    {
+        return [
+            'schedule_un_id' => $schedule->schedule_un_id ?? '',
+            'machine_id' => $schedule->machine_name ?? null,
+            'maintenance_id' => $schedule->maintenance_type ?? null,
+            'maintenance_date' => $schedule->maintenance_date ?? null,
+            'engineer_id' => $schedule->engineer_name ?? null,
+            'scheduled_by' => $schedule->reported_by ?? null,
+            'spare_part' => $sparePartCsv,
+            'status_label' => strip_tags(getMachScheStatus($schedule->opertional_status ?? null)),
+            'stage_label' => __('common.' . $stage),
+            'action_by' => Auth::id(),
+            'action_datetime' => now(),
+            'remarks' => $remarks,
+            'approve' => strtolower((string) request()->approve),
+        ];
+    }
+
+    /**
+     * Unified 3-level stage decision handler (Reviewer -> Verifier -> Approver).
+     */
+    private function handleStageApproval(Request $request, $stage)
+    {
+        $redirect = admin_url('machinary/schedule');
         try {
-            $rules = [
-                'approve_des' => 'required|string|max:255',
-            ];
-            $messages = [
-                'approve_des.required' => __('machinery.remarks_required'),
-            ];
-            $validator = Validator::make($request->all(), $rules, $messages);
+            $id = $request->sche_main_id;
+            $schedule = $this->schedule->getscheduledata($id);
+            if (!$schedule) {
+                Session::flash('error', __('common.data_not_found'));
+                return redirect($redirect);
+            }
+            if (!Mach_Schedule_Model::canActOnStage($stage, $schedule->opertional_status)) {
+                Session::flash('error', __('master.unauthorized'));
+                return redirect($redirect);
+            }
+
+            $remarksField = $request->has('sche_' . $stage . '_res') ? ('sche_' . $stage . '_res') : 'approve_des';
+            $actionValue = strtolower((string) $request->approve);
+            if ($actionValue === '' && strtolower((string) $request->reject) === MACH_SCHE_ACTION['REJECT']) {
+                $actionValue = MACH_SCHE_ACTION['REJECT'];
+            }
+            $request->merge(['approve' => $actionValue]);
+
+            $validator = Validator::make(
+                $request->all(),
+                [
+                    'approve' => 'required|in:' . MACH_SCHE_ACTION['APPROVE'] . ',' . MACH_SCHE_ACTION['REJECT'],
+                    $remarksField => 'required|string|min:3|max:255',
+                ],
+                [$remarksField . '.required' => __('machinery.remarks_required')]
+            );
             if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput();
             }
-            try {
-                $id = $this->schedule->approvestatus();
-                $data = $this->approvallog->approve();
-                // Notification
-                $notid = $request->sche_main_id;
-                if ($request->approve == "Approve") {
-                    $message = __('machinery.schedule_approved_closed_notif');
-                    $assigned_user = $request->scheduled_by;  // schedule for submited person
-                } else {
-                    $message = __('machinery.schedule_rejected_notif');
-                    $assigned_user = $request->engineer;   // spare parts tast done by
-                }
-                $details = [
-                    'so_name' => $request->so_name,
-                    'desg_name' => $request->desg_name,
-                    'role' =>  $request->role,
-                    'datetime' =>  $request->datetime,
-                    'approve_des' =>  $request->approve_des,
-                    'scheduled_by' =>  $request->scheduled_by,
-                    'approve' =>  $request->approve,
-                ];
-                $officer_email = getUseremail($assigned_user);
-                Mail::to($officer_email)->queue(new ScheApprovalEmail($details));
-                $img = asset('assets/images/notifcation.png');
-                $notificationMessage = getUsername($request->reported_by) . __('machinery.was_text');
-                if ($request->approve == "Approve") {
-                    $notificationMessage .= __('machinery.schedule_text');
-                } else {
-                    $notificationMessage .= __('machinery.rejected_schedule_details_text');
-                }
-                $notificationData = [
-                    'notification_type' => 1,
-                    'module_type' => 11,
-                    'notification_message' => $message,
-                    'mobile_notification' => json_encode([
-                        'title' => $message,
-                        'message' => $notificationMessage,
-                        'icon' => $img,
-                        'module' => 1,
-                        'style' => 'font-size: 1rem;',
-                    ]),
-                    'web_link' => admin_url('machinary/schedule/view/' . encryptId($notid)),
-                    'assigned_user' => $assigned_user,
-                    'updated_by' => Auth::id(),
-                ];
-                notificationSave($notificationData);
-                Session::flash('success', __('common.updated_success_msg'));
-            } catch (Exception $ex) {
-                dd($ex);
-                Session::flash('error', __('common.something_went_wrong'));
-            }
-            return redirect(admin_url('machinary/schedule'));
+
+            $isApproved = ($actionValue === MACH_SCHE_ACTION['APPROVE']);
+            $remarks = $request->input($remarksField);
+            $logTypeId = MACH_SCHE_FLOW[$stage][$isApproved ? 'approve_log' : 'reject_log'];
+
+            DB::transaction(function () use ($id, $stage, $logTypeId, $remarks, $isApproved) {
+                $this->approvallog->addStageLog($id, $logTypeId, $remarks);
+                $this->schedule->applyApprovalAction($id, $stage, $isApproved);
+            });
+
+            $this->notifyStageDecision($this->schedule->getscheduledata($id), $stage, $isApproved, $remarks);
+            Session::flash('success', __('common.updated_success_msg'));
         } catch (Exception $ex) {
-            dd($ex);
+            report($ex);
             Session::flash('error', __('common.something_went_wrong'));
-            return redirect(admin_url('machinary/schedule'));
         }
+        return redirect($redirect);
+    }
+
+    /**
+     * Dispatches next-stage approval email, final completion email, or previous-stage rejection email.
+     */
+    private function notifyStageDecision($schedule, $stage, $isApproved, $remarks)
+    {
+        $next = MACH_SCHE_STAGE[$stage]['next'];
+        $prev = MACH_SCHE_STAGE[$stage]['prev'];
+        $report = $this->schedulereport->getschedulereportdata($schedule->id);
+        $sparePartCsv = $report->spare_part ?? '';
+        $details = $this->buildStageMailDetails($schedule, $sparePartCsv, $stage, $remarks);
+        $webLink = admin_url('machinary/schedule/view/' . encryptId($schedule->id));
+        $statusText = strip_tags(getMachScheStatus($schedule->opertional_status));
+        $body = ($schedule->schedule_un_id ?? '') . ' - ' . $statusText . ' (' . getUsername(Auth::id()) . ')';
+
+        if ($isApproved && $next) {
+            $recipients = $this->stageRecipients($next);
+            $mailable = $next === 'verifier' ? new ScheduleVerifierEmail($details) : new ScheduleApproverEmail($details);
+            $this->sendMachineryNotification(
+                $recipients,
+                $mailable,
+                __('machinery.notif_waiting_' . $next . '_approval'),
+                $body,
+                $webLink
+            );
+            return;
+        }
+
+        if ($isApproved) {
+            // Final approval: notify both the Scheduler and the assigned Engineer
+            $details['approve'] = 'Approve';
+            $this->sendMachineryNotification(
+                [$schedule->reported_by, $schedule->engineer_name],
+                new ScheApprovalEmail($details),
+                __('machinery.schedule_approved_closed_notif'),
+                $body,
+                $webLink
+            );
+            return;
+        }
+
+        // Rejection rolls back one stage (to the assigned Engineer on Reviewer reject)
+        $recipients = $prev
+            ? $this->stageRecipients($prev)
+            : [$schedule->engineer_name];
+        $this->sendMachineryNotification(
+            $recipients,
+            new ScheduleRejectEmail($details),
+            __('machinery.notif_' . $stage . '_rejected'),
+            $body,
+            $webLink
+        );
     }
     public function taskOverdueStatusCron()
     {

@@ -1,0 +1,23 @@
+info:
+  name: Equipment Return Delete
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/safety/return/delete"
+  body:
+    type: json
+    data: |-
+      {
+          "id":  1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

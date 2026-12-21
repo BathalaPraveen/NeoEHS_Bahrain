@@ -45,8 +45,8 @@ class Carbon_Subcat_Model extends Model
             ->groupBy(CAR_CAT_MAS . '.category', CAR_CAT_MAS . '.id', CAR_CAT_MAS . '.status')
             ->orderBy(CAR_CAT_MAS . '.id', 'DESC');
 
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if (isset($request->length) && $request->length != -1) {
+            $query->offset($request->start ?? 0)->limit($request->length);
         }
         $data = $query->get();
         $org_total_counts = $data->count();

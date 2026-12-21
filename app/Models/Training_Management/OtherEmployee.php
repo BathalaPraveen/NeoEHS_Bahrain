@@ -485,8 +485,8 @@ class OtherEmployee extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_EMP_DETAILS . '.tr_ev_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // \DB::enableQueryLog();
@@ -575,8 +575,8 @@ class OtherEmployee extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_EMP_DETAILS . '.tr_ev_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // \DB::enableQueryLog();
@@ -725,8 +725,8 @@ class OtherEmployee extends Model
         $totalQuery = clone $query;
         $org_total_counts = $totalQuery->count();
         $query->orderBy(TRNG_EMP_DETAILS . '.tr_ev_auto_id', 'DESC');
-        if ($request->length != -1) {
-            $query->offset($request->start)->limit($request->length);
+        if ($request->filled('length') && $request->length != -1 && is_numeric($request->length)) {
+            $query->offset((int)$request->start)->limit((int)$request->length);
         }
 
         // \DB::enableQueryLog();

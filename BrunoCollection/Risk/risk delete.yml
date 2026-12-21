@@ -1,0 +1,20 @@
+info:
+  name: risk delete
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/risk/delete"
+  body:
+    type: json
+    data: "{\r\n  \"id\": 4\r\n}"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

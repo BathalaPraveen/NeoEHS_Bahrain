@@ -38,9 +38,7 @@ class NotificationController extends Controller
                         return $btn;
                     })
                     ->addColumn('module_type', function ($row) {
-                            if ($row->module_type == 1) {
-                                $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type='1'>Observation</span>";
-                            } else if ($row->module_type == 2) {
+                            if ($row->module_type == 2) {
                                 $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Contractor<span>";
                             }else if ($row->module_type == 3) {
                                 $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Legal Compliance<span>";
@@ -56,17 +54,11 @@ class NotificationController extends Controller
                             else if ($row->module_type == 8) {
                                 $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Incident Management Task<span>";
                             }
-                            else if ($row->module_type == 9) {
-                                $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Safety Meeting<span>";
-                            }
                             else if ($row->module_type == 10) {
                                 $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Inspection Management<span>";
                             }
                             else if ($row->module_type == 13) {
-                                $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Training Management<span>";
-                            }
-                            else if ($row->module_type == 14) {
-                                $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Emergency Management<span>";
+                                $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Certificate Management<span>";
                             }
                             else  {
                                     $text = "<span style='color:black;padding:5px 10px;cursor:pointer' data-id='" . encryptId($row->id) . "' data-type = '0' >Un None<span>";
@@ -151,7 +143,10 @@ class NotificationController extends Controller
             $notification->update();
             NotificationLog::create($notify_array);
         }
-        $redirectUrl = ($notification->web_link);
+        $redirectUrl = (string) ($notification->web_link ?? '');
+        if ($redirectUrl !== '' && !preg_match('/^(https?:\/\/|\/)/i', $redirectUrl)) {
+            $redirectUrl = admin_url(ltrim($redirectUrl, '/'));
+        }
         return redirect($redirectUrl);
     }
 }
