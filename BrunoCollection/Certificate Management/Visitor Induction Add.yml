@@ -1,0 +1,17 @@
+info:
+  name: Visitor Induction Add
+  type: http
+  seq: 22
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/training/visitor/add"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

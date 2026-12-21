@@ -1,7 +1,7 @@
 info:
   name: Toolbox Talk Store
   type: http
-  seq: 12
+  seq: 16
 
 http:
   method: POST
@@ -10,8 +10,26 @@ http:
     type: json
     data: |-
       {
-          "tr_title":  "Daily PPE Briefing",
-          "tr_comp_id":  1
+          "action_type": 1,
+          "tr_comp_id": 1,
+          "tr_area_id": 1,
+          "tr_unit_id": 1,
+          "tr_dept_id": 1,
+          "tr_title": "Daily PPE Briefing",
+          "tr_venue": "Site Bay 1",
+          "tr_conducted_by": "Site Supervisor",
+          "tr_start_date": "2026-05-10",
+          "tr_end_date": "2026-05-10",
+          "tr_start_time": "08:00",
+          "tr_end_time": "08:30",
+          "employee": [2],
+          "other_employees": [
+              {
+                  "other_employee_name": "Visitor Worker 1",
+                  "other_phone_number": "9876543210",
+                  "other_remarks": "Attended morning briefing"
+              }
+          ]
       }
   auth:
     type: bearer

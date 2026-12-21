@@ -1,0 +1,35 @@
+info:
+  name: Toolbox Talk Update
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/training/toolbox/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "action_type": 1,
+          "tr_comp_id": 1,
+          "tr_area_id": 1,
+          "tr_unit_id": 1,
+          "tr_dept_id": 1,
+          "tr_title": "Daily PPE Briefing Updated",
+          "tr_venue": "Site Bay 2",
+          "tr_conducted_by": "HSE Lead",
+          "tr_start_date": "2026-05-12",
+          "tr_end_date": "2026-05-12",
+          "tr_start_time": "08:30",
+          "tr_end_time": "09:00",
+          "employee": [2]
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

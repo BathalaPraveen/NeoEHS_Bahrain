@@ -1,7 +1,7 @@
 info:
   name: Certificate Update
   type: http
-  seq: 5
+  seq: 6
 
 http:
   method: POST
@@ -10,7 +10,21 @@ http:
     type: json
     data: |-
       {
-          "tr_title":  "Fire Safety Training Updated"
+          "action_type": 1,
+          "tr_comp_id": 1,
+          "tr_area_id": 1,
+          "tr_unit_id": 1,
+          "tr_dept_id": 1,
+          "tr_title": "Fire Safety Training Updated",
+          "tr_conducted_by": "HSE Lead Trainer",
+          "tr_venue_desc": "Training Hall B",
+          "tr_start_date": "2026-05-12",
+          "tr_end_date": "2026-05-12",
+          "tr_start_time": "10:00",
+          "tr_end_time": "12:00",
+          "tr_emp_unit_id": [1],
+          "tr_emp_desig_id": [1],
+          "tr_emp_ids": [2]
       }
   auth:
     type: bearer

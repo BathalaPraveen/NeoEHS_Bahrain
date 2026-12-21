@@ -1,0 +1,35 @@
+info:
+  name: Visitor Induction Update
+  type: http
+  seq: 27
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/training/visitor/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "action_type": 1,
+          "vst_comp_id": 1,
+          "vst_area_id": 1,
+          "vst_unit_id": 1,
+          "vst_dept_id": 1,
+          "vst_conducted_by": "HSE Senior Coordinator",
+          "vst_venue_desc": "Gate 2 Briefing Room",
+          "vst_induction_desc": "Visitor Safety Briefing Updated",
+          "induction_date": "2026-05-12",
+          "vst_start_date": "2026-05-12",
+          "vst_end_date": "2026-05-12",
+          "vst_start_time": "10:00",
+          "vst_end_time": "10:30"
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

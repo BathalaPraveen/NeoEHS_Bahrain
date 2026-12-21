@@ -1,0 +1,37 @@
+info:
+  name: HSE Induction Update
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/training/induction/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "action_type": 1,
+          "tr_comp_id": 1,
+          "tr_area_id": 1,
+          "tr_unit_id": 1,
+          "tr_dept_id": 1,
+          "tr_title": "New Hire Induction Updated",
+          "tr_conducted_by": "HSE Senior Officer",
+          "tr_venue_desc": "Induction Room 2",
+          "tr_start_date": "2026-05-12",
+          "tr_end_date": "2026-05-12",
+          "tr_start_time": "10:00",
+          "tr_end_time": "11:30",
+          "tr_emp_unit_id": [1],
+          "tr_emp_desig_id": [1],
+          "tr_emp_ids": [1]
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

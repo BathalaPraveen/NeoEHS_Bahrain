@@ -1,7 +1,7 @@
 info:
   name: Visitor Induction Store
   type: http
-  seq: 16
+  seq: 23
 
 http:
   method: POST
@@ -10,8 +10,27 @@ http:
     type: json
     data: |-
       {
-          "vst_induction_desc":  "Visitor Safety Briefing",
-          "vst_comp_id":  1
+          "action_type": 1,
+          "vst_comp_id": 1,
+          "vst_area_id": 1,
+          "vst_unit_id": 1,
+          "vst_dept_id": 1,
+          "vst_conducted_by": "HSE Coordinator",
+          "vst_venue_desc": "Main Gate Briefing Room",
+          "vst_induction_desc": "Visitor Safety Briefing",
+          "induction_date": "2026-05-10",
+          "vst_start_date": "2026-05-10",
+          "vst_end_date": "2026-05-10",
+          "vst_start_time": "09:30",
+          "vst_end_time": "10:00",
+          "visitors": [
+              {
+                  "name": "John Visitor",
+                  "ppe": [1],
+                  "is_allowed": 1,
+                  "remarks": ""
+              }
+          ]
       }
   auth:
     type: bearer

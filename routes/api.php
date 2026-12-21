@@ -156,22 +156,32 @@ Route::prefix('v1')->group(function () {
         Route::post('training/store', [TrainingApiController::class, 'store']);
         Route::get('training/list', [TrainingApiController::class, 'list']);
         Route::get('training/view/{tr_auto_id}', [TrainingApiController::class, 'view']);
+        Route::get('training/edit/{id}', [TrainingApiController::class, 'edit']);
         Route::post('training/update/{id}', [TrainingApiController::class, 'update']);
         Route::post('training/delete', [TrainingApiController::class, 'delete']);
 
+        Route::get('training/induction/add', [TrainingApiController::class, 'inductionAdd']);
         Route::get('training/induction/list', [TrainingApiController::class, 'inductionList']);
         Route::post('training/induction/store', [TrainingApiController::class, 'inductionStore']);
         Route::get('training/induction/view/{id}', [TrainingApiController::class, 'inductionView']);
+        Route::get('training/induction/edit/{id}', [TrainingApiController::class, 'inductionEdit']);
+        Route::post('training/induction/update/{id}', [TrainingApiController::class, 'inductionUpdate']);
         Route::post('training/induction/delete', [TrainingApiController::class, 'inductionDelete']);
 
+        Route::get('training/toolbox/add', [TrainingApiController::class, 'toolboxAdd']);
         Route::get('training/toolbox/list', [TrainingApiController::class, 'toolboxList']);
         Route::post('training/toolbox/store', [TrainingApiController::class, 'toolboxStore']);
         Route::get('training/toolbox/view/{id}', [TrainingApiController::class, 'toolboxView']);
+        Route::get('training/toolbox/edit/{id}', [TrainingApiController::class, 'toolboxEdit']);
+        Route::post('training/toolbox/update/{id}', [TrainingApiController::class, 'toolboxUpdate']);
         Route::post('training/toolbox/delete', [TrainingApiController::class, 'toolboxDelete']);
 
+        Route::get('training/visitor/add', [TrainingApiController::class, 'visitorAdd']);
         Route::get('training/visitor/list', [TrainingApiController::class, 'visitorList']);
         Route::post('training/visitor/store', [TrainingApiController::class, 'visitorStore']);
         Route::get('training/visitor/view/{id}', [TrainingApiController::class, 'visitorView']);
+        Route::get('training/visitor/edit/{id}', [TrainingApiController::class, 'visitorEdit']);
+        Route::post('training/visitor/update/{id}', [TrainingApiController::class, 'visitorUpdate']);
         Route::post('training/visitor/delete', [TrainingApiController::class, 'visitorDelete']);
 
         // Equipment Management

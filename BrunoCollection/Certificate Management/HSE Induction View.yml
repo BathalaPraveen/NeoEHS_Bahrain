@@ -1,7 +1,7 @@
 info:
   name: HSE Induction View
   type: http
-  seq: 9
+  seq: 11
 
 http:
   method: GET

@@ -1,0 +1,17 @@
+info:
+  name: Visitor Induction Edit
+  type: http
+  seq: 26
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/training/visitor/edit/1"
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
