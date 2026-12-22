@@ -1,7 +1,7 @@
 info:
   name: Chemical Stock Store
   type: http
-  seq: 8
+  seq: 4
 
 http:
   method: POST
@@ -10,8 +10,21 @@ http:
     type: json
     data: |-
       {
-          "fk_supplier_id":  1,
-          "company_id":  1
+          "fk_supplier_id": 1,
+          "company_id": 1,
+          "location": 2,
+          "plant": 1,
+          "department": 1,
+          "items": [
+              {
+                  "fk_cat_id": 1,
+                  "fk_subcat_id": 1,
+                  "fk_chem_id": 1,
+                  "total_quantity": 10,
+                  "purchase_date": "2026-12-20",
+                  "expiry_date": "2027-12-20"
+              }
+          ]
       }
   auth:
     type: bearer

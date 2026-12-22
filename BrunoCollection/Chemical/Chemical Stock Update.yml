@@ -1,0 +1,38 @@
+info:
+  name: Chemical Stock Update
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/chemical/stock/update/1"
+  body:
+    type: json
+    data: |-
+      {
+          "fk_supplier_id": 1,
+          "company_id": 1,
+          "location": 2,
+          "plant": 1,
+          "department": 1,
+          "items": [
+              {
+                  "chem_detail_id": 1,
+                  "fk_cat_id": 1,
+                  "fk_subcat_id": 1,
+                  "fk_chem_id": 1,
+                  "total_quantity": 23,
+                  "purchase_date": "2026-12-20",
+                  "expiry_date": "2027-12-20"
+              }
+          ]
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

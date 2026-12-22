@@ -208,25 +208,29 @@ Route::prefix('v1')->group(function () {
         Route::get('safety/usable/list', [SafetyApiController::class, 'unusableList']);
         Route::get('safety/usable/view/{emp_id}', [SafetyApiController::class, 'unusableView']);
 
-        // Chemical Management
-        Route::get('chemical/masters', [ChemicalApiController::class, 'masterData']);
-        Route::post('chemical/category/store', [ChemicalApiController::class, 'categoryStore']);
-        Route::post('chemical/subcategory/store', [ChemicalApiController::class, 'subcategoryStore']);
-        Route::post('chemical/chemical/store', [ChemicalApiController::class, 'chemicalStore']);
-        Route::post('chemical/supplier/store', [ChemicalApiController::class, 'supplierStore']);
+        // Chemical Management (Stock & Handling)
         Route::get('chemical/stock/add', [ChemicalApiController::class, 'stockAdd']);
         Route::get('chemical/stock/list', [ChemicalApiController::class, 'stockList']);
+        Route::get('chemical/stock/chem-list', [ChemicalApiController::class, 'chemList']);
         Route::post('chemical/stock/store', [ChemicalApiController::class, 'stockStore']);
         Route::get('chemical/stock/view/{id}', [ChemicalApiController::class, 'stockView']);
+        Route::get('chemical/stock/edit/{id}', [ChemicalApiController::class, 'stockEdit']);
+        Route::post('chemical/stock/update/{id}', [ChemicalApiController::class, 'stockUpdate']);
         Route::post('chemical/stock/delete', [ChemicalApiController::class, 'stockDelete']);
+
+        Route::get('chemical/issue/add', [ChemicalApiController::class, 'issueAdd']);
         Route::get('chemical/issue/list', [ChemicalApiController::class, 'issueList']);
         Route::post('chemical/issue/store', [ChemicalApiController::class, 'issueStore']);
         Route::get('chemical/issue/view/{id}', [ChemicalApiController::class, 'issueView']);
         Route::post('chemical/issue/delete', [ChemicalApiController::class, 'issueDelete']);
+
+        Route::get('chemical/return/add', [ChemicalApiController::class, 'returnAdd']);
         Route::get('chemical/return/list', [ChemicalApiController::class, 'returnList']);
         Route::post('chemical/return/store', [ChemicalApiController::class, 'returnStore']);
         Route::get('chemical/return/view/{id}', [ChemicalApiController::class, 'returnView']);
         Route::post('chemical/return/delete', [ChemicalApiController::class, 'returnDelete']);
+        Route::get('chemical/usable/list', [ChemicalApiController::class, 'unusableList']);
+        Route::get('chemical/usable/view/{emp_id}', [ChemicalApiController::class, 'unusableView']);
 
         // Waste Management
         Route::get('waste/masters', [WasteApiController::class, 'masterData']);
