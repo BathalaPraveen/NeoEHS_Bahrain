@@ -1,7 +1,7 @@
 info:
   name: Waste Report Delete
   type: http
-  seq: 15
+  seq: 11
 
 http:
   method: POST
@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-          "id":  1
+          "id": 5
       }
   auth:
     type: bearer

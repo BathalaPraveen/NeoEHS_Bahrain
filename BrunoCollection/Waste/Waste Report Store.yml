@@ -1,7 +1,7 @@
 info:
   name: Waste Report Store
   type: http
-  seq: 14
+  seq: 10
 
 http:
   method: POST
@@ -10,8 +10,9 @@ http:
     type: json
     data: |-
       {
-          "disposal_report_comp_id":  1,
-          "disposal_report_quantity":  100
+          "disposal_auto_id": 2,
+          "disposal_report_quantity": 1,
+          "disposal_report_vendor_name": 1
       }
   auth:
     type: bearer

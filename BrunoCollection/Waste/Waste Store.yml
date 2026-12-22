@@ -1,7 +1,7 @@
 info:
   name: Waste Store
   type: http
-  seq: 9
+  seq: 3
 
 http:
   method: POST
@@ -10,9 +10,15 @@ http:
     type: json
     data: |-
       {
-          "disposal_quantity":  100,
-          "disposal_category":  1,
-          "disposal_comp_id":  1
+          "disposal_comp_id": 1,
+          "disposal_loc_id": 1,
+          "disposal_spec_loc_id": 2,
+          "disposal_dept_id": 1,
+          "disposal_category": 1,
+          "disposal_sub_category": 1,
+          "disposal_type": 1,
+          "disposal_uom": 1,
+          "disposal_quantity": 10
       }
   auth:
     type: bearer

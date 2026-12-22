@@ -1,16 +1,24 @@
 info:
   name: Waste Update
   type: http
-  seq: 11
+  seq: 6
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/waste/update/1"
+  url: "{{baseUrl}}/api/v1/waste/update/6"
   body:
     type: json
     data: |-
       {
-          "disposal_quantity":  120
+          "disposal_comp_id": 1,
+          "disposal_loc_id": 1,
+          "disposal_spec_loc_id": 2,
+          "disposal_dept_id": 1,
+          "disposal_category": 2,
+          "disposal_sub_category": 3,
+          "disposal_type": 5,
+          "disposal_uom": 2,
+          "disposal_quantity": 5
       }
   auth:
     type: bearer

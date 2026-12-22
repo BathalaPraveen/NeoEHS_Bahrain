@@ -233,19 +233,15 @@ Route::prefix('v1')->group(function () {
         Route::get('chemical/usable/view/{emp_id}', [ChemicalApiController::class, 'unusableView']);
 
         // Waste Management
-        Route::get('waste/masters', [WasteApiController::class, 'masterData']);
-        Route::post('waste/category/store', [WasteApiController::class, 'categoryStore']);
-        Route::post('waste/subcategory/store', [WasteApiController::class, 'subcategoryStore']);
-        Route::post('waste/type/store', [WasteApiController::class, 'wasteTypeStore']);
-        Route::post('waste/uom/store', [WasteApiController::class, 'uomStore']);
-        Route::post('waste/vendor/store', [WasteApiController::class, 'vendorStore']);
         Route::get('waste/add', [WasteApiController::class, 'add']);
         Route::get('waste/list', [WasteApiController::class, 'list']);
         Route::post('waste/store', [WasteApiController::class, 'store']);
         Route::get('waste/view/{id}', [WasteApiController::class, 'view']);
+        Route::get('waste/edit/{id}', [WasteApiController::class, 'edit']);
         Route::post('waste/update/{id}', [WasteApiController::class, 'update']);
         Route::post('waste/delete', [WasteApiController::class, 'delete']);
         Route::get('waste/report/list', [WasteApiController::class, 'reportList']);
+        Route::get('waste/report/view/{id}', [WasteApiController::class, 'reportView']);
         Route::post('waste/report/store', [WasteApiController::class, 'reportStore']);
         Route::post('waste/report/delete', [WasteApiController::class, 'reportDelete']);
 
