@@ -184,25 +184,29 @@ Route::prefix('v1')->group(function () {
         Route::post('training/visitor/update/{id}', [TrainingApiController::class, 'visitorUpdate']);
         Route::post('training/visitor/delete', [TrainingApiController::class, 'visitorDelete']);
 
-        // Equipment Management
-        Route::get('safety/masters', [SafetyApiController::class, 'masterData']);
-        Route::post('safety/category/store', [SafetyApiController::class, 'categoryStore']);
-        Route::post('safety/subcategory/store', [SafetyApiController::class, 'subcategoryStore']);
-        Route::post('safety/equipment/store', [SafetyApiController::class, 'equipmentStore']);
-        Route::post('safety/supplier/store', [SafetyApiController::class, 'supplierStore']);
+        // Equipment Management (Stock & Handling)
         Route::get('safety/stock/add', [SafetyApiController::class, 'stockAdd']);
         Route::get('safety/stock/list', [SafetyApiController::class, 'stockList']);
+        Route::get('safety/stock/equip-list', [SafetyApiController::class, 'equipList']);
         Route::post('safety/stock/store', [SafetyApiController::class, 'stockStore']);
         Route::get('safety/stock/view/{id}', [SafetyApiController::class, 'stockView']);
+        Route::get('safety/stock/edit/{id}', [SafetyApiController::class, 'stockEdit']);
+        Route::post('safety/stock/update/{id}', [SafetyApiController::class, 'stockUpdate']);
         Route::post('safety/stock/delete', [SafetyApiController::class, 'stockDelete']);
+
+        Route::get('safety/issue/add', [SafetyApiController::class, 'issueAdd']);
         Route::get('safety/issue/list', [SafetyApiController::class, 'issueList']);
         Route::post('safety/issue/store', [SafetyApiController::class, 'issueStore']);
         Route::get('safety/issue/view/{id}', [SafetyApiController::class, 'issueView']);
         Route::post('safety/issue/delete', [SafetyApiController::class, 'issueDelete']);
+
+        Route::get('safety/return/add', [SafetyApiController::class, 'returnAdd']);
         Route::get('safety/return/list', [SafetyApiController::class, 'returnList']);
         Route::post('safety/return/store', [SafetyApiController::class, 'returnStore']);
         Route::get('safety/return/view/{id}', [SafetyApiController::class, 'returnView']);
         Route::post('safety/return/delete', [SafetyApiController::class, 'returnDelete']);
+        Route::get('safety/usable/list', [SafetyApiController::class, 'unusableList']);
+        Route::get('safety/usable/view/{emp_id}', [SafetyApiController::class, 'unusableView']);
 
         // Chemical Management
         Route::get('chemical/masters', [ChemicalApiController::class, 'masterData']);

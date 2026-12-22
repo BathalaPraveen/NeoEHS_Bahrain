@@ -10,8 +10,10 @@ http:
     type: json
     data: |-
       {
-          "issue_id":  1,
-          "return_quantity":  1
+          "issue_id": 9,
+          "return_quantity": 1,
+          "isdamage": 0,
+          "isusable": 1
       }
   auth:
     type: bearer

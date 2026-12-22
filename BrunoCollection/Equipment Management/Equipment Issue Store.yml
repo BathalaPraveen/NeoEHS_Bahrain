@@ -1,7 +1,7 @@
 info:
   name: Equipment Issue Store
   type: http
-  seq: 12
+  seq: 11
 
 http:
   method: POST
@@ -10,9 +10,17 @@ http:
     type: json
     data: |-
       {
-          "quantity_issued":  2,
-          "emp_id":  1,
-          "equip_id":  1
+          "fk_eqdetails_id": 2,
+          "fk_supplier_id": 1,
+          "emp_id": 2,
+          "cat_id": 2,
+          "subcat_id": 4,
+          "equip_id": 3,
+          "quantity_issued": 1,
+          "company": 1,
+          "location": 2,
+          "plant": 1,
+          "department": 1
       }
   auth:
     type: bearer

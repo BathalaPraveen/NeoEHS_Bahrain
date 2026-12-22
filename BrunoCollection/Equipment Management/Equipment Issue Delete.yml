@@ -1,7 +1,7 @@
 info:
   name: Equipment Issue Delete
   type: http
-  seq: 14
+  seq: 13
 
 http:
   method: POST
@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-          "id":  1
+          "id": 1
       }
   auth:
     type: bearer
