@@ -10,12 +10,12 @@ http:
     type: json
     data: |-
       {
-          "fk_eqdetails_id": 2,
+          "fk_eqdetails_id": 9,
           "fk_supplier_id": 1,
           "emp_id": 2,
-          "cat_id": 2,
-          "subcat_id": 4,
-          "equip_id": 3,
+          "cat_id": 1,
+          "subcat_id": 1,
+          "equip_id": 1,
           "quantity_issued": 1,
           "company": 1,
           "location": 2,

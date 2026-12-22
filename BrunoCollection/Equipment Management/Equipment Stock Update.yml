@@ -5,22 +5,22 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/safety/stock/update/1"
+  url: "{{baseUrl}}/api/v1/safety/stock/update/2"
   body:
     type: json
     data: |-
       {
           "fk_supplier_id": 1,
-          "company": 1,
-          "location": 2,
-          "plant": 1,
-          "department": 1,
+          "company": 17,
+          "location": 4,
+          "plant": 5,
+          "department": 4,
           "items": [
               {
-                  "eq_detail_id": 2,
-                  "fk_cat_id": 2,
-                  "fk_subcat_id": 4,
-                  "fk_equipment_id": 3,
+                  "eq_detail_id": 4,
+                  "fk_cat_id": 1,
+                  "fk_subcat_id": 1,
+                  "fk_equipment_id": 1,
                   "total_quantity": 5,
                   "purchase_date": "2026-12-20",
                   "expiry_date": "2027-12-20"
