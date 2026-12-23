@@ -1,7 +1,7 @@
 info:
   name: Document Store
   type: http
-  seq: 6
+  seq: 3
 
 http:
   method: POST
@@ -10,9 +10,15 @@ http:
     type: json
     data: |-
       {
-          "document_comp_id":  1,
-          "document_doc_type":  1,
-          "document_doc_name":  "Fire Safety SOP"
+          "document_comp_id": 1,
+          "document_spec_loc_id": 2,
+          "document_plant_id": 1,
+          "document_dept_id": 1,
+          "document_doc_type": 1,
+          "document_doc_name": "Fire Safety SOP",
+          "document_desc": "Standard operating procedure for fire safety",
+          "document_new_doc": "Fire Safety SOP v1",
+          "action_type": 1
       }
   auth:
     type: bearer

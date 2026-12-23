@@ -1,0 +1,32 @@
+info:
+  name: Assign Document Update
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/document/assign/update/25"
+  body:
+    type: json
+    data: |-
+      {
+          "doc_assign_comp_id": 1,
+          "doc_assign_spec_loc_id": 2,
+          "doc_assign_plant_id": 1,
+          "doc_assign_dept_id": 1,
+          "doc_assign_doctype_id": 1,
+          "doc_assign_docname_id": 35,
+          "doc_assign_emp_id": "3,6",
+          "doc_assign_start_date": "2026-12-23",
+          "doc_assign_end_date": "2027-01-10",
+          "action_type": 1
+      }
+  auth:
+    type: bearer
+    token: "{{NeoKey}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

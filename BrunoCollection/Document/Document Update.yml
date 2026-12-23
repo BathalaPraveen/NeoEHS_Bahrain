@@ -1,16 +1,23 @@
 info:
   name: Document Update
   type: http
-  seq: 8
+  seq: 6
 
 http:
   method: POST
-  url: "{{baseUrl}}/api/v1/document/update/1"
+  url: "{{baseUrl}}/api/v1/document/update/32"
   body:
     type: json
     data: |-
       {
-          "document_doc_name":  "Fire Safety SOP v2"
+          "document_comp_id": 1,
+          "document_spec_loc_id": 2,
+          "document_plant_id": 1,
+          "document_dept_id": 1,
+          "document_doc_type": 1,
+          "document_doc_name": "Fire Safety SOP v2",
+          "document_desc": "Updated document description",
+          "action_type": 1
       }
   auth:
     type: bearer

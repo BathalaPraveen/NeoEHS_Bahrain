@@ -261,19 +261,19 @@ Route::prefix('v1')->group(function () {
         Route::post('machinery/schedule/delete', [MachineryApiController::class, 'scheduleDelete']);
 
         // Document Management
-        Route::get('document/type/list', [DocumentApiController::class, 'typeList']);
-        Route::post('document/type/store', [DocumentApiController::class, 'typeStore']);
-        Route::post('document/type/delete', [DocumentApiController::class, 'typeDelete']);
         Route::get('document/add', [DocumentApiController::class, 'add']);
         Route::get('document/list', [DocumentApiController::class, 'list']);
         Route::post('document/store', [DocumentApiController::class, 'store']);
         Route::get('document/view/{id}', [DocumentApiController::class, 'view']);
+        Route::get('document/edit/{id}', [DocumentApiController::class, 'edit']);
         Route::post('document/update/{id}', [DocumentApiController::class, 'update']);
         Route::post('document/delete', [DocumentApiController::class, 'delete']);
         Route::get('document/assign/add', [DocumentApiController::class, 'assignAdd']);
         Route::get('document/assign/list', [DocumentApiController::class, 'assignList']);
         Route::post('document/assign/store', [DocumentApiController::class, 'assignStore']);
         Route::get('document/assign/view/{id}', [DocumentApiController::class, 'assignView']);
+        Route::get('document/assign/edit/{id}', [DocumentApiController::class, 'assignEdit']);
+        Route::post('document/assign/update/{id}', [DocumentApiController::class, 'assignUpdate']);
         Route::post('document/assign/delete', [DocumentApiController::class, 'assignDelete']);
 
         // Carbon Footprint

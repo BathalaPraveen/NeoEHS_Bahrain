@@ -1,7 +1,7 @@
 info:
   name: Document List
   type: http
-  seq: 5
+  seq: 2
 
 http:
   method: GET
